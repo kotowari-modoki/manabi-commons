@@ -1,0 +1,63 @@
+// ABOUTME: SEO および AIO（LLMO）対策の E2E テストです。
+// ABOUTME: 言語属性・OGP・JSON-LD 構造化データ・robots.txt・llms.txt の出力を検証します。
+import { expect, test } from "@playwright/test";
+
+test.describe("SEO & AIO metadata", () => {
+  test("homepage has Japanese lang, OGP, deduplicated title, and WebSite JSON-LD", async ({
+    page,
+  }) => {
+    await page.goto("/manabi-commons/");
+
+    await expect(page.locator("html")).toHaveAttribute("lang", "ja");
+    await expect(page).toHaveTitle("まなびコモンズ | 小中高生のための無料教科書");
+    await expect(page.locator('meta[property="og:type"]')).toHaveAttribute("content", "website");
+    await expect(page.locator('meta[property="og:locale"]')).toHaveAttribute("content", "ja_JP");
+    await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
+      "content",
+      "https://kotowari-modoki.github.io/manabi-commons/og-image.png"
+    );
+
+    const jsonLdScripts = await page
+      .locator('script[type="application/ld+json"]')
+      .allTextContents();
+    expect(jsonLdScripts.length).toBeGreaterThanOrEqual(1);
+    const schemas = jsonLdScripts.map((text) => JSON.parse(text));
+    expect(schemas.some((s) => s["@type"] === "WebSite" && s.inLanguage === "ja")).toBe(true);
+  });
+
+  test("textbook page has LearningResource and BreadcrumbList JSON-LD", async ({ page }) => {
+    await page.goto("/manabi-commons/japanese/hyakunin-isshu/");
+
+    await expect(page.locator("html")).toHaveAttribute("lang", "ja");
+    await expect(page.locator('meta[property="og:type"]')).toHaveAttribute("content", "article");
+
+    const jsonLdScripts = await page
+      .locator('script[type="application/ld+json"]')
+      .allTextContents();
+    const schemas = jsonLdScripts.map((text) => JSON.parse(text));
+    const resource = schemas.find((s) => s["@type"] === "LearningResource");
+    const breadcrumb = schemas.find((s) => s["@type"] === "BreadcrumbList");
+
+    expect(resource).toBeDefined();
+    expect(resource.isAccessibleForFree).toBe(true);
+    expect(resource.about).toBe("国語");
+    expect(breadcrumb).toBeDefined();
+    expect(breadcrumb.itemListElement).toHaveLength(3);
+  });
+
+  test("robots.txt, llms.txt, and llms-full.txt are served", async ({ request }) => {
+    const robots = await request.get("/manabi-commons/robots.txt");
+    expect(robots.status()).toBe(200);
+    expect(await robots.text()).toContain("Sitemap:");
+
+    const llms = await request.get("/manabi-commons/llms.txt");
+    expect(llms.status()).toBe(200);
+    const llmsText = await llms.text();
+    expect(llmsText).toContain("# まなびコモンズ");
+    expect(llmsText).toContain("llms-full.txt");
+
+    const llmsFull = await request.get("/manabi-commons/llms-full.txt");
+    expect(llmsFull.status()).toBe(200);
+    expect(await llmsFull.text()).toContain("# まなびコモンズ 全文コンテンツ");
+  });
+});

@@ -11,6 +11,60 @@ export default defineConfig({
     starlight({
       title: "まなびコモンズ",
       description: "小中高生のための無料教科書",
+      defaultLocale: "root",
+      locales: {
+        root: {
+          label: "日本語",
+          lang: "ja",
+        },
+      },
+      components: {
+        Head: "./src/components/Head.astro",
+      },
+      head: [
+        {
+          tag: "meta",
+          attrs: { property: "og:locale", content: "ja_JP" },
+        },
+        {
+          tag: "meta",
+          attrs: {
+            property: "og:image",
+            content: "https://kotowari-modoki.github.io/manabi-commons/og-image.png",
+          },
+        },
+        {
+          tag: "meta",
+          attrs: { property: "og:image:width", content: "1200" },
+        },
+        {
+          tag: "meta",
+          attrs: { property: "og:image:height", content: "630" },
+        },
+        {
+          tag: "meta",
+          attrs: {
+            property: "og:image:alt",
+            content: "まなびコモンズ — 小学生・中学生のための無料教科書サイト",
+          },
+        },
+        {
+          tag: "meta",
+          attrs: {
+            name: "twitter:image",
+            content: "https://kotowari-modoki.github.io/manabi-commons/og-image.png",
+          },
+        },
+        {
+          tag: "link",
+          attrs: {
+            rel: "alternate",
+            type: "text/plain",
+            href: "/manabi-commons/llms.txt",
+            title: "LLMs.txt",
+          },
+        },
+      ],
       // logo: {
       //   src: "./public/logo.svg",
       // },
