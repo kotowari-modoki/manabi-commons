@@ -1,0 +1,29 @@
+---
+// ABOUTME: Starlight の PageTitle を拡張し、記事ページ上部にパンくずリストを表示します。
+// ABOUTME: トップページや404ではパンくずを出さず、階層が深い教材でも現在地をわかりやすくします。
+import Default from "@astrojs/starlight/components/PageTitle.astro";
+import { buildBreadcrumbs } from "../../scripts/seo";
+
+const { entry, id } = Astro.locals.starlightRoute;
+const breadcrumbs =
+  entry.id === "404" ? [] : buildBreadcrumbs(id, entry.data.title);
+---
+
+{
+  breadcrumbs.length > 1 && (
+    <nav class="site-breadcrumb" aria-label="パンくずリスト">
+      <ol>
+        {breadcrumbs.map((crumb) => (
+          <li>
+            {crumb.current ? (
+              <span aria-current="page">{crumb.name}</span>
+            ) : (
+              <a href={crumb.href}>{crumb.name}</a>
+            )}
+          </li>
+        ))}
+      </ol>
+    </nav>
+  )
+}
+<Default />

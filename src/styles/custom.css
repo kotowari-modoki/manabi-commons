@@ -3857,3 +3857,54 @@
     grid-column: auto;
   }
 }
+
+/* ===== パンくずリスト ===== */
+.site-breadcrumb {
+  margin-bottom: 0.75rem;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--sl-color-gray-3, #64748b);
+}
+
+.site-breadcrumb ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.4rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.site-breadcrumb li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.site-breadcrumb li + li::before {
+  content: "/";
+  color: var(--sl-color-gray-4, #94a3b8);
+  user-select: none;
+}
+
+.site-breadcrumb a {
+  color: var(--sl-color-text-accent, #2563eb);
+  text-decoration: none;
+}
+
+.site-breadcrumb a:hover,
+.site-breadcrumb a:focus-visible {
+  text-decoration: underline;
+}
+
+.site-breadcrumb span[aria-current="page"] {
+  color: var(--sl-color-gray-2, #334155);
+  font-weight: 600;
+}
+
+@media print {
+  .site-breadcrumb {
+    display: none;
+  }
+}

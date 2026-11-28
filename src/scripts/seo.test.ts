@@ -6,6 +6,7 @@ import {
   SITE_LICENSE_URL,
   SITE_NAME,
   SITE_ROOT_URL,
+  buildBreadcrumbs,
   buildDocUrl,
   buildLlmsFullTxt,
   buildLlmsTxt,
@@ -105,6 +106,20 @@ describe("buildStructuredData", () => {
 
     expect(schemas[1]["@type"]).toBe("BreadcrumbList");
     expect(schemas[1]["itemListElement"]).toHaveLength(3);
+  });
+
+  it("returns 4-level breadcrumbs for nested subsection pages", () => {
+    const crumbs = buildBreadcrumbs(
+      "japanese/grade-3-kanji-aquarium/area-01",
+      "エリア1 水族館の入り口（ミッション1〜5）"
+    );
+    expect(crumbs.map((c) => c.name)).toEqual([
+      SITE_NAME,
+      "国語",
+      "3年生の漢字 水族館ドリル",
+      "エリア1 水族館の入り口（ミッション1〜5）",
+    ]);
+    expect(crumbs.at(-1)?.current).toBe(true);
   });
 
   it("returns WebPage and 2-level BreadcrumbList for about pages", () => {

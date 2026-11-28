@@ -43,6 +43,17 @@ export const CATEGORIES: Record<string, CategoryInfo> = {
   about: { key: "about", label: "このサイトについて", order: 11 },
 };
 
+export const SUBSECTIONS: Record<string, { label: string }> = {
+  "japanese/grade-3-kanji-aquarium": { label: "3年生の漢字 水族館ドリル" },
+};
+
+export interface BreadcrumbItem {
+  name: string;
+  href: string;
+  url: string;
+  current?: boolean;
+}
+
 export interface PageMetaInput {
   id: string;
   title: string;
@@ -123,6 +134,59 @@ export function normalizeHeadTags(head: HeadTag[], isHome: boolean): HeadTag[] {
   });
 }
 
+export function buildBreadcrumbs(
+  id: string,
+  title: string,
+  canonicalUrl?: string
+): BreadcrumbItem[] {
+  if (isHomePage(id)) {
+    return [];
+  }
+
+  const normalizedPath = normalizeDocPath(id);
+  const segments = normalizedPath.split("/").filter(Boolean);
+  const category = getCategoryForId(id);
+  const isCategoryIndex = category !== undefined && normalizedPath === category.key;
+
+  const items: BreadcrumbItem[] = [
+    {
+      name: SITE_NAME,
+      href: `${BASE_PATH}/`,
+      url: SITE_ROOT_URL,
+    },
+  ];
+
+  if (category?.hasIndex && !isCategoryIndex) {
+    items.push({
+      name: category.label,
+      href: `${BASE_PATH}/${category.key}/`,
+      url: `${SITE_ROOT_URL}${category.key}/`,
+    });
+  }
+
+  if (segments.length >= 3) {
+    const subKey = `${segments[0]}/${segments[1]}`;
+    const subsection = SUBSECTIONS[subKey];
+    if (subsection && normalizedPath !== subKey) {
+      items.push({
+        name: subsection.label,
+        href: `${BASE_PATH}/${subKey}/`,
+        url: `${SITE_ROOT_URL}${subKey}/`,
+      });
+    }
+  }
+
+  const pageUrl = canonicalUrl || buildDocUrl(id);
+  items.push({
+    name: title,
+    href: normalizedPath ? `${BASE_PATH}/${normalizedPath}/` : `${BASE_PATH}/`,
+    url: pageUrl,
+    current: true,
+  });
+
+  return items;
+}
+
 export function buildStructuredData(input: PageMetaInput): Record<string, unknown>[] {
   const publisher = {
     "@type": "Organization",
@@ -147,39 +211,13 @@ export function buildStructuredData(input: PageMetaInput): Record<string, unknow
   }
 
   const category = getCategoryForId(input.id);
-  const normalizedPath = normalizeDocPath(input.id);
-  const isCategoryIndex = category !== undefined && normalizedPath === category.key;
-
-  const breadcrumbItems: Record<string, unknown>[] = [
-    {
-      "@type": "ListItem",
-      position: 1,
-      name: SITE_NAME,
-      item: SITE_ROOT_URL,
-    },
-  ];
-
-  if (category?.hasIndex && !isCategoryIndex) {
-    breadcrumbItems.push({
-      "@type": "ListItem",
-      position: 2,
-      name: category.label,
-      item: `${SITE_ROOT_URL}${category.key}/`,
-    });
-    breadcrumbItems.push({
-      "@type": "ListItem",
-      position: 3,
-      name: input.title,
-      item: input.canonicalUrl,
-    });
-  } else {
-    breadcrumbItems.push({
-      "@type": "ListItem",
-      position: 2,
-      name: input.title,
-      item: input.canonicalUrl,
-    });
-  }
+  const breadcrumbs = buildBreadcrumbs(input.id, input.title, input.canonicalUrl);
+  const breadcrumbItems = breadcrumbs.map((crumb, index) => ({
+    "@type": "ListItem",
+    position: index + 1,
+    name: crumb.name,
+    item: crumb.url,
+  }));
 
   const isAboutPage = category?.key === "about";
   const educationalLevel = isAboutPage

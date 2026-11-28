@@ -43,6 +43,20 @@ test.describe("SEO & AIO metadata", () => {
     expect(resource.about).toBe("国語");
     expect(breadcrumb).toBeDefined();
     expect(breadcrumb.itemListElement).toHaveLength(3);
+
+    const visualBreadcrumb = page.getByRole("navigation", { name: "パンくずリスト" });
+    await expect(visualBreadcrumb).toBeVisible();
+    await expect(visualBreadcrumb.getByRole("link", { name: "国語" })).toBeVisible();
+  });
+
+  test("nested drill page shows 4-level breadcrumb navigation", async ({ page }) => {
+    await page.goto("/manabi-commons/japanese/grade-3-kanji-aquarium/area-01/");
+
+    const visualBreadcrumb = page.getByRole("navigation", { name: "パンくずリスト" });
+    await expect(visualBreadcrumb).toBeVisible();
+    await expect(
+      visualBreadcrumb.getByRole("link", { name: "3年生の漢字 水族館ドリル" })
+    ).toBeVisible();
   });
 
   test("robots.txt, llms.txt, and llms-full.txt are served", async ({ request }) => {

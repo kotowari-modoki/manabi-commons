@@ -1,6 +1,8 @@
 ---
 title: AI Agentと執筆方針
 description: まなびコモンズがAI Agentを土台に教材を作る考え方を説明します。
+sidebar:
+  order: 2
 ---
 
 まなびコモンズは、**AI Agentに下書きを作らせ、人が見直して育てる**ことを前提にした無料教材サイトです。
