@@ -1,0 +1,60 @@
+---
+// ABOUTME: Starlight の Head にページ別のOGP画像・JSON-LD構造化データ・共通の補助スクリプトを追加します。
+// ABOUTME: 共有用メタデータとトップページの title/og:type を補完し、読み上げ・印刷QR・楽譜をバンドル対象にします。
+import Default from '@astrojs/starlight/components/Head.astro';
+import { getSocialImageTags } from '../../lib/og-image';
+import {
+  SITE_ROOT_URL,
+  buildStructuredData,
+  isHomePage,
+  normalizeHeadTags,
+} from '../../scripts/seo';
+
+const { entry, head, id, siteTitle } = Astro.locals.starlightRoute;
+const home = isHomePage(id);
+const normalizedHead = normalizeHeadTags(head, home);
+head.splice(0, head.length, ...normalizedHead);
+
+if (Astro.site) {
+  head.push(...getSocialImageTags({
+    id: entry.id === '404' ? 'index' : entry.id,
+    title: entry.id === '404' ? siteTitle : entry.data.title,
+    site: Astro.site,
+    base: import.meta.env.BASE_URL,
+    head,
+  }));
+}
+
+const canonicalEntry = head.find(
+  (tag) => tag.tag === 'link' && tag.attrs?.rel === 'canonical'
+);
+const canonicalUrl =
+  typeof canonicalEntry?.attrs?.href === 'string'
+    ? canonicalEntry.attrs.href
+    : Astro.site
+      ? new URL(Astro.url.pathname, Astro.site).href
+      : SITE_ROOT_URL;
+
+const structuredDataList =
+  entry.id === '404'
+    ? []
+    : buildStructuredData({
+        id,
+        title: entry.data.title,
+        description: entry.data.description,
+        canonicalUrl,
+        siteTitle,
+      });
+---
+
+<Default><slot /></Default>
+{
+  structuredDataList.map((schema) => (
+    <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+  ))
+}
+<script>
+  import '../../scripts/page-tts-boot.js';
+  import '../../scripts/print-qr-boot.js';
+  import '../../scripts/score-boot.js';
+</script>

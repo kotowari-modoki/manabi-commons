@@ -14,7 +14,7 @@ test.describe("SEO & AIO metadata", () => {
     await expect(page.locator('meta[property="og:locale"]')).toHaveAttribute("content", "ja_JP");
     await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
       "content",
-      "https://kotowari-modoki.github.io/manabi-commons/og-image.png"
+      "https://kotowari-modoki.github.io/manabi-commons/og/index.png"
     );
 
     const jsonLdScripts = await page

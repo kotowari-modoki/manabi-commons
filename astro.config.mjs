@@ -11,49 +11,93 @@ export default defineConfig({
     starlight({
       title: "まなびコモンズ",
       description: "小中高生のための無料教科書",
-      defaultLocale: "root",
       locales: {
         root: {
           label: "日本語",
           lang: "ja",
         },
       },
+      social: [
+        {
+          icon: "github",
+          label: "GitHub",
+          href: "https://github.com/kotowari-modoki/manabi-commons",
+        },
+      ],
       components: {
-        Head: "./src/components/Head.astro",
+        Head: "./src/components/overrides/Head.astro",
       },
+      customCss: ["./src/styles/custom.css"],
+      sidebar: [
+        {
+          label: "学びのガイド",
+          items: [{ autogenerate: { directory: "school-guide" } }],
+        },
+        {
+          label: "算数・数学",
+          items: [{ autogenerate: { directory: "math" } }],
+        },
+        {
+          label: "国語",
+          items: [
+            "japanese",
+            "japanese/elementary-kanji-by-grade",
+            {
+              label: "3年生の漢字 水族館ドリル",
+              collapsed: true,
+              items: [
+                { autogenerate: { directory: "japanese/grade-3-kanji-aquarium" } },
+              ],
+            },
+            "japanese/hyakunin-isshu",
+            "japanese/hyakunin-isshu-complete",
+            "japanese/junior-high-japanese-overview",
+          ],
+        },
+        {
+          label: "理科",
+          items: [{ autogenerate: { directory: "science" } }],
+        },
+        {
+          label: "社会",
+          items: [{ autogenerate: { directory: "social" } }],
+        },
+        {
+          label: "外国語",
+          items: [{ autogenerate: { directory: "english" } }],
+        },
+        {
+          label: "音楽",
+          items: [{ autogenerate: { directory: "music" } }],
+        },
+        {
+          label: "図工・アート",
+          items: [{ autogenerate: { directory: "art" } }],
+        },
+        {
+          label: "体育",
+          items: [{ autogenerate: { directory: "physical-education" } }],
+        },
+        {
+          label: "おうちの方へ",
+          items: [{ autogenerate: { directory: "parent-guide" } }],
+        },
+        {
+          label: "このサイトについて",
+          items: [{ autogenerate: { directory: "about" } }],
+        },
+      ],
       head: [
         {
           tag: "meta",
+          attrs: {
+            name: "google-site-verification",
+            content: "ysuEj023oFjddObiBNrkXRESp6QvqewPEAm0d0Ak61c",
+          },
+        },
+        {
+          tag: "meta",
           attrs: { property: "og:locale", content: "ja_JP" },
-        },
-        {
-          tag: "meta",
-          attrs: {
-            property: "og:image",
-            content: "https://kotowari-modoki.github.io/manabi-commons/og-image.png",
-          },
-        },
-        {
-          tag: "meta",
-          attrs: { property: "og:image:width", content: "1200" },
-        },
-        {
-          tag: "meta",
-          attrs: { property: "og:image:height", content: "630" },
-        },
-        {
-          tag: "meta",
-          attrs: {
-            property: "og:image:alt",
-            content: "まなびコモンズ — 小学生・中学生のための無料教科書サイト",
-          },
-        },
-        {
-          tag: "meta",
-          attrs: {
-            name: "twitter:image",
-            content: "https://kotowari-modoki.github.io/manabi-commons/og-image.png",
-          },
         },
         {
           tag: "link",
@@ -65,52 +109,6 @@ export default defineConfig({
           },
         },
       ],
-      // logo: {
-      //   src: "./public/logo.svg",
-      // },
-      //
-      social: [
-        {
-          icon: "github",
-          label: "GitHub",
-          href: "https://github.com/kotowari-modoki/manabi-commons",
-        },
-      ],
-      sidebar: [
-        {
-          label: "算数・数学",
-          autogenerate: { directory: "math" },
-        },
-        {
-          label: "国語",
-          autogenerate: { directory: "japanese" },
-        },
-        {
-          label: "理科",
-          autogenerate: { directory: "science" },
-        },
-        {
-          label: "社会",
-          autogenerate: { directory: "social" },
-        },
-        {
-          label: "外国語",
-          autogenerate: { directory: "english" },
-        },
-        {
-          label: "図工・アート",
-          autogenerate: { directory: "art" },
-        },
-        {
-          label: "学びのガイド",
-          autogenerate: { directory: "school-guide" },
-        },
-        {
-          label: "このサイトについて",
-          autogenerate: { directory: "about" },
-        },
-      ],
-      // customCss: ["./src/styles/custom.css"],
       editLink: {
         baseUrl: "https://github.com/kotowari-modoki/manabi-commons/edit/main/",
       },

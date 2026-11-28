@@ -35,16 +35,18 @@ pnpm astro -- --help
 
 ## テストの実行
 
-```bash
-pnpm test          # 全テスト実行
-pnpm test:unit     # Vitest でユニットテスト実行
-pnpm test:e2e      # Playwright で E2E テスト実行
-```
+- `pnpm test:unit` — Vitest。`src/scripts/` のロジックと `tests/helpers/` のテスト補助を検証します。
+- `pnpm test:e2e` — Playwright。インタラクティブ機能(Quiz / AnimatedStep / 読み上げ)と、全コンテンツページの表示スモークテスト(`tests/content-smoke.spec.ts`)を実行します。
+- `pnpm test` — unit と E2E を続けて実行します。
+- 記事を追加してもテストコードの追加は不要です。スモークテストが新しいページを自動で検証対象に含めます。
 
 ## ドキュメント案内
 
 - [開発ガイド](docs/development.md)
 - [コンテンツ作成ガイド](docs/content-authoring.md)
+- [AI支援教材編集ポリシー](docs/ai-assisted-content-policy.md)
+- [出典とレビューのポリシー](docs/source-and-review-policy.md)
+- [教材ページ作成テンプレート](docs/article-template.md)
 - [エージェント向け運用ルール](AGENTS.md)
 
 ## ディレクトリ概要
@@ -54,7 +56,7 @@ pnpm test:e2e      # Playwright で E2E テスト実行
 ├── public/                  # 画像や静的アセット
 ├── src/content/docs/        # Starlight の教材コンテンツ
 ├── src/styles/custom.css    # サイト固有のスタイル
-├── tests/                   # E2E テスト (Playwright)
+├── tests/                   # E2E テストとテスト補助
 ├── astro.config.mjs         # サイト設定とサイドバー
 ├── vitest.config.ts         # ユニットテスト設定
 ├── playwright.config.ts     # E2E テスト設定

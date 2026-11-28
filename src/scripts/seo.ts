@@ -18,14 +18,29 @@ export interface CategoryInfo {
 }
 
 export const CATEGORIES: Record<string, CategoryInfo> = {
-  math: { key: "math", label: "算数・数学", order: 1, subject: "算数・数学" },
-  japanese: { key: "japanese", label: "国語", order: 2, subject: "国語", hasIndex: true },
-  science: { key: "science", label: "理科", order: 3, subject: "理科", hasIndex: true },
-  social: { key: "social", label: "社会", order: 4, subject: "社会", hasIndex: true },
-  english: { key: "english", label: "外国語", order: 5, subject: "外国語" },
-  art: { key: "art", label: "図工・アート", order: 6, subject: "図工・アート", hasIndex: true },
-  "school-guide": { key: "school-guide", label: "学びのガイド", order: 7, subject: "学習ガイド" },
-  about: { key: "about", label: "このサイトについて", order: 8 },
+  "school-guide": { key: "school-guide", label: "学びのガイド", order: 1, subject: "学習ガイド" },
+  math: { key: "math", label: "算数・数学", order: 2, subject: "算数・数学" },
+  japanese: { key: "japanese", label: "国語", order: 3, subject: "国語", hasIndex: true },
+  science: { key: "science", label: "理科", order: 4, subject: "理科", hasIndex: true },
+  social: { key: "social", label: "社会", order: 5, subject: "社会", hasIndex: true },
+  english: { key: "english", label: "外国語", order: 6, subject: "外国語" },
+  music: { key: "music", label: "音楽", order: 7, subject: "音楽", hasIndex: true },
+  art: { key: "art", label: "図工・アート", order: 8, subject: "図工・アート", hasIndex: true },
+  "physical-education": {
+    key: "physical-education",
+    label: "体育",
+    order: 9,
+    subject: "体育",
+    hasIndex: true,
+  },
+  "parent-guide": {
+    key: "parent-guide",
+    label: "おうちの方へ",
+    order: 10,
+    subject: "家庭学習ガイド",
+    hasIndex: true,
+  },
+  about: { key: "about", label: "このサイトについて", order: 11 },
 };
 
 export interface PageMetaInput {
