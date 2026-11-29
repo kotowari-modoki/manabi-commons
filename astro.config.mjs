@@ -143,6 +143,11 @@ export default defineConfig({
           items: [{ autogenerate: { directory: "parent-guide" } }],
         },
         {
+          label: "AIゼミ（実験PoC）",
+          collapsed: true,
+          items: [{ autogenerate: { directory: "ai-zemi" } }],
+        },
+        {
           label: "このサイトについて",
           items: [{ autogenerate: { directory: "about" } }],
         },

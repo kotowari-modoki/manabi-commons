@@ -1,0 +1,157 @@
+---
+# ABOUTME: AIゼミ Day 3 のワールドシミュレーター「ミニ商店街・ジューススタンド経営ラボ」です。
+# ABOUTME: 決定論的な計算モデルで価格・仕入れ・天気・エコ容器の関係を実験し、システム思考と算数を学びます。
+title: "Day 3：ジューススタンド経営ラボ"
+description: ねだん・仕入れ数・天気を変えて実験！売上・費用・利益・食品ロスのつながりを観察するインタラクティブなシミュレーターです。
+template: splash
+sidebar:
+  order: 4
+  label: "Day 3：シミュレーター"
+learning_context:
+  grade: 小学3〜6年
+  subject: 算数・社会・総合
+  unit: ともなって変わる量・割合・お店のしくみと食品ロス
+  curriculum_ref: "小学校学習指導要領 算数（変化と関係・データの活用）・社会（販売の仕事）・総合（持続可能な社会）"
+review:
+  source_ref:
+    - "文部科学省 小学校学習指導要領（平成29年告示）"
+  ai_process:
+    - structure
+    - synthesize
+    - critique
+  confidence: medium
+  human_review: required
+  safety_review: required
+  age_level_review: required
+content_status:
+  claim_status: tentative
+  related_pages:
+    - /math/grade-5-cosmo-quest/
+    - /social/field-trip-notebook/
+  update_note: "AIゼミ PoC Day 3 教材として新規作成。決定論的シミュレーション（LLM不使用）で条件変更と結果観察を学ぶ。"
+---
+
+import Quiz from '../../../components/Quiz.astro';
+
+<div class="az-shell">
+
+<nav class="az-topbar" aria-label="AIゼミ ナビゲーション">
+  <a class="az-back-link" href="/manabi-commons/ai-zemi/">← 探検基地にもどる</a>
+  <div class="az-grade-bar" role="group" aria-label="コース選択">
+    <button type="button" class="az-grade-btn" data-az-grade-btn="3-4" aria-pressed="true">3〜4年生</button>
+    <button type="button" class="az-grade-btn" data-az-grade-btn="5-6" aria-pressed="false">5〜6年生</button>
+  </div>
+</nav>
+
+<details class="az-review-banner">
+  <summary>⚠️ 保護者確認用（未レビュー PoC 教材）</summary>
+  <ul>
+    <li>このシミュレーターは、決まった計算式（決定論的プログラム）で動作します。AIによるランダム生成ではありません。</li>
+    <li>ルール：材料費 80円/杯（エコ容器は+10円）、お店の固定費 400円/日。利益 ＝ 売上 −（材料費×仕入れ数 ＋ 400円）。</li>
+    <li>レビュー状態：<code>human_review: required</code> / <code>age_level_review: required</code></li>
+  </ul>
+</details>
+
+<section class="az-hero">
+  <span class="az-hero-kicker">🧪 Day 3 ・ ワールドシミュレーター</span>
+  <p>
+    きみは商店街の<strong>ジューススタンドの店長</strong>！<br />
+    「ねだん」「仕入れの数」「天気」を変えて実験し、<strong>なぜその結果になったのか</strong>を観察しよう。
+  </p>
+</section>
+
+<section class="az-section-box" data-az-band="3-4">
+  <h2 style="margin:0;">🎯 3〜4年生ミッション</h2>
+  <p style="margin:0;">まずは<strong>「1日テスト」</strong>で、利益をプラス（黒字）にして、売れ残りも5杯以下にしてみよう！</p>
+</section>
+
+<section class="az-section-box" data-az-band="5-6" hidden>
+  <h2 style="margin:0;">🎯 5〜6年生ミッション</h2>
+  <p style="margin:0;">天気が変わる<strong>「5日間まとめて実験」</strong>で、合計利益をプラスにしつつ、売れ残り（食品ロス率）を<strong>20%以下</strong>にしてみよう！</p>
+</section>
+
+<section class="az-section-box" data-az-simulator="juice" aria-label="ジューススタンド シミュレーター">
+  <h2 style="margin:0;">🏪 お店の条件をきめよう</h2>
+  <p style="margin:0; font-size:0.92rem;">
+    きほんの費用：材料費 <strong>80円 / 1杯</strong> ＋ お店をひらく費用 <strong>400円 / 1日</strong>
+  </p>
+
+  <div class="az-sim-controls">
+    <label class="az-sim-field">
+      <span>1杯のねだん：<strong data-sim-price-val>150円</strong></span>
+      <input type="range" min="100" max="260" step="10" value="150" data-sim-price-input />
+      <small>安いほど買いたい人がふえるけれど、1杯のもうけは減るよ。</small>
+    </label>
+
+    <label class="az-sim-field">
+      <span>1日の仕入れ数：<strong data-sim-stock-val>30杯</strong></span>
+      <input type="range" min="10" max="60" step="5" value="30" data-sim-stock-input />
+      <small>多すぎると売れ残り（ロス）になり、材料費だけかかるよ。</small>
+    </label>
+
+    <label class="az-sim-field">
+      <span>1日テストの天気</span>
+      <select data-sim-weather>
+        <option value="sunny">晴れ ☀️（お客さん多め）</option>
+        <option value="cloudy">くもり ☁️（ふつう）</option>
+        <option value="rainy">雨 ☔（お客さん少なめ）</option>
+      </select>
+      <small>5日間実験では、晴れ・くもり・雨をまとめて試せるよ。</small>
+    </label>
+
+    <label class="az-sim-field">
+      <span>
+        <input type="checkbox" data-sim-eco style="width:20px; height:20px; vertical-align:middle;" />
+        環境にやさしいエコ容器を使う（+10円/杯）
+      </span>
+      <small>材料費は10円ふえるけれど、応援してくれるお客さんが少しふえるよ。</small>
+    </label>
+  </div>
+
+  <div class="az-sim-actions">
+    <button type="button" class="az-sim-btn" data-sim-run-day>▶ 1日テストをうごかす</button>
+    <button type="button" class="az-sim-btn az-sim-btn--alt" data-sim-run-week>📊 5日間まとめて実験する</button>
+  </div>
+
+  <div data-sim-result hidden aria-live="polite"></div>
+  <div class="az-sim-bars" data-sim-bars></div>
+  <div class="az-sim-insight" data-sim-insight hidden></div>
+</section>
+
+## 実験のふり返りクイズ
+
+<Quiz
+  question="仕入れ数を多くしすぎると、なぜ利益が減りやすいのかな？"
+  choices={[
+    '売れ残った分も材料費がかかってしまうから',
+    'お店の固定費が毎日2倍になるから',
+    'ねだんが自動で0円になるから',
+    '雨がかならず降るから',
+  ]}
+  answer={0}
+  explanation="売れた分しか売上は入りませんが、材料費は「仕入れた数」すべてにかかります。だから売れ残りを減らす工夫が大切です。"
+/>
+
+<section class="az-section-box">
+  <h3>💬 おうちの人と話してみよう</h3>
+  <p style="margin:0;">
+    本物のパン屋さんやスーパーは、雨の日や売れ残りを減らすために、どんな工夫をしているかな？（タイムセール、天気予報を見る、予約制など）
+  </p>
+</section>
+
+<section class="az-complete-box" data-az-complete-box="day-3">
+  <h2 style="margin:0;">🏁 Day 3 のふり返りスタンプ</h2>
+  <p class="az-complete-status" data-az-complete-status>スタンプを1つえらんで、きろくに残そう！</p>
+  <div class="az-stamp-row">
+    <button type="button" class="az-stamp-btn" data-az-stamp-btn="wakatta" aria-pressed="false">💡 わかった！</button>
+    <button type="button" class="az-stamp-btn" data-az-stamp-btn="omoshiroi" aria-pressed="false">✨ おもしろかった！</button>
+    <button type="button" class="az-stamp-btn" data-az-stamp-btn="shirabetai" aria-pressed="false">🔎 もっと調べたい</button>
+  </div>
+  <div>
+    <a class="az-cta az-cta--secondary" href="/manabi-commons/ai-zemi/day-4-real-world/">つぎは Day 4（リアルワールドミッション）へ →</a>
+  </div>
+</section>
+
+</div>
+
+<script is:inline src="/manabi-commons/ai-zemi/ai-zemi.js"></script>

@@ -1,0 +1,104 @@
+---
+# ABOUTME: 保護者・開発者向けの AIゼミ PoC 運用・家庭内配信・教材追加ガイドです。
+# ABOUTME: 家庭内Wi-Fiでの起動手順、iPad Safari検証手順、教材追加のメタデータ規約をまとめます。
+title: "おうちの方へ：AIゼミ 運用・教材追加ガイド"
+description: 家庭内ネットワークでの起動方法、学校貸与iPadでの確認チェックリスト、プライバシー方針、教材の追加・更新方法をまとめています。
+template: splash
+sidebar:
+  order: 7
+  label: "おうちの方へ（運用ガイド）"
+learning_context:
+  grade: 保護者・教材制作者向け
+  subject: 家庭学習運用ガイド
+  unit: AIゼミ PoC 運用・配信・教材更新
+review:
+  source_ref:
+    - "まなびコモンズ AGENTS.md およびリポジトリ構成"
+  ai_process:
+    - structure
+    - synthesize
+  confidence: medium
+  human_review: required
+  safety_review: required
+  age_level_review: required
+content_status:
+  claim_status: tentative
+  related_pages:
+    - /ai-zemi/
+    - /parent-guide/habit-tracking-sheet/
+    - /about/ai-agent/
+  update_note: "AIゼミ Phase 1 PoC の家庭内配信手順・iPad検証手順・教材追加方法を新規作成。"
+---
+
+<div class="az-shell">
+
+<nav class="az-topbar" aria-label="AIゼミ ナビゲーション">
+  <a class="az-back-link" href="/manabi-commons/ai-zemi/">← 探検基地にもどる</a>
+</nav>
+
+<section class="az-hero">
+  <span class="az-hero-kicker">🛠️ おうちの方・運営者向けガイド</span>
+  <p>
+    このページでは、AIゼミ PoC を<strong>家庭内ネットワークだけ</strong>で安全に配信する手順、iPad での確認方法、教材を追加・更新する手順をまとめています。
+  </p>
+</section>
+
+## 1. 家庭内ネットワークでの起動手順（インターネット公開なし）
+
+外部サーバーやバックエンドは不要です。ご家庭の PC（Mac / Windows / Linux）で Astro のサーバーを LAN 内に向けて起動します。
+
+### 方法A：ビルド済み静的サイトを配信する（おすすめ・安定）
+
+```bash
+pnpm build
+pnpm preview --host 0.0.0.0 --port 4321
+```
+
+### 方法B：教材を編集しながら確認する（開発モード）
+
+```bash
+pnpm dev --host 0.0.0.0 --port 4321
+```
+
+### iPad から開く URL
+
+1. PC のローカル IP アドレスを確認します（例：macOS なら `ipconfig getifaddr en0` → 例 `192.168.1.20`）。
+2. PC と同じ家庭内 Wi-Fi に接続した iPad の Safari で以下を開きます。
+
+```text
+http://<PCのローカルIP>:4321/manabi-commons/ai-zemi/
+```
+
+> **学校貸与 iPad の利用上の注意**
+> - 学校の利用規則や MDM の制限を回避する設定（プロファイル変更・VPN・プロキシ等）は行わないでください。
+> - 学校のフィルタリング設定によりローカル IP へのアクセスが制限されている場合は、無理に回避せず、家庭用端末や印刷教材（水族館ドリル・コスモクエスト・1か月記録シート）を利用してください。
+> - 使い終わったら PC 側のサーバーを `Ctrl+C` で停止できます。
+
+## 2. iPad 実機での検証チェックリスト
+
+- [ ] Safari で `/manabi-commons/ai-zemi/` がレイアウト崩れなく表示される（縦向き・横向き）
+- [ ] コース切替ボタン（3〜4年生 / 5〜6年生）が指で押しやすく、表示内容が切り替わる
+- [ ] Day 1 の `AnimatedStep` と `Quiz` がタップ操作だけで最後まで進められる
+- [ ] Day 2 の AI探偵団で各文をタップして解説が表示され、色だけでなく記号・文章で判別できる
+- [ ] Day 3 のジューススタンドシミュレーターでスライダーとボタンが操作でき、結果グラフが表示される
+- [ ] 各ミッションのスタンプを押すと、探検基地の「冒険のきろく」に反映される
+- [ ] 既存教材（水族館ドリル・コスモクエスト・図工・1か月記録シート）へのリンクが正常に開く
+- [ ] Safari のプライベートブラウズや履歴消去で `localStorage` が消える挙動を保護者が把握している
+
+## 3. プライバシー・レビュー方針
+
+- **外部送信なし**：外部 AI API、外部フォント、外部 CDN、解析ツールは使用していません。
+- **最小限のローカル保存**：端末内 `localStorage` に保存するのは「選択した学年コース（`3-4` / `5-6`）」と「ミッションID・スタンプ種別・日付」のみです。氏名や自由記述は保存しません。
+- **未レビュー表示**：PoC 教材にはすべて frontmatter に `human_review: required` を設定し、画面上部にも「保護者確認用（未レビュー PoC 教材）」バナーを表示しています。保護者が内容・学年相応性・安全性を確認したうえでご利用ください。
+
+## 4. 教材の追加・更新方法
+
+新しいミッションは `src/content/docs/ai-zemi/` に `.mdx` ファイルを追加するだけで、Starlight のルーティング・OGP画像生成・全ページスモークテスト（`tests/content-smoke.spec.ts`）へ自動的に組み込まれます。
+
+1. 既存の `day-1-foundations.mdx` などをコピーして新規ファイルを作成します。
+2. frontmatter に `learning_context`・`review`・`content_status` を記入します（新規・大幅更新時は `human_review: required` を付与）。
+3. 既存の `<Quiz>` や `<AnimatedStep>` を再利用し、計算やシミュレーションは決定論的な JavaScript（`public/ai-zemi/ai-zemi.js`）で実装します。
+4. `src/content/docs/ai-zemi/index.mdx` にミッションカードを追加します。
+5. `pnpm build` と `pnpm test` でスキーマ検証・表示確認を行います。
+
+</div>

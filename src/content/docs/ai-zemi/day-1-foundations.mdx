@@ -1,0 +1,206 @@
+---
+# ABOUTME: AIゼミ Day 1 の基礎学力ミッション（算数・国語読解）です。
+# ABOUTME: 既存の AnimatedStep と Quiz コンポーネントを再利用し、3〜4年生/5〜6年生で難易度を切替えます。
+title: "Day 1：計算とことばの暗号をとけ！"
+description: 基礎的な計算と、文章から根拠をさがす読解力で研究所のロックをひらく10〜15分のミッションです。
+template: splash
+sidebar:
+  order: 2
+  label: "Day 1：基礎学力"
+learning_context:
+  grade: 小学3〜6年
+  subject: 算数・国語
+  unit: 計算の工夫・割合・根拠を読む
+  curriculum_ref: "小学校学習指導要領 算数（第3〜6学年 A 数と計算・C 変化と関係）・国語（読むこと）"
+  prerequisite:
+    - 九九と整数のたし算・ひき算
+    - 短い説明文を読む経験
+review:
+  source_ref:
+    - "文部科学省 小学校学習指導要領（平成29年告示）解説 算数編・国語編"
+  ai_process:
+    - structure
+    - synthesize
+    - fact_check
+  confidence: medium
+  human_review: required
+  safety_review: required
+  age_level_review: required
+content_status:
+  claim_status: tentative
+  related_pages:
+    - /japanese/grade-3-kanji-aquarium/
+    - /math/grade-5-cosmo-quest/
+    - /math/sho4-hissan-practice/
+  update_note: "AIゼミ PoC Day 1 教材として新規作成。未レビュー状態のため保護者確認が必要。"
+---
+
+import AnimatedStep from '../../../components/AnimatedStep.astro';
+import Quiz from '../../../components/Quiz.astro';
+
+<div class="az-shell">
+
+<nav class="az-topbar" aria-label="AIゼミ ナビゲーション">
+  <a class="az-back-link" href="/manabi-commons/ai-zemi/">← 探検基地にもどる</a>
+  <div class="az-grade-bar" role="group" aria-label="コース選択">
+    <button type="button" class="az-grade-btn" data-az-grade-btn="3-4" aria-pressed="true">3〜4年生</button>
+    <button type="button" class="az-grade-btn" data-az-grade-btn="5-6" aria-pressed="false">5〜6年生</button>
+  </div>
+</nav>
+
+<details class="az-review-banner">
+  <summary>⚠️ 保護者確認用（未レビュー PoC 教材）</summary>
+  <ul>
+    <li>対象：小学3〜6年（コース切替対応） / 想定時間：10〜15分</li>
+    <li>正答確認済み：3〜4年（24×5=120、15×4=60分）、5〜6年（400×0.8=320円、3.6÷0.4=9）</li>
+    <li>レビュー状態：<code>human_review: required</code> / <code>age_level_review: required</code></li>
+  </ul>
+</details>
+
+<section class="az-hero">
+  <span class="az-hero-kicker">🔐 Day 1 ・ 基礎学力ミッション</span>
+  <p>
+    探検基地の「ひみつの資料室」にカギがかかっているよ。<br />
+    <strong>計算のくふう</strong>と、<strong>文章の中から根拠（しょうこ）を見つける力</strong>で、3つの暗号をひらこう！
+  </p>
+</section>
+
+<div data-az-band="3-4">
+
+## 3〜4年生コース（たんけん）
+
+### ステップ1：計算のくふうを見てみよう
+
+<AnimatedStep
+  title="24 × 5 を暗算しやすい形にわけよう"
+  steps={[
+    { label: 'そのまま計算すると大変？', content: '24 × 5 は、24を「20」と「4」にわけるとすごくラクになるよ。' },
+    { label: 'わけてかける', content: '20 × 5 ＝ 100、4 × 5 ＝ 20 になるね。' },
+    { label: 'さいごにたす', content: '100 ＋ 20 ＝ 120！ わけて考えると、まちがいもへるよ。' },
+  ]}
+/>
+
+### ステップ2：計算の暗号にチャレンジ
+
+<Quiz
+  question="暗号①：24 × 5 の答えはどれ？（紙に書いて考えてもOK！）"
+  choices={['100', '110', '120', '140']}
+  answer={2}
+  explanation="20×5＝100、4×5＝20。あわせて120です！24の半分12に10をかけて120とする方法もあります。"
+/>
+
+<Quiz
+  question="暗号②：毎日15分ずつ、4日間本を読むと、ぜんぶで何分になる？"
+  choices={['45分', '60分（1時間）', '75分', '90分']}
+  answer={1}
+  explanation="15 × 4 ＝ 60分です。60分はちょうど1時間ですね。"
+/>
+
+### ステップ3：ことばの暗号（文章から根拠をさがそう）
+
+> **研究所メモ**
+> 図書館のしずかなコーナーは、月曜から金曜の午後3時〜5時に開いています。
+> 土曜と日曜は午前10時〜午後4時まで使えます。飲みものは、ふたのしまる水とうだけ持ちこめます。
+
+<Quiz
+  question="暗号③：メモに書いてあることから、確実にいえるのはどれ？"
+  choices={[
+    '金曜日の午後4時は開いている',
+    '土曜日の午後5時も開いている',
+    '紙コップのジュースなら持ちこめる',
+    '月曜日の午前10時から使える',
+  ]}
+  answer={0}
+  explanation="月曜〜金曜は午後3時〜5時に開いているので、金曜の午後4時は開いています。土曜は午後4時まで、持ちこめるのは「ふたのしまる水とうだけ」です。"
+/>
+
+<section class="az-section-box">
+  <h3>📚 もっと紙でやってみたいときは</h3>
+  <p>
+    漢字や筆算をじっくり進めたいときは、まなびコモンズの既存ドリルと組み合わせて使おう。
+  </p>
+  <p>
+    <a href="/manabi-commons/japanese/grade-3-kanji-aquarium/">→ 3年生の漢字 水族館ドリル（印刷対応）</a><br />
+    <a href="/manabi-commons/math/sho4-hissan-practice/">→ 4年生からの筆算練習</a>
+  </p>
+</section>
+
+</div>
+
+<div data-az-band="5-6" hidden>
+
+## 5〜6年生コース（けんきゅう）
+
+### ステップ1：割合の考え方をたしかめよう
+
+<AnimatedStep
+  title="「20%引き」を2つの方法で計算してみよう"
+  steps={[
+    { label: '方法A：引かれる金額を計算する', content: '400円の20%（0.2）は 400 × 0.2 ＝ 80円。400 − 80 ＝ 320円。' },
+    { label: '方法B：残る割合をかける', content: '100%から20%を引くと80%（0.8）。400 × 0.8 ＝ 320円。' },
+    { label: '2つの方法でたしかめる', content: 'ちがう計算でも同じ「320円」になれば、計算ミスのチェックになるよ！' },
+  ]}
+/>
+
+### ステップ2：計算の暗号にチャレンジ
+
+<Quiz
+  question="暗号①：定価400円のノートが20%引きで売られています。代金はいくら？"
+  choices={['280円', '300円', '320円', '380円']}
+  answer={2}
+  explanation="20%引きは定価の80%（0.8倍）です。400 × 0.8 ＝ 320円になります。"
+/>
+
+<Quiz
+  question="暗号②：3.6 ÷ 0.4 の答えはどれ？"
+  choices={['0.9', '9', '90', '14.4']}
+  answer={1}
+  explanation="わる数とわられる数をどちらも10倍すると 36 ÷ 4 ＝ 9。答えの大きさの見当（3.6の中に0.4はいくつ？）も大切です。"
+/>
+
+### ステップ3：ことばの暗号（根拠と主張を読み分けよう）
+
+> **研究所メモ**
+> クラスのアンケートでは、回答した28人のうち21人が「図書室に科学マンガを増やしてほしい」と答えました。
+> ただし、まだ回答していない人が4人います。委員会では、残りの4人の意見も聞いたうえで希望リストを出す予定です。
+
+<Quiz
+  question="暗号③：このメモから読み取れることとして、最も適切なのはどれ？"
+  choices={[
+    'クラスの全員が科学マンガを希望している',
+    '回答した人のうち75%が科学マンガを増やしてほしいと答えた',
+    'すでに委員会は希望リストを提出し終わった',
+    'アンケートに答えたのは全部で32人である',
+  ]}
+  answer={1}
+  explanation="21 ÷ 28 ＝ 0.75（75%）です。未回答が4人いるため「全員」ではなく、提出も「予定」段階です。"
+/>
+
+<section class="az-section-box">
+  <h3>🚀 もっと算数に挑戦したいときは</h3>
+  <p>
+    5年生の算数を物語でじっくり復習したいときは、印刷して使えるコスモクエストへ！
+  </p>
+  <p>
+    <a href="/manabi-commons/math/grade-5-cosmo-quest/">→ 5年生の算数 コスモクエスト（全20ミッション）</a>
+  </p>
+</section>
+
+</div>
+
+<section class="az-complete-box" data-az-complete-box="day-1">
+  <h2 style="margin:0;">🏁 Day 1 のふり返りスタンプ</h2>
+  <p class="az-complete-status" data-az-complete-status>スタンプを1つえらんで、きろくに残そう！</p>
+  <div class="az-stamp-row">
+    <button type="button" class="az-stamp-btn" data-az-stamp-btn="wakatta" aria-pressed="false">💡 わかった！</button>
+    <button type="button" class="az-stamp-btn" data-az-stamp-btn="omoshiroi" aria-pressed="false">✨ おもしろかった！</button>
+    <button type="button" class="az-stamp-btn" data-az-stamp-btn="shirabetai" aria-pressed="false">🔎 もっと調べたい</button>
+  </div>
+  <div>
+    <a class="az-cta az-cta--secondary" href="/manabi-commons/ai-zemi/day-2-ai-detective/">つぎは Day 2（AI探偵団）へ →</a>
+  </div>
+</section>
+
+</div>
+
+<script is:inline src="/manabi-commons/ai-zemi/ai-zemi.js"></script>

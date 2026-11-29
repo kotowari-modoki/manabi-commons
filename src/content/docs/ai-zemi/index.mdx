@@ -1,0 +1,188 @@
+---
+# ABOUTME: AIゼミ PoC のホーム画面（探検基地）です。
+# ABOUTME: 学年コース切替・5日分ミッション・既存教材への導線・非PIIの学習きろくをまとめます。
+title: AIゼミ 探検基地
+description: 小学3〜6年生向けの実験的な家庭学習ポータル（PoC）。基礎学力・AI探偵団・シミュレーター・実世界ミッション・未来新聞を自分のペースで選べます。
+template: splash
+sidebar:
+  order: 1
+  label: 探検基地（ホーム）
+learning_context:
+  grade: 小学3〜6年
+  subject: 総合・家庭学習
+  unit: AIゼミ Phase 1 PoC ホーム
+  curriculum_ref: "小学校学習指導要領 算数・国語・理科・社会・総合的な学習の時間（第3〜6学年）"
+review:
+  source_ref:
+    - "文部科学省 小学校学習指導要領（平成29年告示）"
+    - "まなびコモンズ 公開教材群"
+  ai_process:
+    - structure
+    - synthesize
+    - critique
+  confidence: medium
+  human_review: required
+  safety_review: required
+  age_level_review: required
+content_status:
+  claim_status: tentative
+  related_pages:
+    - /japanese/grade-3-kanji-aquarium/
+    - /math/grade-5-cosmo-quest/
+    - /parent-guide/habit-tracking-sheet/
+  update_note: "AIゼミ Phase 1 PoC の独立エントリーポイントとして新規作成。未レビュー教材のため、子どもへの配信前に保護者確認を必須としている。"
+---
+
+<div class="az-shell">
+
+<details class="az-review-banner">
+  <summary>⚠️ おうちの方へ：このページは PoC 版（未レビュー）です（タップして確認）</summary>
+  <ul>
+    <li>状態：<code>human_review: required</code> / <code>safety_review: required</code> / <code>age_level_review: required</code></li>
+    <li>お子さまに渡す前に、内容・難易度・表現を確認してください。</li>
+    <li>外部サーバーへの送信は一切ありません。進捗スタンプのみ端末内の <code>localStorage</code> に保存されます（氏名・自由記述は保存しません）。</li>
+    <li>家庭内Wi-Fiでの起動方法や教材の追加方法は <a href="/manabi-commons/ai-zemi/parent-guide/">おうちの方へ：運用・教材追加ガイド</a> をご覧ください。</li>
+  </ul>
+</details>
+
+<section class="az-hero" aria-label="AIゼミ 探検基地">
+  <span class="az-hero-kicker">🧭 自分だけの研究ベース</span>
+  <p>
+    ここは「読むだけ」の場所ではなく、<strong>しらべて・ためして・発見する</strong>ための探検基地。<br />
+    1回10〜15分。やりたい順番でえらんでいいし、つかれた日は休むのも大事な作戦だよ。
+  </p>
+  <div class="az-grade-bar" role="group" aria-label="コース選択">
+    <span class="az-grade-label">コースをえらぶ：</span>
+    <button type="button" class="az-grade-btn" data-az-grade-btn="3-4" aria-pressed="true">3〜4年生（たんけん）</button>
+    <button type="button" class="az-grade-btn" data-az-grade-btn="5-6" aria-pressed="false">5〜6年生（けんきゅう）</button>
+  </div>
+</section>
+
+<section class="az-progress-panel" aria-label="これまでの冒険のきろく">
+  <div class="az-progress-head">
+    <span>🗺️ 5日間ミッションのきろく（いまのコース：<span data-az-band-label>3〜4年生（たんけん）</span>）</span>
+    <span data-az-progress-count>0 / 5</span>
+  </div>
+  <div class="az-progress-track" aria-hidden="true">
+    <div class="az-progress-fill" data-az-progress-bar></div>
+  </div>
+  <p style="margin:0; font-size:0.9rem;">
+    ランキングや連続ログインはありません。自分のペースで1つずつ試してみよう。
+  </p>
+</section>
+
+## 今日のミッションをえらぶ（5日分）
+
+<div class="az-grid">
+  <article class="az-card" data-az-mission-card="day-1">
+    <span class="az-card-tag">Day 1 ・ 基礎学力（約10〜15分）</span>
+    <h3>計算とことばの暗号をとけ！</h3>
+    <p>たし算・かけ算・割合と、文章から根拠をさがす力で、研究所のロックをひらこう。</p>
+    <span class="az-status" data-az-mission-status>○ まだ挑戦していないよ</span>
+    <a class="az-cta" href="/manabi-commons/ai-zemi/day-1-foundations/">ミッションをひらく →</a>
+  </article>
+
+  <article class="az-card" data-az-mission-card="day-2">
+    <span class="az-card-tag">Day 2 ・ AI探偵団（約10〜15分）</span>
+    <h3>AIのレポートのまちがいをさがせ！</h3>
+    <p>AIがもっともそうに書いた文章に、計算ミスや「事実と意見のまざり」がかくれてるよ。</p>
+    <span class="az-status" data-az-mission-status>○ まだ挑戦していないよ</span>
+    <a class="az-cta" href="/manabi-commons/ai-zemi/day-2-ai-detective/">調査をはじめる →</a>
+  </article>
+
+  <article class="az-card" data-az-mission-card="day-3">
+    <span class="az-card-tag">Day 3 ・ ワールドシミュレーター（約15分）</span>
+    <h3>ミニ商店街・ジューススタンド経営ラボ</h3>
+    <p>ねだん・仕入れ・天気を変えて実験！利益と食品ロスのバランスを見つけよう。</p>
+    <span class="az-status" data-az-mission-status>○ まだ挑戦していないよ</span>
+    <a class="az-cta" href="/manabi-commons/ai-zemi/day-3-world-simulator/">実験室にはいる →</a>
+  </article>
+
+  <article class="az-card" data-az-mission-card="day-4">
+    <span class="az-card-tag">Day 4 ・ リアルワールド（iPadをとじて）</span>
+    <h3>身近な「ふしぎ」を調査せよ！</h3>
+    <p>iPadをとじて紙とえんぴつで出かけよう。ねだん調べ・観察スケッチ・家族インタビュー。</p>
+    <span class="az-status" data-az-mission-status>○ まだ挑戦していないよ</span>
+    <a class="az-cta" href="/manabi-commons/ai-zemi/day-4-real-world/">作戦シートを見る →</a>
+  </article>
+
+  <article class="az-card" data-az-mission-card="day-5">
+    <span class="az-card-tag">Day 5 ・ こども未来新聞（約10分）</span>
+    <h3>AIってどうやって絵や文章を作るの？</h3>
+    <p>「わかっている事実」と「これからの予想」を分けながら、AIとのつきあい方を考えよう。</p>
+    <span class="az-status" data-az-mission-status>○ まだ挑戦していないよ</span>
+    <a class="az-cta" href="/manabi-commons/ai-zemi/day-5-future-news/">新聞をよむ →</a>
+  </article>
+</div>
+
+## まなびコモンズの教材とあわせて学ぶ
+
+すでに公開されている教材をそのまま使って、紙やドリルでじっくり力をのばせます。
+
+<div class="az-grid">
+  <article class="az-card" data-az-band="3-4">
+    <span class="az-card-tag">国語・3年生（印刷対応）</span>
+    <h3>3年生の漢字 水族館ドリル</h3>
+    <p>見習い館長になって、3年生の漢字200字を40ミッションで練習できるよ。</p>
+    <a class="az-cta az-cta--secondary" href="/manabi-commons/japanese/grade-3-kanji-aquarium/">水族館へ行く →</a>
+  </article>
+
+  <article class="az-card" data-az-band="3-4">
+    <span class="az-card-tag">算数・4年生〜</span>
+    <h3>4年生からの筆算練習</h3>
+    <p>紙に書いてたしかめながら、筆算のコツを自分のペースで練習できるよ。</p>
+    <a class="az-cta az-cta--secondary" href="/manabi-commons/math/sho4-hissan-practice/">筆算を練習する →</a>
+  </article>
+
+  <article class="az-card" data-az-band="5-6">
+    <span class="az-card-tag">算数・5年生（印刷対応）</span>
+    <h3>5年生の算数 コスモクエスト</h3>
+    <p>宇宙調査船《ステラ》で20の惑星をめぐり、5年生の算数をまるごと復習しよう。</p>
+    <a class="az-cta az-cta--secondary" href="/manabi-commons/math/grade-5-cosmo-quest/">宇宙へ出発する →</a>
+  </article>
+
+  <article class="az-card" data-az-band="5-6">
+    <span class="az-card-tag">学び方・高学年にもおすすめ</span>
+    <h3>自学ノートをおもしろくする調べ方</h3>
+    <p>「なぜ？」を自分の言葉でまとめるノート術。自由研究や日々の発見ノートに使えるよ。</p>
+    <a class="az-cta az-cta--secondary" href="/manabi-commons/school-guide/self-study-notebook-guide/">まとめ方を見る →</a>
+  </article>
+
+  <article class="az-card" data-az-band="all">
+    <span class="az-card-tag">図工・アート（つくる）</span>
+    <h3>おうちで楽しむ図工・アート</h3>
+    <p>観察してかく、色をつくる、材料実験ノートなど、手を動かしてアイデアを形にしよう。</p>
+    <a class="az-cta az-cta--secondary" href="/manabi-commons/art/">アトリエをひらく →</a>
+  </article>
+
+  <article class="az-card" data-az-band="all">
+    <span class="az-card-tag">紙のきろくシート（印刷）</span>
+    <h3>できた日を見つける 1か月記録シート</h3>
+    <p>iPadの記録が消えても安心。○△いの印で、おうちでの取り組みを紙に残せるよ。</p>
+    <a class="az-cta az-cta--secondary" href="/manabi-commons/parent-guide/habit-tracking-sheet/">記録シートを見る →</a>
+  </article>
+</div>
+
+## 冒険のきろく（この端末のみ）
+
+<section class="az-section-box" aria-label="完了したミッション一覧">
+  <ul class="az-log-list" data-az-log-list>
+    <li class="az-log-empty">まだ記録はありません。気になったミッションから1つひらいてみよう！</li>
+  </ul>
+  <p style="margin:0; font-size:0.85rem;">
+    ※ この記録はこのiPad/ブラウザの中だけ（<code>localStorage</code>）に保存され、外部には送られません。ブラウザの履歴消去などで消えることがあります。
+  </p>
+  <div class="az-reset-row">
+    <button type="button" class="az-reset-btn" data-az-reset-btn>きろくをリセットする</button>
+    <a class="az-reset-btn" style="text-decoration:none; display:inline-flex; align-items:center;" href="/manabi-commons/ai-zemi/parent-guide/">おうちの方へ（運用・追加ガイド）</a>
+  </div>
+  <div data-az-reset-confirm hidden class="az-reset-row">
+    <span>ほんとうにリセットする？</span>
+    <button type="button" class="az-reset-btn" data-az-reset-yes>はい、リセットする</button>
+    <button type="button" class="az-reset-btn" data-az-reset-no>やめる</button>
+  </div>
+</section>
+
+</div>
+
+<script is:inline src="/manabi-commons/ai-zemi/ai-zemi.js"></script>

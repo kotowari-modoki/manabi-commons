@@ -1,0 +1,251 @@
+---
+# ABOUTME: AIゼミ Day 2 の「AI探偵団」ミッションです。
+# ABOUTME: 事前に検証されたAI風レポートから、計算ミス・事実と意見の混同・根拠のない断定を見つける体験を提供します。
+title: "Day 2：AI探偵団・まちがいをさがせ！"
+description: AIが書いたもっともらしいレポートの中から、計算ミスや「事実と意見のまざり」を根拠つきで見抜くミッションです。
+template: splash
+sidebar:
+  order: 3
+  label: "Day 2：AI探偵団"
+learning_context:
+  grade: 小学3〜6年
+  subject: 総合・国語・算数（情報リテラシー）
+  unit: 情報の確かめ方・事実と意見・計算による検算
+  curriculum_ref: "小学校学習指導要領 国語（事実と感想・意見の区別）・算数（見積もりと検算）・情報活用能力"
+review:
+  source_ref:
+    - "文部科学省 小学校学習指導要領（平成29年告示）"
+    - "文部科学省 初等中等教育段階における生成AIの利活用に関するガイドライン"
+  ai_process:
+    - structure
+    - synthesize
+    - fact_check
+    - critique
+  confidence: medium
+  human_review: required
+  safety_review: required
+  age_level_review: required
+content_status:
+  claim_status: tentative
+  related_pages:
+    - /about/ai-agent/
+    - /school-guide/machigai-no-uketorikata/
+  update_note: "AIゼミ PoC Day 2 教材として新規作成。外部AI APIは使わず、事前に検証した例題で批判的思考を学ぶ。"
+---
+
+<div class="az-shell">
+
+<nav class="az-topbar" aria-label="AIゼミ ナビゲーション">
+  <a class="az-back-link" href="/manabi-commons/ai-zemi/">← 探検基地にもどる</a>
+  <div class="az-grade-bar" role="group" aria-label="コース選択">
+    <button type="button" class="az-grade-btn" data-az-grade-btn="3-4" aria-pressed="true">3〜4年生</button>
+    <button type="button" class="az-grade-btn" data-az-grade-btn="5-6" aria-pressed="false">5〜6年生</button>
+  </div>
+</nav>
+
+<details class="az-review-banner">
+  <summary>⚠️ 保護者確認用（未レビュー PoC 教材）</summary>
+  <ul>
+    <li>対象：小学3〜6年 / 外部AIとのリアルタイム対話は行いません（事前検証済みの教材のみ）。</li>
+    <li>ねらい：AIの回答をうのみにせず、「計算でたしかめる」「事実と意見をわける」「根拠をみる」習慣を育てる。</li>
+    <li>レビュー状態：<code>human_review: required</code> / <code>safety_review: required</code> / <code>age_level_review: required</code></li>
+  </ul>
+</details>
+
+<section class="az-hero">
+  <span class="az-hero-kicker">🕵️ Day 2 ・ AI探偵団</span>
+  <p>
+    AIはとても上手に文章を書くけれど、<strong>もっともらしいまちがい</strong>をまぜることがあるよ。<br />
+    下の「AIが書いたレポート」をよんで、<strong>おかしい文（または注意が必要な文）</strong>をタップして見ぬこう！
+  </p>
+</section>
+
+<div data-az-band="3-4">
+
+## 3〜4年生コース（たんけん）
+
+<section class="az-detective-case" data-az-detective-case>
+  <h3>じけん①：イルカショーのじかん（計算でたしかめよう）</h3>
+  <p>AIが水族館の案内メモを書いてくれました。まちがいが1つあるよ。どれかな？</p>
+  <div class="az-claim-list">
+    <button
+      type="button"
+      class="az-claim-btn"
+      data-az-claim-btn
+      data-az-is-bug="false"
+      data-az-reason="これは案内のもとになっている条件（前提）だよ。この時間を使って計算してみよう！"
+      aria-pressed="false"
+    >
+      A. イルカショーは午前10時30分に始まり、25分間あります。
+    </button>
+    <button
+      type="button"
+      class="az-claim-btn"
+      data-az-claim-btn
+      data-az-is-bug="true"
+      data-az-reason="30分 ＋ 25分 ＝ 55分なので、終わるのは「午前10時55分」です！AIは時間のくり上がりをまちがえることがあるから、自分でたしかめるのが大事だよ。"
+      aria-pressed="false"
+    >
+      B. 10時30分から25分後なので、終わるのは午前11時5分です。
+    </button>
+    <button
+      type="button"
+      class="az-claim-btn"
+      data-az-claim-btn
+      data-az-is-bug="false"
+      data-az-reason="これは便利なアドバイスだね。時間そのものの計算ミスはないよ。"
+      aria-pressed="false"
+    >
+      C. 次のショーまで時間があるので、館内マップを見て回る順を決めると便利です。
+    </button>
+  </div>
+  <div class="az-detective-feedback" data-az-detective-feedback hidden aria-live="polite"></div>
+</section>
+
+<section class="az-detective-case" data-az-detective-case>
+  <h3>じけん②：事実と意見がまざってる？（ことばに気をつけよう）</h3>
+  <p>AIが漢字の勉強について書きました。「事実」ではなく「決めつけ・意見」になっている文はどれ？</p>
+  <div class="az-claim-list">
+    <button
+      type="button"
+      class="az-claim-btn"
+      data-az-claim-btn
+      data-az-is-bug="false"
+      data-az-reason="学習指導要領の学年別漢字配当表で、小学3年生は200字と決まっているよ（確かめられる事実）。"
+      aria-pressed="false"
+    >
+      A. 日本の小学校では、3年生で習う漢字が200字あります。
+    </button>
+    <button
+      type="button"
+      class="az-claim-btn"
+      data-az-claim-btn
+      data-az-is-bug="true"
+      data-az-reason="「だれにとっても朝が一番たのしいはず」は、人によってちがう『意見・決めつけ』だよ！『だれでも』『ぜったい』という言葉が出てきたら要注意。"
+      aria-pressed="false"
+    >
+      B. 漢字の練習は、だれにとっても朝が一番たのしいはずです。
+    </button>
+    <button
+      type="button"
+      class="az-claim-btn"
+      data-az-claim-btn
+      data-az-is-bug="false"
+      data-az-reason="「方法もあります」と一つのやり方を紹介しているので、決めつけではないよ。"
+      aria-pressed="false"
+    >
+      C. 読み方や使い方を声に出して確かめる方法もあります。
+    </button>
+  </div>
+  <div class="az-detective-feedback" data-az-detective-feedback hidden aria-live="polite"></div>
+</section>
+
+</div>
+
+<div data-az-band="5-6" hidden>
+
+## 5〜6年生コース（けんきゅう）
+
+<section class="az-detective-case" data-az-detective-case>
+  <h3>じけん①：アンケートの割合レポート（検算で見ぬこう）</h3>
+  <p>AIがクラスアンケートのまとめを書きました。計算のまちがいが1つあります。</p>
+  <div class="az-claim-list">
+    <button
+      type="button"
+      class="az-claim-btn"
+      data-az-claim-btn
+      data-az-is-bug="false"
+      data-az-reason="これはアンケートの集計結果（前提データ）だよ。この数字で割合を検算してみよう。"
+      aria-pressed="false"
+    >
+      A. クラス30人のうち、読書が好きな人は12人でした。
+    </button>
+    <button
+      type="button"
+      class="az-claim-btn"
+      data-az-claim-btn
+      data-az-is-bug="true"
+      data-az-reason="12 ÷ 30 ＝ 0.4 までは合っているけれど、0.4 は 40%（0.4 × 100）です！4% は 0.04 なので、10倍ちがう大きなミス。半分の15人に近いのに4%はおかしい、と見積もる力も役立つよ。"
+      aria-pressed="false"
+    >
+      B. 12 ÷ 30 ＝ 0.4 なので、読書が好きな人は全体の4%です。
+    </button>
+    <button
+      type="button"
+      class="az-claim-btn"
+      data-az-claim-btn
+      data-az-is-bug="false"
+      data-az-reason="人数がちがう集団を比べるときに割合を使うのは正しい考え方だよ。"
+      aria-pressed="false"
+    >
+      C. 別のクラスと比べるときは、人数だけでなく割合も見るとわかりやすいです。
+    </button>
+  </div>
+  <div class="az-detective-feedback" data-az-detective-feedback hidden aria-live="polite"></div>
+</section>
+
+<section class="az-detective-case" data-az-detective-case>
+  <h3>じけん②：根拠のない断定を見ぬこう</h3>
+  <p>AIが天気について説明しています。科学的な根拠がなく、言いすぎている文はどれ？</p>
+  <div class="az-claim-list">
+    <button
+      type="button"
+      class="az-claim-btn"
+      data-az-claim-btn
+      data-az-is-bug="false"
+      data-az-reason="天気予報が観測データをもとに作られているのは確かめられる事実だよ。"
+      aria-pressed="false"
+    >
+      A. 天気予報は、気温・気圧・風などの観測データをもとに作られます。
+    </button>
+    <button
+      type="button"
+      class="az-claim-btn"
+      data-az-claim-btn
+      data-az-is-bug="true"
+      data-az-reason="来年の毎日の気温を「全国で必ず毎日40度以上」と100%断定する根拠はありません。未来の予想を事実のように言い切る文は、必ず元の情報源を確認しよう。"
+      aria-pressed="false"
+    >
+      B. 来年の夏は、全国で必ず毎日40度以上になります。
+    </button>
+    <button
+      type="button"
+      class="az-claim-btn"
+      data-az-claim-btn
+      data-az-is-bug="false"
+      data-az-reason="信頼できる一次情報（気象庁など）を確認するのは大切な姿勢だよ。"
+      aria-pressed="false"
+    >
+      C. 警報や予報は、気象庁などの公式な発表を確認することが大切です。
+    </button>
+  </div>
+  <div class="az-detective-feedback" data-az-detective-feedback hidden aria-live="polite"></div>
+</section>
+
+</div>
+
+<section class="az-section-box">
+  <h2>🔎 AI探偵団の3つのワザ（まとめ）</h2>
+  <ol>
+    <li><strong>計算は自分の手と目で検算する</strong>（だいたいの大きさ＝見積もりも使う）</li>
+    <li><strong>「事実」と「意見・予想」をわけて読む</strong>（「ぜったい」「みんな」に注意）</li>
+    <li><strong>もとの情報源（教科書・公式発表・辞書など）をたしかめる</strong></li>
+  </ol>
+</section>
+
+<section class="az-complete-box" data-az-complete-box="day-2">
+  <h2 style="margin:0;">🏁 Day 2 のふり返りスタンプ</h2>
+  <p class="az-complete-status" data-az-complete-status>スタンプを1つえらんで、きろくに残そう！</p>
+  <div class="az-stamp-row">
+    <button type="button" class="az-stamp-btn" data-az-stamp-btn="wakatta" aria-pressed="false">💡 わかった！</button>
+    <button type="button" class="az-stamp-btn" data-az-stamp-btn="omoshiroi" aria-pressed="false">✨ おもしろかった！</button>
+    <button type="button" class="az-stamp-btn" data-az-stamp-btn="shirabetai" aria-pressed="false">🔎 もっと調べたい</button>
+  </div>
+  <div>
+    <a class="az-cta az-cta--secondary" href="/manabi-commons/ai-zemi/day-3-world-simulator/">つぎは Day 3（ワールドシミュレーター）へ →</a>
+  </div>
+</section>
+
+</div>
+
+<script is:inline src="/manabi-commons/ai-zemi/ai-zemi.js"></script>

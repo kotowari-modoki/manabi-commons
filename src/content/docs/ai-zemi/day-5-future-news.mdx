@@ -1,0 +1,147 @@
+---
+# ABOUTME: AIゼミ Day 5 の「こども未来新聞（ミニ号）」です。
+# ABOUTME: 生成AIの仕組みを「事実」と「これからの予想・考える問い」に分けて紹介し、親子の対話を促します。
+title: "Day 5：こども未来新聞・AIってどうやって文章を作るの？"
+description: 生成AIの仕組みと限界を「わかっている事実」と「まだ答えが一つではない問い」に分けて学ぶ子ども向けミニ新聞です。
+template: splash
+sidebar:
+  order: 6
+  label: "Day 5：こども未来新聞"
+learning_context:
+  grade: 小学3〜6年
+  subject: 総合・情報リテラシー・道徳的思考
+  unit: AIの仕組み・事実と推測の区別・人間とAIの役割
+  curriculum_ref: "小学校学習指導要領 総合的な学習の時間・特別の教科 道徳・情報活用能力"
+review:
+  source_ref:
+    - "文部科学省 初等中等教育段階における生成AIの利活用に関するガイドライン"
+    - "まなびコモンズ AI Agentと執筆方針"
+  ai_process:
+    - structure
+    - synthesize
+    - fact_check
+    - critique
+  confidence: medium
+  human_review: required
+  safety_review: required
+  age_level_review: required
+content_status:
+  claim_status: tentative
+  related_pages:
+    - /about/ai-agent/
+    - /ai-zemi/day-2-ai-detective/
+  update_note: "AIゼミ PoC Day 5 教材として新規作成。事実と予想を明確に分け、親子で話せる問いを添えている。"
+---
+
+import Quiz from '../../../components/Quiz.astro';
+
+<div class="az-shell">
+
+<nav class="az-topbar" aria-label="AIゼミ ナビゲーション">
+  <a class="az-back-link" href="/manabi-commons/ai-zemi/">← 探検基地にもどる</a>
+  <div class="az-grade-bar" role="group" aria-label="コース選択">
+    <button type="button" class="az-grade-btn" data-az-grade-btn="3-4" aria-pressed="true">3〜4年生</button>
+    <button type="button" class="az-grade-btn" data-az-grade-btn="5-6" aria-pressed="false">5〜6年生</button>
+  </div>
+</nav>
+
+<details class="az-review-banner">
+  <summary>⚠️ 保護者確認用（未レビュー PoC 教材）</summary>
+  <ul>
+    <li>参考情報源：文部科学省「初等中等教育段階における生成AIの利活用に関するガイドライン」、まなびコモンズ「AI Agentと執筆方針」。</li>
+    <li>AIの能力を誇張せず、事実（仕組み）と推測（未来の予想）を明示的に分けて記述しています。</li>
+    <li>レビュー状態：<code>human_review: required</code> / <code>safety_review: required</code> / <code>age_level_review: required</code></li>
+  </ul>
+</details>
+
+<section class="az-hero">
+  <span class="az-hero-kicker">📰 Day 5 ・ こども未来新聞 ミニ号</span>
+  <p>
+    <strong>特集：AIって、どうやって文章や絵を作っているの？</strong><br />
+    「わかっている事実」と「まだ答えが一つではないこと」を分けながら読んでみよう。
+  </p>
+</section>
+
+<article class="az-section-box">
+  <h2>① 【事実】AIは「つぎに来そうなことば」を予想して文章を作る</h2>
+  <p>
+    文章を作るAI（生成AIとよばれます）は、たくさんの文章データから<strong>「この言葉のつぎには、どの言葉がきやすいか」</strong>のパターンを学んでいます。
+  </p>
+  <p>
+    だから、人間のように本当の意味を「体験して理解している」わけではなく、<strong>それらしい言葉をつなげるのがとても得意</strong>なしくみです。
+  </p>
+  <p data-az-band="5-6" hidden>
+    <strong>もう少し詳しく（5〜6年生向け）：</strong>
+    そのため、学習データに少ない出来事や、最新のニュース、複雑な計算では、もっともらしいけれど事実とはちがう答え（ハルシネーションとよばれることがあります）を作ってしまうことがあります。
+  </p>
+</article>
+
+<article class="az-section-box">
+  <h2>② 【これからの予想・考えること】AIがある時代に、人が大切にしたい力は？</h2>
+  <p>
+    これから先、AIが手伝ってくれる仕事や勉強の場面はもっと増えると考えられています。
+    一方で、<strong>「どの情報を信じるか決める」「だれかの気持ちを考える」「どんな問いを立てるか」</strong>は、人間にしか責任をとれない大切な部分だという意見が多くあります。
+  </p>
+  <p>
+    ここには「これが絶対に正しい1つの答え」はありません。学年や時代によっても考え方が変わっていきます。
+  </p>
+</article>
+
+## ③ チャレンジ：「事実」か「予想・意見」か見分けよう
+
+<div class="az-fact-item" data-az-fact-item data-az-fact-answer="fact" data-az-fact-explain="生成AIがもっともらしい誤りを出すことがあるのは、仕組み上たしかめられている事実です。">
+  <p style="margin:0;"><strong>文1：</strong>「文章を作るAIは、もっともらしいけれど事実とちがう答えを書くことがある。」</p>
+  <div class="az-fact-buttons">
+    <button type="button" class="az-fact-btn" data-az-fact-btn="fact" aria-pressed="false">📌 事実（たしかめられる）</button>
+    <button type="button" class="az-fact-btn" data-az-fact-btn="opinion" aria-pressed="false">💭 予想・意見</button>
+  </div>
+  <div class="az-fact-result" data-az-fact-result hidden aria-live="polite"></div>
+</div>
+
+<div class="az-fact-item" data-az-fact-item data-az-fact-answer="opinion" data-az-fact-explain="10年後にすべての宿題がなくなるかどうかは、まだだれにも断言できない未来の予想です。">
+  <p style="margin:0;"><strong>文2：</strong>「10年後には、小学校の宿題はすべてAIが代わりにやるようになるにちがいない。」</p>
+  <div class="az-fact-buttons">
+    <button type="button" class="az-fact-btn" data-az-fact-btn="fact" aria-pressed="false">📌 事実（たしかめられる）</button>
+    <button type="button" class="az-fact-btn" data-az-fact-btn="opinion" aria-pressed="false">💭 予想・意見</button>
+  </div>
+  <div class="az-fact-result" data-az-fact-result hidden aria-live="polite"></div>
+</div>
+
+<Quiz
+  question="AIが教えてくれたことを使うとき、一番安心できる行動はどれ？"
+  choices={[
+    'AIが言ったことだから、確認せずにそのまま信じる',
+    '教科書や公式な情報源、自分の計算と照らし合わせてたしかめる',
+    'わからないことはぜんぶAIに決めてもらう',
+  ]}
+  answer={1}
+  explanation="AIは便利な道具ですが、まちがえることもあります。自分の頭と信頼できる情報源でたしかめることが大切です。"
+/>
+
+<section class="az-section-box">
+  <h2>💬 おうちの人と話してみよう（正解が1つではない問い）</h2>
+  <ul>
+    <li>もし「絵や作文をぜんぶAIに作ってもらう」としたら、うれしいことと、もったいないことは何だろう？</li>
+    <li>きみなら、AIにどんなことを手伝ってもらって、どんなことは自分でやりたい？</li>
+  </ul>
+  <p style="margin:0; font-size:0.88rem;">
+    出典・参考：文部科学省「初等中等教育段階における生成AIの利活用に関するガイドライン」／<a href="/manabi-commons/about/ai-agent/">まなびコモンズ「AI Agentと執筆方針」</a>
+  </p>
+</section>
+
+<section class="az-complete-box" data-az-complete-box="day-5">
+  <h2 style="margin:0;">🏁 Day 5 のふり返りスタンプ</h2>
+  <p class="az-complete-status" data-az-complete-status>スタンプを1つえらんで、きろくに残そう！</p>
+  <div class="az-stamp-row">
+    <button type="button" class="az-stamp-btn" data-az-stamp-btn="wakatta" aria-pressed="false">💡 わかった！</button>
+    <button type="button" class="az-stamp-btn" data-az-stamp-btn="omoshiroi" aria-pressed="false">✨ おもしろかった！</button>
+    <button type="button" class="az-stamp-btn" data-az-stamp-btn="shirabetai" aria-pressed="false">🔎 もっと調べたい</button>
+  </div>
+  <div>
+    <a class="az-cta" href="/manabi-commons/ai-zemi/">探検基地にもどって記録を見る →</a>
+  </div>
+</section>
+
+</div>
+
+<script is:inline src="/manabi-commons/ai-zemi/ai-zemi.js"></script>
