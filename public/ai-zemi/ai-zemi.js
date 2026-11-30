@@ -5,15 +5,50 @@
   const STORAGE_KEYS = {
     gradeBand: 'ai-zemi:v1:gradeBand',
     progress: 'ai-zemi:v1:progress',
+    theme: 'ai-zemi:v1:theme',
   };
 
   const VALID_BANDS = new Set(['3-4', '5-6']);
+  const VALID_THEMES = new Set(['lab', 'space', 'nature']);
   const VALID_STAMPS = new Set(['wakatta', 'omoshiroi', 'shirabetai']);
   const STAMP_LABELS = {
     wakatta: '💡 わかった！',
     omoshiroi: '✨ おもしろかった！',
     shirabetai: '🔎 もっと調べたい',
   };
+
+  const LABOT_LINES = {
+    0: 'ようこそ探検基地へ！気になる研究棟をタップして、きょうの実験をえらぼう。',
+    1: 'ナイス発見！1つ目のバッジが光ったよ。つぎはどの研究棟をのぞいてみる？',
+    2: 'いいペースだね！ちがう種類のミッションを試すと、新しいコツが見えてくるよ。',
+    3: '半分以上クリア！きみの「調べる力」と「考える力」がぐんぐん育ってるよ。',
+    4: 'あと1つで全エリア制覇！もちろん、今日はここで休んでまた明日でもOKだよ。',
+    5: '全5エリアのバッジがそろったよ！お気に入りの実験をもう1回試したり、紙のドリルにも挑戦してみよう。',
+  };
+
+  const SPARK_QUESTIONS = [
+    {
+      tag: 'ひらめき算数',
+      q: '100円のジュースを2本買って、500円玉を出しました。おつりはいくら？',
+      choices: ['200円', '300円', '400円'],
+      answer: 1,
+      explain: '100 × 2 ＝ 200円。500 − 200 ＝ 300円！買い物でもすぐ使える計算だね。',
+    },
+    {
+      tag: 'AIリテラシー',
+      q: 'AIが「月のうさぎは毎月1回パーティーを開く」と答えたよ。どうする？',
+      choices: ['AIが言ったから信じる', 'お話（フィクション）か事実か確かめる', '友だちにそのまま広める'],
+      answer: 1,
+      explain: 'AIはお話と事実をまぜて答えることがあるよ。図鑑や科学の本で確かめるのが探偵のワザ！',
+    },
+    {
+      tag: 'システム思考',
+      q: '暑い日に冷たいレモネード屋さんを開くよ。いちばん起こりやすいのは？',
+      choices: ['買いたい人がふえて早く売り切れる', '買いたい人が0人になる', '氷がぜったいに溶けない'],
+      answer: 0,
+      explain: '気温が上がると冷たい飲みものの需要（買いたい人）がふえるよ。Day 3 のラボで実験してみよう！',
+    },
+  ];
 
   function safeGetItem(key) {
     try {
@@ -39,6 +74,42 @@
     } catch {
       return false;
     }
+  }
+
+  function getTheme() {
+    const saved = safeGetItem(STORAGE_KEYS.theme);
+    return saved && VALID_THEMES.has(saved) ? saved : 'lab';
+  }
+
+  function setTheme(theme) {
+    if (!VALID_THEMES.has(theme)) return;
+    safeSetItem(STORAGE_KEYS.theme, theme);
+    applyTheme(theme);
+  }
+
+  function applyTheme(theme) {
+    document.querySelectorAll('.az-shell').forEach((shell) => {
+      shell.setAttribute('data-az-theme', theme);
+    });
+    document.querySelectorAll('[data-az-theme-btn]').forEach((btn) => {
+      const target = btn.getAttribute('data-az-theme-btn');
+      const active = target === theme;
+      btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+      btn.classList.toggle('az-theme-btn--active', active);
+    });
+  }
+
+  function initThemeSwitcher() {
+    const theme = getTheme();
+    document.querySelectorAll('[data-az-theme-btn]').forEach((btn) => {
+      if (btn.dataset.azBound === 'true') return;
+      btn.dataset.azBound = 'true';
+      btn.addEventListener('click', () => {
+        const target = btn.getAttribute('data-az-theme-btn');
+        if (target) setTheme(target);
+      });
+    });
+    applyTheme(theme);
   }
 
   function getGradeBand() {
@@ -130,6 +201,31 @@
     document.querySelectorAll('[data-az-progress-bar]').forEach((el) => {
       const pct = Math.round((completedCount / missionIds.length) * 100);
       el.style.width = `${pct}%`;
+    });
+
+    document.querySelectorAll('[data-az-labot-msg]').forEach((el) => {
+      el.textContent = LABOT_LINES[completedCount] || LABOT_LINES[0];
+    });
+
+    document.querySelectorAll('[data-az-map-node]').forEach((node) => {
+      const id = node.getAttribute('data-az-map-node');
+      const done = Boolean(id && progress[id]?.completed);
+      node.classList.toggle('az-map-node--done', done);
+      const stateEl = node.querySelector('[data-az-map-state]');
+      if (stateEl) {
+        stateEl.textContent = done ? '★ CLEAR' : 'GO →';
+      }
+    });
+
+    document.querySelectorAll('[data-az-badge]').forEach((badge) => {
+      const id = badge.getAttribute('data-az-badge');
+      const done = Boolean(id && progress[id]?.completed);
+      badge.classList.toggle('az-badge--unlocked', done);
+      badge.setAttribute('data-unlocked', done ? 'true' : 'false');
+      const statusEl = badge.querySelector('[data-az-badge-state]');
+      if (statusEl) {
+        statusEl.textContent = done ? '★ 獲得ずみ' : '○ 未獲得';
+      }
     });
 
     document.querySelectorAll('[data-az-mission-card]').forEach((card) => {
@@ -245,10 +341,88 @@
     });
   }
 
+  function initSparkWidget() {
+    const root = document.querySelector('[data-az-spark]');
+    if (!root || root.dataset.azBound === 'true') return;
+    root.dataset.azBound = 'true';
+
+    let index = 0;
+    const tagEl = root.querySelector('[data-spark-tag]');
+    const qEl = root.querySelector('[data-spark-q]');
+    const choicesEl = root.querySelector('[data-spark-choices]');
+    const feedbackEl = root.querySelector('[data-spark-feedback]');
+    const nextBtn = root.querySelector('[data-spark-next]');
+
+    function render() {
+      const item = SPARK_QUESTIONS[index];
+      if (tagEl) tagEl.textContent = `${item.tag}（${index + 1} / ${SPARK_QUESTIONS.length}）`;
+      if (qEl) qEl.textContent = item.q;
+      if (feedbackEl) {
+        feedbackEl.hidden = true;
+        feedbackEl.textContent = '';
+        feedbackEl.className = 'az-spark-feedback';
+      }
+      if (choicesEl) {
+        choicesEl.innerHTML = '';
+        item.choices.forEach((choice, i) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'az-spark-choice';
+          btn.textContent = choice;
+          btn.addEventListener('click', () => {
+            const ok = i === item.answer;
+            choicesEl.querySelectorAll('button').forEach((b) => {
+              b.classList.remove('az-spark-choice--ok', 'az-spark-choice--ng');
+            });
+            btn.classList.add(ok ? 'az-spark-choice--ok' : 'az-spark-choice--ng');
+            if (feedbackEl) {
+              feedbackEl.hidden = false;
+              feedbackEl.className = `az-spark-feedback ${ok ? 'az-spark-feedback--ok' : 'az-spark-feedback--ng'}`;
+              feedbackEl.textContent = `${ok ? '★ せいかい！ ' : '△ おしい！もういちど考えてみよう： '}${item.explain}`;
+            }
+          });
+          choicesEl.appendChild(btn);
+        });
+      }
+    }
+
+    if (nextBtn) {
+      nextBtn.addEventListener('click', () => {
+        index = (index + 1) % SPARK_QUESTIONS.length;
+        render();
+      });
+    }
+
+    render();
+  }
+
   function initDetectiveCards() {
-    document.querySelectorAll('[data-az-detective-case]').forEach((caseEl) => {
+    const solvedCases = new Set();
+
+    function updateDetectiveCounter() {
+      const band = getGradeBand();
+      const visibleCases = document.querySelectorAll(`[data-az-band="${band}"] [data-az-detective-case]`);
+      const total = visibleCases.length;
+      if (total === 0) return;
+      let found = 0;
+      visibleCases.forEach((el) => {
+        const cid = el.getAttribute('data-az-case-id');
+        if (cid && solvedCases.has(cid)) found += 1;
+      });
+      document.querySelectorAll('[data-az-detective-score]').forEach((el) => {
+        el.textContent =
+          found === total
+            ? `🎉 事件解決！（${found} / ${total} 発見）`
+            : `🔎 まちがい発見：${found} / ${total}`;
+        el.classList.toggle('az-detective-score--done', found === total);
+      });
+    }
+
+    document.querySelectorAll('[data-az-detective-case]').forEach((caseEl, idx) => {
       if (caseEl.dataset.azBound === 'true') return;
       caseEl.dataset.azBound = 'true';
+      const caseId = caseEl.getAttribute('data-az-case-id') || `case-${idx}`;
+      caseEl.setAttribute('data-az-case-id', caseId);
 
       const buttons = caseEl.querySelectorAll('[data-az-claim-btn]');
       const feedback = caseEl.querySelector('[data-az-detective-feedback]');
@@ -266,6 +440,12 @@
           btn.setAttribute('aria-pressed', 'true');
           btn.classList.add('az-claim--selected', isBug ? 'az-claim--found' : 'az-claim--ok');
 
+          if (isBug) {
+            solvedCases.add(caseId);
+            caseEl.classList.add('az-detective-case--solved');
+            updateDetectiveCounter();
+          }
+
           if (feedback) {
             feedback.hidden = false;
             feedback.className = `az-detective-feedback ${isBug ? 'az-detective-feedback--found' : 'az-detective-feedback--hint'}`;
@@ -277,6 +457,11 @@
         });
       });
     });
+
+    document.querySelectorAll('[data-az-grade-btn]').forEach((btn) => {
+      btn.addEventListener('click', () => setTimeout(updateDetectiveCounter, 0));
+    });
+    updateDetectiveCounter();
   }
 
   function initJuiceSimulator() {
@@ -312,6 +497,33 @@
     const resultBox = root.querySelector('[data-sim-result]');
     const barsBox = root.querySelector('[data-sim-bars]');
     const insightBox = root.querySelector('[data-sim-insight]');
+    const stageSky = root.querySelector('[data-sim-stage-sky]');
+    const stageWeather = root.querySelector('[data-sim-stage-weather]');
+    const stagePrice = root.querySelector('[data-sim-stage-price]');
+    const stageEco = root.querySelector('[data-sim-stage-eco]');
+    const stageCrowd = root.querySelector('[data-sim-stage-crowd]');
+
+    function updateStageVisual(demand) {
+      const skyMap = {
+        sunny: '#bae6fd',
+        cloudy: '#cbd5e1',
+        rainy: '#94a3b8',
+      };
+      const iconMap = {
+        sunny: '☀️ 晴れ',
+        cloudy: '☁️ くもり',
+        rainy: '☔ 雨',
+      };
+      if (stageSky) stageSky.setAttribute('fill', skyMap[state.weatherMode] || '#bae6fd');
+      if (stageWeather) stageWeather.textContent = iconMap[state.weatherMode] || '☀️ 晴れ';
+      if (stagePrice) stagePrice.textContent = `${state.price}円`;
+      if (stageEco) stageEco.textContent = state.ecoCup ? '🌱 エコ容器ON' : '🥤 ふつう容器';
+      if (stageCrowd) {
+        const people = typeof demand === 'number' ? demand : calcDemand(state.price, state.weatherMode === 'sunny' ? 1.2 : state.weatherMode === 'rainy' ? 0.65 : 1.0, state.ecoCup);
+        const icons = Math.max(1, Math.min(8, Math.round(people / 6)));
+        stageCrowd.textContent = `${'🧍'.repeat(icons)}（よそう ${people}人）`;
+      }
+    }
 
     function calcDemand(price, weatherMultiplier, ecoCup) {
       // Deterministic linear demand curve: lower price attracts more customers;
@@ -337,6 +549,7 @@
     function syncLabels() {
       if (priceVal) priceVal.textContent = `${state.price}円`;
       if (stockVal) stockVal.textContent = `${state.stock}杯`;
+      updateStageVisual();
     }
 
     function renderBars(rows) {
@@ -459,11 +672,13 @@
     if (weatherSelect) {
       weatherSelect.addEventListener('change', () => {
         state.weatherMode = weatherSelect.value;
+        updateStageVisual();
       });
     }
     if (ecoCheckbox) {
       ecoCheckbox.addEventListener('change', () => {
         state.ecoCup = ecoCheckbox.checked;
+        updateStageVisual();
       });
     }
     if (runDayBtn) runDayBtn.addEventListener('click', runSingle);
@@ -503,9 +718,11 @@
   }
 
   function boot() {
+    initThemeSwitcher();
     initGradeSwitcher();
     initCompletionBoxes();
     renderProgressWidgets();
+    initSparkWidget();
     initDetectiveCards();
     initJuiceSimulator();
     initFactCheckers();

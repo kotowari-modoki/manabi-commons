@@ -72,6 +72,23 @@ import Quiz from '../../../components/Quiz.astro';
 
 <section class="az-section-box" data-az-simulator="juice" aria-label="ジューススタンド シミュレーター">
   <h2 style="margin:0;">🏪 お店の条件をきめよう</h2>
+  <div class="az-sim-stage" aria-label="お店の様子プレビュー">
+    <svg viewBox="0 0 420 120" width="100%" height="120" role="img" aria-label="ジューススタンドのイラスト">
+      <rect x="0" y="0" width="420" height="90" rx="12" fill="#bae6fd" data-sim-stage-sky />
+      <rect x="0" y="88" width="420" height="32" rx="6" fill="#d6d3d1" />
+      <rect x="130" y="34" width="160" height="18" rx="4" fill="#ea580c" />
+      <rect x="142" y="52" width="136" height="44" rx="4" fill="#fffbeb" stroke="#92400e" stroke-width="3" />
+      <rect x="164" y="62" width="92" height="24" rx="6" fill="#fef08a" stroke="#ca8a04" stroke-width="2" />
+      <text x="210" y="79" text-anchor="middle" font-size="14" font-weight="bold" fill="#78350f">JUICE LAB</text>
+      <circle cx="52" cy="34" r="16" fill="#facc15" />
+    </svg>
+    <div class="az-sim-stage-meta">
+      <span data-sim-stage-weather>☀️ 晴れ</span>
+      <span>ねだん：<strong data-sim-stage-price>150円</strong></span>
+      <span data-sim-stage-eco>🥤 ふつう容器</span>
+      <span data-sim-stage-crowd>🧍🧍🧍🧍🧍</span>
+    </div>
+  </div>
   <p style="margin:0; font-size:0.92rem;">
     きほんの費用：材料費 <strong>80円 / 1杯</strong> ＋ お店をひらく費用 <strong>400円 / 1日</strong>
   </p>
