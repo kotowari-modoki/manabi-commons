@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="286" viewBox="0 0 720 286">
+  <!-- ABOUTME: Shows how the same divided page looks before and after adding colors. -->
+  <!-- ABOUTME: A straight line and curves define four areas without a fixed color rule. -->
+  <defs>
+    <path id="division" d="M105 0c-36 34 46 47 17 84s-1 64 18 96M0 113l122-29c43 33 63-10 112-26"/>
+  </defs>
+  <rect width="720" height="286" fill="#fff"/>
+  <g fill="#243744" font-family="system-ui, sans-serif" font-size="28" font-weight="700" text-anchor="middle">
+    <text x="174" y="45">自由な線で分ける</text>
+    <text x="546" y="45">好きな色でぬる</text>
+  </g>
+  <g transform="translate(57 71)">
+    <rect x="5" y="6" width="234" height="180" rx="4" fill="#eeeae4"/>
+    <rect width="234" height="180" rx="4" fill="#fffbf1" stroke="#344755" stroke-width="2.5"/>
+    <use href="#division" fill="none" stroke="#665e73" stroke-width="2.6" stroke-linecap="round"/>
+  </g>
+  <path d="M335 163h49m-15-12 15 12-15 12" fill="none" stroke="#676279" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <g transform="translate(429 71)">
+    <rect x="5" y="6" width="234" height="180" rx="4" fill="#eeeae4"/>
+    <path d="M0 0h105c-36 34 46 47 17 84L0 113Z" fill="#f8d56e"/>
+    <path d="M105 0h129v58c-49 16-69 59-112 26C151 47 69 34 105 0Z" fill="#8cc5e9"/>
+    <path d="M0 113l122-29c-29 37-1 64 18 96H0Z" fill="#ee986e"/>
+    <path d="M122 84c43 33 63-10 112-26v122h-94c-19-32-47-59-18-96Z" fill="#9dcb9e"/>
+    <rect width="234" height="180" rx="4" fill="none" stroke="#344755" stroke-width="2.5"/>
+    <use href="#division" fill="none" stroke="#665e73" stroke-width="2.6" stroke-linecap="round"/>
+  </g>
+</svg>

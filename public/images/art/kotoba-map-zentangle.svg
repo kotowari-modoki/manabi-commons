@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="286" viewBox="0 0 720 286">
+  <!-- ABOUTME: Compares a light Zentangle string with the same tile filled with patterns. -->
+  <!-- ABOUTME: Waves, circles, and stripes show how three areas can look different. -->
+  <defs>
+    <path id="string" d="M104 0C77 33 134 59 106 93S119 147 84 180M106 93c38-19 61 42 94 7"/>
+    <pattern id="waves" width="28" height="16" patternUnits="userSpaceOnUse">
+      <path d="M0 11q7-8 14 0t14 0" fill="none" stroke="#30404b" stroke-width="2.4"/>
+    </pattern>
+    <pattern id="rings" width="23" height="23" patternUnits="userSpaceOnUse">
+      <circle cx="11.5" cy="11.5" r="6" fill="none" stroke="#30404b" stroke-width="2.4"/>
+      <circle cx="11.5" cy="11.5" r="1.5" fill="#30404b"/>
+    </pattern>
+    <pattern id="stripes" width="15" height="15" patternUnits="userSpaceOnUse" patternTransform="rotate(28)">
+      <path d="M4 0v15m5-15v15" stroke="#30404b" stroke-width="2"/>
+    </pattern>
+  </defs>
+  <rect width="720" height="286" fill="#fff"/>
+  <g fill="#243744" font-family="system-ui, sans-serif" font-size="28" font-weight="700" text-anchor="middle">
+    <text x="182" y="45">線で分ける</text>
+    <text x="538" y="45">模様をくり返す</text>
+  </g>
+  <g transform="translate(82 71)">
+    <rect x="5" y="6" width="200" height="180" rx="5" fill="#eeeae4"/>
+    <rect width="200" height="180" rx="4" fill="#fdf9ef" stroke="#344755" stroke-width="2.5"/>
+    <use href="#string" fill="none" stroke="#9d876b" stroke-width="2.5"/>
+    <circle cx="56" cy="116" r="3" fill="#755f49"/>
+    <path d="M56 116h43" fill="none" stroke="#755f49" stroke-width="1.5"/>
+    <text x="10" y="104" fill="#624c39" font-family="system-ui, sans-serif" font-size="17" font-weight="700">ストリング</text>
+  </g>
+  <path d="M335 163h49m-15-12 15 12-15 12" fill="none" stroke="#676279" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <g transform="translate(438 71)">
+    <rect x="5" y="6" width="200" height="180" rx="5" fill="#eeeae4"/>
+    <rect width="200" height="180" rx="4" fill="#fdf9ef"/>
+    <path d="M0 0h104C77 33 134 59 106 93S119 147 84 180H0Z" fill="url(#waves)"/>
+    <path d="M104 0h96v100c-33 35-56-26-94-7C134 59 77 33 104 0Z" fill="url(#rings)"/>
+    <path d="M106 93c38-19 61 42 94 7v80H84c35-33-6-53 22-87Z" fill="url(#stripes)"/>
+    <rect width="200" height="180" rx="4" fill="none" stroke="#344755" stroke-width="2.5"/>
+    <use href="#string" fill="none" stroke="#344755" stroke-width="2.5"/>
+  </g>
+</svg>
