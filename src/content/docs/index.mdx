@@ -15,12 +15,13 @@ hero:
       link: "#学年目的からさがす"
       variant: minimal
       icon: down-arrow
-    - text: おうちの方へ
-      link: "#おうちの方家庭学習向け"
+    - text: AIゼミ
+      link: /manabi-commons/ai-zemi/
       variant: minimal
-      icon: down-arrow
+      icon: right-arrow
 review:
   source_ref:
+    - "/ai-zemi/"
     - "/integrated-studies/grade-3-6/park-bench/"
     - "/math/grade-3/bar-graphs/"
     - "/science/grade-3/shadows/"
@@ -30,7 +31,7 @@ review:
   human_review: required
   age_level_review: required
 content_status:
-  update_note: 公園の問いから三つの関連教材へ進む入口を追加。教科一覧と学年別のおすすめを分け、家庭科・道徳・特別活動・総合の案内を加えた。
+  update_note: 公園の問いから三つの関連教材へ進む入口を追加。教科一覧と学年別のおすすめを分け、家庭科・道徳・特別活動・総合と、実験版のAIゼミを案内する。
 ---
 
 import { Icon } from '@astrojs/starlight/components';
@@ -63,6 +64,7 @@ export const grades = [
     ['小学校の学びのやくそく', 'school-guide/shogakko-manabi-no-yakusoku'],
   ] },
   { label: '小学3・4年生', links: [
+    ['AIゼミ 探検基地（実験版）', 'ai-zemi'],
     ['3年生の漢字 水族館ドリル', 'japanese/grade-3-kanji-aquarium'],
     ['4年生からの筆算練習', 'math/sho4-hissan-practice'],
     ['青虫からチョウへ', 'science/caterpillar-butterfly-observation'],
@@ -70,6 +72,7 @@ export const grades = [
     ['逆上がりのコツ', 'physical-education/sakaagari-no-kotsu'],
   ] },
   { label: '小学5・6年生', links: [
+    ['AIゼミ 探検基地（実験版）', 'ai-zemi'],
     ['5年生の算数 コスモクエスト', 'math/grade-5-cosmo-quest'],
     ['小学校で習う漢字一覧', 'japanese/elementary-kanji-by-grade'],
     ['百人一首って何？', 'japanese/hyakunin-isshu'],
@@ -90,6 +93,7 @@ export const grades = [
     ['まちがいを言われたとき', 'school-guide/machigai-no-uketorikata'],
   ] },
   { label: 'おうちの方へ', id: 'おうちの方家庭学習向け', links: [
+    ['AIゼミの運用ガイド', 'ai-zemi/parent-guide'],
     ['家庭学習のガイド', 'parent-guide'],
     ['1か月記録シート', 'parent-guide/habit-tracking-sheet'],
     ['読書記録ノート', 'parent-guide/reading-log-notebook'],
