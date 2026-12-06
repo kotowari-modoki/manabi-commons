@@ -1445,12 +1445,67 @@
   font-size: 0.95rem;
 }
 
+/* 音楽づくりミニチャレンジの2列カード（Starlight の隣接兄弟 margin-top を防ぐ） */
+.mu-challenge-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+  margin-block: 1.25rem;
+}
+
+.mu-challenge-grid > * {
+  margin-block: 0;
+}
+
+.mu-challenge-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1rem 1.1rem;
+  border: 1.5px solid var(--sl-color-gray-5, #cbd5e1);
+  border-radius: 0.85rem;
+  background: var(--sl-color-bg-sidebar, #f8fafc);
+}
+
+.mu-challenge-card > * {
+  margin: 0;
+}
+
+.mu-challenge-badge {
+  align-self: flex-start;
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  background: var(--sl-color-accent-low, #dbeafe);
+  color: var(--sl-color-accent-high, #1d4ed8);
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.mu-challenge-card h3 {
+  font-size: 1.02rem;
+  line-height: 1.35;
+}
+
+.mu-challenge-card p {
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+
+.mu-challenge-tip {
+  padding: 0.55rem 0.75rem;
+  border-radius: 0.55rem;
+  background: var(--sl-color-bg, #ffffff);
+  border: 1px dashed var(--sl-color-gray-4, #94a3b8);
+  font-size: 0.86rem;
+}
+
 @media screen and (max-width: 40rem) {
   .mu-score {
     padding: 0.7rem;
   }
 
-  .mu-two-columns {
+  .mu-two-columns,
+  .mu-challenge-grid {
     grid-template-columns: 1fr;
   }
 

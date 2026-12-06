@@ -1,0 +1,1514 @@
+---
+// ABOUTME: Web Audio API のみで動作するオフライン音楽づくりスタジオコンポーネントです。
+// ABOUTME: ドレミ鍵盤・ドラムパッド・音色切替・8ステップのループシーケンサーを提供します。
+
+const WHITE_KEYS = [
+  { note: 'C4', label: 'ド', freq: 261.63, shortcut: 'A' },
+  { note: 'D4', label: 'レ', freq: 293.66, shortcut: 'S' },
+  { note: 'E4', label: 'ミ', freq: 329.63, shortcut: 'D' },
+  { note: 'F4', label: 'ファ', freq: 349.23, shortcut: 'F' },
+  { note: 'G4', label: 'ソ', freq: 392.0, shortcut: 'G' },
+  { note: 'A4', label: 'ラ', freq: 440.0, shortcut: 'H' },
+  { note: 'B4', label: 'シ', freq: 493.88, shortcut: 'J' },
+  { note: 'C5', label: '高いド', freq: 523.25, shortcut: 'K' },
+];
+
+const BLACK_KEYS = [
+  { note: 'C#4', label: 'ド♯', freq: 277.18, shortcut: 'W', leftPercent: 12.5 },
+  { note: 'D#4', label: 'レ♯', freq: 311.13, shortcut: 'E', leftPercent: 25.0 },
+  { note: 'F#4', label: 'ファ♯', freq: 369.99, shortcut: 'T', leftPercent: 50.0 },
+  { note: 'G#4', label: 'ソ♯', freq: 415.3, shortcut: 'Y', leftPercent: 62.5 },
+  { note: 'A#4', label: 'ラ♯', freq: 466.16, shortcut: 'U', leftPercent: 75.0 },
+];
+
+const TIMBRES = [
+  { id: 'piano', label: 'ピアノ', icon: '🎹' },
+  { id: 'marimba', label: 'もっきん', icon: '🪵' },
+  { id: 'recorder', label: 'リコーダー', icon: '🪈' },
+  { id: 'synth', label: 'シンセ', icon: '🎛️' },
+];
+
+const DRUM_PADS = [
+  { id: 'kick', name: 'キック', sound: 'ドン', color: 'red' },
+  { id: 'snare', name: 'スネア', sound: 'タン', color: 'amber' },
+  { id: 'hihat', name: 'ハイハット', sound: 'チッ', color: 'cyan' },
+  { id: 'clap', name: '手拍子', sound: 'パン', color: 'pink' },
+  { id: 'woodblock', name: 'ウッドブロック', sound: 'カン', color: 'emerald' },
+  { id: 'cymbal', name: 'シンバル', sound: 'シャン', color: 'violet' },
+];
+
+const SEQ_ROWS = [
+  { id: 'mel-C5', kind: 'tone', label: '高いド', freq: 523.25, group: 'melody' },
+  { id: 'mel-A4', kind: 'tone', label: 'ラ', freq: 440.0, group: 'melody' },
+  { id: 'mel-G4', kind: 'tone', label: 'ソ', freq: 392.0, group: 'melody' },
+  { id: 'mel-E4', kind: 'tone', label: 'ミ', freq: 329.63, group: 'melody' },
+  { id: 'mel-D4', kind: 'tone', label: 'レ', freq: 293.66, group: 'melody' },
+  { id: 'mel-C4', kind: 'tone', label: 'ド', freq: 261.63, group: 'melody' },
+  { id: 'drum-hihat', kind: 'drum', label: 'チッ', drum: 'hihat', group: 'drum' },
+  { id: 'drum-snare', kind: 'drum', label: 'タン', drum: 'snare', group: 'drum' },
+  { id: 'drum-kick', kind: 'drum', label: 'ドン', drum: 'kick', group: 'drum' },
+];
+
+const STEP_LABELS = ['1', '・', '2', '・', '3', '・', '4', '・'];
+---
+
+<section class="sp-studio not-content" data-sound-pad aria-label="おとづくりスタジオ">
+  <div class="sp-topbar">
+    <div class="sp-title-wrap">
+      <div class="sp-title">おとづくりスタジオ</div>
+      <div class="sp-status" data-sp-status aria-live="polite">
+        けんばんやパッドをタップして音を出してみよう
+      </div>
+    </div>
+    <div class="sp-master-controls">
+      <label class="sp-volume-label">
+        <span>おんりょう</span>
+        <input
+          class="sp-slider"
+          type="range"
+          min="0"
+          max="100"
+          value="70"
+          data-sp-volume
+          aria-label="音量"
+        />
+      </label>
+      <button class="sp-btn sp-btn--danger" type="button" data-sp-panic>
+        ■ とめる
+      </button>
+    </div>
+  </div>
+
+  <div class="sp-panel">
+    <div class="sp-panel-head">
+      <span class="sp-panel-title">1. 音色（ねいろ）をえらぶ</span>
+      <span class="sp-panel-hint">けんばんとメロディーの音が変わるよ</span>
+    </div>
+    <div class="sp-timbre-group" role="group" aria-label="音色の選択">
+      {TIMBRES.map((t, i) => (
+        <button
+          type="button"
+          class={`sp-timbre-btn${i === 0 ? ' is-selected' : ''}`}
+          data-sp-timbre={t.id}
+          aria-pressed={i === 0 ? 'true' : 'false'}
+        >
+          <span class="sp-timbre-icon" aria-hidden="true">{t.icon}</span>
+          <span class="sp-timbre-label">{t.label}</span>
+        </button>
+      ))}
+    </div>
+  </div>
+
+  <div class="sp-panel">
+    <div class="sp-panel-head">
+      <span class="sp-panel-title">2. ドレミけんばん</span>
+      <span class="sp-panel-hint">タップで演奏（PCは A〜K キーでも鳴るよ）</span>
+    </div>
+    <div class="sp-piano-wrap">
+      <div class="sp-piano" role="group" aria-label="ドから高いドまでの鍵盤">
+        <div class="sp-white-keys">
+          {WHITE_KEYS.map((key) => (
+            <button
+              type="button"
+              class="sp-key sp-key--white"
+              data-sp-key={key.note}
+              data-sp-freq={key.freq}
+              data-sp-label={key.label}
+              data-sp-shortcut={key.shortcut}
+              aria-label={`${key.label}の音`}
+            >
+              <span class="sp-key-name">{key.label}</span>
+              <span class="sp-key-shortcut" aria-hidden="true">{key.shortcut}</span>
+            </button>
+          ))}
+        </div>
+        <div class="sp-black-keys">
+          {BLACK_KEYS.map((key) => (
+            <button
+              type="button"
+              class="sp-key sp-key--black"
+              style={`left: ${key.leftPercent}%;`}
+              data-sp-key={key.note}
+              data-sp-freq={key.freq}
+              data-sp-label={key.label}
+              data-sp-shortcut={key.shortcut}
+              aria-label={`${key.label}の音`}
+            >
+              <span class="sp-key-name">{key.label}</span>
+            </button>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sp-panel">
+    <div class="sp-panel-head">
+      <span class="sp-panel-title">3. ドラム＆リズムパッド</span>
+      <span class="sp-panel-hint">リズムにのせてタップしてみよう</span>
+    </div>
+    <div class="sp-pads-grid" role="group" aria-label="ドラムとリズムのパッド">
+      {DRUM_PADS.map((pad) => (
+        <button
+          type="button"
+          class={`sp-pad sp-pad--${pad.color}`}
+          data-sp-drum={pad.id}
+          data-sp-label={`${pad.name}（${pad.sound}）`}
+          aria-label={`${pad.name} ${pad.sound}`}
+        >
+          <span class="sp-pad-sound">{pad.sound}</span>
+          <span class="sp-pad-name">{pad.name}</span>
+        </button>
+      ))}
+    </div>
+  </div>
+
+  <div class="sp-panel">
+    <div class="sp-panel-head">
+      <span class="sp-panel-title">4. ループ・シーケンサー（8ステップ）</span>
+      <span class="sp-panel-hint">マスをタップして音をならべ、くりかえし再生しよう</span>
+    </div>
+
+    <div class="sp-seq-toolbar">
+      <div class="sp-seq-transport">
+        <button class="sp-btn sp-btn--primary" type="button" data-sp-seq-toggle>
+          ▶ さいせい
+        </button>
+        <label class="sp-tempo-label">
+          <span>はやさ</span>
+          <input
+            class="sp-slider"
+            type="range"
+            min="60"
+            max="160"
+            value="105"
+            data-sp-bpm
+            aria-label="テンポ（BPM）"
+          />
+          <span class="sp-bpm-value" data-sp-bpm-value>105</span>
+        </label>
+      </div>
+      <div class="sp-seq-presets" role="group" aria-label="おてほんパターン">
+        <button class="sp-chip" type="button" data-sp-preset="march">おてほん1：こうしん</button>
+        <button class="sp-chip" type="button" data-sp-preset="matsuri">おてほん2：おまつり</button>
+        <button class="sp-chip" type="button" data-sp-preset="starry">おてほん3：ほしぞら</button>
+        <button class="sp-chip sp-chip--subtle" type="button" data-sp-clear>ぜんぶけす</button>
+      </div>
+    </div>
+
+    <div class="sp-seq-scroll">
+      <div class="sp-seq-grid" data-sp-seq-grid>
+        <div class="sp-seq-row sp-seq-row--header" aria-hidden="true">
+          <div class="sp-seq-label sp-seq-label--head">拍（はく）</div>
+          {STEP_LABELS.map((label, stepIdx) => (
+            <div
+              class={`sp-seq-step-head${stepIdx % 2 === 0 ? ' is-beat' : ''}${stepIdx === 4 ? ' is-half' : ''}`}
+              data-sp-step-head={stepIdx}
+            >
+              {label}
+            </div>
+          ))}
+        </div>
+
+        {SEQ_ROWS.map((row, rowIdx) => (
+          <div
+            class={`sp-seq-row sp-seq-row--${row.group}${rowIdx === 6 ? ' is-divider' : ''}`}
+            data-sp-row={rowIdx}
+            data-sp-kind={row.kind}
+            data-sp-freq={row.kind === 'tone' ? row.freq : undefined}
+            data-sp-drum-id={row.kind === 'drum' ? row.drum : undefined}
+          >
+            <div class="sp-seq-label">{row.label}</div>
+            {STEP_LABELS.map((_, stepIdx) => (
+              <button
+                type="button"
+                class={`sp-seq-cell sp-seq-cell--${row.group}${stepIdx % 2 === 0 ? ' is-beat' : ''}${stepIdx === 4 ? ' is-half' : ''}`}
+                data-sp-cell
+                data-row={rowIdx}
+                data-step={stepIdx}
+                aria-pressed="false"
+                aria-label={`${row.label} ステップ${stepIdx + 1}`}
+              ></button>
+            ))}
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+
+  <p class="sp-footnote">
+    音が出ないときは、iPad やスマートフォンの音量・消音（マナー）モードを確かめてください。
+  </p>
+</section>
+
+<style>
+  /* Starlight の隣接兄弟 margin-top 崩れを防ぐため、配下要素の余白を明示的に管理します。 */
+  .sp-studio,
+  .sp-studio *,
+  .sp-studio *::before,
+  .sp-studio *::after {
+    box-sizing: border-box;
+  }
+
+  .sp-studio {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-block: 1.5rem;
+    padding: 1.15rem;
+    border: 2px solid var(--sl-color-gray-5, #cbd5e1);
+    border-radius: 1rem;
+    background: linear-gradient(160deg, #f8fafc 0%, #eef2ff 100%);
+    color: #0f172a;
+    box-shadow: 0 0.75rem 2rem rgba(15, 23, 42, 0.08);
+  }
+
+  :root[data-theme='dark'] .sp-studio {
+    border-color: #334155;
+    background: linear-gradient(160deg, #0f172a 0%, #1e1b4b 100%);
+    color: #f8fafc;
+    box-shadow: 0 0.75rem 2rem rgba(2, 6, 23, 0.45);
+  }
+
+  .sp-studio > * {
+    margin: 0;
+  }
+
+  .sp-topbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .sp-topbar > *,
+  .sp-title-wrap > *,
+  .sp-master-controls > *,
+  .sp-panel > *,
+  .sp-panel-head > *,
+  .sp-timbre-group > *,
+  .sp-pads-grid > *,
+  .sp-seq-toolbar > *,
+  .sp-seq-transport > *,
+  .sp-seq-presets > *,
+  .sp-seq-grid > *,
+  .sp-seq-row > * {
+    margin: 0;
+  }
+
+  .sp-title-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .sp-title {
+    font-size: 1.15rem;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+  }
+
+  .sp-status {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #1d4ed8;
+    min-height: 1.35em;
+  }
+
+  :root[data-theme='dark'] .sp-status {
+    color: #93c5fd;
+  }
+
+  .sp-master-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.65rem;
+  }
+
+  .sp-volume-label,
+  .sp-tempo-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.85rem;
+    font-weight: 700;
+  }
+
+  .sp-slider {
+    width: 6.5rem;
+    accent-color: #2563eb;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+
+  .sp-bpm-value {
+    display: inline-block;
+    min-width: 2.2rem;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .sp-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 0.95rem;
+    border: 1px solid rgba(148, 163, 184, 0.4);
+    border-radius: 0.85rem;
+    background: rgba(255, 255, 255, 0.88);
+  }
+
+  :root[data-theme='dark'] .sp-panel {
+    border-color: rgba(148, 163, 184, 0.25);
+    background: rgba(15, 23, 42, 0.72);
+  }
+
+  .sp-panel-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.35rem 0.75rem;
+  }
+
+  .sp-panel-title {
+    font-size: 0.98rem;
+    font-weight: 800;
+  }
+
+  .sp-panel-hint {
+    font-size: 0.8rem;
+    color: #475569;
+  }
+
+  :root[data-theme='dark'] .sp-panel-hint {
+    color: #cbd5e1;
+  }
+
+  /* ボタン共通 */
+  .sp-btn,
+  .sp-chip,
+  .sp-timbre-btn {
+    border: 0;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform 80ms ease, background-color 120ms ease, box-shadow 120ms ease;
+  }
+
+  .sp-btn {
+    min-height: 2.75rem;
+    padding: 0.5rem 1.05rem;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    color: #ffffff;
+  }
+
+  .sp-btn:active,
+  .sp-chip:active,
+  .sp-timbre-btn:active {
+    transform: scale(0.97);
+  }
+
+  .sp-btn--primary {
+    background: linear-gradient(135deg, #2563eb, #0f766e);
+    box-shadow: 0 3px 10px rgba(37, 99, 235, 0.25);
+  }
+
+  .sp-btn--primary.is-playing {
+    background: linear-gradient(135deg, #ea580c, #dc2626);
+    box-shadow: 0 3px 10px rgba(220, 38, 38, 0.28);
+  }
+
+  .sp-btn--danger {
+    background: #475569;
+  }
+
+  :root[data-theme='dark'] .sp-btn--danger {
+    background: #334155;
+  }
+
+  /* 音色切替 */
+  .sp-timbre-group {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.55rem;
+  }
+
+  .sp-timbre-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    min-height: 2.9rem;
+    padding: 0.5rem 0.65rem;
+    border-radius: 0.7rem;
+    border: 2px solid #cbd5e1;
+    background: #ffffff;
+    color: #0f172a;
+    font-size: 0.9rem;
+  }
+
+  :root[data-theme='dark'] .sp-timbre-btn {
+    border-color: #334155;
+    background: #1e293b;
+    color: #f8fafc;
+  }
+
+  .sp-timbre-btn.is-selected {
+    border-color: #2563eb;
+    background: #dbeafe;
+    color: #1e3a8a;
+    box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.18);
+  }
+
+  :root[data-theme='dark'] .sp-timbre-btn.is-selected {
+    border-color: #60a5fa;
+    background: #1e3a8a;
+    color: #ffffff;
+  }
+
+  .sp-timbre-icon {
+    font-size: 1.15rem;
+    line-height: 1;
+  }
+
+  /* ドレミ鍵盤 */
+  .sp-piano-wrap {
+    width: 100%;
+    overflow-x: auto;
+    padding-bottom: 0.2rem;
+  }
+
+  .sp-piano {
+    position: relative;
+    width: 100%;
+    min-width: 20rem;
+    height: 10.5rem;
+    touch-action: none;
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+  }
+
+  .sp-white-keys {
+    display: grid;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    gap: 0.25rem;
+    height: 100%;
+  }
+
+  .sp-white-keys > * {
+    margin: 0;
+  }
+
+  .sp-black-keys {
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 60%;
+    pointer-events: none;
+  }
+
+  .sp-key {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    padding: 0.45rem 0.2rem;
+    font: inherit;
+    font-weight: 800;
+    cursor: pointer;
+    touch-action: none;
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform 60ms ease, background-color 80ms ease, box-shadow 80ms ease;
+  }
+
+  .sp-key--white {
+    height: 100%;
+    border: 2px solid #94a3b8;
+    border-radius: 0.35rem 0.35rem 0.65rem 0.65rem;
+    background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
+    color: #0f172a;
+    box-shadow: 0 4px 0 #cbd5e1;
+  }
+
+  .sp-key--white.is-active {
+    background: linear-gradient(180deg, #dbeafe 0%, #93c5fd 100%);
+    border-color: #2563eb;
+    transform: translateY(3px);
+    box-shadow: 0 1px 0 #2563eb;
+  }
+
+  .sp-key--black {
+    position: absolute;
+    top: 0;
+    width: 8.8%;
+    min-width: 2rem;
+    height: 100%;
+    transform: translateX(-50%);
+    pointer-events: auto;
+    z-index: 2;
+    border: 2px solid #0f172a;
+    border-radius: 0.25rem 0.25rem 0.5rem 0.5rem;
+    background: linear-gradient(180deg, #334155 0%, #0f172a 100%);
+    color: #f8fafc;
+    font-size: 0.7rem;
+    box-shadow: 0 4px 0 #020617;
+  }
+
+  .sp-key--black.is-active {
+    background: linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%);
+    transform: translateX(-50%) translateY(3px);
+    box-shadow: 0 1px 0 #1e3a8a;
+  }
+
+  .sp-key-name {
+    font-size: 0.9rem;
+    line-height: 1.1;
+  }
+
+  .sp-key--black .sp-key-name {
+    font-size: 0.68rem;
+  }
+
+  .sp-key-shortcut {
+    margin-top: 0.2rem;
+    font-size: 0.68rem;
+    font-weight: 600;
+    color: #64748b;
+  }
+
+  /* ドラムパッド */
+  .sp-pads-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.65rem;
+  }
+
+  .sp-pad {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.2rem;
+    min-height: 4.75rem;
+    padding: 0.65rem 0.5rem;
+    border: 2px solid transparent;
+    border-radius: 0.85rem;
+    color: #ffffff;
+    font: inherit;
+    cursor: pointer;
+    touch-action: none;
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+    -webkit-tap-highlight-color: transparent;
+    box-shadow: 0 4px 0 rgba(15, 23, 42, 0.25);
+    transition: transform 60ms ease, filter 80ms ease, box-shadow 80ms ease;
+  }
+
+  .sp-pad--red {
+    background: linear-gradient(135deg, #ef4444, #b91c1c);
+  }
+  .sp-pad--amber {
+    background: linear-gradient(135deg, #f59e0b, #b45309);
+  }
+  .sp-pad--cyan {
+    background: linear-gradient(135deg, #06b6d4, #0e7490);
+  }
+  .sp-pad--pink {
+    background: linear-gradient(135deg, #ec4899, #be185d);
+  }
+  .sp-pad--emerald {
+    background: linear-gradient(135deg, #10b981, #047857);
+  }
+  .sp-pad--violet {
+    background: linear-gradient(135deg, #8b5cf6, #6d28d9);
+  }
+
+  .sp-pad.is-active {
+    transform: translateY(3px) scale(0.98);
+    filter: brightness(1.18);
+    box-shadow: 0 1px 0 rgba(15, 23, 42, 0.25);
+  }
+
+  .sp-pad-sound {
+    font-size: 1.2rem;
+    font-weight: 900;
+    line-height: 1.15;
+  }
+
+  .sp-pad-name {
+    font-size: 0.78rem;
+    font-weight: 700;
+    opacity: 0.92;
+  }
+
+  /* ループシーケンサー */
+  .sp-seq-toolbar {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+
+  .sp-seq-transport {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1rem;
+  }
+
+  .sp-seq-presets {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+
+  .sp-chip {
+    min-height: 2.35rem;
+    padding: 0.35rem 0.8rem;
+    border-radius: 999px;
+    border: 1px solid #94a3b8;
+    background: #f1f5f9;
+    color: #0f172a;
+    font-size: 0.82rem;
+  }
+
+  :root[data-theme='dark'] .sp-chip {
+    border-color: #475569;
+    background: #1e293b;
+    color: #e2e8f0;
+  }
+
+  .sp-chip:hover {
+    border-color: #2563eb;
+  }
+
+  .sp-chip--subtle {
+    background: transparent;
+  }
+
+  .sp-seq-scroll {
+    width: 100%;
+    overflow-x: auto;
+    padding-bottom: 0.2rem;
+  }
+
+  .sp-seq-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    min-width: 24rem;
+  }
+
+  .sp-seq-row {
+    display: grid;
+    grid-template-columns: 4.5rem repeat(8, minmax(2.2rem, 1fr));
+    gap: 0.3rem;
+    align-items: center;
+  }
+
+  .sp-seq-row.is-divider {
+    margin-top: 0.35rem;
+    padding-top: 0.4rem;
+    border-top: 2px dashed rgba(148, 163, 184, 0.5);
+  }
+
+  .sp-seq-label {
+    font-size: 0.8rem;
+    font-weight: 800;
+    text-align: right;
+    padding-right: 0.35rem;
+    white-space: nowrap;
+  }
+
+  .sp-seq-label--head {
+    font-size: 0.72rem;
+    color: #64748b;
+  }
+
+  :root[data-theme='dark'] .sp-seq-label--head {
+    color: #94a3b8;
+  }
+
+  .sp-seq-step-head {
+    text-align: center;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #64748b;
+    padding: 0.15rem 0;
+    border-radius: 0.35rem;
+  }
+
+  .sp-seq-step-head.is-beat {
+    color: #0f172a;
+    font-weight: 800;
+  }
+
+  :root[data-theme='dark'] .sp-seq-step-head {
+    color: #94a3b8;
+  }
+
+  :root[data-theme='dark'] .sp-seq-step-head.is-beat {
+    color: #f8fafc;
+  }
+
+  .sp-seq-step-head.is-current {
+    background: #2563eb;
+    color: #ffffff;
+  }
+
+  .sp-seq-cell {
+    height: 2.45rem;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 0.45rem;
+    background: #f8fafc;
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    transition: background-color 80ms ease, border-color 80ms ease, transform 60ms ease;
+  }
+
+  .sp-seq-cell.is-beat {
+    background: #e2e8f0;
+  }
+
+  :root[data-theme='dark'] .sp-seq-cell {
+    border-color: #334155;
+    background: #0f172a;
+  }
+
+  :root[data-theme='dark'] .sp-seq-cell.is-beat {
+    background: #1e293b;
+  }
+
+  .sp-seq-cell.is-half,
+  .sp-seq-step-head.is-half {
+    margin-left: 0.2rem;
+  }
+
+  .sp-seq-cell--melody.is-on {
+    border-color: #2563eb;
+    background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  }
+
+  .sp-seq-cell--drum.is-on {
+    border-color: #ea580c;
+    background: linear-gradient(135deg, #f97316, #c2410c);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  }
+
+  .sp-seq-cell.is-current {
+    outline: 2.5px solid #facc15;
+    outline-offset: -2px;
+    transform: scale(1.03);
+  }
+
+  .sp-footnote {
+    font-size: 0.8rem;
+    color: #475569;
+  }
+
+  :root[data-theme='dark'] .sp-footnote {
+    color: #cbd5e1;
+  }
+
+  @media (max-width: 40rem) {
+    .sp-studio {
+      padding: 0.85rem;
+    }
+
+    .sp-timbre-group {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .sp-pads-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .sp-piano {
+      height: 9rem;
+    }
+
+    .sp-key-shortcut {
+      display: none;
+    }
+  }
+
+  @media print {
+    .sp-studio {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  const PRESETS: Record<string, { bpm: number; timbre: string; cells: [number, number][] }> = {
+    march: {
+      bpm: 110,
+      timbre: 'piano',
+      cells: [
+        // メロディー: ド・ミ・ソ・高いド・ソ・ミ・レ・ド
+        [5, 0], [3, 1], [2, 2], [0, 3], [2, 4], [3, 5], [4, 6], [5, 7],
+        // リズム: ハイハット・スネア・キック
+        [6, 0], [6, 1], [6, 2], [6, 3], [6, 4], [6, 5], [6, 6], [6, 7],
+        [7, 2], [7, 6],
+        [8, 0], [8, 4],
+      ],
+    },
+    matsuri: {
+      bpm: 124,
+      timbre: 'marimba',
+      cells: [
+        // おまつり風のペンタトニック
+        [2, 0], [1, 1], [2, 2], [3, 3], [2, 4], [1, 5], [0, 6], [2, 7],
+        // リズム
+        [6, 1], [6, 3], [6, 5], [6, 7],
+        [7, 2], [7, 5], [7, 6],
+        [8, 0], [8, 3], [8, 4],
+      ],
+    },
+    starry: {
+      bpm: 88,
+      timbre: 'recorder',
+      cells: [
+        // ゆったりした音の重なり
+        [5, 0], [2, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6],
+        [6, 0], [6, 2], [6, 4], [6, 6],
+        [8, 0], [8, 4],
+      ],
+    },
+  };
+
+  function initSoundPad(root: HTMLElement) {
+    if (root.dataset.spMounted === 'true') return;
+    root.dataset.spMounted = 'true';
+
+    let audioCtx: AudioContext | null = null;
+    let masterGain: GainNode | null = null;
+    let noiseBuffer: AudioBuffer | null = null;
+    let unlocked = false;
+
+    let currentTimbre = 'piano';
+    let masterVolume = 0.7;
+    let bpm = 105;
+    let isPlaying = false;
+    let currentStep = 0;
+    let nextStepTime = 0;
+    let schedulerId: number | null = null;
+    const uiTimers: number[] = [];
+
+    const ROW_COUNT = 9;
+    const STEP_COUNT = 8;
+    const grid: boolean[][] = Array.from({ length: ROW_COUNT }, () =>
+      Array(STEP_COUNT).fill(false),
+    );
+
+    const statusEl = root.querySelector<HTMLElement>('[data-sp-status]');
+    const volumeInput = root.querySelector<HTMLInputElement>('[data-sp-volume]');
+    const panicBtn = root.querySelector<HTMLButtonElement>('[data-sp-panic]');
+    const timbreBtns = root.querySelectorAll<HTMLButtonElement>('[data-sp-timbre]');
+    const keyBtns = root.querySelectorAll<HTMLButtonElement>('[data-sp-key]');
+    const drumBtns = root.querySelectorAll<HTMLButtonElement>('[data-sp-drum]');
+    const seqToggleBtn = root.querySelector<HTMLButtonElement>('[data-sp-seq-toggle]');
+    const bpmInput = root.querySelector<HTMLInputElement>('[data-sp-bpm]');
+    const bpmValueEl = root.querySelector<HTMLElement>('[data-sp-bpm-value]');
+    const presetBtns = root.querySelectorAll<HTMLButtonElement>('[data-sp-preset]');
+    const clearBtn = root.querySelector<HTMLButtonElement>('[data-sp-clear]');
+    const rowEls = root.querySelectorAll<HTMLElement>('[data-sp-row]');
+    const stepHeadEls = root.querySelectorAll<HTMLElement>('[data-sp-step-head]');
+    const cellBtns = root.querySelectorAll<HTMLButtonElement>('[data-sp-cell]');
+
+    function setStatus(text: string) {
+      if (statusEl) statusEl.textContent = text;
+    }
+
+    function ensureAudio(): AudioContext | null {
+      const Ctor =
+        window.AudioContext ||
+        (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+      if (!Ctor) {
+        setStatus('このブラウザでは Web Audio API を使えません。');
+        return null;
+      }
+
+      if (!audioCtx) {
+        audioCtx = new Ctor();
+        const compressor = audioCtx.createDynamicsCompressor();
+        compressor.threshold.value = -14;
+        compressor.knee.value = 18;
+        compressor.ratio.value = 6;
+        compressor.attack.value = 0.005;
+        compressor.release.value = 0.15;
+
+        masterGain = audioCtx.createGain();
+        masterGain.gain.value = masterVolume;
+        masterGain.connect(compressor).connect(audioCtx.destination);
+      }
+
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume().catch(() => {});
+      }
+
+      if (!unlocked) {
+        unlocked = true;
+        try {
+          const silent = audioCtx.createBuffer(1, 1, audioCtx.sampleRate);
+          const src = audioCtx.createBufferSource();
+          src.buffer = silent;
+          src.connect(audioCtx.destination);
+          src.start(0);
+        } catch {
+          // 無音バッファの解放に失敗しても再生は続行します。
+        }
+      }
+
+      return audioCtx;
+    }
+
+    function getNoiseBuffer(ctx: AudioContext): AudioBuffer {
+      if (noiseBuffer && noiseBuffer.sampleRate === ctx.sampleRate) return noiseBuffer;
+      const length = Math.floor(ctx.sampleRate * 1.0);
+      const buffer = ctx.createBuffer(1, length, ctx.sampleRate);
+      const data = buffer.getChannelData(0);
+      for (let i = 0; i < length; i += 1) {
+        data[i] = Math.random() * 2 - 1;
+      }
+      noiseBuffer = buffer;
+      return buffer;
+    }
+
+    function playTone(freq: number, startTime?: number, duration = 0.45, timbre = currentTimbre) {
+      const ctx = ensureAudio();
+      if (!ctx || !masterGain) return;
+      const t = startTime ?? ctx.currentTime;
+
+      if (timbre === 'piano') {
+        const filter = ctx.createBiquadFilter();
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(Math.min(freq * 8, 3600), t);
+        filter.frequency.exponentialRampToValueAtTime(Math.max(freq * 2.2, 650), t + duration);
+
+        const env = ctx.createGain();
+        env.gain.setValueAtTime(0.0001, t);
+        env.gain.linearRampToValueAtTime(0.36, t + 0.008);
+        env.gain.exponentialRampToValueAtTime(0.0001, t + duration + 0.15);
+
+        filter.connect(env).connect(masterGain);
+
+        const osc1 = ctx.createOscillator();
+        osc1.type = 'triangle';
+        osc1.frequency.setValueAtTime(freq, t);
+
+        const osc2 = ctx.createOscillator();
+        osc2.type = 'sine';
+        osc2.frequency.setValueAtTime(freq * 2, t);
+        const g2 = ctx.createGain();
+        g2.gain.value = 0.3;
+
+        osc1.connect(filter);
+        osc2.connect(g2).connect(filter);
+
+        osc1.start(t);
+        osc2.start(t);
+        osc1.stop(t + duration + 0.18);
+        osc2.stop(t + duration + 0.18);
+      } else if (timbre === 'marimba') {
+        const env = ctx.createGain();
+        env.gain.setValueAtTime(0.0001, t);
+        env.gain.linearRampToValueAtTime(0.45, t + 0.004);
+        env.gain.exponentialRampToValueAtTime(0.0001, t + Math.min(duration, 0.38));
+        env.connect(masterGain);
+
+        const osc1 = ctx.createOscillator();
+        osc1.type = 'sine';
+        osc1.frequency.setValueAtTime(freq, t);
+        osc1.connect(env);
+
+        const osc2 = ctx.createOscillator();
+        osc2.type = 'sine';
+        osc2.frequency.setValueAtTime(freq * 4, t);
+        const g2 = ctx.createGain();
+        g2.gain.setValueAtTime(0.24, t);
+        g2.gain.exponentialRampToValueAtTime(0.0001, t + 0.06);
+        osc2.connect(g2).connect(masterGain);
+
+        osc1.start(t);
+        osc2.start(t);
+        osc1.stop(t + 0.42);
+        osc2.stop(t + 0.08);
+      } else if (timbre === 'recorder') {
+        const filter = ctx.createBiquadFilter();
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(2000, t);
+
+        const env = ctx.createGain();
+        env.gain.setValueAtTime(0.0001, t);
+        env.gain.linearRampToValueAtTime(0.32, t + 0.045);
+        env.gain.setValueAtTime(0.28, t + Math.max(duration - 0.08, 0.06));
+        env.gain.exponentialRampToValueAtTime(0.0001, t + duration + 0.08);
+
+        filter.connect(env).connect(masterGain);
+
+        const osc1 = ctx.createOscillator();
+        osc1.type = 'sine';
+        osc1.frequency.setValueAtTime(freq, t);
+
+        const osc2 = ctx.createOscillator();
+        osc2.type = 'triangle';
+        osc2.frequency.setValueAtTime(freq, t);
+        const g2 = ctx.createGain();
+        g2.gain.value = 0.18;
+
+        osc1.connect(filter);
+        osc2.connect(g2).connect(filter);
+
+        osc1.start(t);
+        osc2.start(t);
+        osc1.stop(t + duration + 0.1);
+        osc2.stop(t + duration + 0.1);
+      } else {
+        // synth
+        const filter = ctx.createBiquadFilter();
+        filter.type = 'lowpass';
+        filter.Q.value = 3.2;
+        filter.frequency.setValueAtTime(2600, t);
+        filter.frequency.exponentialRampToValueAtTime(520, t + duration);
+
+        const env = ctx.createGain();
+        env.gain.setValueAtTime(0.0001, t);
+        env.gain.linearRampToValueAtTime(0.28, t + 0.01);
+        env.gain.exponentialRampToValueAtTime(0.0001, t + duration + 0.08);
+
+        filter.connect(env).connect(masterGain);
+
+        const osc1 = ctx.createOscillator();
+        osc1.type = 'sawtooth';
+        osc1.frequency.setValueAtTime(freq, t);
+
+        const osc2 = ctx.createOscillator();
+        osc2.type = 'square';
+        osc2.frequency.setValueAtTime(freq * 1.004, t);
+        const g2 = ctx.createGain();
+        g2.gain.value = 0.25;
+
+        osc1.connect(filter);
+        osc2.connect(g2).connect(filter);
+
+        osc1.start(t);
+        osc2.start(t);
+        osc1.stop(t + duration + 0.1);
+        osc2.stop(t + duration + 0.1);
+      }
+    }
+
+    function playDrum(type: string, startTime?: number) {
+      const ctx = ensureAudio();
+      if (!ctx || !masterGain) return;
+      const t = startTime ?? ctx.currentTime;
+
+      if (type === 'kick') {
+        const osc = ctx.createOscillator();
+        const env = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(155, t);
+        osc.frequency.exponentialRampToValueAtTime(44, t + 0.13);
+
+        env.gain.setValueAtTime(0.95, t);
+        env.gain.exponentialRampToValueAtTime(0.0001, t + 0.26);
+
+        osc.connect(env).connect(masterGain);
+        osc.start(t);
+        osc.stop(t + 0.28);
+      } else if (type === 'snare') {
+        const noise = ctx.createBufferSource();
+        noise.buffer = getNoiseBuffer(ctx);
+        const filter = ctx.createBiquadFilter();
+        filter.type = 'bandpass';
+        filter.frequency.setValueAtTime(1900, t);
+        filter.Q.value = 0.9;
+        const nEnv = ctx.createGain();
+        nEnv.gain.setValueAtTime(0.55, t);
+        nEnv.gain.exponentialRampToValueAtTime(0.0001, t + 0.17);
+        noise.connect(filter).connect(nEnv).connect(masterGain);
+        noise.start(t);
+        noise.stop(t + 0.19);
+
+        const osc = ctx.createOscillator();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(190, t);
+        osc.frequency.exponentialRampToValueAtTime(105, t + 0.08);
+        const oEnv = ctx.createGain();
+        oEnv.gain.setValueAtTime(0.45, t);
+        oEnv.gain.exponentialRampToValueAtTime(0.0001, t + 0.11);
+        osc.connect(oEnv).connect(masterGain);
+        osc.start(t);
+        osc.stop(t + 0.13);
+      } else if (type === 'hihat') {
+        const noise = ctx.createBufferSource();
+        noise.buffer = getNoiseBuffer(ctx);
+        const filter = ctx.createBiquadFilter();
+        filter.type = 'highpass';
+        filter.frequency.setValueAtTime(7400, t);
+        const env = ctx.createGain();
+        env.gain.setValueAtTime(0.32, t);
+        env.gain.exponentialRampToValueAtTime(0.0001, t + 0.055);
+        noise.connect(filter).connect(env).connect(masterGain);
+        noise.start(t);
+        noise.stop(t + 0.07);
+      } else if (type === 'clap') {
+        for (const offset of [0, 0.012, 0.024]) {
+          const noise = ctx.createBufferSource();
+          noise.buffer = getNoiseBuffer(ctx);
+          const filter = ctx.createBiquadFilter();
+          filter.type = 'bandpass';
+          filter.frequency.setValueAtTime(1250, t + offset);
+          filter.Q.value = 1.4;
+          const env = ctx.createGain();
+          env.gain.setValueAtTime(0.42, t + offset);
+          env.gain.exponentialRampToValueAtTime(0.0001, t + offset + 0.11);
+          noise.connect(filter).connect(env).connect(masterGain);
+          noise.start(t + offset);
+          noise.stop(t + offset + 0.13);
+        }
+      } else if (type === 'woodblock') {
+        const osc1 = ctx.createOscillator();
+        const osc2 = ctx.createOscillator();
+        osc1.type = 'sine';
+        osc2.type = 'triangle';
+        osc1.frequency.setValueAtTime(760, t);
+        osc2.frequency.setValueAtTime(1140, t);
+
+        const env = ctx.createGain();
+        env.gain.setValueAtTime(0.5, t);
+        env.gain.exponentialRampToValueAtTime(0.0001, t + 0.075);
+
+        osc1.connect(env).connect(masterGain);
+        osc2.connect(env);
+        osc1.start(t);
+        osc2.start(t);
+        osc1.stop(t + 0.09);
+        osc2.stop(t + 0.09);
+      } else if (type === 'cymbal') {
+        const noise = ctx.createBufferSource();
+        noise.buffer = getNoiseBuffer(ctx);
+        const filter = ctx.createBiquadFilter();
+        filter.type = 'highpass';
+        filter.frequency.setValueAtTime(4600, t);
+        const env = ctx.createGain();
+        env.gain.setValueAtTime(0.38, t);
+        env.gain.exponentialRampToValueAtTime(0.0001, t + 0.45);
+        noise.connect(filter).connect(env).connect(masterGain);
+        noise.start(t);
+        noise.stop(t + 0.48);
+      }
+    }
+
+    function flashElement(el: HTMLElement, ms = 180) {
+      el.classList.add('is-active');
+      window.setTimeout(() => el.classList.remove('is-active'), ms);
+    }
+
+    function clearStepHighlight() {
+      stepHeadEls.forEach((el) => el.classList.remove('is-current'));
+      cellBtns.forEach((el) => el.classList.remove('is-current'));
+    }
+
+    function highlightStep(step: number) {
+      clearStepHighlight();
+      stepHeadEls[step]?.classList.add('is-current');
+      cellBtns.forEach((btn) => {
+        if (Number(btn.dataset.step) === step) {
+          btn.classList.add('is-current');
+        }
+      });
+    }
+
+    function stopSequencer() {
+      isPlaying = false;
+      if (schedulerId !== null) {
+        window.clearInterval(schedulerId);
+        schedulerId = null;
+      }
+      while (uiTimers.length > 0) {
+        const id = uiTimers.pop();
+        if (id !== undefined) window.clearTimeout(id);
+      }
+      clearStepHighlight();
+      if (seqToggleBtn) {
+        seqToggleBtn.textContent = '▶ さいせい';
+        seqToggleBtn.classList.remove('is-playing');
+      }
+    }
+
+    function scheduleStep(step: number, time: number) {
+      const stepDuration = 60 / bpm / 2; // 八分音符1つぶん
+      rowEls.forEach((rowEl, rowIdx) => {
+        if (!grid[rowIdx]?.[step]) return;
+        const kind = rowEl.dataset.spKind;
+        if (kind === 'tone') {
+          const freq = Number(rowEl.dataset.spFreq);
+          if (freq) playTone(freq, time, Math.max(stepDuration * 0.9, 0.16));
+        } else if (kind === 'drum') {
+          const drumId = rowEl.dataset.spDrumId;
+          if (drumId) playDrum(drumId, time);
+        }
+      });
+
+      if (audioCtx) {
+        const delayMs = Math.max(0, (time - audioCtx.currentTime) * 1000);
+        const timerId = window.setTimeout(() => {
+          if (isPlaying) highlightStep(step);
+        }, delayMs);
+        uiTimers.push(timerId);
+      }
+    }
+
+    function startSequencer() {
+      const ctx = ensureAudio();
+      if (!ctx) return;
+      isPlaying = true;
+      currentStep = 0;
+      nextStepTime = ctx.currentTime + 0.05;
+
+      if (seqToggleBtn) {
+        seqToggleBtn.textContent = '■ とめる';
+        seqToggleBtn.classList.add('is-playing');
+      }
+      setStatus(`ループ再生中（はやさ ${bpm}）`);
+
+      const lookaheadSec = 0.12;
+      schedulerId = window.setInterval(() => {
+        if (!isPlaying || !audioCtx) return;
+        while (nextStepTime < audioCtx.currentTime + lookaheadSec) {
+          scheduleStep(currentStep, nextStepTime);
+          nextStepTime += 60 / bpm / 2;
+          currentStep = (currentStep + 1) % STEP_COUNT;
+        }
+      }, 25);
+    }
+
+    function selectTimbre(id: string) {
+      currentTimbre = id;
+      timbreBtns.forEach((btn) => {
+        const selected = btn.dataset.spTimbre === id;
+        btn.classList.toggle('is-selected', selected);
+        btn.setAttribute('aria-pressed', selected ? 'true' : 'false');
+      });
+    }
+
+    function syncGridUi() {
+      cellBtns.forEach((btn) => {
+        const r = Number(btn.dataset.row);
+        const s = Number(btn.dataset.step);
+        const on = Boolean(grid[r]?.[s]);
+        btn.classList.toggle('is-on', on);
+        btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+    }
+
+    function applyPreset(name: string) {
+      const preset = PRESETS[name];
+      if (!preset) return;
+      for (let r = 0; r < ROW_COUNT; r += 1) {
+        grid[r].fill(false);
+      }
+      for (const [r, s] of preset.cells) {
+        if (grid[r] && s >= 0 && s < STEP_COUNT) grid[r][s] = true;
+      }
+      bpm = preset.bpm;
+      if (bpmInput) bpmInput.value = String(bpm);
+      if (bpmValueEl) bpmValueEl.textContent = String(bpm);
+      selectTimbre(preset.timbre);
+      syncGridUi();
+      setStatus('おてほんを読みこんだよ。「▶ さいせい」で聴いてみよう！');
+    }
+
+    // 音量調整
+    volumeInput?.addEventListener('input', () => {
+      masterVolume = Number(volumeInput.value) / 100;
+      if (masterGain && audioCtx) {
+        masterGain.gain.setTargetAtTime(masterVolume, audioCtx.currentTime, 0.015);
+      }
+    });
+
+    // 全停止
+    panicBtn?.addEventListener('click', () => {
+      stopSequencer();
+      setStatus('音を止めました');
+    });
+
+    // 音色切替
+    timbreBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const id = btn.dataset.spTimbre;
+        if (!id) return;
+        selectTimbre(id);
+        playTone(392.0, undefined, 0.35, id);
+        setStatus(`音色を「${btn.textContent?.trim()}」に変えたよ`);
+      });
+    });
+
+    // ドレミ鍵盤（iPad Safari の低遅延タップ対応のため pointerdown を使用）
+    const shortcutMap = new Map<string, HTMLButtonElement>();
+    keyBtns.forEach((btn) => {
+      const sc = btn.dataset.spShortcut?.toLowerCase();
+      if (sc) shortcutMap.set(sc, btn);
+
+      const triggerKey = () => {
+        const freq = Number(btn.dataset.spFreq);
+        const label = btn.dataset.spLabel ?? '';
+        if (!freq) return;
+        playTone(freq, undefined, 0.5);
+        flashElement(btn, 200);
+        setStatus(`けんばん：${label}`);
+      };
+
+      btn.addEventListener('pointerdown', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        triggerKey();
+      });
+
+      btn.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          triggerKey();
+        }
+      });
+    });
+
+    // ドラムパッド
+    drumBtns.forEach((btn) => {
+      const triggerDrum = () => {
+        const drum = btn.dataset.spDrum;
+        const label = btn.dataset.spLabel ?? '';
+        if (!drum) return;
+        playDrum(drum);
+        flashElement(btn, 160);
+        setStatus(`ドラム：${label}`);
+      };
+
+      btn.addEventListener('pointerdown', (e) => {
+        e.preventDefault();
+        triggerDrum();
+      });
+
+      btn.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          triggerDrum();
+        }
+      });
+    });
+
+    // PC キーボード演奏（入力欄にフォーカス中は無効）
+    const onWindowKeyDown = (e: KeyboardEvent) => {
+      if (e.repeat || e.metaKey || e.ctrlKey || e.altKey) return;
+      const target = e.target as HTMLElement | null;
+      if (target && ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName)) return;
+      const btn = shortcutMap.get(e.key.toLowerCase());
+      if (!btn) return;
+      const freq = Number(btn.dataset.spFreq);
+      const label = btn.dataset.spLabel ?? '';
+      if (!freq) return;
+      playTone(freq, undefined, 0.5);
+      flashElement(btn, 200);
+      setStatus(`けんばん：${label}`);
+    };
+    window.addEventListener('keydown', onWindowKeyDown);
+
+    // シーケンサーセル
+    cellBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const r = Number(btn.dataset.row);
+        const s = Number(btn.dataset.step);
+        if (!grid[r]) return;
+        const next = !grid[r][s];
+        grid[r][s] = next;
+        btn.classList.toggle('is-on', next);
+        btn.setAttribute('aria-pressed', next ? 'true' : 'false');
+
+        if (next && !isPlaying) {
+          const rowEl = rowEls[r];
+          if (rowEl?.dataset.spKind === 'tone') {
+            playTone(Number(rowEl.dataset.spFreq), undefined, 0.3);
+          } else if (rowEl?.dataset.spKind === 'drum' && rowEl.dataset.spDrumId) {
+            playDrum(rowEl.dataset.spDrumId);
+          }
+        }
+      });
+    });
+
+    // 再生・停止
+    seqToggleBtn?.addEventListener('click', () => {
+      if (isPlaying) {
+        stopSequencer();
+        setStatus('ループ再生を止めました');
+      } else {
+        startSequencer();
+      }
+    });
+
+    // テンポ
+    bpmInput?.addEventListener('input', () => {
+      bpm = Number(bpmInput.value);
+      if (bpmValueEl) bpmValueEl.textContent = String(bpm);
+      if (isPlaying) setStatus(`ループ再生中（はやさ ${bpm}）`);
+    });
+
+    // おてほんプリセット
+    presetBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const name = btn.dataset.spPreset;
+        if (name) applyPreset(name);
+      });
+    });
+
+    // 全消去
+    clearBtn?.addEventListener('click', () => {
+      stopSequencer();
+      for (let r = 0; r < ROW_COUNT; r += 1) {
+        grid[r].fill(false);
+      }
+      syncGridUi();
+      setStatus('シーケンサーをぜんぶ消したよ');
+    });
+
+    // 初期状態としておてほん1をセットしておく（すぐ鳴らせる体験）
+    applyPreset('march');
+    setStatus('けんばんやパッドをタップ、または「▶ さいせい」をおしてみよう');
+
+    const cleanup = () => {
+      stopSequencer();
+      window.removeEventListener('keydown', onWindowKeyDown);
+    };
+
+    document.addEventListener('astro:before-swap', cleanup, { once: true });
+    window.addEventListener('beforeprint', stopSequencer);
+    window.addEventListener('pagehide', stopSequencer);
+  }
+
+  function mountAllSoundPads() {
+    document.querySelectorAll<HTMLElement>('[data-sound-pad]').forEach(initSoundPad);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', mountAllSoundPads, { once: true });
+  } else {
+    mountAllSoundPads();
+  }
+  document.addEventListener('astro:page-load', mountAllSoundPads);
+</script>
