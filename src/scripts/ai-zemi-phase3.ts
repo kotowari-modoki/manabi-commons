@@ -164,6 +164,10 @@ export function renderPhase3Shop(
   const items = SHOP_ITEMS.filter((item) => targetCategories.includes(item.category));
 
   document.querySelectorAll<HTMLElement>('[data-az-shop-grid]').forEach((grid) => {
+    const focusedItemId =
+      document.activeElement instanceof HTMLElement
+        ? document.activeElement.getAttribute('data-shop-item-id')
+        : null;
     grid.textContent = '';
     items.forEach((item) => {
       const owned = isShopItemOwned(profile, item.id);
@@ -186,6 +190,7 @@ export function renderPhase3Shop(
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'az-shop-btn';
+      btn.setAttribute('data-shop-item-id', item.id);
 
       if (!owned) {
         const canAfford = profile.points.balance >= item.price;
@@ -209,7 +214,13 @@ export function renderPhase3Shop(
         });
       } else if (item.category === 'base') {
         const placed = profile.base.placedItems.includes(item.id);
-        btn.textContent = placed ? '✓ 基地に配置中（はずす）' : '基地におく';
+        const atLimit = !placed && profile.base.placedItems.length >= 6;
+        btn.textContent = placed
+          ? '✓ 基地に配置中（はずす）'
+          : atLimit
+            ? '上限6個（どれか外してね）'
+            : '基地におく';
+        btn.disabled = atLimit;
         btn.classList.toggle('az-shop-btn--active', placed);
         btn.addEventListener('click', () => {
           const res = updateProfile((p) => togglePlacedBaseItem(p, item.id));
@@ -237,6 +248,10 @@ export function renderPhase3Shop(
       card.append(head, desc, btn);
       grid.appendChild(card);
     });
+    if (focusedItemId) {
+      const nextBtn = grid.querySelector<HTMLButtonElement>(`button[data-shop-item-id="${focusedItemId}"]`);
+      if (nextBtn && !nextBtn.disabled) nextBtn.focus();
+    }
   });
 }
 
@@ -335,12 +350,15 @@ export function initPhase3Widgets(
       let playerScore = 0;
       let botScore = 0;
 
-      function renderRound(): void {
+      function renderRound(moveFocus = false): void {
         if (!battleBox) return;
         battleBox.textContent = '';
         if (round >= picked.length) {
           const summary = document.createElement('p');
           summary.className = 'az-spark-feedback az-spark-feedback--ok';
+          summary.setAttribute('aria-live', 'polite');
+          summary.setAttribute('role', 'status');
+          summary.tabIndex = -1;
           const outcome =
             playerScore > botScore
               ? '🏆 きみの勝ち！すごいひらめきだ！'
@@ -349,6 +367,7 @@ export function initPhase3Widgets(
                 : '🤖 まなピコの勝ち！またいつでも挑戦してね！';
           summary.textContent = `結果：きみ ${playerScore}点 vs まなピコ ${botScore}点 — ${outcome}`;
           battleBox.appendChild(summary);
+          if (moveFocus) summary.focus();
           return;
         }
         const q = picked[round];
@@ -361,22 +380,25 @@ export function initPhase3Widgets(
         const choicesWrap = document.createElement('div');
         choicesWrap.className = 'az-spark-choices';
 
+        let firstChoiceBtn: HTMLButtonElement | null = null;
         q.choices.forEach((choice, idx) => {
           const cBtn = document.createElement('button');
           cBtn.type = 'button';
           cBtn.className = 'az-spark-choice';
           cBtn.textContent = choice;
+          if (!firstChoiceBtn) firstChoiceBtn = cBtn;
           cBtn.addEventListener('click', () => {
             if (idx === q.answer) playerScore += 1;
             if (Math.random() < botAccuracy) botScore += 1;
             round += 1;
-            renderRound();
+            renderRound(true);
           });
           choicesWrap.appendChild(cBtn);
         });
         battleBox.append(status, qText, choicesWrap);
+        if (moveFocus && firstChoiceBtn) (firstChoiceBtn as HTMLButtonElement).focus();
       }
-      renderRound();
+      renderRound(true);
     });
   }
 
@@ -427,18 +449,20 @@ export function initPhase3Widgets(
   const timerStopBtn = costudyRoot.querySelector<HTMLButtonElement>('[data-az-timer-stop]');
 
   let selectedMinutes = 5;
-  let remainingSec = selectedMinutes * 60;
+  let remainingMs = selectedMinutes * 60 * 1000;
   let intervalId: number | null = null;
+  let lastTickAt: number | null = null;
   let pausedByVisibility = false;
 
   function formatSec(sec: number): string {
-    const m = Math.floor(sec / 60);
-    const s = sec % 60;
+    const clamped = Math.max(0, sec);
+    const m = Math.floor(clamped / 60);
+    const s = clamped % 60;
     return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
   }
 
   function updateTimerDisplay(): void {
-    if (timerDisplay) timerDisplay.textContent = formatSec(remainingSec);
+    if (timerDisplay) timerDisplay.textContent = formatSec(Math.ceil(remainingMs / 1000));
   }
 
   function stopTimer(): void {
@@ -446,13 +470,56 @@ export function initPhase3Widgets(
       window.clearInterval(intervalId);
       intervalId = null;
     }
+    lastTickAt = null;
+    pausedByVisibility = false;
   }
+
+  function tickTimer(): void {
+    if (intervalId === null || document.hidden || lastTickAt === null) return;
+    const now = Date.now();
+    remainingMs = Math.max(0, remainingMs - Math.max(0, now - lastTickAt));
+    lastTickAt = now;
+    updateTimerDisplay();
+
+    if (remainingMs <= 0) {
+      stopTimer();
+      let pts = 0;
+      const res = updateProfile((p) => {
+        const r = recordStudyTimerComplete(p, selectedMinutes);
+        pts = r.pointsAwarded;
+        return r.profile;
+      });
+      renderAll(res.profile);
+      const xpText = res.ok && pts > 0 ? `（+${pts} XP）` : '';
+      if (timerStatus) {
+        timerStatus.textContent = `🎉 ${selectedMinutes}分間おつかれさま！まなピコも応援してるよ！${xpText}`;
+      }
+      showToast(`⏱️ いっしょに勉強タイマー完了！${xpText}`, { celebrate: true });
+    }
+  }
+
+  document.addEventListener('visibilitychange', () => {
+    if (intervalId === null) return;
+    if (document.hidden) {
+      // Bank elapsed active time right as the tab hides, then pause.
+      if (lastTickAt !== null) {
+        remainingMs = Math.max(0, remainingMs - Math.max(0, Date.now() - lastTickAt));
+        updateTimerDisplay();
+      }
+      lastTickAt = null;
+      pausedByVisibility = true;
+    } else if (pausedByVisibility) {
+      pausedByVisibility = false;
+      lastTickAt = Date.now();
+      if (timerStatus) timerStatus.textContent = '🤖 おかえり！タイマーを再開したよ。';
+    }
+  });
 
   timerMinBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
       stopTimer();
       selectedMinutes = Number(btn.getAttribute('data-az-timer-min') || 5);
-      remainingSec = selectedMinutes * 60;
+      remainingMs = selectedMinutes * 60 * 1000;
       timerMinBtns.forEach((b) => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
       updateTimerDisplay();
       if (timerStatus) timerStatus.textContent = `${selectedMinutes}分タイマーをセットしたよ。準備できたらスタート！`;
@@ -461,38 +528,15 @@ export function initPhase3Widgets(
 
   timerStartBtn?.addEventListener('click', () => {
     if (intervalId !== null) return;
-    if (remainingSec <= 0) remainingSec = selectedMinutes * 60;
+    if (remainingMs <= 0) remainingMs = selectedMinutes * 60 * 1000;
+    lastTickAt = document.hidden ? null : Date.now();
+    pausedByVisibility = document.hidden;
     if (timerStatus) timerStatus.textContent = '🤖 まなピコも横でいっしょに勉強してるよ！集中タイムスタート！';
-    intervalId = window.setInterval(() => {
-      if (document.hidden) {
-        pausedByVisibility = true;
-        return;
-      }
-      if (pausedByVisibility) {
-        pausedByVisibility = false;
-        if (timerStatus) timerStatus.textContent = '🤖 おかえり！タイマーを再開したよ。';
-      }
-      remainingSec -= 1;
-      updateTimerDisplay();
-      if (remainingSec <= 0) {
-        stopTimer();
-        let pts = 0;
-        const res = updateProfile((p) => {
-          const r = recordStudyTimerComplete(p, selectedMinutes);
-          pts = r.pointsAwarded;
-          return r.profile;
-        });
-        renderAll(res.profile);
-        const xpText = res.ok && pts > 0 ? `（+${pts} XP）` : '';
-        if (timerStatus) {
-          timerStatus.textContent = `🎉 ${selectedMinutes}分間おつかれさま！まなピコも応援してるよ！${xpText}`;
-        }
-        showToast(`⏱️ いっしょに勉強タイマー完了！${xpText}`, { celebrate: true });
-      }
-    }, 1000);
+    intervalId = window.setInterval(tickTimer, 250);
   });
 
   timerStopBtn?.addEventListener('click', () => {
+    tickTimer();
     stopTimer();
     if (timerStatus) timerStatus.textContent = '⏸️ タイマーを一時停止したよ。';
   });

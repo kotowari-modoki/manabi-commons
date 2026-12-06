@@ -411,6 +411,17 @@ describe('Phase 2: mastery, weekly chart, review queue, map progress, and Lv.3-4
     expect(assisted.profile.questions['az-q12'].firstResult).toBe('wrong');
     expect(assisted.pointsAwarded).toBe(30);
 
+    // Fox rewardProtected: wrong first try followed by same-day correct still awards full 30 XP
+    const foxWrong = recordAnswer(assisted.profile, { questionId: 'az-q13', band: '3-4', area: 'day-1', tags: ['calc'], correct: false, choiceCount: 4, assisted: true, rewardProtected: true, now: d1 });
+    expect(foxWrong.pointsAwarded).toBe(0);
+    const foxRetryOk = recordAnswer(foxWrong.profile, { questionId: 'az-q13', band: '3-4', area: 'day-1', tags: ['calc'], correct: true, choiceCount: 4, assisted: true, rewardProtected: true, now: d1 });
+    expect(foxRetryOk.pointsAwarded).toBe(30);
+    expect(foxRetryOk.profile.questions['az-q13'].firstResult).toBe('wrong');
+
+    // Inherited prototype property names like "toString" must not be accepted as activeProfileId
+    const badProto = normalizeStore({ version: 2, activeProfileId: 'toString', profiles: { default: createEmptyProfile() } });
+    expect(badProto.store.activeProfileId).toBe('default');
+
     // Pending goal clears after week settles, and 26 weeks of rest preserves streak
     let sp = createEmptyProfile();
     sp.settings.nextWeeklyGoalDays = 2;
@@ -421,6 +432,14 @@ describe('Phase 2: mastery, weekly chart, review queue, map progress, and Lv.3-4
     expect(after26Weeks.settings.weeklyGoalDays).toBe(2);
     expect(after26Weeks.settings.nextWeeklyGoalDays).toBeUndefined();
     expect(deriveStreakSummary(after26Weeks, new Date(2026, 6, 20, 10, 0, 0)).consecutiveWeeks).toBe(1);
+
+    // Broken streak (missed week) must NOT resurrect stale carriedStreak after pruning
+    let broken = createEmptyProfile();
+    broken.streak.carriedStreak = 5;
+    broken.streak.settledWeeks['2025-11-03'] = { goal: 3, activeDays: 1, status: 'missed', bonusClaimed: false };
+    const afterPrune = settleWeeks(broken, new Date(2026, 6, 20, 10, 0, 0));
+    expect(afterPrune.streak.carriedStreak).toBeUndefined();
+    expect(deriveStreakSummary(afterPrune, new Date(2026, 6, 20, 10, 0, 0)).consecutiveWeeks).toBe(0);
   });
 
   it('builds a 4-week activity chart ordered oldest to newest', () => {

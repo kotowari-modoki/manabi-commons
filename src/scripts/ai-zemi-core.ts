@@ -20,6 +20,7 @@ export interface QuestionRecord {
   tags: string[];
   firstResult: 'correct' | 'wrong' | 'unknown';
   assisted: boolean;
+  rewardProtected?: boolean;
   firstAt: string | null;
   lastCorrectAt: string | null;
   reviewCorrectDates: string[];
@@ -512,7 +513,7 @@ export function normalizeStore(raw: unknown): NormalizeStoreResult {
   const profiles: Record<string, AiZemiProfileV2> = {};
   if (isPlainObject(raw.profiles)) {
     for (const [pid, p] of Object.entries(raw.profiles)) {
-      if (!pid) continue;
+      if (!pid || pid === '__proto__' || pid === 'constructor' || pid === 'prototype') continue;
       profiles[pid] = normalizeProfile(p, pid);
     }
   }
@@ -520,7 +521,8 @@ export function normalizeStore(raw: unknown): NormalizeStoreResult {
     profiles.default = createEmptyProfile('default');
   }
   const activeProfileId =
-    typeof raw.activeProfileId === 'string' && profiles[raw.activeProfileId]
+    typeof raw.activeProfileId === 'string' &&
+    Object.prototype.hasOwnProperty.call(profiles, raw.activeProfileId)
       ? raw.activeProfileId
       : Object.keys(profiles)[0];
 
@@ -536,7 +538,10 @@ export function normalizeStore(raw: unknown): NormalizeStoreResult {
 }
 
 export function getActiveProfile(store: AiZemiStoreV2): AiZemiProfileV2 {
-  return store.profiles[store.activeProfileId] ?? Object.values(store.profiles)[0] ?? createEmptyProfile();
+  if (Object.prototype.hasOwnProperty.call(store.profiles, store.activeProfileId)) {
+    return store.profiles[store.activeProfileId];
+  }
+  return Object.values(store.profiles)[0] ?? createEmptyProfile();
 }
 
 export function withActiveProfile(store: AiZemiStoreV2, profile: AiZemiProfileV2): AiZemiStoreV2 {
@@ -638,20 +643,27 @@ function pruneOldLogs(profile: AiZemiProfileV2, currentWeekKey: string): AiZemiP
     }
   }
 
-  // Preserve consecutive streak earned before the pruning cutoff across long rest gaps.
+  // Preserve consecutive streak earned before the pruning cutoff across long rest gaps;
+  // if a missed week broke the streak before cutoff, clear any stale carriedStreak.
   let carriedStreak = profile.streak.carriedStreak ?? 0;
   if (hasPruned) {
     carriedStreak = computeConsecutiveWeeks(profile.streak.settledWeeks, minSettledWeek, carriedStreak);
   }
 
+  const nextStreak: StreakState = {
+    ...profile.streak,
+    activityLog: nextActivity,
+    settledWeeks: nextSettled,
+  };
+  if (carriedStreak > 0) {
+    nextStreak.carriedStreak = carriedStreak;
+  } else {
+    delete nextStreak.carriedStreak;
+  }
+
   return {
     ...profile,
-    streak: {
-      ...profile.streak,
-      ...(carriedStreak > 0 ? { carriedStreak } : {}),
-      activityLog: nextActivity,
-      settledWeeks: nextSettled,
-    },
+    streak: nextStreak,
   };
 }
 
@@ -856,7 +868,7 @@ export function recordAnswer(rawProfile: AiZemiProfileV2, input: AnswerInput): A
   if (!existing) {
     // First-ever attempt on this question ID.
     // Assisted answers record honestly as 'wrong' for mastery/badge accuracy;
-    // rewardProtected may still grant full first-try XP when a pet ability is active.
+    // rewardProtected preserves full first-try XP even if the learner retries after a wrong attempt.
     const honestFirstCorrect = input.correct && input.assisted !== true;
     nextRecord = {
       band: input.band,
@@ -864,6 +876,7 @@ export function recordAnswer(rawProfile: AiZemiProfileV2, input: AnswerInput): A
       tags: [...input.tags],
       firstResult: honestFirstCorrect ? 'correct' : 'wrong',
       assisted: input.assisted === true,
+      ...(input.rewardProtected === true && !input.correct ? { rewardProtected: true } : {}),
       firstAt: todayKey,
       lastCorrectAt: input.correct ? todayKey : null,
       reviewCorrectDates: [],
@@ -881,16 +894,20 @@ export function recordAnswer(rawProfile: AiZemiProfileV2, input: AnswerInput): A
       graduatesRevival && !existing.reviewCorrectDates.includes(todayKey)
         ? [...existing.reviewCorrectDates, todayKey]
         : existing.reviewCorrectDates;
+    const protectedActive = existing.rewardProtected === true || input.rewardProtected === true;
 
     nextRecord = {
       ...existing,
       assisted: existing.assisted || input.assisted === true,
+      ...(protectedActive && !input.correct ? { rewardProtected: true } : { rewardProtected: false }),
       lastCorrectAt: input.correct ? todayKey : existing.lastCorrectAt,
       reviewCorrectDates: nextReviewDates,
       lifetimeRewardClaimed: input.correct ? true : existing.lifetimeRewardClaimed,
     };
     if (input.correct) {
-      if (graduatesRevival || input.mode === 'revival') {
+      if (protectedActive) {
+        requestedPoints = isBinaryChoice ? 15 : 30;
+      } else if (graduatesRevival || input.mode === 'revival') {
         isReview = true;
         requestedPoints = 20;
       } else {

@@ -155,7 +155,7 @@ const questionKey = id ?? `quiz-${question.replace(/[\s？?]/g, '-').toLowerCase
     const feedback = container.querySelector<HTMLElement>('.quiz-feedback')!;
     const explanation = container.querySelector<HTMLElement>('.quiz-explanation');
 
-    // Restore already-solved state
+    // Restore already-solved state, while still allowing review re-attempts (e.g. AI-Zemi revival).
     if (loadProgress(questionKey)) {
       feedback.textContent = '✅ クリア済み！';
       feedback.removeAttribute('hidden');
@@ -163,7 +163,21 @@ const questionKey = id ?? `quiz-${question.replace(/[\s？?]/g, '-').toLowerCase
         btn.disabled = true;
         if (i === answerIndex) btn.classList.add('correct');
       });
-      return;
+      const reviewBtn = document.createElement('button');
+      reviewBtn.type = 'button';
+      reviewBtn.className = 'quiz-retry';
+      reviewBtn.textContent = 'もう一度チャレンジ（復習）';
+      reviewBtn.addEventListener('click', () => {
+        buttons.forEach((b) => {
+          b.disabled = false;
+          b.classList.remove('correct', 'incorrect');
+        });
+        feedback.setAttribute('hidden', '');
+        feedback.textContent = '';
+        buttons[0]?.focus();
+      });
+      feedback.appendChild(document.createTextNode(' '));
+      feedback.appendChild(reviewBtn);
     }
 
     buttons.forEach((btn, i) => {
