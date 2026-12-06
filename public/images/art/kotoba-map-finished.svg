@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="432" viewBox="0 0 720 432">
+  <!-- ABOUTME: Shows a finished map linking the sea, space, and animals. -->
+  <!-- ABOUTME: A trail of bubbles crosses the boundary and turns into stars. -->
+  <defs>
+    <clipPath id="map"><rect width="400" height="230" rx="9"/></clipPath>
+    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#a2ded8"/><stop offset="1" stop-color="#5098ae"/>
+    </linearGradient>
+    <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#494471"/><stop offset="1" stop-color="#71609e"/>
+    </linearGradient>
+    <path id="star" d="M0-8Q1-1 8 0 1 1 0 8-1 1-8 0-1-1 0-8Z"/>
+    <path id="paw" d="M-6 0q3-6 6-6t6 6q1 5-6 4t-6-4Z M-8-7a2 2 0 1 0 0-4 2 2 0 0 0 0 4Zm8-5a2.2 2.2 0 1 0 0-4.4 2.2 2.2 0 0 0 0 4.4Zm8 5a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z"/>
+  </defs>
+  <rect width="720" height="432" fill="#fff"/>
+  <g transform="translate(34 24) scale(1.63)">
+    <rect x="4" y="5" width="400" height="230" rx="9" fill="#e8e7f1"/>
+    <g clip-path="url(#map)">
+      <rect width="400" height="230" fill="url(#sea)"/>
+      <path d="M168 0h232v138c-85 32-165-40-235-6C222 81 117 57 168 0Z" fill="url(#sky)"/>
+      <path d="M165 132c70-34 150 38 235 6v92H129c32-36 14-77 36-98Z" fill="#c8dfae"/>
+      <path d="M144 215c54-57 81 6 131-13 38-14 67-23 125-26v54H129Z" fill="#87b794"/>
+      <path d="M260 230c52-30 99-12 140-32v32Z" fill="#70a587"/>
+      <path d="M0 161q26-14 53 0t53 0 53 0M0 188q24-13 48 0t48 0 48 0M0 212q22-11 44 0t44 0 44 0"
+        fill="none" stroke="#d8f6f3" stroke-width="2.7"/>
+      <path d="M10 77q10-8 20 0t20 0 20 0m-60 13q10-8 20 0t20 0" fill="none" stroke="#448995" stroke-width="1.8" stroke-linecap="round"/>
+      <path d="M28 230v-13q0-10-9-12m9 13q2-9 10-14m74 26v-19q-1-11-8-14m8 17q1-9 12-15"
+        fill="none" stroke="#245e76" stroke-width="2.3" stroke-linecap="round"/>
+      <g fill="#ed9f88" stroke="#33546b" stroke-width="2" stroke-linejoin="round" transform="translate(70 130) rotate(-12)">
+        <path d="M-18 0q20-24 45 0Q2 24-18 0Zm0 0-15-9V9Z"/>
+        <path d="M-4-10Q6 0-4 10m6-13q4-4 9 0-5 2-9 0Z" fill="none"/>
+        <circle cx="17" cy="-3" r="1.7" fill="#294661" stroke="none"/>
+      </g>
+      <g transform="translate(333 65) rotate(-22)">
+        <circle r="25" fill="#eaa8b9" stroke="#322d58" stroke-width="2.2"/>
+        <path d="M-18-9q25 3 34-8M-15 11q19 3 34-5" fill="none" stroke="#d1789b" stroke-width="3" stroke-linecap="round"/>
+        <path d="M-23-4c-38-5-34 12 22 12S61-8 24-4" fill="none" stroke="#fbd69a" stroke-width="4" stroke-linecap="round"/>
+      </g>
+      <g fill="#f4db9e">
+        <use href="#star" x="291" y="22"/><use href="#star" x="376" y="95"/><use href="#star" x="274" y="112"/>
+        <circle cx="310" cy="108" r="2"/><circle cx="374" cy="29" r="2.5"/><circle cx="191" cy="39" r="2"/>
+        <circle cx="296" cy="89" r="2.5"/>
+      </g>
+      <g transform="translate(352 191)" fill="#f6ddaa" stroke="#435f56" stroke-width="2" stroke-linejoin="round">
+        <path d="M-11-10q-13-21-7-25 7-4 13 21l7-1q1-27 8-24 6 3 1 27c13 7 14 25-6 27-17 2-25-14-16-25Z"/>
+        <path d="M-13-29l5 12m17-15-2 14" fill="none" stroke="#bd847a" stroke-linecap="round"/>
+        <circle cx="-5" cy="-1" r="1.65" fill="#435f56" stroke="none"/>
+        <circle cx="9" cy="-1" r="1.65" fill="#435f56" stroke="none"/>
+        <path d="m0 4 2 2 2-2" fill="none" stroke-linecap="round"/>
+      </g>
+      <g fill="#4e826f">
+        <use href="#paw" transform="translate(224 193) rotate(-25) scale(.55)"/>
+        <use href="#paw" transform="translate(202 206) rotate(-24) scale(.58)"/>
+        <use href="#paw" transform="translate(175 221) rotate(-27) scale(.58)"/>
+      </g>
+      <path d="M168 0C117 57 222 81 165 132C143 153 161 194 129 230M165 132c70-34 150 38 235 6" fill="none" stroke="#3c4f68" stroke-width="1.8"/>
+      <g fill="none" stroke="#edfbef" stroke-width="2">
+        <circle cx="113" cy="112" r="4.5"/><circle cx="133" cy="103" r="6.5"/>
+        <circle cx="155" cy="97" r="7.5"/><circle cx="181" cy="90" r="6"/>
+      </g>
+      <g fill="#ffdc88">
+        <use href="#star" x="201" y="85"/>
+        <use href="#star" transform="translate(226 88) scale(.67)"/>
+      </g>
+      <g font-family="system-ui, sans-serif" font-weight="900">
+        <text x="23" y="60" font-size="40" fill="#174c67">海</text>
+        <text x="211" y="61" font-size="35" fill="#fff0bf">宇宙</text>
+        <text x="236" y="182" font-size="28" fill="#224b46">動物</text>
+      </g>
+    </g>
+    <rect width="400" height="230" rx="9" fill="none" stroke="#344755" stroke-width="2.2"/>
+  </g>
+</svg>

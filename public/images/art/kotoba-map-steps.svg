@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="236" viewBox="0 0 720 236">
+  <!-- ABOUTME: Shows a word map after dividing, assigning words, and adding marks. -->
+  <!-- ABOUTME: The same three areas keep their positions between the three frames. -->
+  <defs>
+    <path id="lines" d="M168 0C117 57 222 81 165 132C143 153 161 194 129 230M165 132c70-34 150 38 235 6"/>
+    <g id="page">
+      <rect x="7" y="8" width="400" height="230" rx="6" fill="#eeeae4"/>
+      <rect width="400" height="230" rx="6" fill="#fffbf1"/>
+    </g>
+    <rect id="outline" width="400" height="230" rx="6" fill="none" stroke="#344755" stroke-width="5"/>
+    <g id="words" font-family="system-ui, sans-serif" font-size="48" font-weight="750">
+      <text x="29" y="66">海</text>
+      <text x="221" y="66">宇宙</text>
+      <text x="239" y="195">動物</text>
+    </g>
+    <path id="arrow" d="M0 0h21m-8-8 8 8-8 8"/>
+  </defs>
+  <rect width="720" height="236" fill="#fff"/>
+  <g fill="#243744" font-family="system-ui, sans-serif" font-size="27" font-weight="700" text-anchor="middle">
+    <text x="113" y="45">線で分ける</text>
+    <text x="360" y="45">ことばを置く</text>
+    <text x="607" y="45">色・形を足す</text>
+  </g>
+  <g stroke="#676279" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <use href="#arrow" x="226" y="128"/><use href="#arrow" x="473" y="128"/>
+  </g>
+  <g transform="translate(15 76) scale(.49)">
+    <use href="#page"/>
+    <use href="#lines" fill="none" stroke="#756e83" stroke-width="5"/>
+    <use href="#outline"/>
+  </g>
+  <g transform="translate(262 76) scale(.49)">
+    <use href="#page"/>
+    <use href="#lines" fill="none" stroke="#756e83" stroke-width="5"/>
+    <use href="#words" fill="#384250"/>
+    <use href="#outline"/>
+  </g>
+  <g transform="translate(509 76) scale(.49)">
+    <use href="#page"/>
+    <path d="M165 132c70-34 150 38 235 6v92H129c32-36 14-77 36-98Z" fill="#b5dc9c"/>
+    <path d="M24 118q19-15 38 0t38 0 38 0m-114 24q19-15 38 0t38 0m-76 24q19-15 38 0" fill="none" stroke="#2e8183" stroke-width="6" stroke-linecap="round"/>
+    <g fill="#845b9e">
+      <path d="M356 50q2 12 14 14-12 2-14 14-2-12-14-14 12-2 14-14Zm-100 35q1 9 11 11-10 2-11 11-2-9-11-11 9-2 11-11Z"/>
+      <circle cx="322" cy="98" r="4"/>
+    </g>
+    <use href="#lines" fill="none" stroke="#756e83" stroke-width="5"/>
+    <use href="#words" fill="#384250"/>
+    <use href="#outline"/>
+  </g>
+</svg>
