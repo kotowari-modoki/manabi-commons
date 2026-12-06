@@ -4,6 +4,7 @@
 import {
   collectResetQuizKeys,
   createEmptyStore,
+  createResetStorePreservingSettings,
   decodeBackup,
   deriveBadges,
   deriveMapProgress,
@@ -304,14 +305,28 @@ function safeRemove(key: string): boolean {
   }
 }
 
-function showStorageWarning(): void {
+function showStorageWarning(customMessage?: string): void {
+  const message =
+    customMessage ??
+    '※ このブラウザ設定ではきろくを保存できませんが、教材やクイズはそのまま使えます。';
+  const existing = document.querySelectorAll<HTMLElement>('[data-az-storage-warning]');
+  if (existing.length > 0) {
+    existing.forEach((el) => {
+      el.hidden = false;
+      el.textContent = message;
+    });
+    storageWarningShown = true;
+    return;
+  }
   if (storageWarningShown) return;
   storageWarningShown = true;
-  document.querySelectorAll<HTMLElement>('[data-az-storage-warning]').forEach((el) => {
-    el.hidden = false;
-    el.textContent =
-      '※ このブラウザ設定ではきろくを保存できませんが、教材やクイズはそのまま使えます。';
-  });
+  const host = document.querySelector<HTMLElement>('.sl-markdown-content') ?? document.body;
+  const banner = document.createElement('p');
+  banner.className = 'az-storage-warning';
+  banner.setAttribute('data-az-storage-warning', '');
+  banner.setAttribute('role', 'status');
+  banner.textContent = message;
+  host.prepend(banner);
 }
 
 function readV1Snapshot(): {
@@ -356,29 +371,39 @@ function readV1Snapshot(): {
   };
 }
 
+let corruptionUnbacked = false;
+
 function loadStore(): AiZemiStoreV2 {
   const raw = safeGet(STORAGE_KEYS.storeV2);
   if (raw) {
     try {
       const parsed = JSON.parse(raw);
-      const { store, unknownVersion, repaired } = normalizeStore(parsed);
+      const { store, unknownVersion } = normalizeStore(parsed);
       if (unknownVersion) {
         unknownFutureVersion = true;
+        showStorageWarning(
+          '※ あたらしいバージョンの記録データが見つかったため、読み取り専用で表示しています。',
+        );
         return store;
       }
+      unknownFutureVersion = false;
+      corruptionUnbacked = false;
+      // Pure read: derive settled view without mutating storage during render/tab sync.
       const active = getActiveProfile(store);
       const settled = settleWeeks(active);
-      const nextStore = withActiveProfile(store, settled);
-      if (repaired || settled !== active) {
-        safeSet(STORAGE_KEYS.storeV2, JSON.stringify(nextStore));
-      }
-      return nextStore;
+      return withActiveProfile(store, settled);
     } catch {
-      // Preserve corrupted raw string before initializing a fresh store.
-      safeSet(STORAGE_KEYS.storeV2Backup, raw);
-      const fresh = createEmptyStore();
-      safeSet(STORAGE_KEYS.storeV2, JSON.stringify(fresh));
-      return fresh;
+      // Only initialize a fresh store if the corrupted raw string is safely backed up first.
+      if (safeSet(STORAGE_KEYS.storeV2Backup, raw)) {
+        const fresh = createEmptyStore();
+        safeSet(STORAGE_KEYS.storeV2, JSON.stringify(fresh));
+        return fresh;
+      }
+      corruptionUnbacked = true;
+      showStorageWarning(
+        '※ 記録データの読み込みに失敗しました。元のデータを守るため、上書きせず表示しています。',
+      );
+      return createEmptyStore();
     }
   }
 
@@ -401,11 +426,11 @@ function updateProfile(
 ): { ok: boolean; store: AiZemiStoreV2; profile: AiZemiProfileV2 } {
   const currentStore = loadStore();
   const currentProfile = getActiveProfile(currentStore);
-  const nextProfile = updater(currentProfile);
-  const nextStore = withActiveProfile(currentStore, nextProfile);
-  if (unknownFutureVersion) {
+  if (unknownFutureVersion || corruptionUnbacked) {
     return { ok: false, store: currentStore, profile: currentProfile };
   }
+  const nextProfile = updater(currentProfile);
+  const nextStore = withActiveProfile(currentStore, nextProfile);
   const ok = safeSet(STORAGE_KEYS.storeV2, JSON.stringify(nextStore));
   return { ok, store: ok ? nextStore : currentStore, profile: ok ? nextProfile : currentProfile };
 }
@@ -680,11 +705,11 @@ function renderAll(profile: AiZemiProfileV2): void {
     });
   });
 
-  // Tag mastery grid
-  const mastery = deriveTagMastery(profile);
+  // Tag mastery grid (scoped to active gradeBand)
+  const mastery = deriveTagMastery(profile, profile.settings.gradeBand);
   const masteryLabelMap: Record<string, string> = {
     new: '🌱 これから',
-    growing: '🌿 のびざかり',
+    growing: '🔥 もういちどためそう',
     strong: '⭐ とくい！',
     master: '🏆 マスター',
   };
@@ -699,7 +724,10 @@ function renderAll(profile: AiZemiProfileV2): void {
       lvl.className = 'az-mastery-lvl';
       lvl.textContent = masteryLabelMap[item.level] ?? '🌱 これから';
       const stats = document.createElement('small');
-      stats.textContent = item.attempted > 0 ? `せいかい ${item.solved} / ${item.attempted}` : 'まだ挑戦前だよ';
+      stats.textContent =
+        item.attempted > 0
+          ? `1回めで正解 ${item.firstTryCorrect} / ${item.attempted}`
+          : 'まだ挑戦前だよ';
       card.append(title, lvl, stats);
       grid.appendChild(card);
     });
@@ -720,8 +748,15 @@ function renderAll(profile: AiZemiProfileV2): void {
     el.append(span, link);
   });
 
-  // Review queue ("ふっかつ問題")
+  // Review queue ("ふっかつ問題" — solvable inline on Home for up to 3 items)
   const reviewQueue = deriveReviewQueue(profile);
+  const allChallengeItems: SparkQuestion[] = [
+    ...SPARK_QUESTIONS['3-4'],
+    ...SPARK_QUESTIONS['5-6'],
+    ...MARUBATSU_QUESTIONS,
+  ];
+  const challengeById = new Map<string, SparkQuestion>(allChallengeItems.map((q) => [q.id, q]));
+
   document.querySelectorAll<HTMLElement>('[data-az-review-list]').forEach((list) => {
     list.textContent = '';
     if (reviewQueue.length === 0) {
@@ -731,26 +766,93 @@ function renderAll(profile: AiZemiProfileV2): void {
       list.appendChild(li);
       return;
     }
-    reviewQueue.slice(0, 4).forEach((item) => {
+    reviewQueue.slice(0, 3).forEach((item) => {
       const li = document.createElement('li');
-      li.className = 'az-log-item';
+      li.className = 'az-log-item az-review-item';
+      const head = document.createElement('div');
+      head.className = 'az-review-item-head';
       const title = document.createElement('span');
       title.className = 'az-log-title';
       const badgeText = item.reason === 'resurrect' ? '🔄 ふっかつ（もう一度！）' : '📅 おさらい';
       const areaName = AREA_TITLES[item.area] ?? 'ウォームアップ問題';
       title.textContent = `${badgeText}：${areaName}`;
-      if (AREA_URLS[item.area]) {
+
+      const inlineQ = challengeById.get(item.questionId);
+      if (inlineQ) {
+        const openBtn = document.createElement('button');
+        openBtn.type = 'button';
+        openBtn.className = 'az-reset-btn';
+        openBtn.textContent = 'いま解く ▶';
+        const panel = document.createElement('div');
+        panel.className = 'az-review-inline';
+        panel.hidden = true;
+
+        openBtn.addEventListener('click', () => {
+          panel.hidden = !panel.hidden;
+          openBtn.textContent = panel.hidden ? 'いま解く ▶' : 'とじる';
+        });
+
+        const qText = document.createElement('p');
+        qText.className = 'az-spark-q';
+        qText.textContent = inlineQ.q;
+        const choicesWrap = document.createElement('div');
+        choicesWrap.className = 'az-spark-choices';
+        const fb = document.createElement('p');
+        fb.className = 'az-spark-feedback';
+        fb.hidden = true;
+        fb.setAttribute('aria-live', 'polite');
+
+        inlineQ.choices.forEach((choice, idx) => {
+          const cBtn = document.createElement('button');
+          cBtn.type = 'button';
+          cBtn.className = 'az-spark-choice';
+          cBtn.textContent = choice;
+          cBtn.addEventListener('click', () => {
+            const isCorrect = idx === inlineQ.answer;
+            let ansRes: ReturnType<typeof recordAnswer> | null = null;
+            const { ok: saved, profile: nextP } = updateProfile((p) => {
+              ansRes = recordAnswer(p, {
+                questionId: inlineQ.id,
+                band: p.questions[inlineQ.id]?.band ?? p.settings.gradeBand,
+                area: item.area,
+                tags: inlineQ.tags,
+                correct: isCorrect,
+                choiceCount: inlineQ.choices.length,
+                mode: item.reason === 'resurrect' ? 'revival' : 'review',
+              });
+              return ansRes.profile;
+            });
+            fb.hidden = false;
+            fb.className = `az-spark-feedback ${isCorrect ? 'az-spark-feedback--ok' : 'az-spark-feedback--ng'}`;
+            if (isCorrect) {
+              const pts = saved ? ((ansRes as ReturnType<typeof recordAnswer> | null)?.pointsAwarded ?? 0) : 0;
+              const xpNote = pts > 0 ? `（+${pts} XP）` : '';
+              fb.textContent = `★ ふっかつクリア！ ${inlineQ.explain} ${xpNote}`.trim();
+              if (saved) {
+                showToast(`🔄 ふっかつ問題クリア！${xpNote}`, { celebrate: true });
+                renderAll(nextP);
+              }
+            } else {
+              fb.textContent = `△ おしい！ヒント：${inlineQ.hint}`;
+            }
+          });
+          choicesWrap.appendChild(cBtn);
+        });
+
+        panel.append(qText, choicesWrap, fb);
+        head.append(title, openBtn);
+        li.append(head, panel);
+      } else if (AREA_URLS[item.area]) {
         const a = document.createElement('a');
         a.className = 'az-reset-btn';
         a.style.textDecoration = 'none';
         a.href = AREA_URLS[item.area];
-        a.textContent = '挑戦する →';
-        li.append(title, a);
+        a.textContent = 'ページで復習する →';
+        head.append(title, a);
+        li.append(head);
       } else {
-        const note = document.createElement('span');
-        note.className = 'az-log-meta';
-        note.textContent = '上の「1分ひらめき / ○×」で再挑戦できるよ！';
-        li.append(title, note);
+        head.append(title);
+        li.append(head);
       }
       list.appendChild(li);
     });
@@ -951,8 +1053,17 @@ function initCompletionAndReset(): void {
     if (btn.dataset.azBound === 'true') return;
     btn.dataset.azBound = 'true';
     btn.addEventListener('click', () => {
-      // Step 1: Determine all target quiz keys BEFORE deleting v1/v2 stores.
+      // Step 1: Load and reject reset if an unknown future schema version is present.
       const store = loadStore();
+      if (unknownFutureVersion || corruptionUnbacked) {
+        document.querySelectorAll<HTMLElement>('[data-az-reset-status]').forEach((el) => {
+          el.hidden = false;
+          el.textContent =
+            '⚠ あたらしいバージョンまたは保護中のデータがあるため、安全のためリセットを中止しました。';
+        });
+        return;
+      }
+
       const rawShared = safeGet(STORAGE_KEYS.sharedQuizProgress);
       let shared: Record<string, boolean> = {};
       if (rawShared) {
@@ -967,7 +1078,8 @@ function initCompletionAndReset(): void {
       }
       const targetKeys = collectResetQuizKeys(store, [], Object.keys(shared));
 
-      // Step 2: Remove only AI-Zemi keys from shared quiz progress.
+      // Step 2: Remove only AI-Zemi keys from shared quiz progress FIRST.
+      // Abort before touching v2 if shared write fails so data never becomes inconsistent.
       let sharedChanged = false;
       targetKeys.forEach((key) => {
         if (Object.prototype.hasOwnProperty.call(shared, key)) {
@@ -979,14 +1091,24 @@ function initCompletionAndReset(): void {
         ? safeSet(STORAGE_KEYS.sharedQuizProgress, JSON.stringify(shared))
         : true;
 
-      // Step 3: Remove v2 and legacy v1 keys.
-      const removeOk =
-        safeRemove(STORAGE_KEYS.storeV2) &&
-        safeRemove(STORAGE_KEYS.v1Progress) &&
-        safeRemove(STORAGE_KEYS.v1QuizKeys) &&
-        safeRemove(STORAGE_KEYS.v1Migrated);
+      if (!sharedOk) {
+        document.querySelectorAll<HTMLElement>('[data-az-reset-status]').forEach((el) => {
+          el.hidden = false;
+          el.textContent = '⚠ クイズ記録の更新に失敗したため、リセットを中止しました（元の記録はそのままです）。';
+        });
+        return;
+      }
 
-      if (sharedOk && removeOk) {
+      // Step 3: Preserve user settings (gradeBand, theme, weeklyGoalDays) in a fresh v2 store
+      // and keep v1Migrated='1' so legacy v1 settings are never re-migrated.
+      const resetStore = createResetStorePreservingSettings(store);
+      const writeOk =
+        safeSet(STORAGE_KEYS.storeV2, JSON.stringify(resetStore)) &&
+        safeSet(STORAGE_KEYS.v1Migrated, '1') &&
+        safeRemove(STORAGE_KEYS.v1Progress) &&
+        safeRemove(STORAGE_KEYS.v1QuizKeys);
+
+      if (writeOk) {
         window.location.reload();
       } else {
         document.querySelectorAll<HTMLElement>('[data-az-reset-status]').forEach((el) => {
@@ -1049,9 +1171,21 @@ function initBackupWidget(): void {
         }
         return;
       }
+      // Back up existing store before overwriting; abort if backup cannot be saved.
+      const prevRaw = safeGet(STORAGE_KEYS.storeV2);
+      if (prevRaw && !safeSet(STORAGE_KEYS.storeV2Backup, prevRaw)) {
+        if (statusEl) {
+          statusEl.hidden = false;
+          statusEl.textContent = '⚠ 元の記録を退避できなかったため、復元を中止しました。';
+        }
+        return;
+      }
       if (safeSet(STORAGE_KEYS.storeV2, JSON.stringify(decoded.store))) {
         safeSet(STORAGE_KEYS.v1Migrated, '1');
         window.location.reload();
+      } else if (statusEl) {
+        statusEl.hidden = false;
+        statusEl.textContent = '⚠ 復元データを保存できませんでした。';
       }
     });
   }
@@ -1119,6 +1253,7 @@ function initSparkWidget(): void {
   }
 
   function render(): void {
+    const renderedBand = getActiveProfile(loadStore()).settings.gradeBand;
     const list = currentList();
     if (list.length === 0) return;
     const item = list[index % list.length];
@@ -1149,11 +1284,12 @@ function initSparkWidget(): void {
           btn.classList.add(ok ? 'az-spark-choice--ok' : 'az-spark-choice--ng');
 
           let answerRes: ReturnType<typeof recordAnswer> | null = null;
+          let saved = true;
           if (!item.unscored) {
-            const { profile } = updateProfile((p) => {
+            const res = updateProfile((p) => {
               answerRes = recordAnswer(p, {
                 questionId: item.id,
-                band: p.settings.gradeBand,
+                band: renderedBand,
                 area: mode === 'marubatsu' ? 'marubatsu' : 'spark',
                 tags: item.tags,
                 correct: ok,
@@ -1161,19 +1297,20 @@ function initSparkWidget(): void {
               });
               return answerRes.profile;
             });
-            renderAll(profile);
+            saved = res.ok;
+            renderAll(res.profile);
           }
 
           if (feedbackEl) {
             feedbackEl.hidden = false;
             feedbackEl.className = `az-spark-feedback ${ok ? 'az-spark-feedback--ok' : 'az-spark-feedback--ng'}`;
             if (ok) {
-              const pts = (answerRes as ReturnType<typeof recordAnswer> | null)?.pointsAwarded ?? 0;
+              const pts = saved ? ((answerRes as ReturnType<typeof recordAnswer> | null)?.pointsAwarded ?? 0) : 0;
               const xpNote = pts > 0 ? `（+${pts} XP）` : '';
               feedbackEl.textContent = `★ せいかい！ ${item.explain} ${xpNote}`.trim();
               showToast(
                 item.unscored ? '🧩 なぞなぞクリア！ナイスひらめき！' : `✨ ひらめきクリア！${xpNote}`,
-                { celebrate: item.unscored || Boolean((answerRes as ReturnType<typeof recordAnswer> | null)?.isFirstTry) },
+                { celebrate: item.unscored || (saved && Boolean((answerRes as ReturnType<typeof recordAnswer> | null)?.isFirstTry)) },
               );
             } else {
               feedbackEl.textContent = `△ おしい！ヒント：${item.hint}`;
@@ -1222,17 +1359,18 @@ function initSparkWidget(): void {
 }
 
 function initDetectiveCards(): void {
-  const solvedCases = new Set<string>();
-
   function updateDetectiveCounter(): void {
-    const band = getActiveProfile(loadStore()).settings.gradeBand;
+    const profile = getActiveProfile(loadStore());
+    const band = profile.settings.gradeBand;
     const visibleCases = document.querySelectorAll<HTMLElement>(`[data-az-band="${band}"] [data-az-detective-case]`);
     const total = visibleCases.length;
     if (total === 0) return;
     let found = 0;
-    visibleCases.forEach((el) => {
-      const cid = el.getAttribute('data-az-case-id');
-      if (cid && solvedCases.has(cid)) found += 1;
+    visibleCases.forEach((el, idx) => {
+      const cid = el.getAttribute('data-az-case-id') || `case-${idx}`;
+      const solvedInStore = Boolean(profile.questions[`az-detective-${cid}`]?.lastCorrectAt);
+      if (solvedInStore) el.classList.add('az-detective-case--solved');
+      if (el.classList.contains('az-detective-case--solved')) found += 1;
     });
     document.querySelectorAll<HTMLElement>('[data-az-detective-score]').forEach((el) => {
       el.textContent =
@@ -1265,7 +1403,7 @@ function initDetectiveCards(): void {
         btn.classList.add('az-claim--selected', isBug ? 'az-claim--found' : 'az-claim--ok');
 
         let answerRes: ReturnType<typeof recordAnswer> | null = null;
-        const { profile } = updateProfile((p) => {
+        const { ok: detSaved, profile } = updateProfile((p) => {
           answerRes = recordAnswer(p, {
             questionId: `az-detective-${caseId}`,
             band: p.settings.gradeBand,
@@ -1279,10 +1417,9 @@ function initDetectiveCards(): void {
         renderAll(profile);
 
         if (isBug) {
-          solvedCases.add(caseId);
           caseEl.classList.add('az-detective-case--solved');
           updateDetectiveCounter();
-          const pts = (answerRes as ReturnType<typeof recordAnswer> | null)?.pointsAwarded ?? 0;
+          const pts = detSaved ? ((answerRes as ReturnType<typeof recordAnswer> | null)?.pointsAwarded ?? 0) : 0;
           if (pts > 0) {
             showToast(`🔎 まちがい発見！（+${pts} XP）`, {
               celebrate: Boolean((answerRes as ReturnType<typeof recordAnswer> | null)?.isFirstTry),
@@ -1464,8 +1601,12 @@ function initJuiceSimulator(): void {
     renderBars([{ ...res, label: `1日テスト（${labelMap[state.weatherMode]}）` }]);
     renderPredictionFeedback(res);
 
-    const { profile } = updateProfile((p) => recordSimulatorRun(p, 'juice-1day', res.profit > 0 && res.lossRate <= 20).profile);
+    const achievedSingle = res.profit > 0 && res.leftover <= 5;
+    const { ok: simSaved, profile } = updateProfile((p) => recordSimulatorRun(p, 'juice-1day', achievedSingle).profile);
     renderAll(profile);
+    if (simSaved && achievedSingle) {
+      showToast('🍋 1日テスト目標クリア！売れ残り5杯以下で黒字だよ！', { celebrate: true });
+    }
 
     if (insightBox) {
       let tip = '';
@@ -1595,7 +1736,7 @@ function initFactCheckers(): void {
         btn.setAttribute('aria-pressed', 'true');
 
         let answerRes: ReturnType<typeof recordAnswer> | null = null;
-        const { profile } = updateProfile((p) => {
+        const { ok: saved, profile } = updateProfile((p) => {
           answerRes = recordAnswer(p, {
             questionId: `az-d5-${factId}`,
             band: p.settings.gradeBand,
@@ -1611,13 +1752,18 @@ function initFactCheckers(): void {
         if (resultEl) {
           resultEl.hidden = false;
           resultEl.className = `az-fact-result ${ok ? 'az-fact-result--ok' : 'az-fact-result--retry'}`;
-          const pts = ok ? ((answerRes as ReturnType<typeof recordAnswer> | null)?.pointsAwarded ?? 0) : 0;
-          const xpNote = pts > 0 ? `（+${pts} XP）` : '';
-          resultEl.textContent = `${ok ? '○ せいかい！' : '△ もういちど考えよう：'} ${explanation} ${xpNote}`.trim();
-          if (ok && pts > 0) {
-            showToast(`📰 ファクトチェック成功！${xpNote}`, {
-              celebrate: Boolean((answerRes as ReturnType<typeof recordAnswer> | null)?.isFirstTry),
-            });
+          if (ok) {
+            const pts = saved ? ((answerRes as ReturnType<typeof recordAnswer> | null)?.pointsAwarded ?? 0) : 0;
+            const xpNote = pts > 0 ? `（+${pts} XP）` : '';
+            resultEl.textContent = `○ せいかい！ ${explanation} ${xpNote}`.trim();
+            if (saved && pts > 0) {
+              showToast(`📰 ファクトチェック成功！${xpNote}`, {
+                celebrate: Boolean((answerRes as ReturnType<typeof recordAnswer> | null)?.isFirstTry),
+              });
+            }
+          } else {
+            resultEl.textContent =
+              '△ おしい！ヒント：「いつ・どこで起きたことか、今たしかめられるか？」それとも「予想や意見かな？」もういちど考えてみよう！';
           }
         }
       });

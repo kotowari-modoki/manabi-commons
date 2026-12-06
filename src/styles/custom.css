@@ -5753,8 +5753,33 @@ main:has(.bench-memo) h1 {
   }
 }
 
+.az-review-item {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.55rem;
+}
+
+.az-review-item-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.az-review-inline {
+  margin-top: 0.25rem;
+  padding: 0.85rem;
+  border-radius: 0.85rem;
+  border: 1.5px solid var(--az-primary);
+  background: var(--sl-color-bg, #ffffff);
+  display: grid;
+  gap: 0.65rem;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .az-map-node,
+  .az-map-boat,
   .az-badge,
   .az-grade-btn,
   .az-progress-fill,

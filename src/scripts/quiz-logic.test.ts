@@ -52,4 +52,29 @@ describe('saveProgress / loadProgress', () => {
     saveProgress('q-math-1');
     expect(loadProgress('q-math-1')).toBe(true);
   });
+
+  it('reads az-* keys from ai-zemi:v2:state and does not write them to shared manabi-quiz-progress', () => {
+    localStorage.setItem('manabi-quiz-progress', JSON.stringify({ 'az-d1-34-q1': true }));
+    expect(loadProgress('az-d1-34-q1')).toBe(false);
+
+    saveProgress('az-d1-34-q1');
+    const shared = JSON.parse(localStorage.getItem('manabi-quiz-progress') ?? '{}');
+    expect(shared['az-d1-34-q2']).toBeUndefined();
+
+    localStorage.setItem(
+      'ai-zemi:v2:state',
+      JSON.stringify({
+        version: 2,
+        activeProfileId: 'default',
+        profiles: {
+          default: {
+            questions: {
+              'az-d1-34-q1': { lastCorrectAt: '2026-12-07' },
+            },
+          },
+        },
+      }),
+    );
+    expect(loadProgress('az-d1-34-q1')).toBe(true);
+  });
 });

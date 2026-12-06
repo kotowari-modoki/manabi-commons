@@ -2,6 +2,28 @@
 // ABOUTME: Handles answer checking and localStorage-based progress persistence.
 
 const STORAGE_KEY = 'manabi-quiz-progress';
+const AI_ZEMI_V2_KEY = 'ai-zemi:v2:state';
+
+function isAiZemiKey(questionKey: string): boolean {
+  return questionKey.startsWith('az-');
+}
+
+function loadAiZemiSolved(questionKey: string): boolean {
+  try {
+    const raw = localStorage.getItem(AI_ZEMI_V2_KEY);
+    if (!raw) return false;
+    const parsed = JSON.parse(raw);
+    if (!parsed || typeof parsed !== 'object' || parsed.version !== 2) return false;
+    const profiles = parsed.profiles;
+    if (!profiles || typeof profiles !== 'object') return false;
+    const activeId = typeof parsed.activeProfileId === 'string' ? parsed.activeProfileId : 'default';
+    const profile = profiles[activeId] ?? Object.values(profiles)[0];
+    const rec = profile?.questions?.[questionKey];
+    return Boolean(rec && typeof rec.lastCorrectAt === 'string' && rec.lastCorrectAt.length > 0);
+  } catch {
+    return false;
+  }
+}
 
 function loadSolved(): Record<string, boolean> {
   try {
@@ -18,12 +40,24 @@ export function checkAnswer(selectedIndex: number, correctIndex: number): boolea
   return selectedIndex === correctIndex;
 }
 
-export function saveProgress(questionKey: string): void {
-  const solved = loadSolved();
-  solved[questionKey] = true;
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(solved));
+export function saveProgress(questionKey: string): boolean {
+  if (isAiZemiKey(questionKey)) {
+    // AI-Zemi questions persist exclusively in ai-zemi:v2:state via manabi:quiz-answer.
+    return true;
+  }
+  try {
+    const solved = loadSolved();
+    solved[questionKey] = true;
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(solved));
+    return true;
+  } catch {
+    return false;
+  }
 }
 
 export function loadProgress(questionKey: string): boolean {
+  if (isAiZemiKey(questionKey)) {
+    return loadAiZemiSolved(questionKey);
+  }
   return loadSolved()[questionKey] === true;
 }

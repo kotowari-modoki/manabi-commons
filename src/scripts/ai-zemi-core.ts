@@ -55,6 +55,7 @@ export interface AiZemiProfileV2 {
   streak: {
     restTickets: number;
     lastSettledWeek: string | null;
+    carriedStreak?: number;
     settledWeeks: Record<string, SettledWeek>;
     activityLog: Record<string, string[]>;
   };
@@ -106,6 +107,8 @@ export interface AnswerInput {
   correct: boolean;
   choiceCount: number;
   assisted?: boolean;
+  rewardProtected?: boolean;
+  mode?: 'normal' | 'review' | 'revival';
   now?: Date;
 }
 
@@ -120,6 +123,7 @@ export interface AnswerResult {
 export interface MissionInput {
   missionId: string;
   stamp: StampId;
+  isReattempt?: boolean;
   now?: Date;
 }
 
@@ -400,6 +404,9 @@ export function normalizeProfile(raw: unknown, id = 'default'): AiZemiProfileV2 
   const streak = {
     restTickets: Math.min(LIMITS.maxRestTickets, asNonNegInt(rawStreak.restTickets, 1)),
     lastSettledWeek: asDateKeyOrNull(rawStreak.lastSettledWeek),
+    ...(typeof rawStreak.carriedStreak === 'number' && rawStreak.carriedStreak > 0
+      ? { carriedStreak: Math.floor(rawStreak.carriedStreak) }
+      : {}),
     settledWeeks,
     activityLog,
   };
@@ -622,14 +629,26 @@ function pruneOldLogs(profile: AiZemiProfileV2, currentWeekKey: string): AiZemiP
 
   const minSettledWeek = addDaysToKey(currentWeekKey, -(LIMITS.maxSettledWeeks * 7));
   const nextSettled: Record<string, SettledWeek> = {};
+  let hasPruned = false;
   for (const [wk, info] of Object.entries(profile.streak.settledWeeks)) {
-    if (wk >= minSettledWeek) nextSettled[wk] = info;
+    if (wk >= minSettledWeek) {
+      nextSettled[wk] = info;
+    } else {
+      hasPruned = true;
+    }
+  }
+
+  // Preserve consecutive streak earned before the pruning cutoff across long rest gaps.
+  let carriedStreak = profile.streak.carriedStreak ?? 0;
+  if (hasPruned) {
+    carriedStreak = computeConsecutiveWeeks(profile.streak.settledWeeks, minSettledWeek, carriedStreak);
   }
 
   return {
     ...profile,
     streak: {
       ...profile.streak,
+      ...(carriedStreak > 0 ? { carriedStreak } : {}),
       activityLog: nextActivity,
       settledWeeks: nextSettled,
     },
@@ -645,13 +664,18 @@ function countActiveDaysInWeek(activityLog: Record<string, string[]>, weekKey: s
   return count;
 }
 
-function computeConsecutiveWeeks(settledWeeks: Record<string, SettledWeek>, upToWeekExclusive: string): number {
+function computeConsecutiveWeeks(
+  settledWeeks: Record<string, SettledWeek>,
+  upToWeekExclusive: string,
+  carriedStreak = 0,
+): number {
   const keys = Object.keys(settledWeeks)
     .filter((wk) => wk < upToWeekExclusive)
     .sort()
     .reverse();
 
   let streak = 0;
+  let broke = false;
   for (const wk of keys) {
     const status = settledWeeks[wk].status;
     if (status === 'achieved') {
@@ -660,18 +684,20 @@ function computeConsecutiveWeeks(settledWeeks: Record<string, SettledWeek>, upTo
       // Rest weeks and ticket-protected weeks neither increment nor break the streak.
       continue;
     } else {
+      broke = true;
       break;
     }
   }
-  return streak;
+  return broke ? streak : streak + carriedStreak;
 }
 
 /**
  * Settles all unsettled weeks strictly before `currentWeekKey` in chronological order.
  * Order per week: 1) evaluate achievement -> 2) consume ticket if active>0 & missed & streak>0
- * -> 3) grant weekly bonus (+50) -> 4) refill +1 ticket for the next week only if activeDays > 0.
+ * -> 3) grant weekly bonus (+50, respecting daily cap) -> 4) refill +1 ticket for the next week only if activeDays > 0.
  */
 export function settleWeeks(profile: AiZemiProfileV2, now: Date = new Date()): AiZemiProfileV2 {
+  const todayKey = localDateKey(now);
   const currentWeekKey = weekKeyForDate(now);
   const allActivityDates = Object.keys(profile.streak.activityLog).sort();
   const earliestActivityWeek = allActivityDates.length > 0 ? weekKeyForDate(allActivityDates[0]) : null;
@@ -687,27 +713,27 @@ export function settleWeeks(profile: AiZemiProfileV2, now: Date = new Date()): A
     return pruneOldLogs(profile, currentWeekKey);
   }
 
-  let restTickets = profile.streak.restTickets;
-  let balance = profile.points.balance;
-  let totalEarned = profile.points.totalEarned;
-  let weeklyGoalDays = profile.settings.weeklyGoalDays;
-  let nextWeeklyGoalDays = profile.settings.nextWeeklyGoalDays;
-  const settledWeeks: Record<string, SettledWeek> = { ...profile.streak.settledWeeks };
+  let working = resetDailyCountersIfNeeded(profile, todayKey);
+  let restTickets = working.streak.restTickets;
+  let weeklyGoalDays = working.settings.weeklyGoalDays;
+  let nextWeeklyGoalDays = working.settings.nextWeeklyGoalDays;
+  const carriedStreak = working.streak.carriedStreak ?? 0;
+  const settledWeeks: Record<string, SettledWeek> = { ...working.streak.settledWeeks };
 
   let wk = startWeek;
   let safetyGuard = 0;
   while (wk < currentWeekKey && safetyGuard < 104) {
     safetyGuard += 1;
-    const activeDays = countActiveDaysInWeek(profile.streak.activityLog, wk);
-    const prevConsecutive = computeConsecutiveWeeks(settledWeeks, wk);
+    const activeDays = countActiveDaysInWeek(working.streak.activityLog, wk);
+    const prevConsecutive = computeConsecutiveWeeks(settledWeeks, wk, carriedStreak);
     let status: WeekStatus;
     let bonusClaimed = false;
 
     if (activeDays >= weeklyGoalDays) {
       status = 'achieved';
-      bonusClaimed = true;
-      balance += 50;
-      totalEarned += 50;
+      const bonus = applyPoints(working, 50, { claimId: `week:${wk}` });
+      working = bonus.profile;
+      bonusClaimed = bonus.awarded > 0;
     } else if (activeDays === 0) {
       status = 'rest';
     } else if (prevConsecutive > 0 && restTickets > 0) {
@@ -739,20 +765,16 @@ export function settleWeeks(profile: AiZemiProfileV2, now: Date = new Date()): A
   }
 
   const lastSettledWeek = addDaysToKey(currentWeekKey, -7);
+  const { nextWeeklyGoalDays: _droppedPending, ...restSettings } = working.settings;
   const nextProfile: AiZemiProfileV2 = {
-    ...profile,
+    ...working,
     settings: {
-      ...profile.settings,
+      ...restSettings,
       weeklyGoalDays,
       ...(nextWeeklyGoalDays !== undefined ? { nextWeeklyGoalDays } : {}),
     },
-    points: {
-      ...profile.points,
-      balance,
-      totalEarned,
-    },
     streak: {
-      ...profile.streak,
+      ...working.streak,
       restTickets,
       lastSettledWeek,
       settledWeeks,
@@ -833,11 +855,14 @@ export function recordAnswer(rawProfile: AiZemiProfileV2, input: AnswerInput): A
 
   if (!existing) {
     // First-ever attempt on this question ID.
+    // Assisted answers record honestly as 'wrong' for mastery/badge accuracy;
+    // rewardProtected may still grant full first-try XP when a pet ability is active.
+    const honestFirstCorrect = input.correct && input.assisted !== true;
     nextRecord = {
       band: input.band,
       area: input.area,
       tags: [...input.tags],
-      firstResult: input.correct ? 'correct' : 'wrong',
+      firstResult: honestFirstCorrect ? 'correct' : 'wrong',
       assisted: input.assisted === true,
       firstAt: todayKey,
       lastCorrectAt: input.correct ? todayKey : null,
@@ -845,28 +870,42 @@ export function recordAnswer(rawProfile: AiZemiProfileV2, input: AnswerInput): A
       lifetimeRewardClaimed: input.correct,
     };
     if (input.correct) {
-      requestedPoints = isBinaryChoice ? 15 : 30;
+      const fullReward = honestFirstCorrect || input.rewardProtected === true;
+      requestedPoints = fullReward ? (isBinaryChoice ? 15 : 30) : (isBinaryChoice ? 3 : 10);
     }
   } else if (!existing.lifetimeRewardClaimed) {
     // Retry after an initial wrong answer; still never deducts points.
+    const isDifferentDay = existing.firstAt !== null && existing.firstAt !== todayKey;
+    const graduatesRevival = input.correct && isDifferentDay && existing.firstResult === 'wrong';
+    const nextReviewDates =
+      graduatesRevival && !existing.reviewCorrectDates.includes(todayKey)
+        ? [...existing.reviewCorrectDates, todayKey]
+        : existing.reviewCorrectDates;
+
     nextRecord = {
       ...existing,
       assisted: existing.assisted || input.assisted === true,
       lastCorrectAt: input.correct ? todayKey : existing.lastCorrectAt,
+      reviewCorrectDates: nextReviewDates,
       lifetimeRewardClaimed: input.correct ? true : existing.lifetimeRewardClaimed,
     };
     if (input.correct) {
-      requestedPoints = isBinaryChoice ? 3 : 10;
+      if (graduatesRevival || input.mode === 'revival') {
+        isReview = true;
+        requestedPoints = 20;
+      } else {
+        requestedPoints = isBinaryChoice ? 3 : 10;
+      }
     }
   } else {
-    // Already solved before -> review mode.
+    // Already solved before -> review / revival mode.
     isReview = true;
     const isDifferentDay = existing.lastCorrectAt !== todayKey && existing.firstAt !== todayKey;
-    const isResurrection =
+    const isFirstRevival =
       input.correct &&
       existing.firstResult === 'wrong' &&
       isDifferentDay &&
-      !existing.reviewCorrectDates.includes(todayKey);
+      existing.reviewCorrectDates.length === 0;
 
     const nextReviewDates =
       input.correct && isDifferentDay && !existing.reviewCorrectDates.includes(todayKey)
@@ -879,8 +918,9 @@ export function recordAnswer(rawProfile: AiZemiProfileV2, input: AnswerInput): A
       reviewCorrectDates: nextReviewDates,
     };
 
-    if (input.correct && !profile.points.todayClaimedIds.includes(`review:${input.questionId}`)) {
-      requestedPoints = isResurrection ? 20 : 5;
+    // Only award review XP on a different day (prevents same-day repeat farming).
+    if (input.correct && isDifferentDay && !profile.points.todayClaimedIds.includes(`review:${input.questionId}`)) {
+      requestedPoints = isFirstRevival ? 20 : 5;
     }
   }
 
@@ -918,9 +958,15 @@ export function recordMission(rawProfile: AiZemiProfileV2, input: MissionInput):
   const existing = profile.missions[input.missionId];
   const isNewCompletion = !existing || (!existing.completedAt && !existing.legacyRecordedAt);
   const completedDates = existing?.completedDates ?? [];
-  const nextDates = completedDates.includes(todayKey) ? completedDates : [...completedDates, todayKey];
+  const shouldRecordDate = isNewCompletion || input.isReattempt === true;
+  const nextDates =
+    shouldRecordDate && !completedDates.includes(todayKey)
+      ? [...completedDates, todayKey]
+      : completedDates;
 
-  profile = recordActivityDay(profile, todayKey, `mission:${input.missionId}`);
+  if (shouldRecordDate) {
+    profile = recordActivityDay(profile, todayKey, `mission:${input.missionId}`);
+  }
   profile = {
     ...profile,
     missions: {
@@ -962,12 +1008,24 @@ export function recordSimulatorRun(
 
   if (!achievedGoal) return { profile, pointsAwarded: 0 };
 
-  const claimId = `sim:${challengeId}`;
-  if (profile.points.todayClaimedIds.includes(claimId)) {
+  const missionKey = `sim:${challengeId}`;
+  const existing = profile.missions[missionKey];
+  if (existing?.completedAt) {
     return { profile, pointsAwarded: 0 };
   }
 
-  const { profile: rewardedProfile, awarded } = applyPoints(profile, 25, { claimId });
+  profile = {
+    ...profile,
+    missions: {
+      ...profile.missions,
+      [missionKey]: {
+        completedAt: todayKey,
+        completedDates: [todayKey],
+      },
+    },
+  };
+
+  const { profile: rewardedProfile, awarded } = applyPoints(profile, 25, { claimId: missionKey });
   return { profile: rewardedProfile, pointsAwarded: awarded };
 }
 
@@ -978,17 +1036,33 @@ export function deriveBadges(profile: AiZemiProfileV2): BadgeState[] {
     const distinctDates = new Set<string>(mission?.completedDates ?? []);
     if (mission?.legacyRecordedAt) distinctDates.add(mission.legacyRecordedAt);
 
-    const areaQuestions = Object.values(profile.questions).filter((q) => q.area === area);
+    const areaQuestions = Object.values(profile.questions).filter(
+      (q) => q.area === area && q.firstResult !== 'unknown',
+    );
     const solvedCount = areaQuestions.filter((q) => Boolean(q.lastCorrectAt)).length;
-    const reviewDatesCount = areaQuestions.reduce((acc, q) => acc + q.reviewCorrectDates.length, 0);
+    const firstTryCorrectCount = areaQuestions.filter((q) => q.firstResult === 'correct' && !q.assisted).length;
+    const reviewDates = areaQuestions.flatMap((q) => q.reviewCorrectDates);
+    const reviewDatesCount = reviewDates.length;
     const hasDifferentDayReview = reviewDatesCount > 0;
     const hasSolvedMultipleBands = new Set(areaQuestions.filter((q) => q.lastCorrectAt).map((q) => q.band)).size >= 2;
 
+    const activityWeeks = new Set<string>([
+      ...[...distinctDates].map((d) => weekKeyForDate(d)),
+      ...reviewDates.map((d) => weekKeyForDate(d)),
+    ]);
+
+    const meetsGold =
+      (areaQuestions.length >= 2 && firstTryCorrectCount / areaQuestions.length >= 0.8) ||
+      (area === 'day-4' && distinctDates.size >= 2);
+    const meetsRainbow =
+      (activityWeeks.size >= 2 && reviewDatesCount >= 2) ||
+      (activityWeeks.size >= 2 && distinctDates.size >= 3 && (solvedCount >= 1 || area === 'day-4'));
+
     let level: BadgeLevel = 0;
     if (completed) {
-      if ((distinctDates.size >= 3 && solvedCount >= 1) || reviewDatesCount >= 2 || (distinctDates.size >= 2 && hasDifferentDayReview && solvedCount >= 1)) {
+      if (meetsRainbow) {
         level = 4;
-      } else if ((distinctDates.size >= 2 && solvedCount >= 1) || (hasDifferentDayReview && solvedCount >= 1)) {
+      } else if (meetsGold) {
         level = 3;
       } else if (distinctDates.size >= 2 || hasDifferentDayReview || hasSolvedMultipleBands) {
         level = 2;
@@ -1014,17 +1088,22 @@ const MASTERY_TAGS: Array<{ tag: string; label: string }> = [
   { tag: 'system', label: 'システム思考' },
 ];
 
-export function deriveTagMastery(profile: AiZemiProfileV2): TagMasterySummary {
-  const questions = Object.values(profile.questions);
+export function deriveTagMastery(
+  profile: AiZemiProfileV2,
+  band: GradeBand = profile.settings.gradeBand,
+): TagMasterySummary {
+  const questions = Object.values(profile.questions).filter(
+    (q) => q.band === band && q.firstResult !== 'unknown',
+  );
   const tags: TagMasteryItem[] = MASTERY_TAGS.map(({ tag, label }) => {
     const matched = questions.filter((q) => q.tags.includes(tag));
     const attempted = matched.length;
     const solved = matched.filter((q) => Boolean(q.lastCorrectAt)).length;
-    const firstTryCorrect = matched.filter((q) => q.firstResult === 'correct').length;
+    const firstTryCorrect = matched.filter((q) => q.firstResult === 'correct' && !q.assisted).length;
     const reviewed = matched.filter((q) => q.reviewCorrectDates.length > 0).length;
 
     let level: MasteryLevel = 'new';
-    if (attempted > 0) {
+    if (attempted >= 3) {
       if (solved >= 3 && firstTryCorrect / attempted >= 0.8 && reviewed >= 1) {
         level = 'master';
       } else if (solved >= 2 && firstTryCorrect / attempted >= 0.7) {
@@ -1032,6 +1111,8 @@ export function deriveTagMastery(profile: AiZemiProfileV2): TagMasterySummary {
       } else {
         level = 'growing';
       }
+    } else if (attempted > 0) {
+      level = firstTryCorrect === attempted && solved >= 2 ? 'strong' : 'new';
     }
 
     return { tag, label, attempted, solved, firstTryCorrect, level };
@@ -1040,7 +1121,7 @@ export function deriveTagMastery(profile: AiZemiProfileV2): TagMasterySummary {
   const growing = tags
     .filter((t) => t.level === 'growing')
     .sort((a, b) => a.firstTryCorrect - b.firstTryCorrect);
-  const recommendedTag = growing[0]?.tag ?? tags.find((t) => t.level === 'new')?.tag ?? null;
+  const recommendedTag = growing[0]?.tag ?? tags.find((t) => t.attempted > 0 && t.firstTryCorrect < t.attempted)?.tag ?? tags.find((t) => t.level === 'new')?.tag ?? null;
 
   return { tags, recommendedTag };
 }
@@ -1081,8 +1162,11 @@ export function deriveReviewQueue(profile: AiZemiProfileV2, now: Date = new Date
 
   for (const [questionId, rec] of Object.entries(profile.questions)) {
     if (questionId.startsWith('legacy:')) continue;
+    // Never propose a question on the same day it was first attempted.
+    if (rec.firstAt === todayKey) continue;
+
     const notSolvedYet = !rec.lastCorrectAt;
-    const needsResurrect = rec.firstResult === 'wrong' && rec.reviewCorrectDates.length === 0 && rec.firstAt !== todayKey;
+    const needsResurrect = rec.firstResult === 'wrong' && rec.reviewCorrectDates.length === 0;
     const needsRefresh = Boolean(rec.lastCorrectAt && rec.lastCorrectAt <= refreshCutoff);
 
     if (notSolvedYet) {
@@ -1117,7 +1201,11 @@ export function deriveStreakSummary(rawProfile: AiZemiProfileV2, now: Date = new
   const activeDaysThisWeek = countActiveDaysInWeek(profile.streak.activityLog, currentWeekKey);
   const goalDays = profile.settings.weeklyGoalDays;
   const achievedThisWeek = activeDaysThisWeek >= goalDays;
-  const pastConsecutive = computeConsecutiveWeeks(profile.streak.settledWeeks, currentWeekKey);
+  const pastConsecutive = computeConsecutiveWeeks(
+    profile.streak.settledWeeks,
+    currentWeekKey,
+    profile.streak.carriedStreak ?? 0,
+  );
 
   return {
     currentWeekKey,
@@ -1127,6 +1215,19 @@ export function deriveStreakSummary(rawProfile: AiZemiProfileV2, now: Date = new
     restTickets: profile.streak.restTickets,
     achievedThisWeek,
   };
+}
+
+export function createResetStorePreservingSettings(prevStore: AiZemiStoreV2 | null): AiZemiStoreV2 {
+  const next = createEmptyStore();
+  if (!prevStore) return next;
+  const prevProfile = getActiveProfile(prevStore);
+  next.profiles.default.settings = {
+    gradeBand: prevProfile.settings.gradeBand,
+    theme: prevProfile.settings.theme,
+    weeklyGoalDays: prevProfile.settings.weeklyGoalDays,
+    hidePoints: prevProfile.settings.hidePoints === true,
+  };
+  return next;
 }
 
 export function collectResetQuizKeys(
@@ -1176,6 +1277,15 @@ export function decodeBackup(code: string): { ok: true; store: AiZemiStoreV2 } |
     }
     const json = new TextDecoder().decode(bytes);
     const parsed = JSON.parse(json);
+    if (!isPlainObject(parsed)) {
+      return { ok: false, error: 'バックアップデータの中身が正しくありません。' };
+    }
+    if (typeof parsed.version === 'number' && parsed.version > 2) {
+      return { ok: false, error: 'あたらしいバージョンのコードのため、このページでは読み込めません。' };
+    }
+    if (parsed.version !== 2 || !isPlainObject(parsed.profiles) || Object.keys(parsed.profiles).length === 0) {
+      return { ok: false, error: 'バックアップデータの中身がたりません。正しいコードか確かめてね。' };
+    }
     const { store, unknownVersion } = normalizeStore(parsed);
     if (unknownVersion) {
       return { ok: false, error: 'あたらしいバージョンのコードのため、このページでは読み込めません。' };

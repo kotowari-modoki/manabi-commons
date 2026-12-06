@@ -256,21 +256,33 @@ describe('recordMission, badges, simulator, backup, and reset keys', () => {
     expect(mEdit.pointsAwarded).toBe(0);
     expect(mEdit.newBadgeLevel).toBe(1);
 
-    // Re-visiting and recording on a different day -> Lv.2
-    const m2 = recordMission(mEdit.profile, { missionId: 'day-1', stamp: 'shirabetai', now: d2 });
+    // Editing stamp on a different day without isReattempt does NOT level up
+    const mEditNextDay = recordMission(mEdit.profile, { missionId: 'day-1', stamp: 'shirabetai', now: d2 });
+    expect(mEditNextDay.newBadgeLevel).toBe(1);
+
+    // Explicit re-attempt on a different day -> Lv.2
+    const m2 = recordMission(mEditNextDay.profile, {
+      missionId: 'day-1',
+      stamp: 'shirabetai',
+      isReattempt: true,
+      now: d2,
+    });
     expect(m2.newBadgeLevel).toBe(2);
     expect(m2.badgeLeveledUp).toBe(true);
   });
 
-  it('caps simulator goal bonus to once per day per challenge', () => {
+  it('caps simulator goal bonus to once per challenge lifetime across days', () => {
     const d1 = new Date(2026, 11, 7, 10, 0, 0);
+    const d2 = new Date(2026, 11, 8, 10, 0, 0);
     const s1 = recordSimulatorRun(createEmptyProfile(), 'juice-5day', true, d1);
     expect(s1.pointsAwarded).toBe(25);
     const s2 = recordSimulatorRun(s1.profile, 'juice-5day', true, d1);
     expect(s2.pointsAwarded).toBe(0);
+    const s3 = recordSimulatorRun(s2.profile, 'juice-5day', true, d2);
+    expect(s3.pointsAwarded).toBe(0);
   });
 
-  it('round-trips backup codes and collects only AI-Zemi quiz keys for reset', () => {
+  it('round-trips backup codes, rejects empty JSON objects, and collects only AI-Zemi quiz keys for reset', () => {
     const store = createEmptyStore();
     store.profiles.default.points.balance = 75;
     store.profiles.default.missions['day-2'] = {
@@ -287,6 +299,7 @@ describe('recordMission, badges, simulator, backup, and reset keys', () => {
       expect(decoded.store.profiles.default.missions['day-2']?.stamp).toBe('wakatta');
     }
     expect(decodeBackup('invalid-code').ok).toBe(false);
+    expect(decodeBackup(`AZ2:${btoa('{}')}`).ok).toBe(false);
 
     const keys = collectResetQuizKeys(store, [], ['az-d1-34-q1', 'quiz-normal-math-1']);
     expect(keys).toContain('az-d1-34-q1');
@@ -295,10 +308,10 @@ describe('recordMission, badges, simulator, backup, and reset keys', () => {
 });
 
 describe('Phase 2: mastery, weekly chart, review queue, map progress, and Lv.3-4 badges', () => {
-  it('derives Lv.3 and Lv.4 badges with multi-day mastery and review', () => {
+  it('derives Lv.3 from >=80% first-try accuracy (>=2 questions) and Lv.4 from multi-week review', () => {
     const d1 = new Date(2026, 11, 7, 10, 0, 0);
     const d2 = new Date(2026, 11, 8, 10, 0, 0);
-    const d3 = new Date(2026, 11, 10, 10, 0, 0);
+    const dNextWeek = new Date(2026, 11, 15, 10, 0, 0);
 
     let p = createEmptyProfile();
     p = recordMission(p, { missionId: 'day-1', stamp: 'wakatta', now: d1 }).profile;
@@ -311,11 +324,19 @@ describe('Phase 2: mastery, weekly chart, review queue, map progress, and Lv.3-4
       choiceCount: 4,
       now: d1,
     }).profile;
-    p = recordMission(p, { missionId: 'day-1', stamp: 'omoshiroi', now: d2 }).profile;
-    // Different-day completion + area answer solved => Lv.3
+    p = recordAnswer(p, {
+      questionId: 'az-d1-34-q2',
+      band: '3-4',
+      area: 'day-1',
+      tags: ['calc'],
+      correct: true,
+      choiceCount: 4,
+      now: d1,
+    }).profile;
+    // Completed + 2/2 first-try correct (100% >= 80%) => Lv.3
     expect(deriveBadges(p).find((b) => b.area === 'day-1')?.level).toBe(3);
 
-    // Different-day review + 3rd completion date => Lv.4
+    // Multi-week review (2 review dates spanning 2 weeks) => Lv.4
     p = recordAnswer(p, {
       questionId: 'az-d1-34-q1',
       band: '3-4',
@@ -323,27 +344,75 @@ describe('Phase 2: mastery, weekly chart, review queue, map progress, and Lv.3-4
       tags: ['calc'],
       correct: true,
       choiceCount: 4,
-      now: d3,
+      now: d2,
     }).profile;
-    p = recordMission(p, { missionId: 'day-1', stamp: 'shirabetai', now: d3 }).profile;
+    p = recordAnswer(p, {
+      questionId: 'az-d1-34-q2',
+      band: '3-4',
+      area: 'day-1',
+      tags: ['calc'],
+      correct: true,
+      choiceCount: 4,
+      now: dNextWeek,
+    }).profile;
     expect(deriveBadges(p).find((b) => b.area === 'day-1')?.level).toBe(4);
   });
 
-  it('derives tag mastery and identifies weak tags for reinforcement', () => {
+  it('derives tag mastery scoped by gradeBand and avoids labeling <3 attempts as weak', () => {
     const d1 = new Date(2026, 11, 7, 10, 0, 0);
     let p = createEmptyProfile();
-    // calc: 2 first-try correct -> strong
+    // calc: 2 first-try correct in 3-4 -> strong
     p = recordAnswer(p, { questionId: 'az-q1', band: '3-4', area: 'day-1', tags: ['calc'], correct: true, choiceCount: 4, now: d1 }).profile;
     p = recordAnswer(p, { questionId: 'az-q2', band: '3-4', area: 'day-1', tags: ['calc'], correct: true, choiceCount: 4, now: d1 }).profile;
-    // ai-check: 1 wrong then retry -> growing (recommended for review)
+    // ai-check: 1 wrong in 3-4 -> stays 'new' (<3 attempts), still recommended for retry
     p = recordAnswer(p, { questionId: 'az-q3', band: '3-4', area: 'day-2', tags: ['ai-check'], correct: false, choiceCount: 3, now: d1 }).profile;
+    // 5-6 answer should not bleed into 3-4 mastery
+    p = recordAnswer(p, { questionId: 'az-q4', band: '5-6', area: 'day-2', tags: ['ratio'], correct: true, choiceCount: 4, now: d1 }).profile;
 
-    const mastery = deriveTagMastery(p);
+    const mastery = deriveTagMastery(p, '3-4');
     const calc = mastery.tags.find((t) => t.tag === 'calc');
     const aiCheck = mastery.tags.find((t) => t.tag === 'ai-check');
+    const ratio = mastery.tags.find((t) => t.tag === 'ratio');
     expect(calc?.level).toBe('strong');
-    expect(aiCheck?.level).toBe('growing');
+    expect(aiCheck?.level).toBe('new');
+    expect(ratio?.attempted).toBe(0);
     expect(mastery.recommendedTag).toBe('ai-check');
+  });
+
+  it('prevents same-day review farming, excludes same-day wrong from review queue, and preserves streak across 26 rest weeks', () => {
+    const d1 = new Date(2026, 11, 7, 10, 0, 0);
+    const d2 = new Date(2026, 11, 8, 10, 0, 0);
+
+    let p = createEmptyProfile();
+    // First-try correct, then same-day repeat -> 0pt
+    const first = recordAnswer(p, { questionId: 'az-q10', band: '3-4', area: 'day-1', tags: ['calc'], correct: true, choiceCount: 4, now: d1 });
+    expect(first.pointsAwarded).toBe(30);
+    const sameDayRepeat = recordAnswer(first.profile, { questionId: 'az-q10', band: '3-4', area: 'day-1', tags: ['calc'], correct: true, choiceCount: 4, now: d1 });
+    expect(sameDayRepeat.pointsAwarded).toBe(0);
+
+    // Wrong today -> NOT queued today, queued tomorrow, graduates tomorrow on correct
+    const wrong = recordAnswer(sameDayRepeat.profile, { questionId: 'az-q11', band: '3-4', area: 'day-1', tags: ['calc'], correct: false, choiceCount: 4, now: d1 });
+    expect(deriveReviewQueue(wrong.profile, d1).some((q) => q.questionId === 'az-q11')).toBe(false);
+    expect(deriveReviewQueue(wrong.profile, d2).some((q) => q.questionId === 'az-q11')).toBe(true);
+    const revived = recordAnswer(wrong.profile, { questionId: 'az-q11', band: '3-4', area: 'day-1', tags: ['calc'], correct: true, choiceCount: 4, mode: 'revival', now: d2 });
+    expect(revived.pointsAwarded).toBe(20);
+    expect(deriveReviewQueue(revived.profile, d2).some((q) => q.questionId === 'az-q11')).toBe(false);
+
+    // Assisted first-try records honestly as wrong for mastery
+    const assisted = recordAnswer(revived.profile, { questionId: 'az-q12', band: '3-4', area: 'day-1', tags: ['calc'], correct: true, choiceCount: 4, assisted: true, rewardProtected: true, now: d1 });
+    expect(assisted.profile.questions['az-q12'].firstResult).toBe('wrong');
+    expect(assisted.pointsAwarded).toBe(30);
+
+    // Pending goal clears after week settles, and 26 weeks of rest preserves streak
+    let sp = createEmptyProfile();
+    sp.settings.nextWeeklyGoalDays = 2;
+    sp.streak.activityLog['2026-01-05'] = ['q:1'];
+    sp.streak.activityLog['2026-01-06'] = ['q:2'];
+    sp.streak.activityLog['2026-01-07'] = ['q:3'];
+    const after26Weeks = settleWeeks(sp, new Date(2026, 6, 20, 10, 0, 0));
+    expect(after26Weeks.settings.weeklyGoalDays).toBe(2);
+    expect(after26Weeks.settings.nextWeeklyGoalDays).toBeUndefined();
+    expect(deriveStreakSummary(after26Weeks, new Date(2026, 6, 20, 10, 0, 0)).consecutiveWeeks).toBe(1);
   });
 
   it('builds a 4-week activity chart ordered oldest to newest', () => {

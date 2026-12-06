@@ -133,6 +133,16 @@ const questionKey = id ?? `quiz-${question.replace(/[\s？?]/g, '-').toLowerCase
     font-size: 0.875rem;
     display: block;
   }
+
+  @media (prefers-reduced-motion: reduce) {
+    .quiz-choice {
+      transition: none;
+    }
+
+    .quiz-choice:hover:not(:disabled) {
+      transform: none;
+    }
+  }
 </style>
 
 <script>
@@ -173,6 +183,7 @@ const questionKey = id ?? `quiz-${question.replace(/[\s？?]/g, '-').toLowerCase
           feedback.removeAttribute('hidden');
 
           const retry = document.createElement('button');
+          retry.type = 'button';
           retry.className = 'quiz-retry';
           retry.textContent = 'もう一度';
           retry.addEventListener('click', () => {
@@ -183,8 +194,10 @@ const questionKey = id ?? `quiz-${question.replace(/[\s？?]/g, '-').toLowerCase
             feedback.setAttribute('hidden', '');
             feedback.textContent = '';
             retry.remove();
+            buttons[0]?.focus();
           });
           container.appendChild(retry);
+          retry.focus();
         }
 
         document.dispatchEvent(
