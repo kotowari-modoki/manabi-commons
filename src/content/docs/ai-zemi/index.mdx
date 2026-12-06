@@ -50,7 +50,7 @@ import AiZemiBoot from '../../../components/AiZemiBoot.astro';
 </details>
 
 <section class="az-hero" aria-label="AIゼミ 探検基地">
-  <span class="az-hero-kicker">🧭 自分だけの研究ベース</span>
+  <span class="az-hero-kicker" data-az-theme-kicker>🔭 サイエンス研究所ベース</span>
   <div class="az-labot-row">
     <button
       type="button"
@@ -120,57 +120,95 @@ import AiZemiBoot from '../../../components/AiZemiBoot.astro';
 
 <section class="az-base-map" aria-label="探検基地マップ">
   <div class="az-progress-head">
-    <span>🗺️ 探検基地マップ（好きな研究棟から入れるよ・いま：<span data-az-band-label>3〜4年生（たんけん）</span>）</span>
+    <span>🗺️ 冒険マップ（好きな島から入れるよ・いま：<span data-az-band-label>3〜4年生（たんけん）</span>）</span>
     <span data-az-progress-count>0 / 5</span>
   </div>
   <div class="az-progress-track" aria-hidden="true">
     <div class="az-progress-fill" data-az-progress-bar></div>
   </div>
+  <div class="az-voyage-banner" data-az-boat-banner>
+    ⛵ Day 1〜3 のうち2つクリアすると探検ボートが出航！（いまも全エリア自由に入れるよ）
+  </div>
+  <div class="az-map-route" aria-hidden="true">
+    <span>🏝️ 基礎・探偵・実験エリア</span>
+    <span>〜〜</span>
+    <span class="az-map-boat" data-az-map-boat>⛵</span>
+    <span>〜〜</span>
+    <span>🌴 リアル世界・未来新聞エリア</span>
+  </div>
   <div class="az-map-grid">
     <a class="az-map-node" href="/manabi-commons/ai-zemi/day-1-foundations/" data-az-map-node="day-1">
       <span class="az-map-icon" aria-hidden="true">🔐</span>
-      <span class="az-map-day">DAY 1 ・ 暗号資料室</span>
+      <span class="az-map-day">DAY 1 ・ 暗号の島</span>
       <span class="az-map-title">計算とことばの暗号</span>
       <span class="az-map-state" data-az-map-state>GO →</span>
     </a>
     <a class="az-map-node" href="/manabi-commons/ai-zemi/day-2-ai-detective/" data-az-map-node="day-2">
       <span class="az-map-icon" aria-hidden="true">🕵️</span>
-      <span class="az-map-day">DAY 2 ・ 探偵オフィス</span>
+      <span class="az-map-day">DAY 2 ・ 探偵の島</span>
       <span class="az-map-title">AIのまちがい調査</span>
       <span class="az-map-state" data-az-map-state>GO →</span>
     </a>
     <a class="az-map-node" href="/manabi-commons/ai-zemi/day-3-world-simulator/" data-az-map-node="day-3">
       <span class="az-map-icon" aria-hidden="true">🧪</span>
-      <span class="az-map-day">DAY 3 ・ 実験ラボ</span>
+      <span class="az-map-day">DAY 3 ・ 実験の島</span>
       <span class="az-map-title">ジュース屋経営ラボ</span>
       <span class="az-map-state" data-az-map-state>GO →</span>
     </a>
     <a class="az-map-node" href="/manabi-commons/ai-zemi/day-4-real-world/" data-az-map-node="day-4">
       <span class="az-map-icon" aria-hidden="true">🌿</span>
-      <span class="az-map-day">DAY 4 ・ 屋外ゲート</span>
+      <span class="az-map-day">DAY 4 ・ 舟で渡る自然島</span>
       <span class="az-map-title">リアル世界調査</span>
       <span class="az-map-state" data-az-map-state>GO →</span>
     </a>
     <a class="az-map-node" href="/manabi-commons/ai-zemi/day-5-future-news/" data-az-map-node="day-5">
       <span class="az-map-icon" aria-hidden="true">📰</span>
-      <span class="az-map-day">DAY 5 ・ 未来編集室</span>
+      <span class="az-map-day">DAY 5 ・ 未来編集島</span>
       <span class="az-map-title">こども未来新聞</span>
       <span class="az-map-state" data-az-map-state>GO →</span>
     </a>
   </div>
 </section>
 
-<section class="az-spark-box" data-az-spark aria-label="きょうの1分ひらめき">
+<section class="az-spark-box" data-az-spark aria-label="きょうの1分ひらめき・○×・なぞなぞ">
   <div class="az-spark-head">
-    <strong>⚡ ウォームアップ：きょうの1分ひらめき</strong>
+    <strong>⚡ きょうのミニチャレンジ</strong>
     <span class="az-spark-tag" data-spark-tag>ひらめき算数（1 / 3）</span>
+  </div>
+  <div class="az-spark-tabs" role="group" aria-label="チャレンジの種類">
+    <button type="button" class="az-spark-tab az-spark-tab--active" data-spark-mode="spark" aria-pressed="true">⚡ 1分ひらめき</button>
+    <button type="button" class="az-spark-tab" data-spark-mode="marubatsu" aria-pressed="false">⭕❌ マルバツ2択</button>
+    <button type="button" class="az-spark-tab" data-spark-mode="riddle" aria-pressed="false">🧩 息抜きなぞなぞ</button>
   </div>
   <p class="az-spark-q" data-spark-q></p>
   <div class="az-spark-choices" data-spark-choices></div>
   <div class="az-spark-feedback" data-spark-feedback hidden aria-live="polite"></div>
   <div>
-    <button type="button" class="az-reset-btn" data-spark-next>つぎのひらめきを見る →</button>
+    <button type="button" class="az-reset-btn" data-spark-next>つぎの問題を見る →</button>
   </div>
+</section>
+
+## 📊 学びの見える化 ＆ ふっかつ問題（苦手強化）
+
+<div class="az-analytics-grid">
+  <section class="az-section-box" aria-label="直近4週間のとりくみグラフ">
+    <h3 style="margin:0;">📅 直近4週間のペース</h3>
+    <div class="az-chart-bars" data-az-weekly-chart></div>
+    <p style="margin:0; font-size:0.82rem;">★＝週目標クリア / 🎫＝お休みチケットで継続</p>
+  </section>
+
+  <section class="az-section-box" aria-label="ふっかつ問題（復習おすすめ）">
+    <h3 style="margin:0;">🔄 ふっかつ問題（もう一度チャレンジ）</h3>
+    <ul class="az-log-list" data-az-review-list>
+      <li class="az-log-empty">✨ いま復習が必要な問題はないよ！</li>
+    </ul>
+  </section>
+</div>
+
+<section class="az-section-box" aria-label="分野別マスタリー">
+  <h3 style="margin:0;">🧭 5つのちから（苦手分野のチェック）</h3>
+  <div class="az-mastery-grid" data-az-mastery-grid></div>
+  <p class="az-mastery-recommend" data-az-mastery-recommend>💡 気になるミッションから1つ挑戦してみよう！</p>
 </section>
 
 ## 🏅 研究バッジ棚（クリアで点灯！）
@@ -304,6 +342,13 @@ import AiZemiBoot from '../../../components/AiZemiBoot.astro';
   <p style="margin:0; font-size:0.85rem;">
     ※ この記録はこのiPad/ブラウザの中だけ（<code>localStorage</code>）に保存され、外部には送られません。Safari で 7日以上開かないと消える場合があるため、下のバックアップや「ホーム画面に追加」も活用できます。
   </p>
+  <section class="az-discovery-card" aria-label="今月の発見カード（印刷対応）">
+    <strong>🏅 今月の発見カード（おうちの人とふり返ろう）</strong>
+    <p style="margin:0;" data-az-discovery-summary>クリア済みエリア：0 / 5</p>
+    <div>
+      <button type="button" class="az-reset-btn" data-az-print-card>🖨️ この記録を印刷する</button>
+    </div>
+  </section>
   <details class="az-backup-panel">
     <summary>💾 きろくのバックアップ・復元（端末の引きつぎ用）</summary>
     <div class="az-backup-body">

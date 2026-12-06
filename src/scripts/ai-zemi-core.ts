@@ -123,19 +123,60 @@ export interface MissionInput {
   now?: Date;
 }
 
+export type BadgeLevel = 0 | 1 | 2 | 3 | 4;
+
 export interface MissionResult {
   profile: AiZemiProfileV2;
   pointsAwarded: number;
   isNewCompletion: boolean;
   badgeLeveledUp: boolean;
-  newBadgeLevel: 0 | 1 | 2;
+  newBadgeLevel: BadgeLevel;
 }
 
 export interface BadgeState {
   area: string;
-  level: 0 | 1 | 2;
+  level: BadgeLevel;
   completions: number;
   stamp?: StampId;
+}
+
+export type MasteryLevel = 'new' | 'growing' | 'strong' | 'master';
+
+export interface TagMasteryItem {
+  tag: string;
+  label: string;
+  attempted: number;
+  solved: number;
+  firstTryCorrect: number;
+  level: MasteryLevel;
+}
+
+export interface TagMasterySummary {
+  tags: TagMasteryItem[];
+  recommendedTag: string | null;
+}
+
+export interface WeeklyChartBar {
+  weekKey: string;
+  label: string;
+  activeDays: number;
+  goalDays: number;
+  status: WeekStatus | 'current';
+  isCurrentWeek: boolean;
+}
+
+export interface ReviewQueueItem {
+  questionId: string;
+  area: string;
+  tags: string[];
+  reason: 'resurrect' | 'refresh';
+  priority: number;
+}
+
+export interface MapProgressSummary {
+  completedCount: number;
+  boatUnlocked: boolean;
+  reviewAreas: string[];
 }
 
 export interface StreakSummary {
@@ -937,14 +978,23 @@ export function deriveBadges(profile: AiZemiProfileV2): BadgeState[] {
     const distinctDates = new Set<string>(mission?.completedDates ?? []);
     if (mission?.legacyRecordedAt) distinctDates.add(mission.legacyRecordedAt);
 
-    // Check if the child also answered review questions on a different day for this area.
     const areaQuestions = Object.values(profile.questions).filter((q) => q.area === area);
-    const hasDifferentDayReview = areaQuestions.some((q) => q.reviewCorrectDates.length > 0);
+    const solvedCount = areaQuestions.filter((q) => Boolean(q.lastCorrectAt)).length;
+    const reviewDatesCount = areaQuestions.reduce((acc, q) => acc + q.reviewCorrectDates.length, 0);
+    const hasDifferentDayReview = reviewDatesCount > 0;
     const hasSolvedMultipleBands = new Set(areaQuestions.filter((q) => q.lastCorrectAt).map((q) => q.band)).size >= 2;
 
-    let level: 0 | 1 | 2 = 0;
+    let level: BadgeLevel = 0;
     if (completed) {
-      level = distinctDates.size >= 2 || hasDifferentDayReview || hasSolvedMultipleBands ? 2 : 1;
+      if ((distinctDates.size >= 3 && solvedCount >= 1) || reviewDatesCount >= 2 || (distinctDates.size >= 2 && hasDifferentDayReview && solvedCount >= 1)) {
+        level = 4;
+      } else if ((distinctDates.size >= 2 && solvedCount >= 1) || (hasDifferentDayReview && solvedCount >= 1)) {
+        level = 3;
+      } else if (distinctDates.size >= 2 || hasDifferentDayReview || hasSolvedMultipleBands) {
+        level = 2;
+      } else {
+        level = 1;
+      }
     }
 
     return {
@@ -954,6 +1004,111 @@ export function deriveBadges(profile: AiZemiProfileV2): BadgeState[] {
       stamp: mission?.stamp,
     };
   });
+}
+
+const MASTERY_TAGS: Array<{ tag: string; label: string }> = [
+  { tag: 'calc', label: '計算のくふう' },
+  { tag: 'ratio', label: '割合・データ' },
+  { tag: 'reading', label: 'ことば・根拠' },
+  { tag: 'ai-check', label: 'AI見分け力' },
+  { tag: 'system', label: 'システム思考' },
+];
+
+export function deriveTagMastery(profile: AiZemiProfileV2): TagMasterySummary {
+  const questions = Object.values(profile.questions);
+  const tags: TagMasteryItem[] = MASTERY_TAGS.map(({ tag, label }) => {
+    const matched = questions.filter((q) => q.tags.includes(tag));
+    const attempted = matched.length;
+    const solved = matched.filter((q) => Boolean(q.lastCorrectAt)).length;
+    const firstTryCorrect = matched.filter((q) => q.firstResult === 'correct').length;
+    const reviewed = matched.filter((q) => q.reviewCorrectDates.length > 0).length;
+
+    let level: MasteryLevel = 'new';
+    if (attempted > 0) {
+      if (solved >= 3 && firstTryCorrect / attempted >= 0.8 && reviewed >= 1) {
+        level = 'master';
+      } else if (solved >= 2 && firstTryCorrect / attempted >= 0.7) {
+        level = 'strong';
+      } else {
+        level = 'growing';
+      }
+    }
+
+    return { tag, label, attempted, solved, firstTryCorrect, level };
+  });
+
+  const growing = tags
+    .filter((t) => t.level === 'growing')
+    .sort((a, b) => a.firstTryCorrect - b.firstTryCorrect);
+  const recommendedTag = growing[0]?.tag ?? tags.find((t) => t.level === 'new')?.tag ?? null;
+
+  return { tags, recommendedTag };
+}
+
+export function deriveWeeklyChart(
+  rawProfile: AiZemiProfileV2,
+  now: Date = new Date(),
+  weeks = 4,
+): WeeklyChartBar[] {
+  const profile = settleWeeks(rawProfile, now);
+  const currentWeekKey = weekKeyForDate(now);
+  const bars: WeeklyChartBar[] = [];
+
+  for (let i = weeks - 1; i >= 0; i -= 1) {
+    const wk = addDaysToKey(currentWeekKey, -(i * 7));
+    const isCurrentWeek = i === 0;
+    const settled = profile.streak.settledWeeks[wk];
+    const activeDays = isCurrentWeek
+      ? countActiveDaysInWeek(profile.streak.activityLog, wk)
+      : (settled?.activeDays ?? countActiveDaysInWeek(profile.streak.activityLog, wk));
+    const goalDays = settled?.goal ?? profile.settings.weeklyGoalDays;
+    const status: WeeklyChartBar['status'] = isCurrentWeek
+      ? 'current'
+      : (settled?.status ?? (activeDays >= goalDays ? 'achieved' : activeDays === 0 ? 'rest' : 'missed'));
+
+    const [, m, d] = wk.split('-');
+    const label = isCurrentWeek ? '今週' : `${Number(m)}/${Number(d)}週`;
+    bars.push({ weekKey: wk, label, activeDays, goalDays, status, isCurrentWeek });
+  }
+
+  return bars;
+}
+
+export function deriveReviewQueue(profile: AiZemiProfileV2, now: Date = new Date()): ReviewQueueItem[] {
+  const todayKey = localDateKey(now);
+  const refreshCutoff = addDaysToKey(todayKey, -3);
+  const items: ReviewQueueItem[] = [];
+
+  for (const [questionId, rec] of Object.entries(profile.questions)) {
+    if (questionId.startsWith('legacy:')) continue;
+    const notSolvedYet = !rec.lastCorrectAt;
+    const needsResurrect = rec.firstResult === 'wrong' && rec.reviewCorrectDates.length === 0 && rec.firstAt !== todayKey;
+    const needsRefresh = Boolean(rec.lastCorrectAt && rec.lastCorrectAt <= refreshCutoff);
+
+    if (notSolvedYet) {
+      items.push({ questionId, area: rec.area, tags: rec.tags, reason: 'resurrect', priority: 100 });
+    } else if (needsResurrect) {
+      items.push({ questionId, area: rec.area, tags: rec.tags, reason: 'resurrect', priority: 80 });
+    } else if (needsRefresh) {
+      items.push({ questionId, area: rec.area, tags: rec.tags, reason: 'refresh', priority: 40 });
+    }
+  }
+
+  return items.sort((a, b) => b.priority - a.priority);
+}
+
+export function deriveMapProgress(profile: AiZemiProfileV2, now: Date = new Date()): MapProgressSummary {
+  const badges = deriveBadges(profile);
+  const completedCount = badges.filter((b) => b.level >= 1).length;
+  const earlyDone = ['day-1', 'day-2', 'day-3'].filter((id) => {
+    const b = badges.find((x) => x.area === id);
+    return Boolean(b && b.level >= 1);
+  }).length;
+  const boatUnlocked = earlyDone >= 2;
+  const reviewQueue = deriveReviewQueue(profile, now);
+  const reviewAreas = [...new Set(reviewQueue.map((q) => q.area).filter((a) => VALID_AREAS.has(a)))];
+
+  return { completedCount, boatUnlocked, reviewAreas };
 }
 
 export function deriveStreakSummary(rawProfile: AiZemiProfileV2, now: Date = new Date()): StreakSummary {

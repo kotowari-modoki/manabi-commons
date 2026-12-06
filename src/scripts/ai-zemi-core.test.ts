@@ -8,7 +8,11 @@ import {
   createEmptyStore,
   decodeBackup,
   deriveBadges,
+  deriveMapProgress,
+  deriveReviewQueue,
   deriveStreakSummary,
+  deriveTagMastery,
+  deriveWeeklyChart,
   encodeBackup,
   KNOWN_LEGACY_QUIZ_QUESTIONS,
   localDateKey,
@@ -287,5 +291,94 @@ describe('recordMission, badges, simulator, backup, and reset keys', () => {
     const keys = collectResetQuizKeys(store, [], ['az-d1-34-q1', 'quiz-normal-math-1']);
     expect(keys).toContain('az-d1-34-q1');
     expect(keys).not.toContain('quiz-normal-math-1');
+  });
+});
+
+describe('Phase 2: mastery, weekly chart, review queue, map progress, and Lv.3-4 badges', () => {
+  it('derives Lv.3 and Lv.4 badges with multi-day mastery and review', () => {
+    const d1 = new Date(2026, 11, 7, 10, 0, 0);
+    const d2 = new Date(2026, 11, 8, 10, 0, 0);
+    const d3 = new Date(2026, 11, 10, 10, 0, 0);
+
+    let p = createEmptyProfile();
+    p = recordMission(p, { missionId: 'day-1', stamp: 'wakatta', now: d1 }).profile;
+    p = recordAnswer(p, {
+      questionId: 'az-d1-34-q1',
+      band: '3-4',
+      area: 'day-1',
+      tags: ['calc'],
+      correct: true,
+      choiceCount: 4,
+      now: d1,
+    }).profile;
+    p = recordMission(p, { missionId: 'day-1', stamp: 'omoshiroi', now: d2 }).profile;
+    // Different-day completion + area answer solved => Lv.3
+    expect(deriveBadges(p).find((b) => b.area === 'day-1')?.level).toBe(3);
+
+    // Different-day review + 3rd completion date => Lv.4
+    p = recordAnswer(p, {
+      questionId: 'az-d1-34-q1',
+      band: '3-4',
+      area: 'day-1',
+      tags: ['calc'],
+      correct: true,
+      choiceCount: 4,
+      now: d3,
+    }).profile;
+    p = recordMission(p, { missionId: 'day-1', stamp: 'shirabetai', now: d3 }).profile;
+    expect(deriveBadges(p).find((b) => b.area === 'day-1')?.level).toBe(4);
+  });
+
+  it('derives tag mastery and identifies weak tags for reinforcement', () => {
+    const d1 = new Date(2026, 11, 7, 10, 0, 0);
+    let p = createEmptyProfile();
+    // calc: 2 first-try correct -> strong
+    p = recordAnswer(p, { questionId: 'az-q1', band: '3-4', area: 'day-1', tags: ['calc'], correct: true, choiceCount: 4, now: d1 }).profile;
+    p = recordAnswer(p, { questionId: 'az-q2', band: '3-4', area: 'day-1', tags: ['calc'], correct: true, choiceCount: 4, now: d1 }).profile;
+    // ai-check: 1 wrong then retry -> growing (recommended for review)
+    p = recordAnswer(p, { questionId: 'az-q3', band: '3-4', area: 'day-2', tags: ['ai-check'], correct: false, choiceCount: 3, now: d1 }).profile;
+
+    const mastery = deriveTagMastery(p);
+    const calc = mastery.tags.find((t) => t.tag === 'calc');
+    const aiCheck = mastery.tags.find((t) => t.tag === 'ai-check');
+    expect(calc?.level).toBe('strong');
+    expect(aiCheck?.level).toBe('growing');
+    expect(mastery.recommendedTag).toBe('ai-check');
+  });
+
+  it('builds a 4-week activity chart ordered oldest to newest', () => {
+    const p = createEmptyProfile();
+    p.streak.activityLog['2026-11-16'] = ['q:1'];
+    p.streak.activityLog['2026-11-17'] = ['q:2'];
+    p.streak.activityLog['2026-11-18'] = ['q:3'];
+    p.streak.activityLog['2026-12-07'] = ['q:4'];
+
+    const chart = deriveWeeklyChart(p, new Date(2026, 11, 7, 10, 0, 0), 4);
+    expect(chart).toHaveLength(4);
+    expect(chart[0].weekKey).toBe('2026-11-16');
+    expect(chart[0].activeDays).toBe(3);
+    expect(chart[0].status).toBe('achieved');
+    expect(chart[3].weekKey).toBe('2026-12-07');
+    expect(chart[3].activeDays).toBe(1);
+    expect(chart[3].isCurrentWeek).toBe(true);
+  });
+
+  it('prioritizes wrong-first questions in deriveReviewQueue and unlocks boat in deriveMapProgress', () => {
+    const d1 = new Date(2026, 11, 1, 10, 0, 0);
+    const dNow = new Date(2026, 11, 7, 10, 0, 0);
+
+    let p = createEmptyProfile();
+    p = recordAnswer(p, { questionId: 'az-d1-34-q1', band: '3-4', area: 'day-1', tags: ['calc'], correct: false, choiceCount: 4, now: d1 }).profile;
+    p = recordAnswer(p, { questionId: 'az-d1-34-q2', band: '3-4', area: 'day-1', tags: ['calc'], correct: true, choiceCount: 4, now: d1 }).profile;
+    p = recordMission(p, { missionId: 'day-1', stamp: 'wakatta', now: d1 }).profile;
+    p = recordMission(p, { missionId: 'day-2', stamp: 'omoshiroi', now: d1 }).profile;
+
+    const queue = deriveReviewQueue(p, dNow);
+    expect(queue[0]?.questionId).toBe('az-d1-34-q1');
+    expect(queue[0]?.reason).toBe('resurrect');
+
+    const map = deriveMapProgress(p, dNow);
+    expect(map.boatUnlocked).toBe(true);
+    expect(map.reviewAreas).toContain('day-1');
   });
 });

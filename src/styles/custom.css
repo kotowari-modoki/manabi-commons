@@ -4280,6 +4280,10 @@ main:has(.bench-memo) h1 {
   --az-primary: #0f766e;
   --az-secondary: #1d4ed8;
   --az-surface: linear-gradient(135deg, rgba(15, 118, 110, 0.12), rgba(29, 78, 216, 0.08));
+  --az-hero-pattern:
+    linear-gradient(to right, rgba(15, 118, 110, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 118, 110, 0.07) 1px, transparent 1px);
+  --az-hero-pattern-size: 22px 22px;
   --az-glow: rgba(15, 118, 110, 0.22);
   max-width: 62rem;
   margin-inline: auto;
@@ -4290,15 +4294,24 @@ main:has(.bench-memo) h1 {
 .az-shell[data-az-theme='space'] {
   --az-primary: #4338ca;
   --az-secondary: #0369a1;
-  --az-surface: linear-gradient(135deg, rgba(67, 56, 202, 0.14), rgba(14, 165, 233, 0.1));
-  --az-glow: rgba(67, 56, 202, 0.24);
+  --az-surface: linear-gradient(135deg, rgba(49, 46, 129, 0.18), rgba(14, 165, 233, 0.14));
+  --az-hero-pattern:
+    radial-gradient(circle at 18% 24%, rgba(250, 204, 21, 0.35) 0 2px, transparent 3px),
+    radial-gradient(circle at 76% 18%, rgba(165, 180, 252, 0.45) 0 2.5px, transparent 3.5px),
+    radial-gradient(circle at 62% 78%, rgba(56, 189, 248, 0.35) 0 2px, transparent 3px),
+    radial-gradient(circle at 88% 64%, rgba(250, 204, 21, 0.3) 0 1.8px, transparent 2.8px);
+  --az-hero-pattern-size: 160px 120px;
+  --az-glow: rgba(67, 56, 202, 0.28);
 }
 
 .az-shell[data-az-theme='nature'] {
   --az-primary: #15803d;
   --az-secondary: #b45309;
-  --az-surface: linear-gradient(135deg, rgba(21, 128, 61, 0.13), rgba(245, 158, 11, 0.1));
-  --az-glow: rgba(21, 128, 61, 0.22);
+  --az-surface: linear-gradient(135deg, rgba(21, 128, 61, 0.14), rgba(245, 158, 11, 0.12));
+  --az-hero-pattern:
+    repeating-radial-gradient(circle at 90% 10%, rgba(21, 128, 61, 0.08) 0 12px, transparent 12px 24px);
+  --az-hero-pattern-size: 220px 220px;
+  --az-glow: rgba(21, 128, 61, 0.24);
 }
 
 .az-topbar {
@@ -5402,10 +5415,217 @@ main:has(.bench-memo) h1 {
   color: var(--az-primary);
 }
 
-/* バッジ Lv.2 強調 */
+/* バッジ Lv.2〜4 強調 */
 .az-badge--lv2 {
+  border-color: #94a3b8;
+  box-shadow: 0 0 0 2px rgba(148, 163, 184, 0.35);
+}
+
+.az-badge--lv3 {
   border-color: #f59e0b;
-  box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.25);
+  box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.35);
+}
+
+.az-badge--lv4 {
+  border-color: #8b5cf6;
+  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.32);
+}
+
+/* 世界観テーマ背景をヒーローに反映 */
+.az-shell .az-hero {
+  background-image: var(--az-hero-pattern), var(--az-surface);
+  background-size: var(--az-hero-pattern-size), cover;
+}
+
+/* 冒険マップの航路と探検ボート */
+.az-voyage-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  padding: 0.65rem 0.95rem;
+  border-radius: 0.85rem;
+  border: 1.5px dashed var(--az-secondary);
+  background: var(--sl-color-bg, #ffffff);
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.az-boat-banner--unlocked {
+  border-style: solid;
+  border-color: var(--az-primary);
+  background: rgba(16, 185, 129, 0.1);
+}
+
+.az-map-route {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--az-secondary);
+}
+
+.az-map-boat {
+  display: inline-block;
+  font-size: 1.35rem;
+  opacity: 0.55;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.az-map-boat--sailing {
+  opacity: 1;
+  transform: translateX(6px);
+}
+
+.az-map-node--review {
+  border-color: #f59e0b;
+}
+
+/* 3タブ統合チャレンジ（1分ひらめき / ○× / なぞなぞ） */
+.az-spark-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.az-spark-tab {
+  padding: 0.45rem 0.9rem;
+  border-radius: 999px;
+  border: 1.5px solid var(--sl-color-gray-5, #cbd5e1);
+  background: var(--sl-color-bg, #ffffff);
+  color: inherit;
+  font-size: 0.86rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.az-spark-tab--active {
+  border-color: var(--az-primary);
+  background: var(--az-primary);
+  color: #ffffff;
+}
+
+/* 学習の可視化：週間グラフ & 分野マスタリー */
+.az-analytics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: 1rem;
+}
+
+.az-chart-bars {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.65rem;
+  align-items: end;
+  min-height: 9.5rem;
+  padding: 0.75rem 0.5rem 0.25rem;
+}
+
+.az-chart-col {
+  display: grid;
+  justify-items: center;
+  gap: 0.35rem;
+}
+
+.az-chart-val {
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.az-chart-track {
+  width: 2.2rem;
+  height: 5.5rem;
+  border-radius: 0.55rem;
+  background: var(--sl-color-gray-6, #e2e8f0);
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+}
+
+.az-chart-fill {
+  width: 100%;
+  border-radius: 0.55rem;
+  background: var(--az-secondary);
+}
+
+.az-chart-col--achieved .az-chart-fill {
+  background: #10b981;
+}
+
+.az-chart-col--protected .az-chart-fill {
+  background: #f59e0b;
+}
+
+.az-chart-col--current .az-chart-fill {
+  background: var(--az-primary);
+}
+
+.az-chart-label {
+  font-size: 0.78rem;
+  color: var(--sl-color-gray-2, #475569);
+}
+
+.az-mastery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  gap: 0.6rem;
+}
+
+.az-mastery-card {
+  display: grid;
+  gap: 0.2rem;
+  padding: 0.7rem 0.85rem;
+  border-radius: 0.8rem;
+  border: 1.5px solid var(--sl-color-gray-5, #cbd5e1);
+  background: var(--sl-color-bg, #ffffff);
+}
+
+.az-mastery-card--strong {
+  border-color: #10b981;
+}
+
+.az-mastery-card--master {
+  border-color: #f59e0b;
+}
+
+.az-mastery-lvl {
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: var(--az-primary);
+}
+
+.az-mastery-recommend {
+  margin: 0;
+  padding: 0.65rem 0.85rem;
+  border-radius: 0.75rem;
+  background: var(--sl-color-bg-sidebar, #f8fafc);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+/* 保護者向け「今月の発見カード」（印刷対応） */
+.az-discovery-card {
+  display: grid;
+  gap: 0.6rem;
+  padding: 1rem 1.2rem;
+  border-radius: 1rem;
+  border: 2px solid var(--az-primary);
+  background: var(--sl-color-bg, #ffffff);
+}
+
+@media print {
+  .az-review-banner,
+  .az-controls-stack,
+  .az-spark-box,
+  .az-backup-panel,
+  .az-reset-row,
+  .az-toast,
+  .az-confetti-layer {
+    display: none !important;
+  }
 }
 
 /* バックアップ・復元UI */

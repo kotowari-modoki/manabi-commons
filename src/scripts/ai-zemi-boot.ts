@@ -6,7 +6,11 @@ import {
   createEmptyStore,
   decodeBackup,
   deriveBadges,
+  deriveMapProgress,
+  deriveReviewQueue,
   deriveStreakSummary,
+  deriveTagMastery,
+  deriveWeeklyChart,
   encodeBackup,
   getActiveProfile,
   migrateV1ToV2,
@@ -41,8 +45,46 @@ const AREA_TITLES: Record<string, string> = {
   'day-5': 'Day 5：こども未来新聞（AIのしくみと未来）',
 };
 
+const AREA_URLS: Record<string, string> = {
+  'day-1': '/manabi-commons/ai-zemi/day-1-foundations/',
+  'day-2': '/manabi-commons/ai-zemi/day-2-ai-detective/',
+  'day-3': '/manabi-commons/ai-zemi/day-3-world-simulator/',
+  'day-4': '/manabi-commons/ai-zemi/day-4-real-world/',
+  'day-5': '/manabi-commons/ai-zemi/day-5-future-news/',
+};
+
+const TAG_TO_AREA: Record<string, string> = {
+  calc: 'day-1',
+  ratio: 'day-1',
+  reading: 'day-1',
+  'ai-check': 'day-2',
+  system: 'day-3',
+};
+
+const THEME_FLAVOR: Record<ThemeId, { kicker: string; greeting: string; worldName: string }> = {
+  lab: {
+    kicker: '🔭 サイエンス研究所ベース',
+    greeting: '研究所へようこそ！まなピコだよ。白衣をきた気分で、きょうの実験をえらぼう！',
+    worldName: 'サイエンス研究所',
+  },
+  space: {
+    kicker: '🌌 うちゅうステーション・コマンド',
+    greeting: 'スターベースへようこそ！まなピコ船長だよ。星々の航路をたどって、ミッションに出発しよう！',
+    worldName: 'うちゅうステーション',
+  },
+  nature: {
+    kicker: '🌿 しぜん探検隊・森のキャンプ',
+    greeting: '森のキャンプへようこそ！まなピコだよ。コンパス片手に、ふしぎを探しに出かけよう！',
+    worldName: 'しぜん探検キャンプ',
+  },
+};
+
+type ChallengeMode = 'spark' | 'marubatsu' | 'riddle';
+
 interface SparkQuestion {
   id: string;
+  mode: ChallengeMode;
+  band?: GradeBand;
   tag: string;
   tags: string[];
   q: string;
@@ -50,38 +92,175 @@ interface SparkQuestion {
   answer: number;
   hint: string;
   explain: string;
+  unscored?: boolean;
 }
 
-const SPARK_QUESTIONS: SparkQuestion[] = [
+const CHALLENGE_BANK: SparkQuestion[] = [
+  // 1分ひらめき（3〜4年向け：少し歯ごたえアップ）
   {
-    id: 'az-spark-1',
+    id: 'az-spark-34-1',
+    mode: 'spark',
+    band: '3-4',
     tag: 'ひらめき算数',
     tags: ['calc'],
-    q: '100円のジュースを2本買って、500円玉を出しました。おつりはいくら？',
-    choices: ['200円', '300円', '400円'],
+    q: '120円のパンを3こ買って、500円玉を出しました。おつりはいくら？',
+    choices: ['120円', '140円', '160円', '240円'],
     answer: 1,
-    hint: 'まず 100円が2本でいくらになるかを考えてみよう！',
-    explain: '100 × 2 ＝ 200円。500 − 200 ＝ 300円！買い物でもすぐ使える計算だね。',
+    hint: '120×3 を「100×3」と「20×3」にわけてから、500から引いてみよう！',
+    explain: '120 × 3 ＝ 360円。500 − 360 ＝ 140円！わけて計算すると暗算でもできるね。',
   },
   {
-    id: 'az-spark-2',
+    id: 'az-spark-34-2',
+    mode: 'spark',
+    band: '3-4',
     tag: 'AIリテラシー',
     tags: ['ai-check'],
-    q: 'AIが「月のうさぎは毎月1回パーティーを開く」と答えたよ。どうする？',
-    choices: ['AIが言ったから信じる', 'お話（フィクション）か事実か確かめる', '友だちにそのまま広める'],
+    q: 'AIが「この町で一番人気の公園は○○公園です」と答えたよ。まず確かめたいことは？',
+    choices: [
+      'AIが言ったからそのまま発表に書く',
+      'いつ・だれに聞いたアンケートか根拠をたしかめる',
+      '友だちにすぐ広める',
+      '文字の色だけ変えて提出する',
+    ],
     answer: 1,
-    hint: 'AIの答えには、作り話がまざることがあるよ。探偵ならどうするかな？',
-    explain: 'AIはお話と事実をまぜて答えることがあるよ。図鑑や科学の本で確かめるのが探偵のワザ！',
+    hint: '「一番人気」と決めつけるには、どんなデータが必要かな？',
+    explain: '「一番」という言葉には根拠が必要！もとのデータや公式情報をたしかめるのが名探偵のワザ。',
   },
   {
-    id: 'az-spark-3',
+    id: 'az-spark-34-3',
+    mode: 'spark',
+    band: '3-4',
     tag: 'システム思考',
     tags: ['system'],
-    q: '暑い日に冷たいレモネード屋さんを開くよ。いちばん起こりやすいのは？',
-    choices: ['買いたい人がふえて早く売り切れる', '買いたい人が0人になる', '氷がぜったいに溶けない'],
+    q: '暑い日に冷たいジュースを安くしすぎると、お店はどうなりやすい？',
+    choices: [
+      'すぐ売り切れるけれど、1杯のもうけが少なくて赤字になることも',
+      'だれも買わなくなる',
+      '材料費が自動で0円になる',
+      '雨がかならず降る',
+    ],
     answer: 0,
-    hint: '自分が暑い日に外を歩いているとき、冷たい飲みものを買いたくなるかな？',
-    explain: '気温が上がると冷たい飲みものの需要（買いたい人）がふえるよ。Day 3 のラボで実験してみよう！',
+    hint: 'たくさん売れても、材料費やお店代より売上が少ないとどうなるかな？',
+    explain: '安いとお客さんはふえるけれど、材料費とお店代をこえる売上があるか計算するのが大切だよ！',
+  },
+  // 1分ひらめき（5〜6年向け：応用）
+  {
+    id: 'az-spark-56-1',
+    mode: 'spark',
+    band: '5-6',
+    tag: '割合チャレンジ',
+    tags: ['ratio', 'calc'],
+    q: '定価600円のノートを「20%引き」にしたあと、さらに100円引きクーポンを使うと何円？',
+    choices: ['360円', '380円', '400円', '420円'],
+    answer: 1,
+    hint: 'まず 600 × 0.8 を求めて、その金額から 100円を引いてみよう！',
+    explain: '600 × 0.8 ＝ 480円。さらに100円引きで 380円！順番に計算するとミスがへるよ。',
+  },
+  {
+    id: 'az-spark-56-2',
+    mode: 'spark',
+    band: '5-6',
+    tag: 'データ読解',
+    tags: ['reading', 'ratio'],
+    q: 'A組は30人中18人、B組は25人中16人が図書館を使ったよ。使った人の割合が高いのは？',
+    choices: ['A組（60%）', 'B組（64%）', 'どちらも同じ', '人数がちがうので比べられない'],
+    answer: 1,
+    hint: 'A組は 18÷30、B組は 16÷25 を小数や%にして比べてみよう！',
+    explain: 'A組は 18÷30＝0.6（60%）、B組は 16÷25＝0.64（64%）。人数だけでなく割合で見ると正確だね！',
+  },
+  {
+    id: 'az-spark-56-3',
+    mode: 'spark',
+    band: '5-6',
+    tag: 'システム思考',
+    tags: ['system'],
+    q: '材料費80円・売値150円のジュースを30杯仕入れて、20杯売れた（お店代400円）。利益は？',
+    choices: ['+200円（黒字）', '+600円（黒字）', '0円', '−200円（赤字）'],
+    answer: 0,
+    hint: '売上は 150×20、費用は 80×30＋400 だよ。売上 − 費用 を計算してみよう！',
+    explain: '売上3000円 − 費用（2400＋400＝2800円）＝ ＋200円！売れ残り10杯分の材料費もかかるのがポイント。',
+  },
+  // ○×（マルバツ）・2択問題（2択配点：1発+15pt / やり直し+3pt）
+  {
+    id: 'az-ox-1',
+    mode: 'marubatsu',
+    tag: '○× AIチェック',
+    tags: ['ai-check'],
+    q: '○か×か：文章を作るAIは、じぶんで実際に体験して意味を理解しているから、絶対にウソをつかない。',
+    choices: ['⭕ まる（正しい）', '❌ ばつ（ちがう）'],
+    answer: 1,
+    hint: 'AIは「つぎに来そうなことば」を予想して文章を作っていたよね。',
+    explain: 'ばつ！AIは言葉のパターンから予想して作るため、もっともらしい誤り（ハルシネーション）を出すことがあるよ。',
+  },
+  {
+    id: 'az-ox-2',
+    mode: 'marubatsu',
+    tag: '○× 算数センス',
+    tags: ['calc'],
+    q: '○か×か：15 × 12 の答えは、「15 × 10」と「15 × 2」をたした数と同じになる。',
+    choices: ['⭕ まる（正しい）', '❌ ばつ（ちがう）'],
+    answer: 0,
+    hint: '12 を 10 と 2 にわけて考えてみよう！',
+    explain: 'まる！150 ＋ 30 ＝ 180。かけ算を分けて計算する（分配法則）と暗算しやすくなるよ。',
+  },
+  {
+    id: 'az-ox-3',
+    mode: 'marubatsu',
+    tag: '○× ことばと根拠',
+    tags: ['reading'],
+    q: '○か×か：「きょうは雨が降った」は事実で、「雨の日はつまらない」は意見・感想である。',
+    choices: ['⭕ まる（正しい）', '❌ ばつ（ちがう）'],
+    answer: 0,
+    hint: 'だれが確かめても同じになるのが「事実」、人によって変わるのが「意見・感想」だよ。',
+    explain: 'まる！事実と意見を切り分けて読むと、ニュースやAIの文章にまどわされにくくなるよ。',
+  },
+  {
+    id: 'az-ox-4',
+    mode: 'marubatsu',
+    tag: '○× お店のしくみ',
+    tags: ['system'],
+    q: '○か×か：ねだんを2倍にすれば、買いたい人の数は変わらないので売上はかならず2倍になる。',
+    choices: ['⭕ まる（正しい）', '❌ ばつ（ちがう）'],
+    answer: 1,
+    hint: '150円のジュースが急に300円になったら、同じ人数が買うかな？',
+    explain: 'ばつ！ねだんが上がると買いたい人（需要）は減りやすいよ。バランスを見るのがシステム思考！',
+  },
+  // 息抜き枠：なぞなぞ（無得点・リラックス）
+  {
+    id: 'az-riddle-1',
+    mode: 'riddle',
+    tag: '息抜きなぞなぞ',
+    tags: ['riddle'],
+    q: 'なぞなぞ①：食べるとどんどん大きくなるのに、水をあげると消えてしまうものはなーんだ？',
+    choices: ['🔥 火（ほのお）', '🌱 たね', '🧊 こおり'],
+    answer: 0,
+    hint: 'キャンプファイヤーで木をくべると大きくなるよ。水をかけると…？',
+    explain: 'こたえは「火」！まきを燃やすと大きくなるけれど、水をかけると消えるね。',
+    unscored: true,
+  },
+  {
+    id: 'az-riddle-2',
+    mode: 'riddle',
+    tag: '息抜きなぞなぞ',
+    tags: ['riddle'],
+    q: 'なぞなぞ②：パンはパンでも、ぜったいに食べられないパンはなーんだ？',
+    choices: ['🥐 クロワッサン', '🍳 フライパン', '🍞 しょくパン'],
+    answer: 1,
+    hint: 'キッチンで目玉焼きをやくときに使う道具だよ！',
+    explain: 'こたえは「フライパン」！定番なぞなぞ、おうちの人にも出してみよう。',
+    unscored: true,
+  },
+  {
+    id: 'az-riddle-3',
+    mode: 'riddle',
+    tag: '息抜きなぞなぞ',
+    tags: ['riddle'],
+    q: 'なぞなぞ③：朝は4本足、昼は2本足、夜は3本足で歩く生きものはなーんだ？',
+    choices: ['🐕 いぬ', '🧑 人間（ひと）', '🦜 とり'],
+    answer: 1,
+    hint: '1日の時間ではなく、「赤ちゃん→大人→お年寄り」の一生にたとえているよ！',
+    explain: 'こたえは「人間」！赤ちゃんはハイハイ（4本）、大人は2本足、お年寄りはつえ（3本）という有名なスフィンクスのなぞなぞだよ。',
+    unscored: true,
   },
 ];
 
@@ -321,20 +500,18 @@ function getManapikoStatusMessage(profile: AiZemiProfileV2): { text: string; moo
   const badges = deriveBadges(profile);
   const unlocked = badges.filter((b) => b.level >= 1).length;
   const streak = deriveStreakSummary(profile);
-  const isLower = profile.settings.gradeBand === '3-4';
+  const flavor = THEME_FLAVOR[profile.settings.theme] ?? THEME_FLAVOR.lab;
 
   if (unlocked === 0) {
     return {
       mood: 'normal',
-      text: isLower
-        ? 'こんにちは、まなピコだよ！きになるけんきゅうとうをタップして、きょうのじっけんをえらぼう！'
-        : 'ようこそ探検基地へ！まなピコだよ。気になる研究棟をタップして、きょうの実験をえらぼう。',
+      text: flavor.greeting,
     };
   }
   if (unlocked === MISSION_AREAS.length) {
     return {
       mood: 'spark',
-      text: 'すごい！5つのエリアをぜんぶ探検したよ！ちがう日にまた挑戦すると、バッジが Lv.2 にレベルアップするよ！',
+      text: `すごい！${flavor.worldName}の5つの島をぜんぶ探検したよ！ちがう日に復習するとバッジが Lv.4 まで育つよ！`,
     };
   }
   if (streak.achievedThisWeek) {
@@ -345,13 +522,17 @@ function getManapikoStatusMessage(profile: AiZemiProfileV2): { text: string; moo
   }
   return {
     mood: 'cheer',
-    text: `いま ${unlocked}つのバッジが光ってるよ！今週は ${streak.activeDaysThisWeek}日 とりくめたね。つぎはどの研究棟にする？`,
+    text: `いま ${unlocked}つのバッジが光ってるよ！今週は ${streak.activeDaysThisWeek}日 とりくめたね。つぎはどの島にする？`,
   };
 }
 
 function applyTheme(theme: ThemeId): void {
+  const flavor = THEME_FLAVOR[theme] ?? THEME_FLAVOR.lab;
   document.querySelectorAll<HTMLElement>('.az-shell').forEach((shell) => {
     shell.setAttribute('data-az-theme', theme);
+  });
+  document.querySelectorAll<HTMLElement>('[data-az-theme-kicker]').forEach((el) => {
+    el.textContent = flavor.kicker;
   });
   document.querySelectorAll<HTMLButtonElement>('[data-az-theme-btn]').forEach((btn) => {
     const active = btn.getAttribute('data-az-theme-btn') === theme;
@@ -417,14 +598,32 @@ function renderAll(profile: AiZemiProfileV2): void {
   });
   renderManapikoFace(statusMsg.mood);
 
+  const mapProgress = deriveMapProgress(profile);
+  document.querySelectorAll<HTMLElement>('[data-az-boat-banner]').forEach((el) => {
+    el.textContent = mapProgress.boatUnlocked
+      ? '⛵ 探検ボート出航！Day 4・Day 5 の島へも波をこえて冒険しよう（どの島からでも入れるよ）'
+      : '⛵ Day 1〜3 のうち2つクリアすると探検ボートが出航！（いまも全エリア自由に入れるよ）';
+    el.classList.toggle('az-boat-banner--unlocked', mapProgress.boatUnlocked);
+  });
+
+  document.querySelectorAll<HTMLElement>('[data-az-map-boat]').forEach((el) => {
+    el.classList.toggle('az-map-boat--sailing', mapProgress.boatUnlocked);
+  });
+
   document.querySelectorAll<HTMLElement>('[data-az-map-node]').forEach((node) => {
     const id = node.getAttribute('data-az-map-node');
     const b = id ? badgeMap.get(id) : undefined;
     const done = Boolean(b && b.level >= 1);
+    const needsReview = Boolean(id && mapProgress.reviewAreas.includes(id));
     node.classList.toggle('az-map-node--done', done);
+    node.classList.toggle('az-map-node--review', needsReview);
     const stateEl = node.querySelector<HTMLElement>('[data-az-map-state]');
     if (stateEl) {
-      stateEl.textContent = done ? `★ Lv.${b?.level}` : 'GO →';
+      if (needsReview) {
+        stateEl.textContent = done ? `★ Lv.${b?.level}・🔄復習` : '🔄 ふっかつ';
+      } else {
+        stateEl.textContent = done ? `★ Lv.${b?.level}` : 'GO →';
+      }
     }
   });
 
@@ -434,12 +633,18 @@ function renderAll(profile: AiZemiProfileV2): void {
     const level = b?.level ?? 0;
     const done = level >= 1;
     badgeEl.classList.toggle('az-badge--unlocked', done);
-    badgeEl.classList.toggle('az-badge--lv2', level >= 2);
+    badgeEl.classList.toggle('az-badge--lv2', level === 2);
+    badgeEl.classList.toggle('az-badge--lv3', level === 3);
+    badgeEl.classList.toggle('az-badge--lv4', level >= 4);
     badgeEl.setAttribute('data-unlocked', done ? 'true' : 'false');
     badgeEl.setAttribute('data-level', String(level));
     const statusEl = badgeEl.querySelector<HTMLElement>('[data-az-badge-state]');
     if (statusEl) {
-      if (level >= 2) {
+      if (level >= 4) {
+        statusEl.textContent = '🌈 Lv.4 マスター';
+      } else if (level === 3) {
+        statusEl.textContent = '👑 Lv.3 ゴールド';
+      } else if (level === 2) {
         statusEl.textContent = isLower ? '★★ Lv.2 パワーアップ！' : '★★ Lv.2 シルバー';
       } else if (level === 1) {
         statusEl.textContent = isLower ? '★ Lv.1 ゲット！' : '★ Lv.1 獲得ずみ';
@@ -447,6 +652,114 @@ function renderAll(profile: AiZemiProfileV2): void {
         statusEl.textContent = isLower ? '○ これから' : '○ 未獲得';
       }
     }
+  });
+
+  // 4-week activity bar chart
+  const weeklyChart = deriveWeeklyChart(profile);
+  document.querySelectorAll<HTMLElement>('[data-az-weekly-chart]').forEach((container) => {
+    container.textContent = '';
+    weeklyChart.forEach((bar) => {
+      const col = document.createElement('div');
+      col.className = `az-chart-col az-chart-col--${bar.status}`;
+      const count = document.createElement('span');
+      count.className = 'az-chart-val';
+      const mark = bar.status === 'achieved' ? '★' : bar.status === 'protected' ? '🎫' : '';
+      count.textContent = `${bar.activeDays}日${mark}`;
+      const track = document.createElement('div');
+      track.className = 'az-chart-track';
+      const fill = document.createElement('div');
+      fill.className = 'az-chart-fill';
+      const pct = Math.min(100, Math.round((bar.activeDays / Math.max(bar.goalDays, 5)) * 100));
+      fill.style.height = `${Math.max(bar.activeDays > 0 ? 18 : 6, pct)}%`;
+      track.appendChild(fill);
+      const lbl = document.createElement('span');
+      lbl.className = 'az-chart-label';
+      lbl.textContent = bar.label;
+      col.append(count, track, lbl);
+      container.appendChild(col);
+    });
+  });
+
+  // Tag mastery grid
+  const mastery = deriveTagMastery(profile);
+  const masteryLabelMap: Record<string, string> = {
+    new: '🌱 これから',
+    growing: '🌿 のびざかり',
+    strong: '⭐ とくい！',
+    master: '🏆 マスター',
+  };
+  document.querySelectorAll<HTMLElement>('[data-az-mastery-grid]').forEach((grid) => {
+    grid.textContent = '';
+    mastery.tags.forEach((item) => {
+      const card = document.createElement('div');
+      card.className = `az-mastery-card az-mastery-card--${item.level}`;
+      const title = document.createElement('strong');
+      title.textContent = item.label;
+      const lvl = document.createElement('span');
+      lvl.className = 'az-mastery-lvl';
+      lvl.textContent = masteryLabelMap[item.level] ?? '🌱 これから';
+      const stats = document.createElement('small');
+      stats.textContent = item.attempted > 0 ? `せいかい ${item.solved} / ${item.attempted}` : 'まだ挑戦前だよ';
+      card.append(title, lvl, stats);
+      grid.appendChild(card);
+    });
+  });
+  document.querySelectorAll<HTMLElement>('[data-az-mastery-recommend]').forEach((el) => {
+    if (!mastery.recommendedTag) {
+      el.textContent = '✨ どの分野もバランスよく進んでいるよ！';
+      return;
+    }
+    const found = mastery.tags.find((t) => t.tag === mastery.recommendedTag);
+    const areaId = TAG_TO_AREA[mastery.recommendedTag] ?? 'day-1';
+    el.textContent = '';
+    const span = document.createElement('span');
+    span.textContent = `💡 おすすめの強化分野：「${found?.label ?? mastery.recommendedTag}」を伸ばしてみよう → `;
+    const link = document.createElement('a');
+    link.href = AREA_URLS[areaId] ?? '/manabi-commons/ai-zemi/day-1-foundations/';
+    link.textContent = `${AREA_TITLES[areaId] ?? areaId} へ`;
+    el.append(span, link);
+  });
+
+  // Review queue ("ふっかつ問題")
+  const reviewQueue = deriveReviewQueue(profile);
+  document.querySelectorAll<HTMLElement>('[data-az-review-list]').forEach((list) => {
+    list.textContent = '';
+    if (reviewQueue.length === 0) {
+      const li = document.createElement('li');
+      li.className = 'az-log-empty';
+      li.textContent = '✨ いま復習が必要な問題はないよ！新しいミッションや1分ひらめきに挑戦してみよう。';
+      list.appendChild(li);
+      return;
+    }
+    reviewQueue.slice(0, 4).forEach((item) => {
+      const li = document.createElement('li');
+      li.className = 'az-log-item';
+      const title = document.createElement('span');
+      title.className = 'az-log-title';
+      const badgeText = item.reason === 'resurrect' ? '🔄 ふっかつ（もう一度！）' : '📅 おさらい';
+      const areaName = AREA_TITLES[item.area] ?? 'ウォームアップ問題';
+      title.textContent = `${badgeText}：${areaName}`;
+      if (AREA_URLS[item.area]) {
+        const a = document.createElement('a');
+        a.className = 'az-reset-btn';
+        a.style.textDecoration = 'none';
+        a.href = AREA_URLS[item.area];
+        a.textContent = '挑戦する →';
+        li.append(title, a);
+      } else {
+        const note = document.createElement('span');
+        note.className = 'az-log-meta';
+        note.textContent = '上の「1分ひらめき / ○×」で再挑戦できるよ！';
+        li.append(title, note);
+      }
+      list.appendChild(li);
+    });
+  });
+
+  // Printable parent discovery card summary
+  document.querySelectorAll<HTMLElement>('[data-az-discovery-summary]').forEach((el) => {
+    const solvedTotal = Object.values(profile.questions).filter((q) => Boolean(q.lastCorrectAt)).length;
+    el.textContent = `クリア済みエリア：${completedCount} / ${MISSION_AREAS.length} ・ 解いた問題：${solvedTotal}問 ・ 今週の取り組み：${streak.activeDaysThisWeek}日 ・ たんけんXP：${profile.points.totalEarned}`;
   });
 
   document.querySelectorAll<HTMLElement>('[data-az-mission-card]').forEach((card) => {
@@ -790,16 +1103,31 @@ function initSparkWidget(): void {
   if (!root || root.dataset.azBound === 'true') return;
   root.dataset.azBound = 'true';
 
+  let mode: ChallengeMode = 'spark';
   let index = 0;
   const tagEl = root.querySelector<HTMLElement>('[data-spark-tag]');
   const qEl = root.querySelector<HTMLElement>('[data-spark-q]');
   const choicesEl = root.querySelector<HTMLElement>('[data-spark-choices]');
   const feedbackEl = root.querySelector<HTMLElement>('[data-spark-feedback]');
   const nextBtn = root.querySelector<HTMLButtonElement>('[data-spark-next]');
+  const modeBtns = root.querySelectorAll<HTMLButtonElement>('[data-spark-mode]');
+
+  function currentList(): SparkQuestion[] {
+    const band = getActiveProfile(loadStore()).settings.gradeBand;
+    const filtered = CHALLENGE_BANK.filter((q) => q.mode === mode && (!q.band || q.band === band));
+    return filtered.length > 0 ? filtered : CHALLENGE_BANK.filter((q) => q.mode === mode);
+  }
 
   function render(): void {
-    const item = SPARK_QUESTIONS[index];
-    if (tagEl) tagEl.textContent = `${item.tag}（${index + 1} / ${SPARK_QUESTIONS.length}）`;
+    const list = currentList();
+    if (list.length === 0) return;
+    const item = list[index % list.length];
+    modeBtns.forEach((btn) => {
+      const active = btn.getAttribute('data-spark-mode') === mode;
+      btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+      btn.classList.toggle('az-spark-tab--active', active);
+    });
+    if (tagEl) tagEl.textContent = `${item.tag}（${(index % list.length) + 1} / ${list.length}）`;
     if (qEl) qEl.textContent = item.q;
     if (feedbackEl) {
       feedbackEl.hidden = true;
@@ -821,18 +1149,20 @@ function initSparkWidget(): void {
           btn.classList.add(ok ? 'az-spark-choice--ok' : 'az-spark-choice--ng');
 
           let answerRes: ReturnType<typeof recordAnswer> | null = null;
-          const { profile } = updateProfile((p) => {
-            answerRes = recordAnswer(p, {
-              questionId: item.id,
-              band: p.settings.gradeBand,
-              area: 'spark',
-              tags: item.tags,
-              correct: ok,
-              choiceCount: item.choices.length,
+          if (!item.unscored) {
+            const { profile } = updateProfile((p) => {
+              answerRes = recordAnswer(p, {
+                questionId: item.id,
+                band: p.settings.gradeBand,
+                area: mode === 'marubatsu' ? 'marubatsu' : 'spark',
+                tags: item.tags,
+                correct: ok,
+                choiceCount: item.choices.length,
+              });
+              return answerRes.profile;
             });
-            return answerRes.profile;
-          });
-          renderAll(profile);
+            renderAll(profile);
+          }
 
           if (feedbackEl) {
             feedbackEl.hidden = false;
@@ -840,13 +1170,12 @@ function initSparkWidget(): void {
             if (ok) {
               const pts = (answerRes as ReturnType<typeof recordAnswer> | null)?.pointsAwarded ?? 0;
               const xpNote = pts > 0 ? `（+${pts} XP）` : '';
-              // Show explanation BEFORE points to protect intrinsic motivation.
               feedbackEl.textContent = `★ せいかい！ ${item.explain} ${xpNote}`.trim();
-              showToast(`✨ ひらめきクリア！${xpNote}`, {
-                celebrate: Boolean((answerRes as ReturnType<typeof recordAnswer> | null)?.isFirstTry),
-              });
+              showToast(
+                item.unscored ? '🧩 なぞなぞクリア！ナイスひらめき！' : `✨ ひらめきクリア！${xpNote}`,
+                { celebrate: item.unscored || Boolean((answerRes as ReturnType<typeof recordAnswer> | null)?.isFirstTry) },
+              );
             } else {
-              // Show thinking hint rather than giving away the answer immediately.
               feedbackEl.textContent = `△ おしい！ヒント：${item.hint}`;
             }
           }
@@ -856,12 +1185,39 @@ function initSparkWidget(): void {
     }
   }
 
+  modeBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const target = btn.getAttribute('data-spark-mode') as ChallengeMode | null;
+      if (!target) return;
+      mode = target;
+      index = 0;
+      render();
+    });
+  });
+
   if (nextBtn) {
     nextBtn.addEventListener('click', () => {
-      index = (index + 1) % SPARK_QUESTIONS.length;
+      index += 1;
       render();
     });
   }
+
+  // Re-render when grade band changes so 3-4 / 5-6 spark questions switch immediately.
+  document.querySelectorAll<HTMLButtonElement>('[data-az-grade-btn]').forEach((btn) => {
+    if (btn.dataset.azSparkGradeBound === 'true') return;
+    btn.dataset.azSparkGradeBound = 'true';
+    btn.addEventListener('click', () => {
+      index = 0;
+      window.setTimeout(render, 0);
+    });
+  });
+
+  document.querySelectorAll<HTMLButtonElement>('[data-az-print-card]').forEach((btn) => {
+    if (btn.dataset.azBound === 'true') return;
+    btn.dataset.azBound = 'true';
+    btn.addEventListener('click', () => window.print());
+  });
+
   render();
 }
 
