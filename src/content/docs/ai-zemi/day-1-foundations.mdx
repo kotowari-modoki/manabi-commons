@@ -37,6 +37,7 @@ content_status:
 
 import AnimatedStep from '../../../components/AnimatedStep.astro';
 import Quiz from '../../../components/Quiz.astro';
+import AiZemiBoot from '../../../components/AiZemiBoot.astro';
 
 <div class="az-shell">
 
@@ -83,6 +84,9 @@ import Quiz from '../../../components/Quiz.astro';
 ### ステップ2：計算の暗号にチャレンジ
 
 <Quiz
+  id="az-d1-34-q1"
+  area="day-1"
+  tags={['calc']}
   question="暗号①：24 × 5 の答えはどれ？（紙に書いて考えてもOK！）"
   choices={['100', '110', '120', '140']}
   answer={2}
@@ -90,6 +94,9 @@ import Quiz from '../../../components/Quiz.astro';
 />
 
 <Quiz
+  id="az-d1-34-q2"
+  area="day-1"
+  tags={['calc']}
   question="暗号②：毎日15分ずつ、4日間本を読むと、ぜんぶで何分になる？"
   choices={['45分', '60分（1時間）', '75分', '90分']}
   answer={1}
@@ -103,6 +110,9 @@ import Quiz from '../../../components/Quiz.astro';
 > 土曜と日曜は午前10時〜午後4時まで使えます。飲みものは、ふたのしまる水とうだけ持ちこめます。
 
 <Quiz
+  id="az-d1-34-q3"
+  area="day-1"
+  tags={['reading']}
   question="暗号③：メモに書いてあることから、確実にいえるのはどれ？"
   choices={[
     '金曜日の午後4時は開いている',
@@ -145,6 +155,9 @@ import Quiz from '../../../components/Quiz.astro';
 ### ステップ2：計算の暗号にチャレンジ
 
 <Quiz
+  id="az-d1-56-q1"
+  area="day-1"
+  tags={['calc', 'ratio']}
   question="暗号①：定価400円のノートが20%引きで売られています。代金はいくら？"
   choices={['280円', '300円', '320円', '380円']}
   answer={2}
@@ -152,6 +165,9 @@ import Quiz from '../../../components/Quiz.astro';
 />
 
 <Quiz
+  id="az-d1-56-q2"
+  area="day-1"
+  tags={['calc']}
   question="暗号②：3.6 ÷ 0.4 の答えはどれ？"
   choices={['0.9', '9', '90', '14.4']}
   answer={1}
@@ -165,6 +181,9 @@ import Quiz from '../../../components/Quiz.astro';
 > ただし、まだ回答していない人が4人います。委員会では、残りの4人の意見も聞いたうえで希望リストを出す予定です。
 
 <Quiz
+  id="az-d1-56-q3"
+  area="day-1"
+  tags={['reading', 'ratio']}
   question="暗号③：このメモから読み取れることとして、最も適切なのはどれ？"
   choices={[
     'クラスの全員が科学マンガを希望している',
@@ -203,4 +222,4 @@ import Quiz from '../../../components/Quiz.astro';
 
 </div>
 
-<script is:inline src="/manabi-commons/ai-zemi/ai-zemi.js"></script>
+<AiZemiBoot />

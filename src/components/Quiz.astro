@@ -3,19 +3,29 @@
 // ABOUTME: Supports 2-4 multiple choice options with immediate feedback and localStorage progress.
 
 interface Props {
+  id?: string;
+  area?: string;
+  tags?: string[];
   question: string;
   choices: string[];
   answer: number;
   explanation?: string;
 }
 
-const { question, choices, answer, explanation } = Astro.props;
-const questionKey = `quiz-${question.replace(/[\s？?]/g, '-').toLowerCase().slice(0, 50)}`;
+const { id, area, tags, question, choices, answer, explanation } = Astro.props;
+const questionKey = id ?? `quiz-${question.replace(/[\s？?]/g, '-').toLowerCase().slice(0, 50)}`;
 ---
 
 <!-- data-answer is visible in the DOM. On a fully static site there is no way to hide the
      answer from a determined inspector, so this is an accepted trade-off for the target age group. -->
-<div class="quiz-container" data-answer={answer} data-key={questionKey}>
+<div
+  class="quiz-container"
+  data-answer={answer}
+  data-key={questionKey}
+  data-quiz-id={id}
+  data-quiz-area={area}
+  data-quiz-tags={tags ? tags.join(',') : undefined}
+>
   <div class="quiz-label">🎯 チャレンジ！</div>
   <p class="quiz-question">{question}</p>
   <div class="quiz-choices">
@@ -149,8 +159,9 @@ const questionKey = `quiz-${question.replace(/[\s？?]/g, '-').toLowerCase().sli
     buttons.forEach((btn, i) => {
       btn.addEventListener('click', () => {
         buttons.forEach((b) => (b.disabled = true));
+        const isCorrect = checkAnswer(i, answerIndex);
 
-        if (checkAnswer(i, answerIndex)) {
+        if (isCorrect) {
           btn.classList.add('correct');
           feedback.textContent = '⭐ 正解！';
           feedback.removeAttribute('hidden');
@@ -175,6 +186,20 @@ const questionKey = `quiz-${question.replace(/[\s？?]/g, '-').toLowerCase().sli
           });
           container.appendChild(retry);
         }
+
+        document.dispatchEvent(
+          new CustomEvent('manabi:quiz-answer', {
+            detail: {
+              key: questionKey,
+              id: container.dataset.quizId ?? questionKey,
+              area: container.dataset.quizArea ?? 'day-1',
+              tags: (container.dataset.quizTags ?? '').split(',').filter(Boolean),
+              correct: isCorrect,
+              choiceIndex: i,
+              choiceCount: buttons.length,
+            },
+          }),
+        );
       });
     });
   });

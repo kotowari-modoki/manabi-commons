@@ -30,39 +30,77 @@ content_status:
     - /japanese/grade-3-kanji-aquarium/
     - /math/grade-5-cosmo-quest/
     - /parent-guide/habit-tracking-sheet/
-  update_note: "AIゼミ Phase 1 PoC の独立エントリーポイントとして新規作成。未レビュー教材のため、子どもへの配信前に保護者確認を必須としている。"
+  update_note: "AIゼミ Phase 1 基盤更新：案内ロボを「まなピコ」へ改称し、v2 学習きろく（週間リズム・お休みチケット・XP・バッジLv.1〜2・手動バックアップ）とお祝い演出を追加。未レビュー教材のため保護者確認を必須としている。"
 ---
 
+import AiZemiBoot from '../../../components/AiZemiBoot.astro';
+
 <div class="az-shell">
+
+<p class="az-storage-warning" data-az-storage-warning hidden aria-live="polite"></p>
 
 <details class="az-review-banner">
   <summary>⚠️ おうちの方へ：このページは PoC 版（未レビュー）です（タップして確認）</summary>
   <ul>
     <li>状態：<code>human_review: required</code> / <code>safety_review: required</code> / <code>age_level_review: required</code></li>
     <li>お子さまに渡す前に、内容・難易度・表現を確認してください。</li>
-    <li>外部サーバーへの送信は一切ありません。進捗スタンプのみ端末内の <code>localStorage</code> に保存されます（氏名・自由記述は保存しません）。</li>
-    <li>家庭内Wi-Fiでの起動方法や教材の追加方法は <a href="/manabi-commons/ai-zemi/parent-guide/">おうちの方へ：運用・教材追加ガイド</a> をご覧ください。</li>
+    <li>外部サーバーへの送信は一切ありません。端末内の <code>localStorage</code> にのみ、学年コース・テーマ・ミッション完了スタンプ・クイズの回答履歴（IDと正誤・回数）・活動日・XP を保存します（氏名・自由記述は保存しません）。</li>
+    <li>家庭内Wi-Fiでの起動方法や iPad での記録保持（ホーム画面に追加・バックアップ）は <a href="/manabi-commons/ai-zemi/parent-guide/">おうちの方へ：運用・教材追加ガイド</a> をご覧ください。</li>
   </ul>
 </details>
 
 <section class="az-hero" aria-label="AIゼミ 探検基地">
   <span class="az-hero-kicker">🧭 自分だけの研究ベース</span>
   <div class="az-labot-row">
-    <div class="az-labot-avatar" aria-hidden="true">
-      <svg width="56" height="56" viewBox="0 0 64 64" fill="none">
-        <line x1="32" y1="6" x2="32" y2="15" stroke="#0f766e" stroke-width="3.5" stroke-linecap="round" />
-        <circle cx="32" cy="6" r="4" fill="#f59e0b" />
-        <rect x="12" y="15" width="40" height="34" rx="11" fill="#0f172a" />
-        <rect x="17" y="21" width="30" height="18" rx="6" fill="#0f766e" />
-        <circle cx="26" cy="30" r="3.5" fill="#fef08a" />
-        <circle cx="38" cy="30" r="3.5" fill="#fef08a" />
-        <path d="M27 42 Q32 46 37 42" stroke="#5eead4" stroke-width="2.5" stroke-linecap="round" fill="none" />
-        <rect x="20" y="51" width="24" height="7" rx="3.5" fill="#1d4ed8" />
-      </svg>
-    </div>
+    <button
+      type="button"
+      class="az-manapiko-btn"
+      data-az-manapiko-btn
+      aria-label="まなピコに話しかける"
+    >
+      <div class="az-labot-avatar" aria-hidden="true">
+        <svg width="62" height="62" viewBox="0 0 64 64" fill="none">
+          <line x1="32" y1="6" x2="32" y2="14" stroke="#0f766e" stroke-width="3.5" stroke-linecap="round" />
+          <circle cx="32" cy="6" r="4.5" fill="#f59e0b" />
+          <circle cx="11" cy="31" r="4" fill="#14b8a6" />
+          <circle cx="53" cy="31" r="4" fill="#14b8a6" />
+          <rect x="12" y="14" width="40" height="34" rx="13" fill="#0f172a" />
+          <rect x="16" y="19" width="32" height="24" rx="8" fill="#0f766e" />
+          <g data-az-manapiko-face>
+            <circle cx="25" cy="30" r="3.6" fill="#fef08a" />
+            <circle cx="39" cy="30" r="3.6" fill="#fef08a" />
+            <circle cx="26" cy="29" r="1.2" fill="#0f172a" />
+            <circle cx="40" cy="29" r="1.2" fill="#0f172a" />
+            <circle cx="20" cy="35" r="2.2" fill="#fda4af" opacity="0.7" />
+            <circle cx="44" cy="35" r="2.2" fill="#fda4af" opacity="0.7" />
+            <path d="M27 38 Q32 42 37 38" stroke="#5eead4" stroke-width="2.6" stroke-linecap="round" fill="none" />
+          </g>
+          <rect x="21" y="50" width="22" height="8" rx="4" fill="#1d4ed8" />
+        </svg>
+      </div>
+      <span class="az-manapiko-tap-hint">タップで会話</span>
+    </button>
     <div class="az-labot-bubble">
-      <span class="az-labot-name">案内ロボ・ラボット</span>
-      <span data-az-labot-msg>ようこそ探検基地へ！気になる研究棟をタップして、きょうの実験をえらぼう。</span>
+      <span class="az-labot-name">案内ロボ・まなピコ</span>
+      <span data-az-labot-msg>ようこそ探検基地へ！まなピコだよ。気になる研究棟をタップして、きょうの実験をえらぼう。</span>
+    </div>
+  </div>
+  <div class="az-status-strip" aria-label="今週のきろく">
+    <div class="az-status-pill">
+      <span>📅 今週のペース</span>
+      <strong data-az-week-days>0 / 3日</strong>
+    </div>
+    <div class="az-status-pill">
+      <span>🔥 連続達成</span>
+      <strong data-az-week-streak>0週</strong>
+    </div>
+    <div class="az-status-pill">
+      <span>🎫 お休みチケット</span>
+      <strong data-az-rest-tickets>1枚</strong>
+    </div>
+    <div class="az-status-pill">
+      <span>⭐ たんけんXP</span>
+      <strong data-az-xp-total>0 XP</strong>
     </div>
   </div>
   <div class="az-controls-stack">
@@ -264,8 +302,25 @@ content_status:
     <li class="az-log-empty">まだ記録はありません。気になったミッションから1つひらいてみよう！</li>
   </ul>
   <p style="margin:0; font-size:0.85rem;">
-    ※ この記録はこのiPad/ブラウザの中だけ（<code>localStorage</code>）に保存され、外部には送られません。ブラウザの履歴消去などで消えることがあります。
+    ※ この記録はこのiPad/ブラウザの中だけ（<code>localStorage</code>）に保存され、外部には送られません。Safari で 7日以上開かないと消える場合があるため、下のバックアップや「ホーム画面に追加」も活用できます。
   </p>
+  <details class="az-backup-panel">
+    <summary>💾 きろくのバックアップ・復元（端末の引きつぎ用）</summary>
+    <div class="az-backup-body">
+      <div class="az-reset-row">
+        <button type="button" class="az-reset-btn" data-az-backup-export>バックアップコードを作る</button>
+        <button type="button" class="az-reset-btn" data-az-backup-copy>コピーする</button>
+        <button type="button" class="az-reset-btn" data-az-backup-import>貼り付けたコードから復元する</button>
+      </div>
+      <textarea
+        class="az-backup-textarea"
+        data-az-backup-code
+        placeholder="AZ2: ではじまるバックアップコードがここに出ます（復元するときはここに貼り付けてください）"
+        aria-label="バックアップコード"
+      ></textarea>
+      <p class="az-reset-status" data-az-backup-status hidden aria-live="polite"></p>
+    </div>
+  </details>
   <div class="az-reset-row">
     <button type="button" class="az-reset-btn" data-az-reset-btn>きろくをリセットする</button>
     <a class="az-reset-btn" style="text-decoration:none; display:inline-flex; align-items:center;" href="/manabi-commons/ai-zemi/parent-guide/">おうちの方へ（運用・追加ガイド）</a>
@@ -280,4 +335,4 @@ content_status:
 
 </div>
 
-<script is:inline src="/manabi-commons/ai-zemi/ai-zemi.js"></script>
+<AiZemiBoot />

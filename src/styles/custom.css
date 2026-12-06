@@ -5328,12 +5328,224 @@ main:has(.bench-memo) h1 {
   color: var(--az-primary);
 }
 
+.az-storage-warning {
+  margin: 0;
+  padding: 0.65rem 0.9rem;
+  border-radius: 0.75rem;
+  border: 1px solid #f59e0b;
+  background: rgba(254, 243, 199, 0.7);
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+/* まなピコ タップ会話ボタン */
+.az-manapiko-btn {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+  padding: 0.35rem;
+  border: 2px solid transparent;
+  border-radius: 1rem;
+  background: transparent;
+  cursor: pointer;
+  color: inherit;
+  transition: transform 0.18s ease, border-color 0.18s ease;
+}
+
+.az-manapiko-btn:hover,
+.az-manapiko-btn:focus-visible {
+  border-color: var(--az-primary);
+  transform: translateY(-2px);
+}
+
+.az-manapiko-tap-hint {
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: var(--az-primary);
+}
+
+@keyframes az-bounce {
+  0% { transform: scale(1); }
+  35% { transform: scale(1.1) translateY(-4px); }
+  70% { transform: scale(0.96); }
+  100% { transform: scale(1); }
+}
+
+.az-manapiko-bounce {
+  animation: az-bounce 0.38s ease;
+}
+
+/* 週間リズム・XP・お休みチケット サマリーバー */
+.az-status-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr));
+  gap: 0.65rem;
+}
+
+.az-status-pill {
+  display: grid;
+  gap: 0.15rem;
+  padding: 0.65rem 0.85rem;
+  border-radius: 0.85rem;
+  border: 1.5px solid var(--sl-color-gray-5, #cbd5e1);
+  background: var(--sl-color-bg, #ffffff);
+}
+
+.az-status-pill span {
+  font-size: 0.78rem;
+  color: var(--sl-color-gray-2, #475569);
+}
+
+.az-status-pill strong {
+  font-size: 1.08rem;
+  color: var(--az-primary);
+}
+
+/* バッジ Lv.2 強調 */
+.az-badge--lv2 {
+  border-color: #f59e0b;
+  box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.25);
+}
+
+/* バックアップ・復元UI */
+.az-backup-panel {
+  border: 1.5px dashed var(--sl-color-gray-4, #94a3b8);
+  border-radius: 0.85rem;
+  padding: 0.75rem 1rem;
+  background: var(--sl-color-bg-sidebar, #f8fafc);
+}
+
+.az-backup-panel summary {
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 0.92rem;
+}
+
+.az-backup-body {
+  display: grid;
+  gap: 0.65rem;
+  margin-top: 0.75rem;
+}
+
+.az-backup-textarea {
+  width: 100%;
+  min-height: 4.5rem;
+  padding: 0.6rem;
+  border-radius: 0.6rem;
+  border: 1.5px solid var(--sl-color-gray-5, #cbd5e1);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.82rem;
+  background: var(--sl-color-bg, #ffffff);
+  color: inherit;
+}
+
+/* Day 3 実験の前の予想カード */
+.az-predict-box {
+  display: grid;
+  gap: 0.55rem;
+  padding: 0.85rem 1rem;
+  border-radius: 0.85rem;
+  border: 1.5px dashed var(--az-primary);
+  background: var(--sl-color-bg-sidebar, #f8fafc);
+}
+
+.az-predict-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.az-predict-btn {
+  padding: 0.45rem 0.85rem;
+  border-radius: 999px;
+  border: 1.5px solid var(--sl-color-gray-5, #cbd5e1);
+  background: var(--sl-color-bg, #ffffff);
+  color: inherit;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.az-predict-btn--active {
+  border-color: var(--az-primary);
+  background: var(--az-primary);
+  color: #ffffff;
+}
+
+.az-predict-result {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--az-primary);
+}
+
+/* お祝いトースト & 軽量紙吹雪 */
+.az-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 1.25rem;
+  transform: translate(-50%, 1rem);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 9999;
+  max-width: min(92vw, 30rem);
+  padding: 0.8rem 1.25rem;
+  border-radius: 999px;
+  background: #0f172a;
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 0.95rem;
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.28);
+  transition: opacity 0.22s ease, transform 0.22s ease;
+}
+
+.az-toast--visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.az-confetti-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 9998;
+}
+
+.az-confetti-piece {
+  position: absolute;
+  top: -12px;
+  width: 10px;
+  height: 14px;
+  border-radius: 2px;
+  animation: az-confetti-fall 1.35s ease-out forwards;
+}
+
+@keyframes az-confetti-fall {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(var(--az-drift, 0px), 85vh, 0) rotate(540deg);
+    opacity: 0;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .az-map-node,
   .az-badge,
   .az-grade-btn,
-  .az-progress-fill {
+  .az-progress-fill,
+  .az-manapiko-btn,
+  .az-toast {
     transition: none;
+  }
+
+  .az-manapiko-bounce,
+  .az-confetti-piece {
+    animation: none;
   }
 }
 

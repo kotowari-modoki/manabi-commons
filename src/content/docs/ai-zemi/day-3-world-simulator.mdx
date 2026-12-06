@@ -32,6 +32,7 @@ content_status:
 ---
 
 import Quiz from '../../../components/Quiz.astro';
+import AiZemiBoot from '../../../components/AiZemiBoot.astro';
 
 <div class="az-shell">
 
@@ -125,6 +126,16 @@ import Quiz from '../../../components/Quiz.astro';
     </label>
   </div>
 
+  <div class="az-predict-box">
+    <strong>🔬 実験の前に予想してみよう（点数には関係ないよ・すきなものをタップ）</strong>
+    <div class="az-predict-row" role="group" aria-label="実験の予想">
+      <button type="button" class="az-predict-btn" data-sim-predict="profit" aria-pressed="false">📈 黒字でうまくいく</button>
+      <button type="button" class="az-predict-btn" data-sim-predict="leftover" aria-pressed="false">🥤 売れ残りがふえる</button>
+      <button type="button" class="az-predict-btn" data-sim-predict="soldout" aria-pressed="false">🏃 売り切れになる</button>
+    </div>
+    <p class="az-predict-result" data-sim-predict-result hidden aria-live="polite"></p>
+  </div>
+
   <div class="az-sim-actions">
     <button type="button" class="az-sim-btn" data-sim-run-day>▶ 1日テストをうごかす</button>
     <button type="button" class="az-sim-btn az-sim-btn--alt" data-sim-run-week>📊 5日間まとめて実験する</button>
@@ -138,6 +149,9 @@ import Quiz from '../../../components/Quiz.astro';
 ## 実験のふり返りクイズ
 
 <Quiz
+  id="az-d3-q1"
+  area="day-3"
+  tags={['system']}
   question="仕入れ数を多くしすぎると、なぜ利益が減りやすいのかな？"
   choices={[
     '売れ残った分も材料費がかかってしまうから',
@@ -171,4 +185,4 @@ import Quiz from '../../../components/Quiz.astro';
 
 </div>
 
-<script is:inline src="/manabi-commons/ai-zemi/ai-zemi.js"></script>
+<AiZemiBoot />

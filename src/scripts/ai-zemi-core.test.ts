@@ -1,0 +1,291 @@
+// ABOUTME: Unit tests for AI-Zemi v2 core progression, weekly streak, migration, and backup logic.
+// ABOUTME: Verifies date boundaries, non-punitive scoring, ticket ordering, corruption recovery, and safe resets.
+
+import { describe, expect, it } from 'vitest';
+import {
+  collectResetQuizKeys,
+  createEmptyProfile,
+  createEmptyStore,
+  decodeBackup,
+  deriveBadges,
+  deriveStreakSummary,
+  encodeBackup,
+  KNOWN_LEGACY_QUIZ_QUESTIONS,
+  localDateKey,
+  migrateV1ToV2,
+  normalizeStore,
+  recordAnswer,
+  recordMission,
+  recordSimulatorRun,
+  settleWeeks,
+  toLegacyQuizKey,
+  weekKeyForDate,
+} from './ai-zemi-core';
+
+describe('localDateKey & weekKeyForDate', () => {
+  it('uses local calendar date rather than UTC date across early morning hours', () => {
+    const earlyMorning = new Date(2026, 11, 7, 0, 30, 0); // 2026-12-07 00:30 local
+    const beforeNine = new Date(2026, 11, 7, 8, 59, 0);
+    const afterNine = new Date(2026, 11, 7, 9, 0, 0);
+
+    expect(localDateKey(earlyMorning)).toBe('2026-12-07');
+    expect(localDateKey(beforeNine)).toBe('2026-12-07');
+    expect(localDateKey(afterNine)).toBe('2026-12-07');
+  });
+
+  it('uses Monday local date as week key cleanly across year boundaries', () => {
+    expect(weekKeyForDate('2026-12-28')).toBe('2026-12-28'); // Monday
+    expect(weekKeyForDate('2026-12-31')).toBe('2026-12-28'); // Thursday
+    expect(weekKeyForDate('2027-01-01')).toBe('2026-12-28'); // Friday
+    expect(weekKeyForDate('2027-01-03')).toBe('2026-12-28'); // Sunday
+    expect(weekKeyForDate('2027-01-04')).toBe('2027-01-04'); // Next Monday
+  });
+});
+
+describe('migrateV1ToV2 & normalizeStore', () => {
+  it('migrates v1 progress, stamps, legacy dates, and solved quizzes without polluting weekly streaks', () => {
+    const legacyKey = toLegacyQuizKey(KNOWN_LEGACY_QUIZ_QUESTIONS[0]);
+    const store = migrateV1ToV2({
+      gradeBand: '5-6',
+      theme: 'space',
+      progress: {
+        'day-1': { completed: true, stamp: 'omoshiroi', date: '2026-12-01' },
+        invalid: { completed: true, stamp: 'wakatta', date: '2026-12-01' },
+      },
+      quizKeys: [legacyKey],
+      legacyQuizProgress: {
+        [legacyKey]: true,
+        'quiz-other-subject-math': true,
+      },
+    });
+
+    const p = store.profiles.default;
+    expect(p.settings.gradeBand).toBe('5-6');
+    expect(p.settings.theme).toBe('space');
+    expect(p.missions['day-1']?.stamp).toBe('omoshiroi');
+    expect(p.missions['day-1']?.legacyRecordedAt).toBe('2026-12-01');
+    expect(p.missions['invalid']).toBeUndefined();
+    expect(p.points.balance).toBe(40); // 30 (day-1) + 10 (legacy quiz)
+    expect(p.points.totalEarned).toBe(40);
+    expect(Object.keys(p.streak.activityLog)).toHaveLength(0);
+    expect(p.questions[`legacy:${legacyKey}`]?.firstResult).toBe('unknown');
+    expect(deriveBadges(p).find((b) => b.area === 'day-1')?.level).toBe(1);
+  });
+
+  it('repairs only corrupted fields while preserving intact points and protects unknown future versions', () => {
+    const partial = normalizeStore({
+      version: 2,
+      activeProfileId: 'default',
+      profiles: {
+        default: {
+          points: { balance: 120, totalEarned: 200, todayEarned: 'broken' },
+          badges: ['corrupted'],
+        },
+      },
+    });
+    expect(partial.unknownVersion).toBe(false);
+    expect(partial.store.profiles.default.points.balance).toBe(120);
+    expect(partial.store.profiles.default.points.todayEarned).toBe(0);
+
+    const future = normalizeStore({ version: 99, activeProfileId: 'default', profiles: {} });
+    expect(future.unknownVersion).toBe(true);
+  });
+});
+
+describe('recordAnswer (non-punitive points, lifetime guard, daily caps)', () => {
+  it('awards +30 on first-try 4-choice, +10 on retry, and never deducts points', () => {
+    const day1 = new Date(2026, 11, 7, 10, 0, 0);
+    let profile = createEmptyProfile();
+
+    // First-try correct on 4-choice
+    const r1 = recordAnswer(profile, {
+      questionId: 'az-d1-34-q1',
+      band: '3-4',
+      area: 'day-1',
+      tags: ['calc'],
+      correct: true,
+      choiceCount: 4,
+      now: day1,
+    });
+    expect(r1.pointsAwarded).toBe(30);
+    expect(r1.isFirstTry).toBe(true);
+    profile = r1.profile;
+
+    // Wrong first try on another question -> 0pt, recorded immediately so reload cannot reset it
+    const r2Wrong = recordAnswer(profile, {
+      questionId: 'az-d1-34-q2',
+      band: '3-4',
+      area: 'day-1',
+      tags: ['calc'],
+      correct: false,
+      choiceCount: 4,
+      now: day1,
+    });
+    expect(r2Wrong.pointsAwarded).toBe(0);
+    expect(r2Wrong.profile.questions['az-d1-34-q2'].firstResult).toBe('wrong');
+    profile = r2Wrong.profile;
+
+    // Retry correct -> +10pt (no deduction)
+    const r2Retry = recordAnswer(profile, {
+      questionId: 'az-d1-34-q2',
+      band: '3-4',
+      area: 'day-1',
+      tags: ['calc'],
+      correct: true,
+      choiceCount: 4,
+      now: day1,
+    });
+    expect(r2Retry.pointsAwarded).toBe(10);
+    expect(r2Retry.profile.points.balance).toBe(40);
+    expect(r2Retry.profile.questions['az-d1-34-q2'].firstResult).toBe('wrong');
+
+    // Re-answering the same solved question on a different day awards +20 resurrection bonus once
+    const day2 = new Date(2026, 11, 8, 10, 0, 0);
+    const r2Rev = recordAnswer(r2Retry.profile, {
+      questionId: 'az-d1-34-q2',
+      band: '3-4',
+      area: 'day-1',
+      tags: ['calc'],
+      correct: true,
+      choiceCount: 4,
+      now: day2,
+    });
+    expect(r2Rev.isReview).toBe(true);
+    expect(r2Rev.pointsAwarded).toBe(20);
+  });
+
+  it('scales binary-choice rewards down and enforces the 150pt daily total cap', () => {
+    const day = new Date(2026, 11, 7, 15, 0, 0);
+    let profile = createEmptyProfile();
+
+    const bin = recordAnswer(profile, {
+      questionId: 'az-bin-1',
+      band: '3-4',
+      area: 'spark',
+      tags: ['riddle'],
+      correct: true,
+      choiceCount: 2,
+      now: day,
+    });
+    expect(bin.pointsAwarded).toBe(15);
+    profile = bin.profile;
+
+    for (let i = 1; i <= 6; i += 1) {
+      profile = recordAnswer(profile, {
+        questionId: `az-cap-${i}`,
+        band: '3-4',
+        area: 'day-1',
+        tags: ['calc'],
+        correct: true,
+        choiceCount: 4,
+        now: day,
+      }).profile;
+    }
+    expect(profile.points.todayEarned).toBe(150);
+    expect(profile.points.balance).toBe(150);
+  });
+});
+
+describe('settleWeeks & gentle weekly streak with rest tickets', () => {
+  it('processes unsettled weeks chronologically: evaluate -> ticket -> bonus -> refill, and treats 0-day weeks as rest', () => {
+    let profile = createEmptyProfile();
+    profile.streak.restTickets = 1;
+
+    // Week 1 (2026-11-09): active 3 days -> achieved (+50pt), refill +1 ticket -> 2 tickets
+    profile.streak.activityLog['2026-11-09'] = ['q:1'];
+    profile.streak.activityLog['2026-11-10'] = ['q:2'];
+    profile.streak.activityLog['2026-11-11'] = ['q:3'];
+
+    // Week 2 (2026-11-16): active 1 day (< 3) -> protected (consumes 1 ticket -> 1), then refill +1 -> 2 tickets
+    profile.streak.activityLog['2026-11-17'] = ['q:4'];
+
+    // Week 3 (2026-11-23): active 0 days -> rest week (no ticket consumed, no refill)
+    // Week 4 (2026-11-30): active 3 days -> achieved (+50pt), refill +1 -> 3 tickets (capped at 3)
+    profile.streak.activityLog['2026-11-30'] = ['q:5'];
+    profile.streak.activityLog['2026-12-01'] = ['q:6'];
+    profile.streak.activityLog['2026-12-02'] = ['q:7'];
+
+    // Open app in Week 5 (2026-12-07)
+    const settled = settleWeeks(profile, new Date(2026, 11, 7, 10, 0, 0));
+    expect(settled.streak.settledWeeks['2026-11-09'].status).toBe('achieved');
+    expect(settled.streak.settledWeeks['2026-11-16'].status).toBe('protected');
+    expect(settled.streak.settledWeeks['2026-11-23'].status).toBe('rest');
+    expect(settled.streak.settledWeeks['2026-11-30'].status).toBe('achieved');
+    expect(settled.points.balance).toBe(100); // 2 achieved weeks * 50pt
+    expect(settled.streak.restTickets).toBe(3);
+
+    const summary = deriveStreakSummary(settled, new Date(2026, 11, 7, 10, 0, 0));
+    expect(summary.consecutiveWeeks).toBe(2); // 2 achieved weeks preserved across protected & rest
+  });
+
+  it('does not allow refilling before consuming when restTickets is 0', () => {
+    const profile = createEmptyProfile();
+    profile.streak.restTickets = 0;
+    profile.streak.lastSettledWeek = '2026-11-09';
+    profile.streak.settledWeeks['2026-11-09'] = {
+      goal: 3,
+      activeDays: 3,
+      status: 'achieved',
+      bonusClaimed: true,
+    };
+    // Week of 2026-11-16: active 1 day with 0 tickets -> missed, then refills 1 ticket for next week
+    profile.streak.activityLog['2026-11-17'] = ['q:1'];
+
+    const settled = settleWeeks(profile, new Date(2026, 11, 23, 10, 0, 0));
+    expect(settled.streak.settledWeeks['2026-11-16'].status).toBe('missed');
+    expect(settled.streak.restTickets).toBe(1);
+  });
+});
+
+describe('recordMission, badges, simulator, backup, and reset keys', () => {
+  it('awards +25 once on first mission completion, ignores stamp re-edits, and levels badge to Lv.2 on a different day', () => {
+    const d1 = new Date(2026, 11, 7, 10, 0, 0);
+    const d2 = new Date(2026, 11, 8, 10, 0, 0);
+
+    const m1 = recordMission(createEmptyProfile(), { missionId: 'day-1', stamp: 'wakatta', now: d1 });
+    expect(m1.pointsAwarded).toBe(25);
+    expect(m1.newBadgeLevel).toBe(1);
+    expect(m1.badgeLeveledUp).toBe(true);
+
+    // Changing stamp same day -> edit only, 0pt
+    const mEdit = recordMission(m1.profile, { missionId: 'day-1', stamp: 'omoshiroi', now: d1 });
+    expect(mEdit.pointsAwarded).toBe(0);
+    expect(mEdit.newBadgeLevel).toBe(1);
+
+    // Re-visiting and recording on a different day -> Lv.2
+    const m2 = recordMission(mEdit.profile, { missionId: 'day-1', stamp: 'shirabetai', now: d2 });
+    expect(m2.newBadgeLevel).toBe(2);
+    expect(m2.badgeLeveledUp).toBe(true);
+  });
+
+  it('caps simulator goal bonus to once per day per challenge', () => {
+    const d1 = new Date(2026, 11, 7, 10, 0, 0);
+    const s1 = recordSimulatorRun(createEmptyProfile(), 'juice-5day', true, d1);
+    expect(s1.pointsAwarded).toBe(25);
+    const s2 = recordSimulatorRun(s1.profile, 'juice-5day', true, d1);
+    expect(s2.pointsAwarded).toBe(0);
+  });
+
+  it('round-trips backup codes and collects only AI-Zemi quiz keys for reset', () => {
+    const store = createEmptyStore();
+    store.profiles.default.points.balance = 75;
+    store.profiles.default.missions['day-2'] = {
+      completedAt: '2026-12-07',
+      completedDates: ['2026-12-07'],
+      stamp: 'wakatta',
+    };
+
+    const code = encodeBackup(store);
+    const decoded = decodeBackup(code);
+    expect(decoded.ok).toBe(true);
+    if (decoded.ok) {
+      expect(decoded.store.profiles.default.points.balance).toBe(75);
+      expect(decoded.store.profiles.default.missions['day-2']?.stamp).toBe('wakatta');
+    }
+    expect(decodeBackup('invalid-code').ok).toBe(false);
+
+    const keys = collectResetQuizKeys(store, [], ['az-d1-34-q1', 'quiz-normal-math-1']);
+    expect(keys).toContain('az-d1-34-q1');
+    expect(keys).not.toContain('quiz-normal-math-1');
+  });
+});

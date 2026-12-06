@@ -34,6 +34,7 @@ content_status:
 ---
 
 import Quiz from '../../../components/Quiz.astro';
+import AiZemiBoot from '../../../components/AiZemiBoot.astro';
 
 <div class="az-shell">
 
@@ -93,7 +94,7 @@ import Quiz from '../../../components/Quiz.astro';
 
 ## ③ チャレンジ：「事実」か「予想・意見」か見分けよう
 
-<div class="az-fact-item" data-az-fact-item data-az-fact-answer="fact" data-az-fact-explain="生成AIがもっともらしい誤りを出すことがあるのは、仕組み上たしかめられている事実です。">
+<div class="az-fact-item" data-az-fact-item data-az-fact-id="fact-1" data-az-fact-answer="fact" data-az-fact-explain="生成AIがもっともらしい誤りを出すことがあるのは、仕組み上たしかめられている事実です。">
   <p style="margin:0;"><strong>文1：</strong>「文章を作るAIは、もっともらしいけれど事実とちがう答えを書くことがある。」</p>
   <div class="az-fact-buttons">
     <button type="button" class="az-fact-btn" data-az-fact-btn="fact" aria-pressed="false">📌 事実（たしかめられる）</button>
@@ -102,7 +103,7 @@ import Quiz from '../../../components/Quiz.astro';
   <div class="az-fact-result" data-az-fact-result hidden aria-live="polite"></div>
 </div>
 
-<div class="az-fact-item" data-az-fact-item data-az-fact-answer="opinion" data-az-fact-explain="10年後にすべての宿題がなくなるかどうかは、まだだれにも断言できない未来の予想です。">
+<div class="az-fact-item" data-az-fact-item data-az-fact-id="fact-2" data-az-fact-answer="opinion" data-az-fact-explain="10年後にすべての宿題がなくなるかどうかは、まだだれにも断言できない未来の予想です。">
   <p style="margin:0;"><strong>文2：</strong>「10年後には、小学校の宿題はすべてAIが代わりにやるようになるにちがいない。」</p>
   <div class="az-fact-buttons">
     <button type="button" class="az-fact-btn" data-az-fact-btn="fact" aria-pressed="false">📌 事実（たしかめられる）</button>
@@ -112,6 +113,9 @@ import Quiz from '../../../components/Quiz.astro';
 </div>
 
 <Quiz
+  id="az-d5-q1"
+  area="day-5"
+  tags={['ai-check']}
   question="AIが教えてくれたことを使うとき、一番安心できる行動はどれ？"
   choices={[
     'AIが言ったことだから、確認せずにそのまま信じる',
@@ -148,4 +152,4 @@ import Quiz from '../../../components/Quiz.astro';
 
 </div>
 
-<script is:inline src="/manabi-commons/ai-zemi/ai-zemi.js"></script>
+<AiZemiBoot />
