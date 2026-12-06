@@ -84,8 +84,8 @@
 <path d="M152 90L151 120L163 143" stroke="#dba17d" stroke-width="6.9" fill="none" stroke-linecap="round" stroke-linejoin="round" />
 <path d="M152 90L152 101" stroke="#7c9aaf" stroke-width="12.5" fill="none" stroke-linecap="round" stroke-linejoin="round" />
 <path d="M152 90L152 101" stroke="#e3edf3" stroke-width="10.4" fill="none" stroke-linecap="round" stroke-linejoin="round" />
-<path d="M149 105L148 92" stroke="#ab7358" stroke-width="11" fill="none" stroke-linecap="round" stroke-linejoin="round" />
-<path d="M149 105L148 92" stroke="#eeb08b" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M149 104L148 92" stroke="#ab7358" stroke-width="11" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M149 104L148 92" stroke="#eeb08b" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round" />
 <path d="M118 73L96 102L89 140" stroke="#ac7254" stroke-width="10.3" fill="none" stroke-linecap="round" stroke-linejoin="round" />
 <path d="M118 73L96 102L89 140" stroke="#efae87" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round" />
 <path d="M-8-3Q0-6 8-3l-1 25q-7 2-14 0z" fill="#2a486b" stroke="#253e5b" stroke-width="1" transform="translate(118 73) rotate(37.2)"/>
@@ -102,7 +102,7 @@
 <path d="M146 92L145 120L154 148" stroke="#efae87" stroke-width="6.9" fill="none" stroke-linecap="round" stroke-linejoin="round" />
 <path d="M146 92L146 102" stroke="#7c9aaf" stroke-width="12.5" fill="none" stroke-linecap="round" stroke-linejoin="round" />
 <path d="M146 92L146 102" stroke="#fffef9" stroke-width="10.4" fill="none" stroke-linecap="round" stroke-linejoin="round" />
-<g transform="translate(150 118) rotate(131)">
+<g transform="translate(149 116) rotate(167)">
 <path d="M-12-6Q-10-15 2-14Q13-13 13-3L16 2l-3 1Q12 12 5 14Q-6 16-11 7Z" fill="#f5ba93" stroke="#aa704f" stroke-width="1.1"/>
 <path d="M-11 7Q-14 4-14 0Q-17-3-14-7Q-15-12-10-13Q-8-17-3-15Q3-18 8-15Q13-15 14-10Q17-7 10-6L8-9Q5-5-4-4l-1 7-4-1z" fill="#44322e"/>
 <path d="M-11-8q5-5 15-4" stroke="#785349" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round" />
