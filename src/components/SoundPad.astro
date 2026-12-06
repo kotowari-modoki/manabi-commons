@@ -707,6 +707,7 @@ const STEP_LABELS = ['1', '・', '2', '・', '3', '・', '4', '・'];
     display: flex;
     flex-direction: column;
     gap: 0.3rem;
+    width: 100%;
     min-width: 24rem;
   }
 
@@ -793,9 +794,14 @@ const STEP_LABELS = ['1', '・', '2', '・', '3', '・', '4', '・'];
     background: #1e293b;
   }
 
-  .sp-seq-cell.is-half,
-  .sp-seq-step-head.is-half {
-    margin-left: 0.2rem;
+  /* 前半4ステップと後半4ステップの区切りは幅を増やさない枠線で表現する */
+  .sp-seq-cell.is-half {
+    border-left-width: 2.5px;
+    border-left-color: #64748b;
+  }
+
+  :root[data-theme='dark'] .sp-seq-cell.is-half {
+    border-left-color: #94a3b8;
   }
 
   .sp-seq-cell--melody.is-on {
@@ -810,10 +816,10 @@ const STEP_LABELS = ['1', '・', '2', '・', '3', '・', '4', '・'];
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
   }
 
+  /* 再生中ステップはサイズを変えず内側ハイライトのみ行い、右端での横スクロール発生を防ぐ */
   .sp-seq-cell.is-current {
-    outline: 2.5px solid #facc15;
-    outline-offset: -2px;
-    transform: scale(1.03);
+    box-shadow: inset 0 0 0 3px #facc15;
+    filter: brightness(1.08);
   }
 
   .sp-footnote {
