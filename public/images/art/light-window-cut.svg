@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="338" viewBox="0 0 720 338">
+  <!-- ABOUTME: Traces the cutting path from and back to the fold. -->
+  <!-- ABOUTME: The opened frame shows the matching two-sided cutouts. -->
+  <rect width="720" height="338" rx="22" fill="#edf5f8"/>
+  <path d="M360 40v258" stroke="#c4d9e2" stroke-width="2"/>
+  <g fill="#243653" font-family="system-ui, sans-serif" font-size="27" font-weight="700" text-anchor="middle">
+    <text x="180" y="47">わから切る</text>
+    <text x="540" y="47">開くと、あなができる</text>
+  </g>
+  <path d="M152 74h88v230h-88Z" fill="#fffdf5" stroke="#3a5976" stroke-width="3"/>
+  <path d="M152 75v228" stroke="#285b73" stroke-width="5"/>
+  <path d="m152 103 43 35-43 35m0 25a29 29 0 0 1 0 58" fill="none" stroke="#986130" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="m176 116 8 13-15-4m9 19-10 16 18-5m-10 57 5 12 6-11m-19 31-10 10 15-1" fill="none" stroke="#986130" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="m92 103 26-12 26 12-26 6 17 16-19-8-24-8" fill="#b8c5d2" stroke="#3a5976" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M94 102 78 93m15 16-14 9" fill="none" stroke="#3a5976" stroke-width="4"/>
+  <g fill="none" stroke="#2e7c82" stroke-width="6">
+    <ellipse cx="70" cy="90" rx="11" ry="9"/><ellipse cx="70" cy="121" rx="11" ry="9"/>
+  </g>
+  <path d="M452 74h176v230H452Z M540 103l43 35-43 35-43-35Z M569 227a29 29 0 1 0-58 0 29 29 0 1 0 58 0Z" fill="#fffdf5" fill-rule="evenodd" stroke="#3a5976" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M540 78v19m0 82v13m0 70v38" fill="none" stroke="#66859c" stroke-dasharray="7 5" stroke-width="2.5"/>
+</svg>

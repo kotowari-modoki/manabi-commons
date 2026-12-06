@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="330" viewBox="0 0 720 330">
+  <!-- ABOUTME: Shows how to fold the card and mark two parallel cuts. -->
+  <!-- ABOUTME: Dimension lines mark the width and depth of the pop-up step. -->
+  <rect width="720" height="330" rx="22" fill="#f9f0f1"/>
+  <path d="M360 40v250" stroke="#e2cbd7" stroke-width="2"/>
+  <g fill="#4b3052" font-family="system-ui, sans-serif" font-size="26" font-weight="700" text-anchor="middle">
+    <text x="180" y="47">短いへんを合わせる</text>
+    <text x="540" y="47">わから２本切る</text>
+  </g>
+  <rect x="106" y="72" width="148" height="212" rx="3" fill="#fffdf6" stroke="#675073" stroke-width="3"/>
+  <path d="M107 73h146v105H107Z" fill="#eadcf0"/>
+  <path d="M107 178h146" stroke="#8e688e" stroke-width="3" stroke-dasharray="8 6"/>
+  <path d="M108 73h145m-145 210h145" stroke="#8b4772" stroke-width="5"/>
+  <path d="M165 98c73 17 73 121 4 153m9-19-14 22 26 2" stroke="#8b4772" fill="none" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="427" y="120" width="214" height="149" rx="3" fill="#fffdf6" stroke="#675073" stroke-width="3"/>
+  <path d="M429 269h210" stroke="#675073" stroke-width="6" stroke-linecap="round"/>
+  <path d="M499 267v-42m64 42v-42" stroke="#943755" stroke-width="5"/>
+  <path d="m492 241 7-12 7 12m50 0 7-12 7 12" stroke="#943755" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M497 279v18m68-18v18m-68-8h68m19-63h19m-19 41h19m-9-41v41" stroke="#7e6786" stroke-width="2" fill="none"/>
+  <g fill="#4b3052" font-family="system-ui, sans-serif" font-size="22" font-weight="700" text-anchor="middle">
+    <text x="452" y="301">わ</text>
+    <text x="532" y="319">3 cm</text>
+    <text x="634" y="252">2 cm</text>
+  </g>
+</svg>

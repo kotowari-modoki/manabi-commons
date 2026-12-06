@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="350" viewBox="0 0 720 350">
+  <!-- ABOUTME: Shows the crease that joins the ends of the two cuts. -->
+  <!-- ABOUTME: The opened card shows the step projecting toward the reader. -->
+  <rect width="720" height="350" rx="22" fill="#f9f0f1"/>
+  <path d="M360 40v270" stroke="#e2cbd7" stroke-width="2"/>
+  <g fill="#4b3052" font-family="system-ui, sans-serif" font-size="25" font-weight="700" text-anchor="middle">
+    <text x="180" y="47">おりすじをつける</text>
+    <text x="540" y="47">中へおしこんで開く</text>
+  </g>
+  <path d="M68 106h219v150H68Z" fill="#fffdf6" stroke="#675073" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M68 256h77m65 0h77" stroke="#675073" stroke-width="5" stroke-linecap="round"/>
+  <path d="M146 256v-45h64v45Z" fill="#f4e3ef" stroke="#a57a9f" stroke-width="2" stroke-dasharray="5 4"/>
+  <path d="M146 212h64l-5-30h-53Z" fill="#d399b3" stroke="#8b4772" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M146 211h64" stroke="#583b64" stroke-width="3" stroke-dasharray="6 4"/>
+  <path d="M222 244c30-6 38-27 28-48m-2 14 1-18 14 11" stroke="#943755" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M138 173 113 141h-8" stroke="#7e6786" stroke-width="2" fill="none"/>
+  <text x="122" y="306" fill="#4b3052" font-family="system-ui, sans-serif" font-size="24" font-weight="700">切った線の先でおる</text>
+  <path d="m405 96 243 27v119l-243-27Z" fill="#fffdf6" stroke="#675073" stroke-width="3" stroke-linejoin="round"/>
+  <path d="m405 215 243 27-37 68-243-27Z" fill="#e8daeb" stroke="#675073" stroke-width="3" stroke-linejoin="round"/>
+  <path d="m491 224 70 8v-36l-70-8Z" fill="#9b769b" stroke="#675073" stroke-width="2.5"/>
+  <path d="m491 188 70 8-22 40-70-8Z" fill="#f8ccd7" stroke="#8b4772" stroke-width="3" stroke-linejoin="round"/>
+  <path d="m469 228 70 8v36l-70-8Z" fill="#d390aa" stroke="#8b4772" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M421 207q-24 30 36 36m-12-11 14 11-16 8" fill="none" stroke="#943755" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M564 272l24 44" stroke="#7e6786" stroke-width="2" fill="none"/>
+  <text x="588" y="336" fill="#4b3052" font-family="system-ui, sans-serif" font-size="24" font-weight="700" text-anchor="middle">内がわに段</text>
+</svg>

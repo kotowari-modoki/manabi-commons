@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="350" viewBox="0 0 720 350">
+  <!-- ABOUTME: Marks the lower back of the drawing for a tape loop. -->
+  <!-- ABOUTME: The drawing attaches to the front of the step only. -->
+  <rect width="720" height="350" rx="22" fill="#f9f0f1"/>
+  <path d="M360 40v270" stroke="#e2cbd7" stroke-width="2"/>
+  <g fill="#4b3052" font-family="system-ui, sans-serif" font-size="25" font-weight="700" text-anchor="middle">
+    <text x="180" y="47">うらの下にテープ</text>
+    <text x="540" y="47">段の手前にはる</text>
+  </g>
+  <path d="M92 260V160l82-77 82 77v100Z" fill="#fff4d9" stroke="#8b5671" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M152 213h47v34h-47Z" fill="#fed687" stroke="#8c653a" stroke-width="2.5" stroke-dasharray="5 4"/>
+  <ellipse cx="191" cy="231" rx="5" ry="13" fill="#f7eaba" stroke="#8c653a" stroke-width="2"/>
+  <path d="M200 231h71l24 29" stroke="#7e6786" stroke-width="2" fill="none"/>
+  <text x="201" y="306" fill="#4b3052" font-family="system-ui, sans-serif" font-size="24" font-weight="700">テープの輪</text>
+  <path d="m428 100 224 24v113l-224-24Z" fill="#fffdf6" stroke="#675073" stroke-width="3" stroke-linejoin="round"/>
+  <path d="m428 213 224 24-39 70-224-24Z" fill="#e8daeb" stroke="#675073" stroke-width="3" stroke-linejoin="round"/>
+  <path d="m505 186 70 8-22 40-70-8Z" fill="#f8ccd7" stroke="#8b4772" stroke-width="3" stroke-linejoin="round"/>
+  <path d="m483 226 70 8v38l-70-8Z" fill="#d390aa" stroke="#8b4772" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M491 265v-69l26-26 27 31v70Z" fill="#fff0c9" stroke="#6e4060" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="m486 197 31-32 32 35" stroke="#b74d68" stroke-width="5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="m496 215 42 5m-40 8 12 1v12l-12-1Zm21 5 15 2v34l-15-2Z" stroke="#7d536c" stroke-width="2" fill="#e4a5a9"/>
+  <path d="m479 263 12 2 53 6 13 1 23 31" stroke="#943755" fill="none" stroke-width="2.5" stroke-dasharray="5 3"/>
+  <text x="580" y="330" fill="#4b3052" font-family="system-ui, sans-serif" font-size="24" font-weight="700" text-anchor="middle">下を合わせる</text>
+</svg>

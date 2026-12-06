@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="248" viewBox="0 0 720 248">
+  <!-- ABOUTME: Illustrates two scissor safety habits used in the paper crafts. -->
+  <!-- ABOUTME: Closed blades rest on the table; fingers stay off the cutting line. -->
+  <rect width="720" height="248" rx="22" fill="#f9efdb"/>
+  <path d="M360 35v178" stroke="#e7d1aa" stroke-width="2"/>
+  <g fill="#4e3828" font-family="system-ui, sans-serif" font-size="25" font-weight="700" text-anchor="middle">
+    <text x="180" y="48">閉じて机に置く</text>
+    <text x="541" y="48">指を線からはなす</text>
+  </g>
+  <path d="M64 177h231M390 177h290" stroke="#cfac7f" stroke-width="3" stroke-linecap="round"/>
+  <g transform="rotate(-12 182 129)">
+    <path d="M120 115l45-1 96 6q12 2 12 7 0 5-12 7l-96 7-45-1Z" fill="#d5dee8" stroke="#344b61" stroke-width="3"/>
+    <path d="M166 128h99" stroke="#637a8b" stroke-width="2"/>
+    <g fill="#f9efdb" stroke="#256e74" stroke-width="10">
+      <ellipse cx="105" cy="113" rx="22" ry="15"/><ellipse cx="105" cy="146" rx="22" ry="15"/>
+    </g>
+    <circle cx="159" cy="128" r="5" fill="#344b61"/>
+  </g>
+  <path d="M416 77h246v100H416Z" fill="#fffdf5" stroke="#9b754f" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M578 176v-79" stroke="#37546f" stroke-width="3" stroke-dasharray="7 5"/>
+  <path d="M467 191c1-13 2-21 2-31l-9-19q-3-10 4-13 7-2 13 8l5 7 2-38q1-8 8-8 8 1 8 9v23q3-7 10-6 6 2 6 10 5-5 11-2 5 3 5 10 7-2 11 3 6 8-3 27l-5 20Z" fill="#edb895" stroke="#89533d" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M549 112h-30m9-8-9 8 9 8" fill="none" stroke="#986130" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M578 197v-26" stroke="#637a8b" stroke-width="5" stroke-linecap="round"/>
+  <g fill="none" stroke="#256e74" stroke-width="5">
+    <ellipse cx="569" cy="204" rx="7" ry="10"/><ellipse cx="587" cy="204" rx="7" ry="10"/>
+  </g>
+</svg>
