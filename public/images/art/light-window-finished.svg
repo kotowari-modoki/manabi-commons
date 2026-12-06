@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="416" viewBox="0 0 720 416">
+  <!-- ABOUTME: Shows the finished tissue-paper decoration in daylight. -->
+  <!-- ABOUTME: Two cutouts reveal overlapping layers of different colors. -->
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#86cbef"/>
+      <stop offset="1" stop-color="#e0f5f6"/>
+    </linearGradient>
+    <linearGradient id="wall" x2="1" y2="1">
+      <stop stop-color="#f6dcac"/>
+      <stop offset="1" stop-color="#fff3df"/>
+    </linearGradient>
+    <clipPath id="glass"><rect x="105" y="31" width="510" height="304" rx="10"/></clipPath>
+    <clipPath id="gem"><path d="m360 94 55 45-55 45-55-45Z"/></clipPath>
+    <clipPath id="bubble"><circle cx="360" cy="239" r="36"/></clipPath>
+  </defs>
+  <rect width="720" height="416" rx="22" fill="url(#wall)"/>
+  <path d="M91 35a17 17 0 0 1 17-17h504a17 17 0 0 1 17 17v310H91Z" fill="#be916b"/>
+  <g clip-path="url(#glass)">
+    <rect x="105" y="31" width="510" height="304" fill="url(#sky)"/>
+    <path d="M106 141c23-4 31-19 53-17 28 3 29 20 51 24l45 7M479 113c22-6 24-25 56-24 20 1 29 15 39 23l44 12" fill="none" stroke="#fff" stroke-width="13" opacity=".77" stroke-linecap="round"/>
+    <path d="M99 277c68-63 141-70 205-20 64 52 95 3 157-23 54-23 122-16 161 10v95H99Z" fill="#a4d9c6"/>
+    <path d="M99 303c59-28 102-20 156-10 67 11 101 37 171 24 88-16 146-56 198-50v72H99Z" fill="#74bab2"/>
+    <path d="M164 32h29L106 214v-56Zm358 0h18L390 335h-18Z" fill="#fff" opacity=".26"/>
+    <path d="M106 193h509M220 31v304M501 31v304" stroke="#d7a983" stroke-width="14"/>
+    <path d="M106 188h509M215 31v304M496 31v304" stroke="#f1c8a5" stroke-width="5"/>
+  </g>
+  <path d="M78 335h564v17H78z" fill="#f3caa2"/>
+  <path d="M78 352h564l-17 12H96Z" fill="#a97458"/>
+  <path d="m308 372 54 1 45 34-65-3Zm103 1 44 0 48 24-48 2Z" fill="#f4a987" opacity=".37"/>
+  <path d="m439 373 28 1 56 25-28 4Z" fill="#6fc1cb" opacity=".32"/>
+  <rect x="253" y="58" width="222" height="273" rx="5" fill="#2c2e48" opacity=".18"/>
+  <rect x="249" y="52" width="222" height="273" rx="5" fill="#243653"/>
+  <path d="M261 77v-13h15m169 0h14v13m0 221v15h-14m-169 0h-15v-15" stroke="#a2b8d6" fill="none" stroke-width="2" stroke-linecap="round"/>
+  <g clip-path="url(#gem)">
+    <path d="M300 90h122v99H300z" fill="#ffe58a"/>
+    <path d="m371 94 54-6v103l-78 2Z" fill="#f899b8"/>
+    <path d="m371 94 16 1-26 97-14 1Z" fill="#f6ad68"/>
+    <path d="M307 139h105M360 96l-20 43 20 43 21-43Z" fill="none" stroke="#fff" stroke-width="2" opacity=".54"/>
+  </g>
+  <g clip-path="url(#bubble)">
+    <path d="M320 200h80v78h-80z" fill="#8de5e8"/>
+    <path d="m320 242 87-31v68h-87Z" fill="#a8e4b5"/>
+    <path d="m320 242 87-31v11l-87 31Z" fill="#66ccaa"/>
+    <path d="M334 227q8-15 23-16" stroke="#fff" fill="none" stroke-width="3" opacity=".68" stroke-linecap="round"/>
+  </g>
+  <g fill="#f5d579">
+    <path d="M288 193q0 13 12 13-12 0-12 13 0-13-12-13 12 0 12-13Z"/>
+    <path d="M429 185q0 11 10 11-10 0-10 11 0-11-10-11 10 0 10-11Z"/>
+    <path d="M411 269q0 9 9 9-9 0-9 9 0-9-9-9 9 0 9-9Z"/>
+  </g>
+  <g fill="#afc6ea">
+    <circle cx="284" cy="153" r="3"/><circle cx="432" cy="118" r="3"/>
+    <circle cx="301" cy="244" r="4"/><circle cx="437" cy="248" r="3"/>
+    <circle cx="341" cy="294" r="3"/><circle cx="385" cy="295" r="2"/>
+  </g>
+  <path d="m282 47 28 4-3 15-28-4Zm125 4 29-4 2 15-28 4Z" fill="#f5cb70" opacity=".9"/>
+</svg>

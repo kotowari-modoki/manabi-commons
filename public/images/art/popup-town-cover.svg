@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="320" viewBox="0 0 720 320">
+  <!-- ABOUTME: Shows a view of the folded card from outside. -->
+  <!-- ABOUTME: Tape loops hold the cover at corners away from the mechanism. -->
+  <rect width="720" height="320" rx="22" fill="#f9f0f1"/>
+  <path d="M360 40v240" stroke="#e2cbd7" stroke-width="2"/>
+  <g fill="#4b3052" font-family="system-ui, sans-serif" font-size="25" font-weight="700" text-anchor="middle">
+    <text x="180" y="47">外がわの角にテープ</text>
+    <text x="540" y="47">おり目を合わせる</text>
+  </g>
+  <path d="m78 104 216 18v137L78 241Z M164 248v-40l64 6v40Z" fill="#fffdf6" fill-rule="evenodd" stroke="#675073" stroke-width="3" stroke-linejoin="round"/>
+  <path d="m78 241 86 7m64 6 66 5" stroke="#675073" stroke-width="5" stroke-linecap="round"/>
+  <path d="m90 114 32 3v18l-32-3Zm157 14 32 3v18l-32-3Z" fill="#fed687" stroke="#8c653a" stroke-width="2" stroke-dasharray="5 4"/>
+  <path d="M195 233v40" stroke="#8b4772" stroke-width="2" stroke-dasharray="5 4"/>
+  <text x="195" y="301" fill="#4b3052" font-family="system-ui, sans-serif" font-size="23" font-weight="700" text-anchor="middle">しかけのあな</text>
+  <path d="m421 109 216 18v131l-216-18Z" fill="#fffdf6" stroke="#675073" stroke-width="3" stroke-linejoin="round"/>
+  <path d="m419 103 220 18v132l-220-18Z" fill="#d7bce6" stroke="#8b5671" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M420 236l218 19" stroke="#675073" stroke-width="5" stroke-linecap="round"/>
+  <path d="M527 139a24 24 0 1 0 20 36 24 24 0 0 1-20-36Z" fill="#ffe09d" stroke="#956f69" stroke-width="2"/>
+  <path d="M554 164q0 7 7 8-7 1-7 8-1-7-8-8 7-1 8-8Z" fill="#966786"/>
+  <path d="M544 249v29" stroke="#7e6786" stroke-width="2"/>
+  <text x="544" y="305" fill="#4b3052" font-family="system-ui, sans-serif" font-size="23" font-weight="700" text-anchor="middle">カードと表紙のおり目</text>
+</svg>
