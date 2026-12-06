@@ -16,6 +16,7 @@ import {
   type ShopCategory,
   type ThemeId,
 } from './ai-zemi-core';
+import { renderWebGLBaseScene } from './ai-zemi-webgl';
 
 type UpdateProfileFn = (
   updater: (profile: AiZemiProfileV2) => AiZemiProfileV2,
@@ -37,48 +38,100 @@ const BASE_BUILDING_SVG: Record<1 | 2 | 3 | 4 | 5, string> = {
   5: `<ellipse cx="160" cy="128" rx="66" ry="8" fill="#0ea5e9" opacity="0.35"/><path d="M84 86 Q160 58 236 86 L220 112 Q160 122 100 112 Z" fill="#f8fafc" stroke="#4f46e5" stroke-width="3"/><path d="M120 74 A40 34 0 0 1 200 74 Z" fill="#a5f3fc" stroke="#4f46e5" stroke-width="3"/><circle cx="122" cy="96" r="7" fill="#fbbf24"/><circle cx="160" cy="98" r="8" fill="#34d399"/><circle cx="198" cy="96" r="7" fill="#fbbf24"/>`,
 };
 
-const OUTFIT_COLOR: Record<string, string> = {
-  starter: '#0f766e',
-  'outfit-lab': '#f8fafc',
-  'outfit-nature': '#15803d',
-  'outfit-star': '#4f46e5',
+const OUTFIT_PIXEL_PALETTE: Record<string, { main: string; trim: string }> = {
+  starter: { main: '#0f766e', trim: '#5eead4' },
+  'outfit-lab': { main: '#f8fafc', trim: '#0ea5e9' },
+  'outfit-nature': { main: '#15803d', trim: '#facc15' },
+  'outfit-star': { main: '#4338ca', trim: '#fde047' },
 };
 
+function px(x: number, y: number, w: number, h: number, fill: string): string {
+  return `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}"/>`;
+}
+
+// 20x16 crisp pixel-art explorer avatar (+ side pixel pet when selected)
 function buildAvatarSvg(profile: AiZemiProfileV2): string {
   const { hat, outfit, item } = profile.avatar.equipped;
-  const outfitFill = OUTFIT_COLOR[outfit] ?? OUTFIT_COLOR.starter;
-  const outfitStroke = outfit === 'outfit-lab' ? '#0f766e' : '#1e293b';
+  const pal = OUTFIT_PIXEL_PALETTE[outfit] ?? OUTFIT_PIXEL_PALETTE.starter;
+  const petId = profile.pet.activePetId;
 
-  let hatSvg = '';
+  const layers: string[] = [
+    // Background checkerboard tint
+    px(0, 0, 20, 16, '#e0f2fe'),
+    px(0, 13, 20, 3, '#bae6fd'),
+    // Hair & head outline
+    px(5, 3, 6, 1, '#451a03'),
+    px(4, 4, 8, 5, '#fde68a'),
+    px(4, 4, 1, 2, '#451a03'),
+    px(11, 4, 1, 2, '#451a03'),
+    // Eyes & blush & smile
+    px(6, 6, 1, 1, '#0f172a'),
+    px(9, 6, 1, 1, '#0f172a'),
+    px(5, 7, 1, 1, '#fda4af'),
+    px(10, 7, 1, 1, '#fda4af'),
+    px(7, 8, 2, 1, '#b45309'),
+    // Outfit body & arms
+    px(4, 9, 8, 4, pal.main),
+    px(7, 9, 2, 4, pal.trim),
+    px(3, 10, 1, 2, '#fde68a'),
+    px(12, 10, 1, 2, '#fde68a'),
+    // Boots
+    px(5, 13, 2, 2, '#334155'),
+    px(9, 13, 2, 2, '#334155'),
+  ];
+
+  // Pixel Hats
   if (hat === 'hat-explorer') {
-    hatSvg = `<path d="M24 28 Q44 12 64 28 Z" fill="#2563eb"/><rect x="20" y="26" width="48" height="6" rx="3" fill="#1d4ed8"/>`;
+    layers.push(px(4, 2, 8, 2, '#2563eb'), px(3, 3, 10, 1, '#1d4ed8'), px(7, 2, 2, 1, '#facc15'));
   } else if (hat === 'hat-leaf') {
-    hatSvg = `<path d="M26 28 Q44 12 62 28 Z" fill="#16a34a"/><path d="M44 14 Q56 6 58 18 Q48 20 44 14 Z" fill="#4ade80"/>`;
+    layers.push(px(5, 2, 6, 2, '#16a34a'), px(4, 3, 8, 1, '#15803d'), px(9, 1, 3, 1, '#4ade80'));
   } else if (hat === 'hat-space') {
-    hatSvg = `<circle cx="44" cy="36" r="24" fill="none" stroke="#818cf8" stroke-width="3" opacity="0.85"/><circle cx="44" cy="11" r="4" fill="#fde047"/>`;
+    layers.push(
+      px(3, 2, 10, 1, '#818cf8'),
+      px(3, 3, 1, 6, '#818cf8'),
+      px(12, 3, 1, 6, '#818cf8'),
+      px(7, 1, 2, 1, '#fde047'),
+    );
   }
 
-  let itemSvg = '';
+  // Pixel Held Items (left hand)
   if (item === 'item-loupe') {
-    itemSvg = `<circle cx="72" cy="56" r="7" fill="#bae6fd" stroke="#0f172a" stroke-width="2.5"/><line x1="77" y1="62" x2="82" y2="70" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>`;
+    layers.push(px(1, 8, 2, 2, '#38bdf8'), px(2, 10, 1, 2, '#0f172a'));
   } else if (item === 'item-compass') {
-    itemSvg = `<circle cx="73" cy="60" r="8" fill="#fef3c7" stroke="#b45309" stroke-width="2.5"/><polygon points="73,54 76,60 73,66 70,60" fill="#dc2626"/>`;
+    layers.push(px(1, 9, 2, 2, '#fef08a'), px(1, 9, 1, 1, '#ef4444'));
   } else if (item === 'item-tablet') {
-    itemSvg = `<rect x="65" y="50" width="16" height="21" rx="3" fill="#0f172a"/><rect x="68" y="53" width="10" height="14" rx="1" fill="#38bdf8"/>`;
+    layers.push(px(1, 8, 2, 3, '#0f172a'), px(1, 9, 2, 1, '#38bdf8'));
   }
 
-  return `
-    <svg viewBox="0 0 88 88" width="84" height="84" aria-hidden="true">
-      <circle cx="44" cy="44" r="40" fill="#f1f5f9"/>
-      <rect x="26" y="52" width="36" height="28" rx="12" fill="${outfitFill}" stroke="${outfitStroke}" stroke-width="2.5"/>
-      <circle cx="44" cy="38" r="16" fill="#fde68a" stroke="#92400e" stroke-width="2"/>
-      <circle cx="38" cy="37" r="2.3" fill="#0f172a"/>
-      <circle cx="50" cy="37" r="2.3" fill="#0f172a"/>
-      <path d="M38 44 Q44 49 50 44" fill="none" stroke="#92400e" stroke-width="2" stroke-linecap="round"/>
-      ${hatSvg}
-      ${itemSvg}
-    </svg>
-  `;
+  // Pixel Companion Pet (right side)
+  if (petId === 'pet-owl') {
+    layers.push(
+      px(14, 9, 4, 4, '#92400e'),
+      px(15, 10, 2, 2, '#fef3c7'),
+      px(15, 10, 1, 1, '#0f172a'),
+      px(17, 10, 1, 1, '#0f172a'),
+      px(16, 11, 1, 1, '#f59e0b'),
+    );
+  } else if (petId === 'pet-penguin') {
+    layers.push(
+      px(14, 9, 4, 5, '#1e293b'),
+      px(15, 11, 2, 3, '#ffffff'),
+      px(15, 10, 1, 1, '#ffffff'),
+      px(17, 10, 1, 1, '#ffffff'),
+      px(16, 11, 1, 1, '#f97316'),
+    );
+  } else if (petId === 'pet-fox') {
+    layers.push(
+      px(14, 9, 1, 1, '#ea580c'),
+      px(17, 9, 1, 1, '#ea580c'),
+      px(14, 10, 4, 4, '#f97316'),
+      px(15, 12, 2, 2, '#fff7ed'),
+      px(15, 11, 1, 1, '#0f172a'),
+      px(17, 11, 1, 1, '#0f172a'),
+    );
+  }
+
+  return `<svg viewBox="0 0 20 16" width="110" height="88" class="az-pixel-avatar" shape-rendering="crispEdges" role="img" aria-label="ドット絵アバター">${layers.join('')}</svg>`;
 }
 
 export function renderPhase3BaseAndAvatar(profile: AiZemiProfileV2): void {
@@ -87,7 +140,14 @@ export function renderPhase3BaseAndAvatar(profile: AiZemiProfileV2): void {
   const buildingSvg = BASE_BUILDING_SVG[stage.level];
 
   document.querySelectorAll<HTMLElement>('[data-az-base-stage]').forEach((el) => {
-    el.innerHTML = `<svg viewBox="0 0 320 150" class="az-base-svg" role="img" aria-label="基地レベル${stage.level} ${stage.name}">${bgSvg}${buildingSvg}</svg>`;
+    const renderedWebGL = renderWebGLBaseScene(el, {
+      theme: profile.settings.theme,
+      level: stage.level,
+      placedItems: profile.base.placedItems,
+    });
+    if (!renderedWebGL) {
+      el.innerHTML = `<svg viewBox="0 0 320 150" class="az-base-svg" role="img" aria-label="基地レベル${stage.level} ${stage.name}">${bgSvg}${buildingSvg}</svg>`;
+    }
   });
 
   document.querySelectorAll<HTMLElement>('[data-az-base-title]').forEach((el) => {
@@ -250,7 +310,12 @@ export function renderPhase3Shop(
     });
     if (focusedItemId) {
       const nextBtn = grid.querySelector<HTMLButtonElement>(`button[data-shop-item-id="${focusedItemId}"]`);
-      if (nextBtn && !nextBtn.disabled) nextBtn.focus();
+      if (nextBtn && !nextBtn.disabled) {
+        nextBtn.focus();
+      } else {
+        const fallback = grid.querySelector<HTMLButtonElement>('button:not(:disabled)');
+        fallback?.focus();
+      }
     }
   });
 }
@@ -376,17 +441,19 @@ export function initPhase3Widgets(
         status.textContent = `第 ${round + 1} / ${picked.length} 問（きみ ${playerScore} − ${botScore} まなピコ）`;
         const qText = document.createElement('p');
         qText.className = 'az-spark-q';
+        qText.id = `az-battle-q-${round}`;
+        qText.tabIndex = -1;
         qText.textContent = q.q;
         const choicesWrap = document.createElement('div');
         choicesWrap.className = 'az-spark-choices';
+        choicesWrap.setAttribute('role', 'group');
+        choicesWrap.setAttribute('aria-labelledby', qText.id);
 
-        let firstChoiceBtn: HTMLButtonElement | null = null;
         q.choices.forEach((choice, idx) => {
           const cBtn = document.createElement('button');
           cBtn.type = 'button';
           cBtn.className = 'az-spark-choice';
           cBtn.textContent = choice;
-          if (!firstChoiceBtn) firstChoiceBtn = cBtn;
           cBtn.addEventListener('click', () => {
             if (idx === q.answer) playerScore += 1;
             if (Math.random() < botAccuracy) botScore += 1;
@@ -396,7 +463,7 @@ export function initPhase3Widgets(
           choicesWrap.appendChild(cBtn);
         });
         battleBox.append(status, qText, choicesWrap);
-        if (moveFocus && firstChoiceBtn) (firstChoiceBtn as HTMLButtonElement).focus();
+        if (moveFocus) qText.focus();
       }
       renderRound(true);
     });
@@ -474,9 +541,15 @@ export function initPhase3Widgets(
     pausedByVisibility = false;
   }
 
+  function monotonicNow(): number {
+    return typeof performance !== 'undefined' && typeof performance.now === 'function'
+      ? performance.now()
+      : Date.now();
+  }
+
   function tickTimer(): void {
     if (intervalId === null || document.hidden || lastTickAt === null) return;
-    const now = Date.now();
+    const now = monotonicNow();
     remainingMs = Math.max(0, remainingMs - Math.max(0, now - lastTickAt));
     lastTickAt = now;
     updateTimerDisplay();
@@ -503,14 +576,14 @@ export function initPhase3Widgets(
     if (document.hidden) {
       // Bank elapsed active time right as the tab hides, then pause.
       if (lastTickAt !== null) {
-        remainingMs = Math.max(0, remainingMs - Math.max(0, Date.now() - lastTickAt));
+        remainingMs = Math.max(0, remainingMs - Math.max(0, monotonicNow() - lastTickAt));
         updateTimerDisplay();
       }
       lastTickAt = null;
       pausedByVisibility = true;
     } else if (pausedByVisibility) {
       pausedByVisibility = false;
-      lastTickAt = Date.now();
+      lastTickAt = monotonicNow();
       if (timerStatus) timerStatus.textContent = '🤖 おかえり！タイマーを再開したよ。';
     }
   });
@@ -529,7 +602,7 @@ export function initPhase3Widgets(
   timerStartBtn?.addEventListener('click', () => {
     if (intervalId !== null) return;
     if (remainingMs <= 0) remainingMs = selectedMinutes * 60 * 1000;
-    lastTickAt = document.hidden ? null : Date.now();
+    lastTickAt = document.hidden ? null : monotonicNow();
     pausedByVisibility = document.hidden;
     if (timerStatus) timerStatus.textContent = '🤖 まなピコも横でいっしょに勉強してるよ！集中タイムスタート！';
     intervalId = window.setInterval(tickTimer, 250);

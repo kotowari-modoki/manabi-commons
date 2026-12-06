@@ -37,6 +37,7 @@ import {
   renderPhase3BaseAndAvatar,
   renderPhase3Shop,
 } from './ai-zemi-phase3';
+import { renderWebGLAdventureMap } from './ai-zemi-webgl';
 
 type ManapikoMood = 'normal' | 'happy' | 'spark' | 'surprised' | 'cheer';
 
@@ -635,6 +636,16 @@ function renderAll(profile: AiZemiProfileV2): void {
   renderManapikoFace(statusMsg.mood);
 
   const mapProgress = deriveMapProgress(profile);
+  const completedAreaIds = badges.filter((b) => b.level >= 1).map((b) => b.area);
+  document.querySelectorAll<HTMLElement>('[data-az-map-webgl]').forEach((el) => {
+    const ok = renderWebGLAdventureMap(el, {
+      theme: profile.settings.theme,
+      completedAreas: completedAreaIds,
+      reviewAreas: mapProgress.reviewAreas,
+      boatUnlocked: mapProgress.boatUnlocked,
+    });
+    el.hidden = !ok;
+  });
   document.querySelectorAll<HTMLElement>('[data-az-boat-banner]').forEach((el) => {
     el.textContent = mapProgress.boatUnlocked
       ? '⛵ 探検ボート出航！Day 4・Day 5 の島へも波をこえて冒険しよう（どの島からでも入れるよ）'
@@ -1262,18 +1273,16 @@ function initSparkWidget(): void {
   const modeBtns = root.querySelectorAll<HTMLButtonElement>('[data-spark-mode]');
 
   // Persist pet assistance per question ID across tab switches/re-renders.
-  const petAssistByQuestion = new Map<string, { assisted: boolean; rewardProtected: boolean }>();
+  const petAssistByQuestion = new Map<
+    string,
+    { assisted: boolean; rewardProtected: boolean; eliminatedIndex?: number; message?: string }
+  >();
+  let renderedItem: SparkQuestion | null = null;
 
   function currentList(): SparkQuestion[] {
     const band = getActiveProfile(loadStore()).settings.gradeBand;
     const filtered = CHALLENGE_BANK.filter((q) => q.mode === mode && (!q.band || q.band === band));
     return filtered.length > 0 ? filtered : CHALLENGE_BANK.filter((q) => q.mode === mode);
-  }
-
-  function currentItem(): SparkQuestion | null {
-    const list = currentList();
-    if (list.length === 0) return null;
-    return list[index % list.length];
   }
 
   function updatePetButton(item: SparkQuestion | null): void {
@@ -1298,13 +1307,15 @@ function initSparkWidget(): void {
       : `${pet.icon} ${pet.abilityName ?? 'とくぎ'}を使う（残り${rem}回）`;
   }
 
-  syncSparkPetButtonFn = () => updatePetButton(currentItem());
+  syncSparkPetButtonFn = () => updatePetButton(renderedItem);
 
   function render(): void {
     const renderedBand = getActiveProfile(loadStore()).settings.gradeBand;
     const list = currentList();
     if (list.length === 0) return;
     const item = list[index % list.length];
+    renderedItem = item;
+    const existingAssist = petAssistByQuestion.get(item.id);
     updatePetButton(item);
     modeBtns.forEach((btn) => {
       const active = btn.getAttribute('data-spark-mode') === mode;
@@ -1314,9 +1325,15 @@ function initSparkWidget(): void {
     if (tagEl) tagEl.textContent = `${item.tag}（${(index % list.length) + 1} / ${list.length}）`;
     if (qEl) qEl.textContent = item.q;
     if (feedbackEl) {
-      feedbackEl.hidden = true;
-      feedbackEl.textContent = '';
-      feedbackEl.className = 'az-spark-feedback';
+      if (existingAssist?.message) {
+        feedbackEl.hidden = false;
+        feedbackEl.className = 'az-spark-feedback';
+        feedbackEl.textContent = existingAssist.message;
+      } else {
+        feedbackEl.hidden = true;
+        feedbackEl.textContent = '';
+        feedbackEl.className = 'az-spark-feedback';
+      }
     }
     if (choicesEl) {
       choicesEl.textContent = '';
@@ -1326,6 +1343,10 @@ function initSparkWidget(): void {
         btn.className = 'az-spark-choice';
         btn.dataset.choiceIndex = String(i);
         btn.textContent = choice;
+        if (existingAssist?.eliminatedIndex === i) {
+          btn.disabled = true;
+          btn.classList.add('az-spark-choice--eliminated');
+        }
         btn.addEventListener('click', () => {
           const ok = i === item.answer;
           choicesEl.querySelectorAll('button').forEach((b) => {
@@ -1377,13 +1398,14 @@ function initSparkWidget(): void {
   }
 
   petBtn?.addEventListener('click', () => {
-    const item = currentItem();
+    // Always target the currently displayed question, even if grade band changed in another tab.
+    const item = renderedItem;
     if (!item || item.unscored) return;
     if (petAssistByQuestion.get(item.id)?.assisted) return;
 
     let abilityRes: ReturnType<typeof usePetAbility> | null = null;
     const { ok: saved, profile } = updateProfile((p) => {
-      abilityRes = usePetAbility(p);
+      abilityRes = usePetAbility(p, new Date(), item.id);
       return abilityRes.profile;
     });
     if (!saved || !abilityRes || !(abilityRes as ReturnType<typeof usePetAbility>).ok) {
@@ -1394,40 +1416,46 @@ function initSparkWidget(): void {
 
     const petId = (abilityRes as ReturnType<typeof usePetAbility>).petId;
     if (petId === 'pet-owl' && choicesEl && item.choices.length >= 3) {
-      petAssistByQuestion.set(item.id, { assisted: true, rewardProtected: false });
       const wrongBtns = Array.from(choicesEl.querySelectorAll<HTMLButtonElement>('button')).filter(
         (b) => Number(b.dataset.choiceIndex) !== item.answer,
       );
+      let eliminatedIndex: number | undefined;
       if (wrongBtns.length > 0) {
         const pick = wrongBtns[Math.floor(Math.random() * wrongBtns.length)];
         pick.disabled = true;
         pick.classList.add('az-spark-choice--eliminated');
+        eliminatedIndex = Number(pick.dataset.choiceIndex);
       }
+      const message = '🦉 フクロウがまちがいの選択肢を1つしぼってくれたよ！';
+      petAssistByQuestion.set(item.id, { assisted: true, rewardProtected: false, eliminatedIndex, message });
       if (feedbackEl) {
         feedbackEl.hidden = false;
         feedbackEl.className = 'az-spark-feedback';
-        feedbackEl.textContent = '🦉 フクロウがまちがいの選択肢を1つしぼってくれたよ！';
+        feedbackEl.textContent = message;
       }
     } else if (petId === 'pet-fox') {
-      petAssistByQuestion.set(item.id, { assisted: true, rewardProtected: true });
+      const message = '🦊 キツネがまもってくれたよ！1回まちがえても初回ボーナスが守られるよ。';
+      petAssistByQuestion.set(item.id, { assisted: true, rewardProtected: true, message });
       if (feedbackEl) {
         feedbackEl.hidden = false;
         feedbackEl.className = 'az-spark-feedback';
-        feedbackEl.textContent = '🦊 キツネがまもってくれたよ！1回まちがえても初回ボーナスが守られるよ。';
+        feedbackEl.textContent = message;
       }
     } else if (petId === 'pet-penguin') {
-      petAssistByQuestion.set(item.id, { assisted: true, rewardProtected: false });
+      const message = `🐧 ペンギンのヒント：${item.hint}`;
+      petAssistByQuestion.set(item.id, { assisted: true, rewardProtected: false, message });
       if (feedbackEl) {
         feedbackEl.hidden = false;
         feedbackEl.className = 'az-spark-feedback';
-        feedbackEl.textContent = `🐧 ペンギンのヒント：${item.hint}`;
+        feedbackEl.textContent = message;
       }
     } else {
-      petAssistByQuestion.set(item.id, { assisted: true, rewardProtected: false });
+      const message = `🦉 フクロウのヒント：${item.hint}`;
+      petAssistByQuestion.set(item.id, { assisted: true, rewardProtected: false, message });
       if (feedbackEl) {
         feedbackEl.hidden = false;
         feedbackEl.className = 'az-spark-feedback';
-        feedbackEl.textContent = `🦉 フクロウのヒント：${item.hint}`;
+        feedbackEl.textContent = message;
       }
     }
     renderAll(profile);

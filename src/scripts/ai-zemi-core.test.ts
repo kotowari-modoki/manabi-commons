@@ -411,12 +411,32 @@ describe('Phase 2: mastery, weekly chart, review queue, map progress, and Lv.3-4
     expect(assisted.profile.questions['az-q12'].firstResult).toBe('wrong');
     expect(assisted.pointsAwarded).toBe(30);
 
-    // Fox rewardProtected: wrong first try followed by same-day correct still awards full 30 XP
+    // Fox rewardProtected: wrong first try followed by same-day correct still awards full 30 XP (even after normalizeStore reload),
+    // while a second wrong attempt consumes protection and a different-day retry uses review scoring.
     const foxWrong = recordAnswer(assisted.profile, { questionId: 'az-q13', band: '3-4', area: 'day-1', tags: ['calc'], correct: false, choiceCount: 4, assisted: true, rewardProtected: true, now: d1 });
     expect(foxWrong.pointsAwarded).toBe(0);
-    const foxRetryOk = recordAnswer(foxWrong.profile, { questionId: 'az-q13', band: '3-4', area: 'day-1', tags: ['calc'], correct: true, choiceCount: 4, assisted: true, rewardProtected: true, now: d1 });
+    const reloaded = normalizeStore({ version: 2, activeProfileId: 'default', profiles: { default: foxWrong.profile } }).store.profiles.default;
+    expect(reloaded.questions['az-q13'].rewardProtected).toBe(true);
+    const foxRetryOk = recordAnswer(reloaded, { questionId: 'az-q13', band: '3-4', area: 'day-1', tags: ['calc'], correct: true, choiceCount: 4, assisted: true, rewardProtected: true, now: d1 });
     expect(foxRetryOk.pointsAwarded).toBe(30);
     expect(foxRetryOk.profile.questions['az-q13'].firstResult).toBe('wrong');
+
+    // Second wrong attempt consumes Fox protection -> subsequent correct gets regular retry 10 XP
+    const fox2Wrong1 = recordAnswer(foxRetryOk.profile, { questionId: 'az-q14', band: '3-4', area: 'day-1', tags: ['calc'], correct: false, choiceCount: 4, assisted: true, rewardProtected: true, now: d1 });
+    const fox2Wrong2 = recordAnswer(fox2Wrong1.profile, { questionId: 'az-q14', band: '3-4', area: 'day-1', tags: ['calc'], correct: false, choiceCount: 4, assisted: true, rewardProtected: true, now: d1 });
+    const fox2Correct = recordAnswer(fox2Wrong2.profile, { questionId: 'az-q14', band: '3-4', area: 'day-1', tags: ['calc'], correct: true, choiceCount: 4, assisted: true, rewardProtected: true, now: d1 });
+    expect(fox2Correct.pointsAwarded).toBe(10);
+
+    // Pet ability persists assistedQuestionIds across reloads
+    let petProf = createEmptyProfile();
+    petProf.pet.unlockedPets.push('pet-penguin');
+    petProf.pet.activePetId = 'pet-penguin';
+    const petUsed = usePetAbility(petProf, d1, 'az-q15');
+    expect(petUsed.ok).toBe(true);
+    const petReloaded = normalizeStore({ version: 2, activeProfileId: 'default', profiles: { default: petUsed.profile } }).store.profiles.default;
+    const afterReloadAns = recordAnswer(petReloaded, { questionId: 'az-q15', band: '3-4', area: 'day-1', tags: ['calc'], correct: true, choiceCount: 4, now: d1 });
+    expect(afterReloadAns.profile.questions['az-q15'].firstResult).toBe('wrong');
+    expect(afterReloadAns.pointsAwarded).toBe(10);
 
     // Inherited prototype property names like "toString" must not be accepted as activeProfileId
     const badProto = normalizeStore({ version: 2, activeProfileId: 'toString', profiles: { default: createEmptyProfile() } });

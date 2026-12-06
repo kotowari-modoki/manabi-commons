@@ -80,6 +80,7 @@ export interface AiZemiProfileV2 {
     unlockedPets: string[];
     abilityUsedDate: string | null;
     abilityUsedCount: number;
+    assistedQuestionIds?: string[];
   };
   quizTracking: {
     legacyKeys: string[];
@@ -426,6 +427,7 @@ export function normalizeProfile(raw: unknown, id = 'default'): AiZemiProfileV2 
         tags: asStringArray(entry.tags),
         firstResult,
         assisted: entry.assisted === true,
+        ...(entry.rewardProtected === true ? { rewardProtected: true } : {}),
         firstAt: asDateKeyOrNull(entry.firstAt),
         lastCorrectAt: asDateKeyOrNull(entry.lastCorrectAt),
         reviewCorrectDates: asStringArray(entry.reviewCorrectDates).filter((d) => Boolean(asDateKeyOrNull(d))),
@@ -489,6 +491,9 @@ export function normalizeProfile(raw: unknown, id = 'default'): AiZemiProfileV2 
       unlockedPets: asStringArray(rawPet.unlockedPets),
       abilityUsedDate: asDateKeyOrNull(rawPet.abilityUsedDate),
       abilityUsedCount: asNonNegInt(rawPet.abilityUsedCount, 0),
+      ...(Array.isArray(rawPet.assistedQuestionIds)
+        ? { assistedQuestionIds: asStringArray(rawPet.assistedQuestionIds) }
+        : {}),
     },
     quizTracking: {
       legacyKeys: asStringArray(rawTracking.legacyKeys),
@@ -860,6 +865,10 @@ export function recordAnswer(rawProfile: AiZemiProfileV2, input: AnswerInput): A
   const existing = profile.questions[input.questionId];
   const isFirstTry = !existing;
   const isBinaryChoice = input.choiceCount <= 2;
+  const wasAssistedToday =
+    input.assisted === true ||
+    (profile.pet.abilityUsedDate === todayKey &&
+      (profile.pet.assistedQuestionIds ?? []).includes(input.questionId));
 
   let nextRecord: QuestionRecord;
   let requestedPoints = 0;
@@ -868,14 +877,14 @@ export function recordAnswer(rawProfile: AiZemiProfileV2, input: AnswerInput): A
   if (!existing) {
     // First-ever attempt on this question ID.
     // Assisted answers record honestly as 'wrong' for mastery/badge accuracy;
-    // rewardProtected preserves full first-try XP even if the learner retries after a wrong attempt.
-    const honestFirstCorrect = input.correct && input.assisted !== true;
+    // rewardProtected preserves full first-try XP across at most one same-day wrong attempt.
+    const honestFirstCorrect = input.correct && !wasAssistedToday;
     nextRecord = {
       band: input.band,
       area: input.area,
       tags: [...input.tags],
       firstResult: honestFirstCorrect ? 'correct' : 'wrong',
-      assisted: input.assisted === true,
+      assisted: wasAssistedToday,
       ...(input.rewardProtected === true && !input.correct ? { rewardProtected: true } : {}),
       firstAt: todayKey,
       lastCorrectAt: input.correct ? todayKey : null,
@@ -894,12 +903,13 @@ export function recordAnswer(rawProfile: AiZemiProfileV2, input: AnswerInput): A
       graduatesRevival && !existing.reviewCorrectDates.includes(todayKey)
         ? [...existing.reviewCorrectDates, todayKey]
         : existing.reviewCorrectDates;
-    const protectedActive = existing.rewardProtected === true || input.rewardProtected === true;
+    // Fox protection applies only on the same day for a single retry (consumed on either outcome).
+    const protectedActive = !isDifferentDay && existing.rewardProtected === true;
 
     nextRecord = {
       ...existing,
-      assisted: existing.assisted || input.assisted === true,
-      ...(protectedActive && !input.correct ? { rewardProtected: true } : { rewardProtected: false }),
+      assisted: existing.assisted || wasAssistedToday,
+      rewardProtected: false,
       lastCorrectAt: input.correct ? todayKey : existing.lastCorrectAt,
       reviewCorrectDates: nextReviewDates,
       lifetimeRewardClaimed: input.correct ? true : existing.lifetimeRewardClaimed,
@@ -1576,17 +1586,21 @@ export function getPetRemainingUses(profile: AiZemiProfileV2, now: Date = new Da
 export function usePetAbility(
   profile: AiZemiProfileV2,
   now: Date = new Date(),
+  questionId?: string,
 ): { ok: boolean; profile: AiZemiProfileV2; remaining: number; petId: string | null } {
   const petId = profile.pet.activePetId;
   if (!petId || !profile.pet.unlockedPets.includes(petId)) {
     return { ok: false, profile, remaining: 0, petId: null };
   }
   const todayKey = localDateKey(now);
-  const used = profile.pet.abilityUsedDate === todayKey ? profile.pet.abilityUsedCount : 0;
+  const sameDay = profile.pet.abilityUsedDate === todayKey;
+  const used = sameDay ? profile.pet.abilityUsedCount : 0;
   if (used >= PET_DAILY_ABILITY_LIMIT) {
     return { ok: false, profile, remaining: 0, petId };
   }
   const nextUsed = used + 1;
+  const prevIds = sameDay ? (profile.pet.assistedQuestionIds ?? []) : [];
+  const nextIds = questionId && !prevIds.includes(questionId) ? [...prevIds, questionId] : prevIds;
   return {
     ok: true,
     profile: {
@@ -1595,6 +1609,7 @@ export function usePetAbility(
         ...profile.pet,
         abilityUsedDate: todayKey,
         abilityUsedCount: nextUsed,
+        assistedQuestionIds: nextIds,
       },
     },
     remaining: PET_DAILY_ABILITY_LIMIT - nextUsed,
