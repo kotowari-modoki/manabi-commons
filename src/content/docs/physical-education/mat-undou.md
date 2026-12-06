@@ -28,7 +28,7 @@ content_status:
   claim_status: tentative
   related_pages:
     - /physical-education/
-  update_note: 新規教材。前転・後転の手の位置、頭や首への荷重を避ける姿勢、壁を使う倒立の安全な練習条件を公開前に確認する。
+  update_note: 動作図を描き直し、手のひらの向きと頭・首を支点にしない姿勢を図で明示した。壁を使う倒立の練習条件と合わせて公開前に確認する。
 ---
 
 <!-- ABOUTME: 小学生が回る動きと手で支える動きを学ぶマット運動教材です。 -->
