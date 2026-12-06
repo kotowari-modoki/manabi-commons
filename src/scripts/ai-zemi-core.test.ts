@@ -8,21 +8,29 @@ import {
   createEmptyStore,
   decodeBackup,
   deriveBadges,
+  deriveBaseLevel,
   deriveMapProgress,
   deriveReviewQueue,
   deriveStreakSummary,
   deriveTagMastery,
   deriveWeeklyChart,
   encodeBackup,
+  equipAvatarPart,
+  getPetRemainingUses,
   KNOWN_LEGACY_QUIZ_QUESTIONS,
   localDateKey,
   migrateV1ToV2,
   normalizeStore,
+  purchaseShopItem,
   recordAnswer,
   recordMission,
   recordSimulatorRun,
+  recordStudyTimerComplete,
+  selectActivePet,
   settleWeeks,
+  togglePlacedBaseItem,
   toLegacyQuizKey,
+  usePetAbility,
   weekKeyForDate,
 } from './ai-zemi-core';
 
@@ -451,3 +459,71 @@ describe('Phase 2: mastery, weekly chart, review queue, map progress, and Lv.3-4
     expect(map.reviewAreas).toContain('day-1');
   });
 });
+
+describe('Phase 3: base level, point shop, avatar, pet abilities, and co-study timer', () => {
+  it('derives 5 base stages strictly from totalEarned so spending balance never downgrades base', () => {
+    let p = createEmptyProfile();
+    expect(deriveBaseLevel(p).level).toBe(1);
+    p.points.balance = 300;
+    p.points.totalEarned = 300;
+    expect(deriveBaseLevel(p).level).toBe(3);
+
+    const bought = purchaseShopItem(p, 'base-telescope');
+    expect(bought.ok).toBe(true);
+    expect(bought.profile.points.balance).toBe(240);
+    expect(bought.profile.points.totalEarned).toBe(300);
+    expect(deriveBaseLevel(bought.profile).level).toBe(3);
+    expect(bought.profile.base.placedItems).toContain('base-telescope');
+
+    // Duplicate purchase and insufficient balance are rejected
+    expect(purchaseShopItem(bought.profile, 'base-telescope').ok).toBe(false);
+    const poor = createEmptyProfile();
+    expect(purchaseShopItem(poor, 'pet-fox').ok).toBe(false);
+  });
+
+  it('toggles placed base items, equips avatar parts, and limits pet abilities to 2 uses/day', () => {
+    const d1 = new Date(2026, 11, 7, 10, 0, 0);
+    const d2 = new Date(2026, 11, 8, 10, 0, 0);
+    let p = createEmptyProfile();
+    p.points.balance = 500;
+    p.points.totalEarned = 500;
+
+    p = purchaseShopItem(p, 'base-telescope').profile;
+    p = togglePlacedBaseItem(p, 'base-telescope');
+    expect(p.base.placedItems).not.toContain('base-telescope');
+    p = togglePlacedBaseItem(p, 'base-telescope');
+    expect(p.base.placedItems).toContain('base-telescope');
+
+    p = purchaseShopItem(p, 'hat-space').profile;
+    expect(p.avatar.equipped.hat).toBe('hat-space');
+    p = equipAvatarPart(p, 'hat', null);
+    expect(p.avatar.equipped.hat).toBeNull();
+    // Cannot equip unowned part
+    p = equipAvatarPart(p, 'hat', 'hat-leaf');
+    expect(p.avatar.equipped.hat).toBeNull();
+
+    p = purchaseShopItem(p, 'pet-owl').profile;
+    p = selectActivePet(p, 'pet-owl');
+    expect(getPetRemainingUses(p, d1)).toBe(2);
+    const u1 = usePetAbility(p, d1);
+    const u2 = usePetAbility(u1.profile, d1);
+    const u3 = usePetAbility(u2.profile, d1);
+    expect(u1.ok).toBe(true);
+    expect(u2.ok).toBe(true);
+    expect(u3.ok).toBe(false);
+    // Resets next day
+    expect(getPetRemainingUses(u2.profile, d2)).toBe(2);
+  });
+
+  it('caps co-study timer rewards at 2/day without polluting streak activityLog', () => {
+    const d1 = new Date(2026, 11, 7, 10, 0, 0);
+    const r1 = recordStudyTimerComplete(createEmptyProfile(), 5, d1);
+    const r2 = recordStudyTimerComplete(r1.profile, 10, d1);
+    const r3 = recordStudyTimerComplete(r2.profile, 15, d1);
+    expect(r1.pointsAwarded).toBe(15);
+    expect(r2.pointsAwarded).toBe(15);
+    expect(r3.pointsAwarded).toBe(0);
+    expect(Object.keys(r2.profile.streak.activityLog)).toHaveLength(0);
+  });
+});
+

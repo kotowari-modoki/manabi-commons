@@ -183,7 +183,8 @@ import AiZemiBoot from '../../../components/AiZemiBoot.astro';
   <p class="az-spark-q" data-spark-q></p>
   <div class="az-spark-choices" data-spark-choices></div>
   <div class="az-spark-feedback" data-spark-feedback hidden aria-live="polite"></div>
-  <div>
+  <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
+    <button type="button" class="az-reset-btn" data-spark-pet hidden>🐾 ペットの特技を使う</button>
     <button type="button" class="az-reset-btn" data-spark-next>つぎの問題を見る →</button>
   </div>
 </section>
@@ -209,6 +210,93 @@ import AiZemiBoot from '../../../components/AiZemiBoot.astro';
   <h3 style="margin:0;">🧭 5つのちから（苦手分野のチェック）</h3>
   <div class="az-mastery-grid" data-az-mastery-grid></div>
   <p class="az-mastery-recommend" data-az-mastery-recommend>💡 気になるミッションから1つ挑戦してみよう！</p>
+</section>
+
+## ⛺ 探検ベース ＆ ポイントショップ
+
+ポイントをためて基地を大きくしたり、アバターのきせかえや「相棒ペット」を仲間にしよう！（ポイントを使っても基地レベルや累計XPは下がらないよ）
+
+<div class="az-base-avatar-grid">
+  <section class="az-section-box" aria-label="探検ベース（5段階で成長）">
+    <h3 style="margin:0;" data-az-base-title>⛺ Lv.1：キャンプテント</h3>
+    <div class="az-base-stage" data-az-base-stage></div>
+    <div class="az-progress-track" aria-hidden="true">
+      <div class="az-progress-fill" data-az-base-fill style="width: 0%;"></div>
+    </div>
+    <p style="margin:0; font-size:0.84rem;" data-az-base-next>つぎの拡張まで あと 150 累計XP（0%）</p>
+    <div class="az-base-placed" data-az-base-placed></div>
+  </section>
+
+  <section class="az-section-box" aria-label="じぶんのアバターと相棒ペット">
+    <h3 style="margin:0;">🧑‍🚀 じぶんのアバター ＆ 相棒</h3>
+    <div class="az-avatar-row">
+      <div class="az-avatar-preview" data-az-avatar-preview></div>
+      <div class="az-avatar-meta">
+        <p style="margin:0; font-weight:700;" data-az-pet-status>🐾 相棒ペット：まだいません</p>
+        <p style="margin:0.35rem 0 0; font-size:0.84rem;">相棒ペットをえらぶと、ミニチャレンジで1日2回まで特技が使えるよ！</p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<section class="az-section-box" aria-label="ポイントショップ">
+  <div class="az-shop-header">
+    <h3 style="margin:0;">🛍️ ポイントショップ</h3>
+    <span class="az-shop-balance">使えるポイント：<strong data-az-shop-balance>0 pt</strong></span>
+  </div>
+  <div class="az-spark-tabs" role="group" aria-label="ショップのカテゴリ">
+    <button type="button" class="az-spark-tab az-spark-tab--active" data-az-shop-tab="base" aria-pressed="true">⛺ 基地の設備</button>
+    <button type="button" class="az-spark-tab" data-az-shop-tab="avatar" aria-pressed="false">🎩 アバターきせかえ</button>
+    <button type="button" class="az-spark-tab" data-az-shop-tab="pet" aria-pressed="false">🦉 相棒ペット</button>
+  </div>
+  <div class="az-shop-grid" data-az-shop-grid></div>
+</section>
+
+## 🤖 まなピコ共学ルーム（バトル・教える・タイマー）
+
+<section class="az-section-box" data-az-costudy aria-label="まなピコ共学ルーム">
+  <div class="az-spark-tabs" role="group" aria-label="共学モード">
+    <button type="button" class="az-spark-tab az-spark-tab--active" data-az-costudy-tab="battle" aria-pressed="true">⚔️ クイズ対決</button>
+    <button type="button" class="az-spark-tab" data-az-costudy-tab="teach" aria-pressed="false">🎓 まなピコに教える</button>
+    <button type="button" class="az-spark-tab" data-az-costudy-tab="timer" aria-pressed="false">⏱️ いっしょに勉強タイマー</button>
+  </div>
+
+  <div data-az-costudy-panel="battle">
+    <p style="margin:0.3rem 0;">まなピコと3問勝負！（外部通信なし・この端末だけであそべるよ）</p>
+    <div style="display:flex; flex-wrap:wrap; gap:0.5rem; align-items:center; margin-bottom:0.6rem;">
+      <label for="az-battle-diff" style="font-size:0.86rem; font-weight:700;">つよさ：</label>
+      <select id="az-battle-diff" data-az-battle-diff style="padding:0.3rem 0.6rem; border-radius:0.5rem;">
+        <option value="easy">やさしい（のんびり）</option>
+        <option value="normal" selected>ふつう（いい勝負）</option>
+        <option value="hard">本気モード（てごわい！）</option>
+      </select>
+      <button type="button" class="az-complete-btn" data-az-battle-start>対決スタート！</button>
+    </div>
+    <div data-az-battle-box></div>
+  </div>
+
+  <div data-az-costudy-panel="teach" hidden>
+    <p style="margin:0.3rem 0; font-size:0.86rem;">まなピコのギモンに、わかりやすく教えてあげよう！（説明すると頭がスッキリするよ）</p>
+    <p class="az-spark-q" data-az-teach-q></p>
+    <div class="az-spark-choices" data-az-teach-choices></div>
+    <p class="az-spark-feedback" data-az-teach-fb hidden aria-live="polite"></p>
+    <button type="button" class="az-reset-btn" data-az-teach-next>つぎのギモンをきく →</button>
+  </div>
+
+  <div data-az-costudy-panel="timer" hidden>
+    <p style="margin:0.3rem 0; font-size:0.86rem;">タイマーが動くあいだ、まなピコも横でいっしょに勉強するよ！完了すると1日2回まで +15 XP。</p>
+    <div class="az-timer-controls">
+      <button type="button" class="az-reset-btn" data-az-timer-min="5" aria-pressed="true">5分</button>
+      <button type="button" class="az-reset-btn" data-az-timer-min="10" aria-pressed="false">10分</button>
+      <button type="button" class="az-reset-btn" data-az-timer-min="15" aria-pressed="false">15分</button>
+    </div>
+    <div class="az-timer-display" data-az-timer-display>05:00</div>
+    <p style="margin:0 0 0.5rem; font-size:0.86rem;" data-az-timer-status>5分タイマーをセットしたよ。準備できたらスタート！</p>
+    <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+      <button type="button" class="az-complete-btn" data-az-timer-start>▶ スタート</button>
+      <button type="button" class="az-reset-btn" data-az-timer-stop>⏸ 一時停止</button>
+    </div>
+  </div>
 </section>
 
 ## 🏅 研究バッジ棚（クリアで点灯！）

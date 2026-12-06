@@ -1295,3 +1295,321 @@ export function decodeBackup(code: string): { ok: true; store: AiZemiStoreV2 } |
     return { ok: false, error: 'コードを読み取れませんでした。ぜんぶコピーできているか確かめてね。' };
   }
 }
+
+// ============================================================================
+// Phase 3: Base 5-stage expansion, Point Shop, Avatar, Pet abilities, Co-study
+// ============================================================================
+
+export type ShopCategory = 'base' | 'hat' | 'outfit' | 'item' | 'pet';
+
+export interface ShopItem {
+  id: string;
+  category: ShopCategory;
+  label: string;
+  icon: string;
+  price: number;
+  description: string;
+  abilityName?: string;
+}
+
+export const SHOP_ITEMS: readonly ShopItem[] = [
+  // Base equipment items
+  { id: 'base-telescope', category: 'base', label: '天体望遠鏡', icon: '🔭', price: 60, description: '星空や遠い島をかんさつできる！' },
+  { id: 'base-bookshelf', category: 'base', label: 'ひらめき図書棚', icon: '📚', price: 70, description: 'ふしぎ辞典がずらりと並ぶよ。' },
+  { id: 'base-garden', category: 'base', label: 'ミニ観察畑', icon: '🌱', price: 75, description: '植物の成長を毎日チェック！' },
+  { id: 'base-workbench', category: 'base', label: '発明工作台', icon: '🛠️', price: 80, description: '新しい道具をくみたてる作業台。' },
+  { id: 'base-music', category: 'base', label: '音楽コーナー', icon: '🎵', price: 90, description: 'リズムとメロディでリフレッシュ！' },
+  { id: 'base-dock', category: 'base', label: '探検船着き場', icon: '⛵', price: 100, description: '次の島へこぎ出す小さな港。' },
+  { id: 'base-dock-charge', category: 'base', label: 'まなピコ充電ドック', icon: '🔋', price: 110, description: 'まなピコがピカピカに元気になる！' },
+  // Avatar hats
+  { id: 'hat-explorer', category: 'hat', label: 'たんけんキャップ', icon: '🧢', price: 40, description: 'どんな島でも元気に出発！' },
+  { id: 'hat-leaf', category: 'hat', label: '森のリーフ帽', icon: '🍃', price: 50, description: '自然フィールドにぴったり。' },
+  { id: 'hat-space', category: 'hat', label: 'うちゅうヘルメット', icon: '🪐', price: 65, description: '星空ミッションのあこがれ装備！' },
+  // Avatar outfits
+  { id: 'outfit-lab', category: 'outfit', label: 'はかせの白衣', icon: '🥼', price: 55, description: '実験がもっと楽しくなる白衣。' },
+  { id: 'outfit-nature', category: 'outfit', label: '探検ベスト', icon: '🦺', price: 60, description: 'ポケットいっぱい、メモも入るよ。' },
+  { id: 'outfit-star', category: 'outfit', label: 'スター宇宙服', icon: '✨', price: 85, description: 'きらめく星空パトロール服。' },
+  // Avatar handheld items
+  { id: 'item-loupe', category: 'item', label: 'ひらめきルーペ', icon: '🔍', price: 45, description: 'ちいさな手がかりも見のがさない！' },
+  { id: 'item-compass', category: 'item', label: 'たんけんコンパス', icon: '🧭', price: 55, description: 'まよったときの道しるべ。' },
+  { id: 'item-tablet', category: 'item', label: '未来タブレット', icon: '📱', price: 70, description: 'データやグラフをさっと確認！' },
+  // Companion pets with special abilities
+  {
+    id: 'pet-owl',
+    category: 'pet',
+    label: 'フクロウ博士',
+    icon: '🦉',
+    price: 120,
+    description: '1日2回まで「ヒントをささやく」で選択肢を1つしぼれるよ！',
+    abilityName: 'ヒントをささやく',
+  },
+  {
+    id: 'pet-fox',
+    category: 'pet',
+    label: 'キツネの相棒',
+    icon: '🦊',
+    price: 140,
+    description: '1日2回まで「もう1回チャンス」でXPを守りながら再挑戦！',
+    abilityName: 'もう1回チャンス',
+  },
+  {
+    id: 'pet-penguin',
+    category: 'pet',
+    label: 'ペンギン助手',
+    icon: '🐧',
+    price: 100,
+    description: '1日2回まで「おちつきエール」でヒントと応援を届けるよ！',
+    abilityName: 'おちつきエール',
+  },
+] as const;
+
+export const SHOP_ITEM_MAP: ReadonlyMap<string, ShopItem> = new Map(
+  SHOP_ITEMS.map((item) => [item.id, item]),
+);
+
+export interface BaseStageInfo {
+  level: 1 | 2 | 3 | 4 | 5;
+  name: string;
+  icon: string;
+  minXp: number;
+  nextXp: number | null;
+  progressPct: number;
+}
+
+const BASE_STAGES: readonly { level: 1 | 2 | 3 | 4 | 5; name: string; icon: string; minXp: number }[] = [
+  { level: 1, name: 'はじめてのテント基地', icon: '⛺', minXp: 0 },
+  { level: 2, name: '木のひみつ小屋', icon: '🏡', minXp: 100 },
+  { level: 3, name: 'ひらめき研究ラボ', icon: '🔬', minXp: 250 },
+  { level: 4, name: '天体ドームつき基地', icon: '🔭', minXp: 450 },
+  { level: 5, name: '空とぶ探検ベース', icon: '🚀', minXp: 700 },
+];
+
+export function deriveBaseLevel(profile: AiZemiProfileV2): BaseStageInfo {
+  const xp = profile.points.totalEarned;
+  let idx = 0;
+  for (let i = BASE_STAGES.length - 1; i >= 0; i -= 1) {
+    if (xp >= BASE_STAGES[i].minXp) {
+      idx = i;
+      break;
+    }
+  }
+  const cur = BASE_STAGES[idx];
+  const next = BASE_STAGES[idx + 1] ?? null;
+  const progressPct = next
+    ? Math.min(100, Math.round(((xp - cur.minXp) / (next.minXp - cur.minXp)) * 100))
+    : 100;
+  return {
+    level: cur.level,
+    name: cur.name,
+    icon: cur.icon,
+    minXp: cur.minXp,
+    nextXp: next ? next.minXp : null,
+    progressPct,
+  };
+}
+
+export function isShopItemOwned(profile: AiZemiProfileV2, itemId: string): boolean {
+  const item = SHOP_ITEM_MAP.get(itemId);
+  if (!item) return false;
+  if (item.category === 'base') return profile.base.unlockedItems.includes(itemId);
+  if (item.category === 'pet') return profile.pet.unlockedPets.includes(itemId);
+  return profile.avatar.unlockedParts.includes(itemId);
+}
+
+export function purchaseShopItem(
+  profile: AiZemiProfileV2,
+  itemId: string,
+): { ok: boolean; profile: AiZemiProfileV2; error?: string } {
+  const item = SHOP_ITEM_MAP.get(itemId);
+  if (!item) return { ok: false, profile, error: 'そのアイテムは見つかりませんでした。' };
+  if (isShopItemOwned(profile, itemId)) {
+    return { ok: false, profile, error: 'すでにもっているよ！' };
+  }
+  if (profile.points.balance < item.price) {
+    return { ok: false, profile, error: `ポイントがあと ${item.price - profile.points.balance} pt たりないよ。` };
+  }
+
+  const nextPoints = {
+    ...profile.points,
+    balance: profile.points.balance - item.price,
+  };
+
+  if (item.category === 'base') {
+    const nextPlaced =
+      profile.base.placedItems.length < 6
+        ? [...profile.base.placedItems, itemId]
+        : profile.base.placedItems;
+    return {
+      ok: true,
+      profile: {
+        ...profile,
+        points: nextPoints,
+        base: {
+          unlockedItems: [...profile.base.unlockedItems, itemId],
+          placedItems: nextPlaced,
+        },
+      },
+    };
+  }
+
+  if (item.category === 'pet') {
+    return {
+      ok: true,
+      profile: {
+        ...profile,
+        points: nextPoints,
+        pet: {
+          ...profile.pet,
+          activePetId: profile.pet.activePetId ?? itemId,
+          unlockedPets: [...profile.pet.unlockedPets, itemId],
+        },
+      },
+    };
+  }
+
+  // Avatar part: unlock and auto-equip into its slot.
+  const nextEquipped = { ...profile.avatar.equipped };
+  if (item.category === 'hat') nextEquipped.hat = itemId;
+  if (item.category === 'outfit') nextEquipped.outfit = itemId;
+  if (item.category === 'item') nextEquipped.item = itemId;
+
+  return {
+    ok: true,
+    profile: {
+      ...profile,
+      points: nextPoints,
+      avatar: {
+        equipped: nextEquipped,
+        unlockedParts: [...profile.avatar.unlockedParts, itemId],
+      },
+    },
+  };
+}
+
+export function togglePlacedBaseItem(profile: AiZemiProfileV2, itemId: string): AiZemiProfileV2 {
+  if (!profile.base.unlockedItems.includes(itemId)) return profile;
+  const exists = profile.base.placedItems.includes(itemId);
+  const nextPlaced = exists
+    ? profile.base.placedItems.filter((id) => id !== itemId)
+    : profile.base.placedItems.length < 6
+      ? [...profile.base.placedItems, itemId]
+      : profile.base.placedItems;
+  return {
+    ...profile,
+    base: {
+      ...profile.base,
+      placedItems: nextPlaced,
+    },
+  };
+}
+
+export function equipAvatarPart(
+  profile: AiZemiProfileV2,
+  slot: 'hat' | 'outfit' | 'item',
+  partId: string | null,
+): AiZemiProfileV2 {
+  if (partId === null) {
+    if (slot === 'outfit') {
+      return {
+        ...profile,
+        avatar: {
+          ...profile.avatar,
+          equipped: { ...profile.avatar.equipped, outfit: 'starter' },
+        },
+      };
+    }
+    return {
+      ...profile,
+      avatar: {
+        ...profile.avatar,
+        equipped: { ...profile.avatar.equipped, [slot]: null },
+      },
+    };
+  }
+  if (partId !== 'starter' && !profile.avatar.unlockedParts.includes(partId)) return profile;
+  return {
+    ...profile,
+    avatar: {
+      ...profile.avatar,
+      equipped: { ...profile.avatar.equipped, [slot]: partId },
+    },
+  };
+}
+
+export function selectActivePet(profile: AiZemiProfileV2, petId: string | null): AiZemiProfileV2 {
+  if (petId !== null && !profile.pet.unlockedPets.includes(petId)) return profile;
+  return {
+    ...profile,
+    pet: {
+      ...profile.pet,
+      activePetId: petId,
+    },
+  };
+}
+
+export const PET_DAILY_ABILITY_LIMIT = 2;
+
+export function getPetRemainingUses(profile: AiZemiProfileV2, now: Date = new Date()): number {
+  if (!profile.pet.activePetId) return 0;
+  const todayKey = localDateKey(now);
+  const used = profile.pet.abilityUsedDate === todayKey ? profile.pet.abilityUsedCount : 0;
+  return Math.max(0, PET_DAILY_ABILITY_LIMIT - used);
+}
+
+export function usePetAbility(
+  profile: AiZemiProfileV2,
+  now: Date = new Date(),
+): { ok: boolean; profile: AiZemiProfileV2; remaining: number; petId: string | null } {
+  const petId = profile.pet.activePetId;
+  if (!petId || !profile.pet.unlockedPets.includes(petId)) {
+    return { ok: false, profile, remaining: 0, petId: null };
+  }
+  const todayKey = localDateKey(now);
+  const used = profile.pet.abilityUsedDate === todayKey ? profile.pet.abilityUsedCount : 0;
+  if (used >= PET_DAILY_ABILITY_LIMIT) {
+    return { ok: false, profile, remaining: 0, petId };
+  }
+  const nextUsed = used + 1;
+  return {
+    ok: true,
+    profile: {
+      ...profile,
+      pet: {
+        ...profile.pet,
+        abilityUsedDate: todayKey,
+        abilityUsedCount: nextUsed,
+      },
+    },
+    remaining: PET_DAILY_ABILITY_LIMIT - nextUsed,
+    petId,
+  };
+}
+
+export function recordStudyTimerComplete(
+  rawProfile: AiZemiProfileV2,
+  minutes: number,
+  now: Date = new Date(),
+): { profile: AiZemiProfileV2; pointsAwarded: number; dailyCount: number } {
+  const todayKey = localDateKey(now);
+  let profile = settleWeeks(rawProfile, now);
+  profile = resetDailyCountersIfNeeded(profile, todayKey);
+
+  if (minutes < 5) {
+    return { profile, pointsAwarded: 0, dailyCount: 0 };
+  }
+
+  const claimedTimers = profile.points.todayClaimedIds.filter((id) => id.startsWith('timer:'));
+  if (claimedTimers.length >= 2) {
+    return { profile, pointsAwarded: 0, dailyCount: claimedTimers.length };
+  }
+
+  const claimId = `timer:${claimedTimers.length + 1}`;
+  // Deliberately does NOT add to activityLog so passive timer cannot farm weekly streaks.
+  const { profile: rewarded, awarded } = applyPoints(profile, 15, { claimId });
+  return {
+    profile: rewarded,
+    pointsAwarded: awarded,
+    dailyCount: claimedTimers.length + 1,
+  };
+}
+

@@ -14,6 +14,7 @@ import {
   deriveWeeklyChart,
   encodeBackup,
   getActiveProfile,
+  getPetRemainingUses,
   migrateV1ToV2,
   MISSION_AREAS,
   normalizeStore,
@@ -21,7 +22,9 @@ import {
   recordMission,
   recordSimulatorRun,
   settleWeeks,
+  SHOP_ITEM_MAP,
   STORAGE_KEYS,
+  usePetAbility,
   withActiveProfile,
   type AiZemiProfileV2,
   type AiZemiStoreV2,
@@ -29,6 +32,11 @@ import {
   type StampId,
   type ThemeId,
 } from './ai-zemi-core';
+import {
+  initPhase3Widgets,
+  renderPhase3BaseAndAvatar,
+  renderPhase3Shop,
+} from './ai-zemi-phase3';
 
 type ManapikoMood = 'normal' | 'happy' | 'spark' | 'surprised' | 'cheer';
 
@@ -864,6 +872,9 @@ function renderAll(profile: AiZemiProfileV2): void {
     el.textContent = `クリア済みエリア：${completedCount} / ${MISSION_AREAS.length} ・ 解いた問題：${solvedTotal}問 ・ 今週の取り組み：${streak.activeDaysThisWeek}日 ・ たんけんXP：${profile.points.totalEarned}`;
   });
 
+  renderPhase3BaseAndAvatar(profile);
+  renderPhase3Shop(profile, updateProfile, renderAll, showToast);
+
   document.querySelectorAll<HTMLElement>('[data-az-mission-card]').forEach((card) => {
     const id = card.getAttribute('data-az-mission-card');
     const badge = card.querySelector<HTMLElement>('[data-az-mission-status]');
@@ -1244,7 +1255,11 @@ function initSparkWidget(): void {
   const choicesEl = root.querySelector<HTMLElement>('[data-spark-choices]');
   const feedbackEl = root.querySelector<HTMLElement>('[data-spark-feedback]');
   const nextBtn = root.querySelector<HTMLButtonElement>('[data-spark-next]');
+  const petBtn = root.querySelector<HTMLButtonElement>('[data-spark-pet]');
   const modeBtns = root.querySelectorAll<HTMLButtonElement>('[data-spark-mode]');
+
+  let usedPetThisQuestion = false;
+  let rewardProtectedThisQuestion = false;
 
   function currentList(): SparkQuestion[] {
     const band = getActiveProfile(loadStore()).settings.gradeBand;
@@ -1252,11 +1267,30 @@ function initSparkWidget(): void {
     return filtered.length > 0 ? filtered : CHALLENGE_BANK.filter((q) => q.mode === mode);
   }
 
+  function updatePetButton(item: SparkQuestion): void {
+    if (!petBtn) return;
+    const profile = getActiveProfile(loadStore());
+    const pet = profile.pet.activePetId ? SHOP_ITEM_MAP.get(profile.pet.activePetId) : null;
+    if (!pet || item.unscored) {
+      petBtn.hidden = true;
+      return;
+    }
+    const rem = getPetRemainingUses(profile);
+    petBtn.hidden = false;
+    petBtn.disabled = rem <= 0 || usedPetThisQuestion;
+    petBtn.textContent = usedPetThisQuestion
+      ? `${pet.icon} 特技をつかったよ！`
+      : `${pet.icon} ${pet.abilityName ?? 'とくぎ'}を使う（残り${rem}回）`;
+  }
+
   function render(): void {
     const renderedBand = getActiveProfile(loadStore()).settings.gradeBand;
     const list = currentList();
     if (list.length === 0) return;
     const item = list[index % list.length];
+    usedPetThisQuestion = false;
+    rewardProtectedThisQuestion = false;
+    updatePetButton(item);
     modeBtns.forEach((btn) => {
       const active = btn.getAttribute('data-spark-mode') === mode;
       btn.setAttribute('aria-pressed', active ? 'true' : 'false');
@@ -1275,6 +1309,7 @@ function initSparkWidget(): void {
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'az-spark-choice';
+        btn.dataset.choiceIndex = String(i);
         btn.textContent = choice;
         btn.addEventListener('click', () => {
           const ok = i === item.answer;
@@ -1294,6 +1329,8 @@ function initSparkWidget(): void {
                 tags: item.tags,
                 correct: ok,
                 choiceCount: item.choices.length,
+                assisted: usedPetThisQuestion,
+                rewardProtected: rewardProtectedThisQuestion,
               });
               return answerRes.profile;
             });
@@ -1316,11 +1353,63 @@ function initSparkWidget(): void {
               feedbackEl.textContent = `△ おしい！ヒント：${item.hint}`;
             }
           }
+          updatePetButton(item);
         });
         choicesEl.appendChild(btn);
       });
     }
   }
+
+  petBtn?.addEventListener('click', () => {
+    const list = currentList();
+    if (list.length === 0 || usedPetThisQuestion) return;
+    const item = list[index % list.length];
+    if (item.unscored) return;
+
+    let abilityRes: ReturnType<typeof usePetAbility> | null = null;
+    const { ok: saved, profile } = updateProfile((p) => {
+      abilityRes = usePetAbility(p);
+      return abilityRes.profile;
+    });
+    if (!saved || !abilityRes || !(abilityRes as ReturnType<typeof usePetAbility>).ok) {
+      showToast('🐾 ペットの特技はきょうの回数を使い切ったよ！');
+      updatePetButton(item);
+      return;
+    }
+
+    usedPetThisQuestion = true;
+    const petId = (abilityRes as ReturnType<typeof usePetAbility>).petId;
+    if (petId === 'pet-rabbit' && choicesEl && item.choices.length >= 3) {
+      const wrongBtns = Array.from(choicesEl.querySelectorAll<HTMLButtonElement>('button')).filter(
+        (b) => Number(b.dataset.choiceIndex) !== item.answer,
+      );
+      if (wrongBtns.length > 0) {
+        const pick = wrongBtns[Math.floor(Math.random() * wrongBtns.length)];
+        pick.disabled = true;
+        pick.classList.add('az-spark-choice--eliminated');
+      }
+      if (feedbackEl) {
+        feedbackEl.hidden = false;
+        feedbackEl.className = 'az-spark-feedback';
+        feedbackEl.textContent = '🐰 ウサギがまちがいの選択肢を1つ消してくれたよ！';
+      }
+    } else if (petId === 'pet-fox') {
+      rewardProtectedThisQuestion = true;
+      if (feedbackEl) {
+        feedbackEl.hidden = false;
+        feedbackEl.className = 'az-spark-feedback';
+        feedbackEl.textContent = '🦊 キツネがまもってくれたよ！1回まちがえても初回ボーナスが守られるよ。';
+      }
+    } else {
+      if (feedbackEl) {
+        feedbackEl.hidden = false;
+        feedbackEl.className = 'az-spark-feedback';
+        feedbackEl.textContent = `🦉 フクロウのヒント：${item.hint}`;
+      }
+    }
+    renderAll(profile);
+    updatePetButton(item);
+  });
 
   modeBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -1783,6 +1872,7 @@ export function bootAiZemi(): void {
   initDetectiveCards();
   initJuiceSimulator();
   initFactCheckers();
+  initPhase3Widgets(() => getActiveProfile(loadStore()), updateProfile, renderAll, showToast);
   renderAll(getActiveProfile(loadStore()));
 
   const win = window as unknown as { __azGlobalListenersBound?: boolean };

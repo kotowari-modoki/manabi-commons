@@ -5777,6 +5777,168 @@ main:has(.bench-memo) h1 {
   gap: 0.65rem;
 }
 
+/* ============================================================================
+ * Phase 3: Base Stage, Avatar, Point Shop, Co-Study Room
+ * ========================================================================== */
+
+.az-base-avatar-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17.5rem, 1fr));
+  gap: 0.9rem;
+  margin-bottom: 0.9rem;
+}
+
+.az-base-stage {
+  border-radius: 0.9rem;
+  overflow: hidden;
+  border: 1.5px solid var(--az-border);
+  background: var(--sl-color-bg, #ffffff);
+}
+
+.az-base-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.az-base-placed {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.az-base-placed-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  background: var(--az-surface-tint);
+  border: 1px solid var(--az-border);
+}
+
+.az-base-placed-empty {
+  font-size: 0.8rem;
+  opacity: 0.8;
+}
+
+.az-avatar-row {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.az-avatar-preview {
+  flex: 0 0 auto;
+  border-radius: 999px;
+  border: 2px solid var(--az-primary);
+  background: #ffffff;
+  overflow: hidden;
+  line-height: 0;
+}
+
+.az-avatar-meta {
+  min-width: 0;
+}
+
+.az-shop-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.az-shop-balance {
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  background: var(--az-surface-tint);
+  border: 1.5px solid var(--az-primary);
+  font-size: 0.86rem;
+}
+
+.az-shop-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13.5rem, 1fr));
+  gap: 0.7rem;
+}
+
+.az-shop-card {
+  padding: 0.75rem;
+  border-radius: 0.85rem;
+  border: 1.5px solid var(--az-border);
+  background: var(--sl-color-bg, #ffffff);
+  display: grid;
+  gap: 0.45rem;
+  align-content: space-between;
+}
+
+.az-shop-card--owned {
+  border-color: var(--az-primary);
+}
+
+.az-shop-head {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.az-shop-icon {
+  font-size: 1.25rem;
+}
+
+.az-shop-desc {
+  margin: 0;
+  font-size: 0.8rem;
+  line-height: 1.45;
+  opacity: 0.9;
+}
+
+.az-shop-btn {
+  padding: 0.42rem 0.65rem;
+  border-radius: 0.65rem;
+  border: 1.5px solid var(--az-primary);
+  background: var(--az-surface-tint);
+  color: var(--sl-color-text);
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.az-shop-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.az-shop-btn--active {
+  background: var(--az-primary);
+  color: #ffffff;
+}
+
+.az-spark-choice--eliminated {
+  opacity: 0.4;
+  text-decoration: line-through;
+  cursor: not-allowed;
+}
+
+.az-timer-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 0.5rem;
+}
+
+.az-timer-display {
+  font-size: 2.2rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+  color: var(--az-primary);
+  margin: 0.2rem 0 0.4rem;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .az-map-node,
   .az-map-boat,
