@@ -30,7 +30,7 @@ content_status:
   related_pages:
     - /about/ai-agent/
     - /ai-zemi/day-2-ai-detective/
-  update_note: "AIゼミ PoC Day 5 教材として新規作成。事実と予想を明確に分け、親子で話せる問いを添えている。"
+  update_note: "AIゼミ PoC Day 5 教材。子どもが読みやすい文字サイズ・行間・1行幅の新聞スタイル（az-news-article）へ調整。"
 ---
 
 import Quiz from '../../../components/Quiz.astro';
@@ -62,24 +62,28 @@ import Quiz from '../../../components/Quiz.astro';
   </p>
 </section>
 
-<article class="az-section-box">
-  <h2>① 【事実】AIは「つぎに来そうなことば」を予想して文章を作る</h2>
+<article class="az-news-article">
+  <span class="az-news-badge">📌 事実（たしかめられるしくみ）</span>
+  <h2>① AIは「つぎに来そうなことば」を予想して文章を作る</h2>
   <p>
     文章を作るAI（生成AIとよばれます）は、たくさんの文章データから<strong>「この言葉のつぎには、どの言葉がきやすいか」</strong>のパターンを学んでいます。
   </p>
   <p>
     だから、人間のように本当の意味を「体験して理解している」わけではなく、<strong>それらしい言葉をつなげるのがとても得意</strong>なしくみです。
   </p>
-  <p data-az-band="5-6" hidden>
+  <p class="az-news-note" data-az-band="5-6" hidden>
     <strong>もう少し詳しく（5〜6年生向け）：</strong>
-    そのため、学習データに少ない出来事や、最新のニュース、複雑な計算では、もっともらしいけれど事実とはちがう答え（ハルシネーションとよばれることがあります）を作ってしまうことがあります。
+    学習データに少ない出来事や、最新のニュース、複雑な計算では、もっともらしいけれど事実とはちがう答え（ハルシネーションとよばれることがあります）を作ってしまうことがあります。
   </p>
 </article>
 
-<article class="az-section-box">
-  <h2>② 【これからの予想・考えること】AIがある時代に、人が大切にしたい力は？</h2>
+<article class="az-news-article">
+  <span class="az-news-badge az-news-badge--opinion">💭 これからの予想・考えること</span>
+  <h2>② AIがある時代に、人が大切にしたい力は？</h2>
   <p>
     これから先、AIが手伝ってくれる仕事や勉強の場面はもっと増えると考えられています。
+  </p>
+  <p>
     一方で、<strong>「どの情報を信じるか決める」「だれかの気持ちを考える」「どんな問いを立てるか」</strong>は、人間にしか責任をとれない大切な部分だという意見が多くあります。
   </p>
   <p>
@@ -118,13 +122,13 @@ import Quiz from '../../../components/Quiz.astro';
   explanation="AIは便利な道具ですが、まちがえることもあります。自分の頭と信頼できる情報源でたしかめることが大切です。"
 />
 
-<section class="az-section-box">
+<section class="az-news-article">
   <h2>💬 おうちの人と話してみよう（正解が1つではない問い）</h2>
   <ul>
     <li>もし「絵や作文をぜんぶAIに作ってもらう」としたら、うれしいことと、もったいないことは何だろう？</li>
     <li>きみなら、AIにどんなことを手伝ってもらって、どんなことは自分でやりたい？</li>
   </ul>
-  <p style="margin:0; font-size:0.88rem;">
+  <p style="font-size:0.9rem; line-height:1.7;">
     出典・参考：文部科学省「初等中等教育段階における生成AIの利活用に関するガイドライン」／<a href="/manabi-commons/about/ai-agent/">まなびコモンズ「AI Agentと執筆方針」</a>
   </p>
 </section>

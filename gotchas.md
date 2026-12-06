@@ -21,3 +21,5 @@
 - OGP生成器の変更は、同じ公開ページとフォントで、初期化・文字幅測定・折り返し・PNG化を含めて比較する。GitHub Pagesの公開ビルドでは、新しいプロセスで全画像を生成する時間を判断材料にし、連続実行時の結果も別に記録する。
 - サイドバーの教科グループは `astro.config.mjs` の `subjectGroup` が設定読みこみ時に教科フォルダを読んで作る。教科直下にページやフォルダを足したときは `pnpm dev` を再起動しないとサイドバーに出ない（学年フォルダの中は autogenerate なのですぐ反映される）。
 - 見出し（`##` など）に `<ruby>` を入れない。Starlight は見出しの文字から `<rt>` の読みも拾うため、右側の目次と見出しの id に「同じ株かぶを…」のように読みがつながって出る。見出しではひらがなにし、ルビは本文の初出に付ける（漢字ドリルで習う漢字は漢字のまま残す）。
+- Starlight の `@layer starlight.content` が `.sl-markdown-content` 内の隣接兄弟要素へ `margin-top` を自動付与するため、grid / flex 内の1つ目の要素だけ縦に大きく見える。`custom.css` では unlayered な `:where(...)`（詳細度 0）で直下子要素の `margin-top: 0` をまとめて打ち消すと、`margin-top: auto` などの個別指定を壊さず根本解消できる。
+- `display: grid` や `display: flex` を指定した要素に HTML の `hidden` 属性を付けても、ブラウザ既定の `[hidden] { display: none; }` が上書きされて表示されたままになる。切替対象になりうるスコープには `[hidden] { display: none !important; }` を必ず入れる。

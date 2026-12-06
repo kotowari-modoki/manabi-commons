@@ -6,7 +6,73 @@
     gradeBand: 'ai-zemi:v1:gradeBand',
     progress: 'ai-zemi:v1:progress',
     theme: 'ai-zemi:v1:theme',
+    quizKeys: 'ai-zemi:v1:quizKeys',
+    quizProgress: 'manabi-quiz-progress',
   };
+
+  // Quiz.astro が manabi-quiz-progress に保存する AIゼミ内の問題キー。
+  // リセット時に AIゼミ外の通常教材の記録を消さずに AIゼミ分だけ確実に初期化する。
+  const KNOWN_QUIZ_QUESTIONS = [
+    '暗号①：24 × 5 の答えはどれ？（紙に書いて考えてもOK！）',
+    '暗号②：毎日15分ずつ、4日間本を読むと、ぜんぶで何分になる？',
+    '暗号③：メモに書いてあることから、確実にいえるのはどれ？',
+    '暗号①：定価400円のノートが20%引きで売られています。代金はいくら？',
+    '暗号②：3.6 ÷ 0.4 の答えはどれ？',
+    '暗号③：このメモから読み取れることとして、最も適切なのはどれ？',
+    '仕入れ数を多くしすぎると、なぜ利益が減りやすいのかな？',
+    'AIが教えてくれたことを使うとき、一番安心できる行動はどれ？',
+  ];
+
+  function toQuizKey(question) {
+    return `quiz-${question.replace(/[\s？?]/g, '-').toLowerCase().slice(0, 50)}`;
+  }
+
+  function loadTrackedQuizKeys() {
+    const raw = safeGetItem(STORAGE_KEYS.quizKeys);
+    if (!raw) return [];
+    try {
+      const parsed = JSON.parse(raw);
+      return Array.isArray(parsed) ? parsed.filter((k) => typeof k === 'string') : [];
+    } catch {
+      return [];
+    }
+  }
+
+  function registerPageQuizKeys() {
+    const containers = document.querySelectorAll('.az-shell .quiz-container[data-key]');
+    if (containers.length === 0) return;
+    const keys = new Set(loadTrackedQuizKeys());
+    containers.forEach((el) => {
+      const key = el.getAttribute('data-key');
+      if (key) keys.add(key);
+    });
+    safeSetItem(STORAGE_KEYS.quizKeys, JSON.stringify([...keys]));
+  }
+
+  function clearAiZemiQuizProgress() {
+    const raw = safeGetItem(STORAGE_KEYS.quizProgress);
+    if (!raw) return;
+    try {
+      const solved = JSON.parse(raw);
+      if (!solved || typeof solved !== 'object') return;
+      const targets = new Set([
+        ...KNOWN_QUIZ_QUESTIONS.map(toQuizKey),
+        ...loadTrackedQuizKeys(),
+      ]);
+      let changed = false;
+      targets.forEach((key) => {
+        if (Object.prototype.hasOwnProperty.call(solved, key)) {
+          delete solved[key];
+          changed = true;
+        }
+      });
+      if (changed) {
+        safeSetItem(STORAGE_KEYS.quizProgress, JSON.stringify(solved));
+      }
+    } catch {
+      // ignore malformed storage
+    }
+  }
 
   const VALID_BANDS = new Set(['3-4', '5-6']);
   const VALID_THEMES = new Set(['lab', 'space', 'nature']);
@@ -154,7 +220,13 @@
 
   function clearAllProgress() {
     safeRemoveItem(STORAGE_KEYS.progress);
+    clearAiZemiQuizProgress();
+    safeRemoveItem(STORAGE_KEYS.quizKeys);
     renderProgressWidgets();
+    document.querySelectorAll('[data-az-reset-status]').forEach((el) => {
+      el.hidden = false;
+      el.textContent = '✓ ミッションとクイズのきろくをリセットしました。';
+    });
   }
 
   function applyGradeBand(band) {
@@ -718,6 +790,7 @@
   }
 
   function boot() {
+    registerPageQuizKeys();
     initThemeSwitcher();
     initGradeSwitcher();
     initCompletionBoxes();
@@ -734,4 +807,11 @@
     boot();
   }
   document.addEventListener('astro:page-load', boot);
+  window.addEventListener('pageshow', (event) => {
+    if (event.persisted) {
+      applyTheme(getTheme());
+      applyGradeBand(getGradeBand());
+      renderProgressWidgets();
+    }
+  });
 })();

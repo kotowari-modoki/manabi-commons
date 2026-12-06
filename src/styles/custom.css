@@ -4258,6 +4258,24 @@ main:has(.bench-memo) h1 {
 
 /* ===== AIゼミ PoC（az- プレフィックス・iPad Safari タッチ操作前提） ===== */
 
+/* Starlight の @layer starlight.content は隣接兄弟要素 (+) に margin-top を自動付与するため、
+   grid / flex の2番目以降の子要素が下がり1つ目だけ大きく見える。
+   unlayered の :where()（詳細度 0）で打ち消し、明示的な margin-top（auto 等）はそのまま効かせる。 */
+:where(
+  .sl-markdown-content .az-shell,
+  .sl-markdown-content .az-shell [class*='az-'],
+  .sl-markdown-content .quiz-choices,
+  .sl-markdown-content .step-list,
+  .sl-markdown-content .step-nav
+) > :where(*) {
+  margin-top: 0;
+}
+
+/* display: grid / flex を持つ要素でも HTML の hidden 属性が確実に効くようにする */
+.az-shell [hidden] {
+  display: none !important;
+}
+
 .az-shell {
   --az-primary: #0f766e;
   --az-secondary: #1d4ed8;
@@ -5208,6 +5226,106 @@ main:has(.bench-memo) h1 {
   gap: 0.5rem;
   font-weight: 700;
   font-size: 0.92rem;
+}
+
+/* Day 4 調査ミッション：手順・ノート記入例ガイド */
+.az-howto {
+  margin-top: 0.25rem;
+  padding: 0.85rem 1rem;
+  border-radius: 0.85rem;
+  border: 1px solid var(--sl-color-gray-5, #cbd5e1);
+  background: var(--sl-color-bg-sidebar, #f8fafc);
+  display: grid;
+  gap: 0.55rem;
+  font-size: 0.94rem;
+  line-height: 1.75;
+}
+
+.az-howto-title {
+  margin: 0;
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: var(--az-primary);
+}
+
+.az-howto ol {
+  margin: 0;
+  padding-inline-start: 1.3rem;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.az-howto-example {
+  margin: 0;
+  padding: 0.65rem 0.85rem;
+  border-radius: 0.65rem;
+  border-left: 4px solid var(--az-primary);
+  background: var(--sl-color-bg, #ffffff);
+  font-size: 0.9rem;
+  line-height: 1.7;
+}
+
+/* Day 5 こども未来新聞：子どもが読みやすい文字サイズ・行間・1行幅 */
+.az-news-article {
+  border: 2px solid var(--sl-color-gray-5, #cbd5e1);
+  border-radius: 1.1rem;
+  padding: 1.5rem 1.75rem;
+  background: var(--sl-color-bg, #ffffff);
+  display: grid;
+  gap: 1.15rem;
+}
+
+.az-news-badge {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  padding: 0.25rem 0.8rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 800;
+  background: var(--az-primary);
+  color: #ffffff;
+}
+
+.az-news-badge--opinion {
+  background: var(--az-secondary);
+}
+
+.az-news-article h2 {
+  margin: 0;
+  font-size: 1.3rem;
+  line-height: 1.55;
+  letter-spacing: 0.02em;
+}
+
+.az-news-article p,
+.az-news-article li {
+  margin: 0;
+  max-width: 44rem;
+  font-size: 1.08rem;
+  line-height: 2;
+  letter-spacing: 0.03em;
+}
+
+.az-news-article ul {
+  margin: 0;
+  padding-inline-start: 1.4rem;
+  display: grid;
+  gap: 0.7rem;
+}
+
+.az-news-note {
+  padding: 0.95rem 1.15rem;
+  border-radius: 0.85rem;
+  border-left: 4px solid var(--az-secondary);
+  background: var(--sl-color-bg-sidebar, #f8fafc);
+}
+
+.az-reset-status {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--az-primary);
 }
 
 @media (prefers-reduced-motion: reduce) {
