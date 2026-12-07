@@ -7,6 +7,7 @@ import {
   createResetStorePreservingSettings,
   decodeBackup,
   deriveBadges,
+  deriveCurriculumProgress,
   deriveMapProgress,
   deriveReviewQueue,
   deriveStreakSummary,
@@ -603,12 +604,15 @@ function renderAll(profile: AiZemiProfileV2): void {
   const streak = deriveStreakSummary(profile);
   const isLower = profile.settings.gradeBand === '3-4';
 
+  const curriculum = deriveCurriculumProgress(profile);
+
   document.querySelectorAll<HTMLElement>('[data-az-progress-count]').forEach((el) => {
     el.textContent = `${completedCount} / ${MISSION_AREAS.length}`;
   });
 
   document.querySelectorAll<HTMLElement>('[data-az-progress-bar]').forEach((el) => {
-    el.style.width = `${Math.round((completedCount / MISSION_AREAS.length) * 100)}%`;
+    const ratio = curriculum.totalAvailable > 0 ? curriculum.totalMastered / curriculum.totalAvailable : 0;
+    el.style.width = `${Math.round(ratio * 100)}%`;
   });
 
   document.querySelectorAll<HTMLElement>('[data-az-xp-total]').forEach((el) => {
@@ -662,6 +666,78 @@ function renderAll(profile: AiZemiProfileV2): void {
 
   document.querySelectorAll<HTMLElement>('[data-az-map-boat]').forEach((el) => {
     el.classList.toggle('az-map-boat--sailing', mapProgress.boatUnlocked);
+  });
+
+  document.querySelectorAll<HTMLElement>('[data-az-curriculum-summary]').forEach((el) => {
+    el.textContent = `${curriculum.totalMastered} / ${curriculum.totalAvailable} 単元マスター`;
+  });
+  document.querySelectorAll<HTMLElement>('[data-az-curriculum-map]').forEach((container) => {
+    container.textContent = '';
+    curriculum.categories.forEach((cat) => {
+      const catEl = document.createElement('div');
+      catEl.className = 'az-curriculum-cat';
+
+      const head = document.createElement('div');
+      head.className = 'az-curriculum-cat-head';
+      const title = document.createElement('div');
+      title.className = 'az-curriculum-cat-title';
+      title.textContent = `${cat.icon} ${cat.title}`;
+      const sub = document.createElement('span');
+      sub.className = 'az-curriculum-cat-sub';
+      sub.textContent = `${cat.subtitle}（${cat.masteredCount}/${cat.availableCount} マスター）`;
+      head.append(title, sub);
+
+      const unitGrid = document.createElement('div');
+      unitGrid.className = 'az-unit-grid';
+
+      cat.units.forEach((unit) => {
+        const isAvailable = Boolean(unit.href);
+        const card = document.createElement(isAvailable ? 'a' : 'div');
+        card.className = `az-unit-card az-unit-card--${unit.status}`;
+        if (unit.isRecommended) card.classList.add('az-unit-card--recommended');
+        if (isAvailable && unit.href) {
+          (card as HTMLAnchorElement).href = unit.href;
+        }
+
+        const top = document.createElement('div');
+        top.className = 'az-unit-top';
+        const stepBadge = document.createElement('span');
+        stepBadge.className = 'az-unit-step';
+        stepBadge.textContent = `Step ${unit.step}`;
+
+        const stateBadge = document.createElement('span');
+        stateBadge.className = 'az-unit-state';
+        if (unit.status === 'mastered') {
+          stateBadge.textContent = '★ マスター';
+        } else if (unit.status === 'upcoming') {
+          stateBadge.textContent = '🔒 じゅんび中';
+        } else if (unit.isRecommended) {
+          stateBadge.textContent =
+            unit.status === 'in_progress'
+              ? `✨ 挑戦中 ${unit.completedCount}/${unit.requiredCount}`
+              : '✨ つぎはここ！';
+        } else if (unit.status === 'in_progress') {
+          stateBadge.textContent = `▶ ${unit.completedCount}/${unit.requiredCount}`;
+        } else {
+          stateBadge.textContent = 'GO →';
+        }
+        top.append(stepBadge, stateBadge);
+
+        const uTitle = document.createElement('div');
+        uTitle.className = 'az-unit-title';
+        uTitle.textContent = unit.title;
+
+        const uDesc = document.createElement('div');
+        uDesc.className = 'az-unit-desc';
+        uDesc.textContent = unit.summary;
+
+        card.append(top, uTitle, uDesc);
+        unitGrid.appendChild(card);
+      });
+
+      catEl.append(head, unitGrid);
+      container.appendChild(catEl);
+    });
   });
 
   document.querySelectorAll<HTMLElement>('[data-az-map-node]').forEach((node) => {
@@ -734,8 +810,8 @@ function renderAll(profile: AiZemiProfileV2): void {
     });
   });
 
-  // Tag mastery grid (scoped to active gradeBand)
-  const mastery = deriveTagMastery(profile, profile.settings.gradeBand);
+  // Tag mastery grid (aggregated across all steps without grade walls)
+  const mastery = deriveTagMastery(profile, 'all');
   const masteryLabelMap: Record<string, string> = {
     new: '🌱 これから',
     growing: '🔥 もういちどためそう',
@@ -1287,9 +1363,7 @@ function initSparkWidget(): void {
   let renderedItem: SparkQuestion | null = null;
 
   function currentList(): SparkQuestion[] {
-    const band = getActiveProfile(loadStore()).settings.gradeBand;
-    const filtered = CHALLENGE_BANK.filter((q) => q.mode === mode && (!q.band || q.band === band));
-    return filtered.length > 0 ? filtered : CHALLENGE_BANK.filter((q) => q.mode === mode);
+    return CHALLENGE_BANK.filter((q) => q.mode === mode);
   }
 
   function updatePetButton(item: SparkQuestion | null): void {
@@ -1511,8 +1585,7 @@ function initSparkWidget(): void {
 function initDetectiveCards(): void {
   function updateDetectiveCounter(): void {
     const profile = getActiveProfile(loadStore());
-    const band = profile.settings.gradeBand;
-    const visibleCases = document.querySelectorAll<HTMLElement>(`[data-az-band="${band}"] [data-az-detective-case]`);
+    const visibleCases = document.querySelectorAll<HTMLElement>('[data-az-detective-case]');
     const total = visibleCases.length;
     if (total === 0) return;
     let found = 0;

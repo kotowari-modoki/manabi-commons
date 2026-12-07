@@ -38,9 +38,9 @@ import AiZemiBoot from '../../../components/AiZemiBoot.astro';
 
 <nav class="az-topbar" aria-label="AIゼミ ナビゲーション">
   <a class="az-back-link" href="/manabi-commons/ai-zemi/">← 探検基地にもどる</a>
-  <div class="az-grade-bar" role="group" aria-label="コース選択">
-    <button type="button" class="az-grade-btn" data-az-grade-btn="3-4" aria-pressed="true">3〜4年生</button>
-    <button type="button" class="az-grade-btn" data-az-grade-btn="5-6" aria-pressed="false">5〜6年生</button>
+  <div class="az-step-jump" role="navigation" aria-label="ステップ移動">
+    <a class="az-step-pill" href="#step-1">Step 1（1日テスト）</a>
+    <a class="az-step-pill" href="#step-2">Step 2（5日間実験）</a>
   </div>
 </nav>
 
@@ -64,14 +64,14 @@ import AiZemiBoot from '../../../components/AiZemiBoot.astro';
   </figure>
 </section>
 
-<section class="az-section-box" data-az-band="3-4">
-  <h2 style="margin:0;">🎯 3〜4年生ミッション</h2>
+<section id="step-1" class="az-section-box">
+  <h2 style="margin:0;">🎯 Step 1（入門）：1日テストで黒字をめざそう</h2>
   <p style="margin:0;">まずは<strong>「1日テスト」</strong>で、利益をプラス（黒字）にして、売れ残りも5杯以下にしてみよう！</p>
 </section>
 
-<section class="az-section-box" data-az-band="5-6" hidden>
-  <h2 style="margin:0;">🎯 5〜6年生ミッション</h2>
-  <p style="margin:0;">天気が変わる<strong>「5日間まとめて実験」</strong>で、合計利益をプラスにしつつ、売れ残り（食品ロス率）を<strong>20%以下</strong>にしてみよう！</p>
+<section id="step-2" class="az-section-box">
+  <h2 style="margin:0;">🎯 Step 2（基礎）：5日間実験で食品ロスをおさえよう</h2>
+  <p style="margin:0;">つぎは天気が変わる<strong>「5日間まとめて実験」</strong>で、合計利益をプラスにしつつ、売れ残り（食品ロス率）を<strong>20%以下</strong>にしてみよう！</p>
 </section>
 
 <section class="az-section-box" data-az-simulator="juice" aria-label="ジューススタンド シミュレーター">

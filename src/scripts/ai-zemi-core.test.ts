@@ -9,6 +9,7 @@ import {
   decodeBackup,
   deriveBadges,
   deriveBaseLevel,
+  deriveCurriculumProgress,
   deriveMapProgress,
   deriveReviewQueue,
   deriveStreakSummary,
@@ -582,6 +583,32 @@ describe('Phase 3: base level, point shop, avatar, pet abilities, and co-study t
     expect(r2.pointsAwarded).toBe(15);
     expect(r3.pointsAwarded).toBe(0);
     expect(Object.keys(r2.profile.streak.activityLog)).toHaveLength(0);
+  });
+
+  it('derives mastery curriculum progress across 5 categories and advances recommendation after mastering Step 1', () => {
+    const d1 = new Date(2026, 11, 7, 10, 0, 0);
+    let p = createEmptyProfile();
+    const initial = deriveCurriculumProgress(p);
+    expect(initial.categories).toHaveLength(5);
+    expect(initial.totalCount).toBe(20);
+    expect(initial.masteredCount).toBe(0);
+    expect(initial.categories[0].units[0].isRecommended).toBe(true);
+    expect(initial.categories[0].units[1].isRecommended).toBe(false);
+
+    // Partial progress in logic-1 -> in_progress, still recommended
+    p = recordAnswer(p, { questionId: 'az-d1-34-q1', band: '3-4', area: 'day-1', tags: ['calc'], correct: true, choiceCount: 4, now: d1 }).profile;
+    const partial = deriveCurriculumProgress(p);
+    expect(partial.categories[0].units[0].status).toBe('in_progress');
+    expect(partial.categories[0].units[0].solvedCount).toBe(1);
+
+    // Master all 3 questions in logic-1 -> mastered, recommendation moves to logic-2
+    p = recordAnswer(p, { questionId: 'az-d1-34-q2', band: '3-4', area: 'day-1', tags: ['calc'], correct: true, choiceCount: 4, now: d1 }).profile;
+    p = recordAnswer(p, { questionId: 'az-d1-34-q3', band: '3-4', area: 'day-1', tags: ['reading'], correct: true, choiceCount: 4, now: d1 }).profile;
+    const mastered1 = deriveCurriculumProgress(p);
+    expect(mastered1.categories[0].units[0].status).toBe('mastered');
+    expect(mastered1.categories[0].units[1].isRecommended).toBe(true);
+    expect(mastered1.masteredCount).toBe(1);
+    expect(mastered1.recommendedUnit?.id).toBe('logic-2');
   });
 });
 

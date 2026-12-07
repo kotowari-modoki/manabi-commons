@@ -1136,10 +1136,10 @@ const MASTERY_TAGS: Array<{ tag: string; label: string }> = [
 
 export function deriveTagMastery(
   profile: AiZemiProfileV2,
-  band: GradeBand = profile.settings.gradeBand,
+  band: GradeBand | 'all' = 'all',
 ): TagMasterySummary {
   const questions = Object.values(profile.questions).filter(
-    (q) => q.band === band && q.firstResult !== 'unknown',
+    (q) => (band === 'all' || q.band === band) && q.firstResult !== 'unknown',
   );
   const tags: TagMasteryItem[] = MASTERY_TAGS.map(({ tag, label }) => {
     const matched = questions.filter((q) => q.tags.includes(tag));
@@ -1669,4 +1669,353 @@ export function recordStudyTimerComplete(
     dailyCount: claimedTimers.length + 1,
   };
 }
+
+// ============================================================================
+// Mastery Curriculum Map (5 Non-routine Skill Categories x Step 1-4)
+// ============================================================================
+
+export type CurriculumCategoryId = 'day-1' | 'day-2' | 'day-3' | 'day-4' | 'day-5';
+export type MasteryStatus = 'not_started' | 'in_progress' | 'mastered';
+
+export interface CurriculumUnit {
+  id: string;
+  categoryId: CurriculumCategoryId;
+  step: 1 | 2 | 3 | 4;
+  title: string;
+  shortDesc: string;
+  href: string | null;
+  questionIds?: string[];
+  missionId?: string;
+}
+
+export interface CurriculumCategory {
+  id: CurriculumCategoryId;
+  icon: string;
+  name: string;
+  subtitle: string;
+  units: CurriculumUnit[];
+}
+
+export interface DerivedCurriculumUnit extends CurriculumUnit {
+  status: MasteryStatus;
+  solvedCount: number;
+  totalQuestions: number;
+  isRecommended: boolean;
+}
+
+export interface DerivedCurriculumCategory {
+  id: CurriculumCategoryId;
+  icon: string;
+  name: string;
+  subtitle: string;
+  masteredCount: number;
+  availableCount: number;
+  totalCount: number;
+  units: DerivedCurriculumUnit[];
+}
+
+export interface CurriculumProgressSummary {
+  categories: DerivedCurriculumCategory[];
+  masteredCount: number;
+  availableCount: number;
+  totalCount: number;
+  recommendedUnit: DerivedCurriculumUnit | null;
+}
+
+export const MASTERY_CURRICULUM: CurriculumCategory[] = [
+  {
+    id: 'day-1',
+    icon: '🔐',
+    name: '考える力',
+    subtitle: '論理・数・ことばの根拠',
+    units: [
+      {
+        id: 'logic-1',
+        categoryId: 'day-1',
+        step: 1,
+        title: '計算のくふう＆文のしょうこ',
+        shortDesc: '分解のくふうと、文章から根拠をさがす',
+        href: '/manabi-commons/ai-zemi/day-1-foundations/#step-1',
+        questionIds: ['az-d1-34-q1', 'az-d1-34-q2', 'az-d1-34-q3'],
+      },
+      {
+        id: 'logic-2',
+        categoryId: 'day-1',
+        step: 2,
+        title: '割合・小数と理由のつながり',
+        shortDesc: '割引や小数の計算と、根拠をくみ立てる読解',
+        href: '/manabi-commons/ai-zemi/day-1-foundations/#step-2',
+        questionIds: ['az-d1-56-q1', 'az-d1-56-q2', 'az-d1-56-q3'],
+      },
+      {
+        id: 'logic-3',
+        categoryId: 'day-1',
+        step: 3,
+        title: '条件を整理する論理パズル',
+        shortDesc: '表・順番・ベン図で推理しよう（準備中）',
+        href: null,
+      },
+      {
+        id: 'logic-4',
+        categoryId: 'day-1',
+        step: 4,
+        title: 'プロンプト思考・つたえる設計図',
+        shortDesc: '条件と例をそろえて正確に伝える（準備中）',
+        href: null,
+      },
+    ],
+  },
+  {
+    id: 'day-2',
+    icon: '🕵️',
+    name: '見ぬく力',
+    subtitle: 'AI探偵・データ・批判的思考',
+    units: [
+      {
+        id: 'detective-1',
+        categoryId: 'day-2',
+        step: 1,
+        title: '計算と事実のチェック',
+        shortDesc: 'AIレポートの計算ミスと決めつけを発見',
+        href: '/manabi-commons/ai-zemi/day-2-ai-detective/#step-1',
+        questionIds: ['az-detective-34-1', 'az-detective-34-2'],
+      },
+      {
+        id: 'detective-2',
+        categoryId: 'day-2',
+        step: 2,
+        title: '割合の検算と根拠のない断定',
+        shortDesc: '割合のズレと言いすぎを根拠つきで見ぬく',
+        href: '/manabi-commons/ai-zemi/day-2-ai-detective/#step-2',
+        questionIds: ['az-detective-56-1', 'az-detective-56-2'],
+      },
+      {
+        id: 'detective-3',
+        categoryId: 'day-2',
+        step: 3,
+        title: 'グラフ探偵・データのトリック',
+        shortDesc: '縦軸や平均のワナを見破ろう（準備中）',
+        href: null,
+      },
+      {
+        id: 'detective-4',
+        categoryId: 'day-2',
+        step: 4,
+        title: '情報源くらべとAIの限界',
+        shortDesc: '一次情報と複数照合のワザ（準備中）',
+        href: null,
+      },
+    ],
+  },
+  {
+    id: 'day-3',
+    icon: '🧪',
+    name: 'しくみ実験',
+    subtitle: 'システム思考・シミュレーター',
+    units: [
+      {
+        id: 'sim-1',
+        categoryId: 'day-3',
+        step: 1,
+        title: '1日テスト：うりあげと利益',
+        shortDesc: 'ねだん・仕入れ・コストのつながりを実験',
+        href: '/manabi-commons/ai-zemi/day-3-world-simulator/#step-1',
+        questionIds: ['az-d3-q1'],
+        missionId: 'day-3',
+      },
+      {
+        id: 'sim-2',
+        categoryId: 'day-3',
+        step: 2,
+        title: '5日間実験：天気と食品ロス',
+        shortDesc: '天気の変化とロス率20%以下に挑戦',
+        href: '/manabi-commons/ai-zemi/day-3-world-simulator/#step-2',
+        missionId: 'day-3',
+      },
+      {
+        id: 'sim-3',
+        categoryId: 'day-3',
+        step: 3,
+        title: 'まちのエコ発電ラボ',
+        shortDesc: '太陽・風・蓄電池のバランス実験（準備中）',
+        href: null,
+      },
+      {
+        id: 'sim-4',
+        categoryId: 'day-3',
+        step: 4,
+        title: '生態系バランス実験室',
+        shortDesc: '自然の循環を3Dで観察しよう（準備中）',
+        href: null,
+      },
+    ],
+  },
+  {
+    id: 'day-4',
+    icon: '🌿',
+    name: 'リアル探究',
+    subtitle: '観察・調査・インタビュー',
+    units: [
+      {
+        id: 'real-1',
+        categoryId: 'day-4',
+        step: 1,
+        title: '身近なねだん・量・道具の観察',
+        shortDesc: '紙とえんぴつで買い物・道具を調査スケッチ',
+        href: '/manabi-commons/ai-zemi/day-4-real-world/#step-1',
+        missionId: 'day-4',
+      },
+      {
+        id: 'real-2',
+        categoryId: 'day-4',
+        step: 2,
+        title: '家族インタビューとまとめ',
+        shortDesc: '質問と「どうして？」の深掘りメモ',
+        href: '/manabi-commons/ai-zemi/day-4-real-world/#step-2',
+        missionId: 'day-4',
+      },
+      {
+        id: 'real-3',
+        categoryId: 'day-4',
+        step: 3,
+        title: 'ちいさな仮説と実験ノート',
+        shortDesc: '予想→観察→わかったことを記録（準備中）',
+        href: null,
+      },
+      {
+        id: 'real-4',
+        categoryId: 'day-4',
+        step: 4,
+        title: 'くらしの困りごと解決アイデア',
+        shortDesc: '発見から紙プロトタイプ設計（準備中）',
+        href: null,
+      },
+    ],
+  },
+  {
+    id: 'day-5',
+    icon: '📰',
+    name: '世界と未来',
+    subtitle: 'こども新聞・事実と問い',
+    units: [
+      {
+        id: 'news-1',
+        categoryId: 'day-5',
+        step: 1,
+        title: 'AIのしくみ：事実と問いを分ける',
+        shortDesc: '生成AIの仕組みとハルシネーションを学ぶ',
+        href: '/manabi-commons/ai-zemi/day-5-future-news/#step-1',
+        questionIds: ['az-d5-q1'],
+        missionId: 'day-5',
+      },
+      {
+        id: 'news-2',
+        categoryId: 'day-5',
+        step: 2,
+        title: 'ほんとうのニュース①：宇宙・自然',
+        shortDesc: '実在の出来事と科学トピック特集（準備中）',
+        href: null,
+      },
+      {
+        id: 'news-3',
+        categoryId: 'day-5',
+        step: 3,
+        title: 'ほんとうのニュース②：くらしと技術',
+        shortDesc: 'バリアフリーや翻訳技術を知る（準備中）',
+        href: null,
+      },
+      {
+        id: 'news-4',
+        categoryId: 'day-5',
+        step: 4,
+        title: 'わたしの未来レポート',
+        shortDesc: '事実と根拠で自分の意見をまとめる（準備中）',
+        href: null,
+      },
+    ],
+  },
+];
+
+export function deriveCurriculumProgress(profile: AiZemiProfileV2): CurriculumProgressSummary {
+  let masteredCount = 0;
+  let availableCount = 0;
+  let totalCount = 0;
+  let globalRecommended: DerivedCurriculumUnit | null = null;
+
+  const categories: DerivedCurriculumCategory[] = MASTERY_CURRICULUM.map((cat) => {
+    let catMastered = 0;
+    let catAvailable = 0;
+    let recommendedAssignedInCat = false;
+
+    const units: DerivedCurriculumUnit[] = cat.units.map((unit) => {
+      totalCount += 1;
+      const isAvailable = unit.href !== null;
+      if (isAvailable) catAvailable += 1;
+
+      const qIds = unit.questionIds ?? [];
+      const totalQuestions = qIds.length;
+      const solvedCount = qIds.filter((qid) => Boolean(profile.questions[qid]?.lastCorrectAt)).length;
+      const attemptedCount = qIds.filter((qid) => Boolean(profile.questions[qid])).length;
+      const missionDone = unit.missionId
+        ? Boolean(profile.missions[unit.missionId]?.completedAt || profile.missions[unit.missionId]?.legacyRecordedAt)
+        : false;
+
+      let status: MasteryStatus = 'not_started';
+      if (isAvailable) {
+        if (totalQuestions > 0 && unit.missionId) {
+          if (solvedCount >= totalQuestions && missionDone) status = 'mastered';
+          else if (attemptedCount > 0 || missionDone) status = 'in_progress';
+        } else if (totalQuestions > 0) {
+          if (solvedCount >= totalQuestions) status = 'mastered';
+          else if (attemptedCount > 0) status = 'in_progress';
+        } else if (unit.missionId) {
+          if (missionDone) status = 'mastered';
+        }
+      }
+
+      if (status === 'mastered') {
+        catMastered += 1;
+      }
+
+      const isRecommended = isAvailable && status !== 'mastered' && !recommendedAssignedInCat;
+      if (isRecommended) {
+        recommendedAssignedInCat = true;
+      }
+
+      const derived: DerivedCurriculumUnit = {
+        ...unit,
+        status,
+        solvedCount,
+        totalQuestions,
+        isRecommended,
+      };
+      if (isRecommended && !globalRecommended) {
+        globalRecommended = derived;
+      }
+      return derived;
+    });
+
+    masteredCount += catMastered;
+    availableCount += catAvailable;
+    return {
+      id: cat.id,
+      icon: cat.icon,
+      name: cat.name,
+      subtitle: cat.subtitle,
+      masteredCount: catMastered,
+      availableCount: catAvailable,
+      totalCount: cat.units.length,
+      units,
+    };
+  });
+
+  return {
+    categories,
+    masteredCount,
+    availableCount,
+    totalCount,
+    recommendedUnit: globalRecommended,
+  };
+}
+
 

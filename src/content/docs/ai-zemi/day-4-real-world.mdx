@@ -38,9 +38,9 @@ import AiZemiBoot from '../../../components/AiZemiBoot.astro';
 
 <nav class="az-topbar" aria-label="AIゼミ ナビゲーション">
   <a class="az-back-link" href="/manabi-commons/ai-zemi/">← 探検基地にもどる</a>
-  <div class="az-grade-bar" role="group" aria-label="コース選択">
-    <button type="button" class="az-grade-btn" data-az-grade-btn="3-4" aria-pressed="true">3〜4年生</button>
-    <button type="button" class="az-grade-btn" data-az-grade-btn="5-6" aria-pressed="false">5〜6年生</button>
+  <div class="az-step-jump" role="navigation" aria-label="ステップ移動">
+    <a class="az-step-pill" href="#step-1">Step 1（観察・しらべ）</a>
+    <a class="az-step-pill" href="#step-2">Step 2（インタビュー）</a>
   </div>
 </nav>
 
@@ -66,9 +66,9 @@ import AiZemiBoot from '../../../components/AiZemiBoot.astro';
 
 ## 3つの調査テーマ（1つえらぼう）
 
-<div class="az-grid">
+<div class="az-grid" id="step-1">
   <article class="az-card">
-    <span class="az-card-tag">ミッションA ・ 算数×生活</span>
+    <span class="az-card-tag">Step 1 ・ ミッションA（算数×生活）</span>
     <h3>スーパー・おうちの「ねだん・量」しらべ</h3>
     <p>おうちにあるお菓子や飲みもの、または買い物のレシートを見て、<strong>量（g・mL）とねだん</strong>を2つ比べてみよう。</p>
     <div class="az-howto">
@@ -85,12 +85,12 @@ import AiZemiBoot from '../../../components/AiZemiBoot.astro';
         気づき：量は2倍なのに、ねだんは2倍より安い！
       </p>
     </div>
-    <p data-az-band="3-4"><strong>3〜4年ヒント：</strong>どちらが何g（何mL）多いかな？パッケージに書いてある文字（賞味期限・材料など）も3つ見つけてみよう。</p>
-    <p data-az-band="5-6" hidden><strong>5〜6年ヒント：</strong>「100g（100mL）あたりいくら？」を計算して、大きいパックと小さいパックのお得さを比べよう！</p>
+    <p><strong>🌱 はじめのヒント：</strong>どちらが何g（何mL）多いかな？パッケージに書いてある文字（賞味期限・材料など）も3つ見つけてみよう。</p>
+    <p><strong>🚀 もう一歩チャレンジ：</strong>「100g（100mL）あたりいくら？」を計算して、大きいパックと小さいパックのお得さを比べよう！</p>
   </article>
 
   <article class="az-card">
-    <span class="az-card-tag">ミッションB ・ 理科×図工</span>
+    <span class="az-card-tag">Step 1 ・ ミッションB（理科×図工）</span>
     <h3>家の道具の「しくみ」観察スケッチ</h3>
     <p>せんたくばさみ、はさみ、ホッチキス、ボールペンなど、身近な道具を1つ選んで、<strong>動くところ</strong>をよく見てノートに描こう。</p>
     <div class="az-howto">
@@ -107,12 +107,12 @@ import AiZemiBoot from '../../../components/AiZemiBoot.astro';
         ・ギモン：ばねがなかったらどうなる？
       </p>
     </div>
-    <p data-az-band="3-4"><strong>3〜4年ヒント：</strong>上手に描こうとしなくてOK！「押すところ」「動くところ」「ばね・ねじ」の3つに矢印をつけてみよう。</p>
-    <p data-az-band="5-6" hidden><strong>5〜6年ヒント：</strong>「なぜこの形や材料になっているのかな？」「もっと使いやすくするなら？」と1つ改造アイデアも書いてみよう。</p>
+    <p><strong>🌱 はじめのヒント：</strong>上手に描こうとしなくてOK！「押すところ」「動くところ」「ばね・ねじ」の3つに矢印をつけてみよう。</p>
+    <p><strong>🚀 もう一歩チャレンジ：</strong>「なぜこの形や材料になっているのかな？」「もっと使いやすくするなら？」と1つ改造アイデアも書いてみよう。</p>
   </article>
 
-  <article class="az-card">
-    <span class="az-card-tag">ミッションC ・ 国語×社会</span>
+  <article class="az-card" id="step-2">
+    <span class="az-card-tag">Step 2 ・ ミッションC（国語×社会）</span>
     <h3>家族インタビュー「子どものころの1日」</h3>
     <p>おうちの人（親・祖父母など）に3つ質問して、いまの自分の1日とちがうところ・同じところを見つけよう。</p>
     <div class="az-howto">
@@ -130,8 +130,8 @@ import AiZemiBoot from '../../../components/AiZemiBoot.astro';
         ★自分の発見：昔は紙の地図で調べていたんだ！
       </p>
     </div>
-    <p data-az-band="3-4"><strong>3〜4年ヒント：</strong>聞きとれなかったら「もう一回おしえて」と聞いて大丈夫。最後に「ありがとう」を伝えよう。</p>
-    <p data-az-band="5-6" hidden><strong>5〜6年ヒント：</strong>答えを聞いて気になったことを、もう1つだけ「どうして？」と追加質問してみよう。</p>
+    <p><strong>🌱 はじめのヒント：</strong>聞きとれなかったら「もう一回おしえて」と聞いて大丈夫。最後に「ありがとう」を伝えよう。</p>
+    <p><strong>🚀 もう一歩チャレンジ：</strong>答えを聞いて気になったことを、もう1つだけ「どうして？」と追加質問してみよう。</p>
   </article>
 </div>
 

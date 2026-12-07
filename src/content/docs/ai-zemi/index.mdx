@@ -114,11 +114,6 @@ import AiZemiBoot from '../../../components/AiZemiBoot.astro';
     </div>
   </div>
   <div class="az-controls-stack">
-    <div class="az-grade-bar" role="group" aria-label="コース選択">
-      <span class="az-grade-label">コース：</span>
-      <button type="button" class="az-grade-btn" data-az-grade-btn="3-4" aria-pressed="true">3〜4年生（たんけん）</button>
-      <button type="button" class="az-grade-btn" data-az-grade-btn="5-6" aria-pressed="false">5〜6年生（けんきゅう）</button>
-    </div>
     <div class="az-theme-bar" role="group" aria-label="基地のテーマカラー">
       <span class="az-grade-label">基地テーマ：</span>
       <button type="button" class="az-theme-btn" data-az-theme-btn="lab" aria-pressed="true">🔭 サイエンス</button>
@@ -128,56 +123,27 @@ import AiZemiBoot from '../../../components/AiZemiBoot.astro';
   </div>
 </section>
 
-<section class="az-base-map" aria-label="探検基地マップ">
+<section class="az-base-map" aria-label="完全習得・単元マップ">
   <div class="az-progress-head">
-    <span>🗺️ 冒険マップ（好きな島から入れるよ・いま：<span data-az-band-label>3〜4年生（たんけん）</span>）</span>
-    <span data-az-progress-count>0 / 5</span>
+    <span>🗺️ 5つの力・完全習得マップ（Step 1〜4 をじぶんのペースで！どの単元からも挑戦OK）</span>
+    <span data-az-curriculum-summary>0 / 9 単元マスター</span>
   </div>
   <div class="az-progress-track" aria-hidden="true">
     <div class="az-progress-fill" data-az-progress-bar></div>
   </div>
   <div class="az-voyage-banner" data-az-boat-banner>
-    ⛵ Day 1〜3 のうち2つクリアすると探検ボートが出航！（いまも全エリア自由に入れるよ）
+    ⛵ 1〜3の島のうち2つクリアすると探検ボートが出航！（いまも全エリア自由に入れるよ）
   </div>
   <div class="az-map-webgl" data-az-map-webgl hidden></div>
   <div class="az-map-route" aria-hidden="true">
-    <span>🏝️ 基礎・探偵・実験エリア</span>
+    <span>🏝️ 考える・見ぬく・実験エリア</span>
     <span>〜〜</span>
     <span class="az-map-boat" data-az-map-boat>⛵</span>
     <span>〜〜</span>
-    <span>🌴 リアル世界・未来新聞エリア</span>
+    <span>🌴 リアル探究・世界と未来エリア</span>
   </div>
-  <div class="az-map-grid">
-    <a class="az-map-node" href="/manabi-commons/ai-zemi/day-1-foundations/" data-az-map-node="day-1">
-      <span class="az-map-icon" aria-hidden="true">🔐</span>
-      <span class="az-map-day">DAY 1 ・ 暗号の島</span>
-      <span class="az-map-title">計算とことばの暗号</span>
-      <span class="az-map-state" data-az-map-state>GO →</span>
-    </a>
-    <a class="az-map-node" href="/manabi-commons/ai-zemi/day-2-ai-detective/" data-az-map-node="day-2">
-      <span class="az-map-icon" aria-hidden="true">🕵️</span>
-      <span class="az-map-day">DAY 2 ・ 探偵の島</span>
-      <span class="az-map-title">AIのまちがい調査</span>
-      <span class="az-map-state" data-az-map-state>GO →</span>
-    </a>
-    <a class="az-map-node" href="/manabi-commons/ai-zemi/day-3-world-simulator/" data-az-map-node="day-3">
-      <span class="az-map-icon" aria-hidden="true">🧪</span>
-      <span class="az-map-day">DAY 3 ・ 実験の島</span>
-      <span class="az-map-title">ジュース屋経営ラボ</span>
-      <span class="az-map-state" data-az-map-state>GO →</span>
-    </a>
-    <a class="az-map-node" href="/manabi-commons/ai-zemi/day-4-real-world/" data-az-map-node="day-4">
-      <span class="az-map-icon" aria-hidden="true">🌿</span>
-      <span class="az-map-day">DAY 4 ・ 舟で渡る自然島</span>
-      <span class="az-map-title">リアル世界調査</span>
-      <span class="az-map-state" data-az-map-state>GO →</span>
-    </a>
-    <a class="az-map-node" href="/manabi-commons/ai-zemi/day-5-future-news/" data-az-map-node="day-5">
-      <span class="az-map-icon" aria-hidden="true">📰</span>
-      <span class="az-map-day">DAY 5 ・ 未来編集島</span>
-      <span class="az-map-title">こども未来新聞</span>
-      <span class="az-map-state" data-az-map-state>GO →</span>
-    </a>
+  <div class="az-curriculum-map" data-az-curriculum-map>
+    <p class="az-curriculum-fallback">単元マップを読みこみ中…（下の各エリアからも直接入れます）</p>
   </div>
 </section>
 
@@ -389,28 +355,28 @@ import AiZemiBoot from '../../../components/AiZemiBoot.astro';
 すでに公開されている教材をそのまま使って、紙やドリルでじっくり力をのばせます。
 
 <div class="az-grid">
-  <article class="az-card" data-az-band="3-4">
+  <article class="az-card">
     <span class="az-card-tag">国語・3年生（印刷対応）</span>
     <h3>3年生の漢字 水族館ドリル</h3>
     <p>見習い館長になって、3年生の漢字200字を40ミッションで練習できるよ。</p>
     <a class="az-cta az-cta--secondary" href="/manabi-commons/japanese/grade-3-kanji-aquarium/">水族館へ行く →</a>
   </article>
 
-  <article class="az-card" data-az-band="3-4">
+  <article class="az-card">
     <span class="az-card-tag">算数・4年生〜</span>
     <h3>4年生からの筆算練習</h3>
     <p>紙に書いてたしかめながら、筆算のコツを自分のペースで練習できるよ。</p>
     <a class="az-cta az-cta--secondary" href="/manabi-commons/math/sho4-hissan-practice/">筆算を練習する →</a>
   </article>
 
-  <article class="az-card" data-az-band="5-6">
+  <article class="az-card">
     <span class="az-card-tag">算数・5年生（印刷対応）</span>
     <h3>5年生の算数 コスモクエスト</h3>
     <p>宇宙調査船《ステラ》で20の惑星をめぐり、5年生の算数をまるごと復習しよう。</p>
     <a class="az-cta az-cta--secondary" href="/manabi-commons/math/grade-5-cosmo-quest/">宇宙へ出発する →</a>
   </article>
 
-  <article class="az-card" data-az-band="5-6">
+  <article class="az-card">
     <span class="az-card-tag">学び方・高学年にもおすすめ</span>
     <h3>自学ノートをおもしろくする調べ方</h3>
     <p>「なぜ？」を自分の言葉でまとめるノート術。自由研究や日々の発見ノートに使えるよ。</p>

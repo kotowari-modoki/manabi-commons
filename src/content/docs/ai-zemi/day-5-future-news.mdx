@@ -40,9 +40,8 @@ import AiZemiBoot from '../../../components/AiZemiBoot.astro';
 
 <nav class="az-topbar" aria-label="AIゼミ ナビゲーション">
   <a class="az-back-link" href="/manabi-commons/ai-zemi/">← 探検基地にもどる</a>
-  <div class="az-grade-bar" role="group" aria-label="コース選択">
-    <button type="button" class="az-grade-btn" data-az-grade-btn="3-4" aria-pressed="true">3〜4年生</button>
-    <button type="button" class="az-grade-btn" data-az-grade-btn="5-6" aria-pressed="false">5〜6年生</button>
+  <div class="az-step-jump" role="navigation" aria-label="ステップ移動">
+    <a class="az-step-pill" href="#step-1">Step 1（AIのしくみ）</a>
   </div>
 </nav>
 
@@ -66,7 +65,7 @@ import AiZemiBoot from '../../../components/AiZemiBoot.astro';
   </figure>
 </section>
 
-<article class="az-news-article">
+<article id="step-1" class="az-news-article">
   <span class="az-news-badge">📌 事実（たしかめられるしくみ）</span>
   <h2>① AIは「つぎに来そうなことば」を予想して文章を作る</h2>
   <p>
@@ -75,8 +74,8 @@ import AiZemiBoot from '../../../components/AiZemiBoot.astro';
   <p>
     だから、人間のように本当の意味を「体験して理解している」わけではなく、<strong>それらしい言葉をつなげるのがとても得意</strong>なしくみです。
   </p>
-  <p class="az-news-note" data-az-band="5-6" hidden>
-    <strong>もう少し詳しく（5〜6年生向け）：</strong>
+  <p class="az-news-note">
+    <strong>🔍 もっとくわしく知りたい人へ：</strong>
     学習データに少ない出来事や、最新のニュース、複雑な計算では、もっともらしいけれど事実とはちがう答え（ハルシネーションとよばれることがあります）を作ってしまうことがあります。
   </p>
 </article>

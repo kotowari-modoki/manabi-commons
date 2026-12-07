@@ -43,9 +43,9 @@ import AiZemiBoot from '../../../components/AiZemiBoot.astro';
 
 <nav class="az-topbar" aria-label="AIゼミ ナビゲーション">
   <a class="az-back-link" href="/manabi-commons/ai-zemi/">← 探検基地にもどる</a>
-  <div class="az-grade-bar" role="group" aria-label="コース選択">
-    <button type="button" class="az-grade-btn" data-az-grade-btn="3-4" aria-pressed="true">3〜4年生</button>
-    <button type="button" class="az-grade-btn" data-az-grade-btn="5-6" aria-pressed="false">5〜6年生</button>
+  <div class="az-step-jump" role="navigation" aria-label="ステップ移動">
+    <a class="az-step-pill" href="#step-1">Step 1（入門）</a>
+    <a class="az-step-pill" href="#step-2">Step 2（基礎）</a>
   </div>
 </nav>
 
@@ -69,9 +69,9 @@ import AiZemiBoot from '../../../components/AiZemiBoot.astro';
   </figure>
 </section>
 
-<div data-az-band="3-4">
+<div id="step-1" class="az-step-section">
 
-## 3〜4年生コース（たんけん）
+## Step 1（入門）：計算のくふう＆文のしょうこ探し
 
 ### ステップ1：計算のくふうを見てみよう
 
@@ -140,9 +140,9 @@ import AiZemiBoot from '../../../components/AiZemiBoot.astro';
 
 </div>
 
-<div data-az-band="5-6" hidden>
+<div id="step-2" class="az-step-section">
 
-## 5〜6年生コース（けんきゅう）
+## Step 2（基礎）：割合・小数と「理由のつながり」
 
 ### ステップ1：割合の考え方をたしかめよう
 
