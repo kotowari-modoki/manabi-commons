@@ -157,6 +157,11 @@ import AiZemiBoot from '../../../components/AiZemiBoot.astro';
     <button type="button" class="az-spark-tab" data-spark-mode="marubatsu" aria-pressed="false">⭕❌ マルバツ2択</button>
     <button type="button" class="az-spark-tab" data-spark-mode="riddle" aria-pressed="false">🧩 息抜きなぞなぞ</button>
   </div>
+  <div class="az-spark-tabs" role="group" aria-label="むずかしさ選択">
+    <button type="button" class="az-spark-tab az-spark-tab--active" data-spark-level="all" aria-pressed="true">🌈 すべて</button>
+    <button type="button" class="az-spark-tab" data-spark-level="3-4" aria-pressed="false">🌱 きそ</button>
+    <button type="button" class="az-spark-tab" data-spark-level="5-6" aria-pressed="false">🔥 チャレンジ</button>
+  </div>
   <p class="az-spark-q" data-spark-q></p>
   <div class="az-spark-choices" data-spark-choices></div>
   <div class="az-spark-feedback" data-spark-feedback hidden aria-live="polite"></div>

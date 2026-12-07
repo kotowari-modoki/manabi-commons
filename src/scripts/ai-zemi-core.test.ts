@@ -610,5 +610,48 @@ describe('Phase 3: base level, point shop, avatar, pet abilities, and co-study t
     expect(mastered1.masteredCount).toBe(1);
     expect(mastered1.recommendedUnit?.id).toBe('logic-2');
   });
+
+  it('tracks simulator goals, separated Day 4 steps, Day 5 fact checks, legacy migrated quizzes, and Lv.2 badge upgrade via 2 mastered steps', () => {
+    const d1 = new Date(2026, 11, 7, 10, 0, 0);
+
+    // 1. Legacy v1 migrated quizzes count toward Step 1 mastery
+    const legacyQuizProgress = Object.fromEntries(
+      KNOWN_LEGACY_QUIZ_QUESTIONS.slice(0, 3).map((q) => [toLegacyQuizKey(q), true]),
+    );
+    const migrated = migrateV1ToV2({ legacyQuizProgress }).profiles.default;
+    const migStep1 = deriveCurriculumProgress(migrated).categories[0].units[0];
+    expect(migStep1.status).toBe('mastered');
+    expect(migStep1.solvedCount).toBe(3);
+
+    // 2. Day 3 Step 2 requires sim:juice-5day (not just day-3 reflection stamp)
+    let p = createEmptyProfile();
+    p = recordMission(p, { missionId: 'day-3', stamp: 'wakatta', now: d1 }).profile;
+    expect(deriveCurriculumProgress(p).categories[2].units[1].status).toBe('not_started');
+    p = recordSimulatorRun(p, 'juice-5day', true, d1).profile;
+    expect(deriveCurriculumProgress(p).categories[2].units[1].status).toBe('mastered');
+
+    // 3. Day 4 Step 1 and Step 2 are independently tracked
+    p = recordMission(p, { missionId: 'day-4-step-1', stamp: 'wakatta', now: d1 }).profile;
+    expect(deriveCurriculumProgress(p).categories[3].units[0].status).toBe('mastered');
+    expect(deriveCurriculumProgress(p).categories[3].units[1].status).toBe('not_started');
+
+    // 4. Day 5 Step 1 requires both fact checks + quiz + stamp
+    p = recordAnswer(p, { questionId: 'az-d5-q1', band: '3-4', area: 'day-5', tags: ['ai-check'], correct: true, choiceCount: 3, now: d1 }).profile;
+    p = recordMission(p, { missionId: 'day-5', stamp: 'wakatta', now: d1 }).profile;
+    expect(deriveCurriculumProgress(p).categories[4].units[0].status).toBe('in_progress');
+    p = recordAnswer(p, { questionId: 'az-d5-fact-1', band: '3-4', area: 'day-5', tags: ['ai-check'], correct: true, choiceCount: 2, now: d1 }).profile;
+    p = recordAnswer(p, { questionId: 'az-d5-fact-2', band: '3-4', area: 'day-5', tags: ['ai-check'], correct: true, choiceCount: 2, now: d1 }).profile;
+    expect(deriveCurriculumProgress(p).categories[4].units[0].status).toBe('mastered');
+
+    // 5. Mastering 2 steps on the same day upgrades Day 1 badge to Lv.2 even after retries under one band
+    let sameDay = createEmptyProfile();
+    for (const qid of ['az-d1-34-q1', 'az-d1-34-q2', 'az-d1-34-q3', 'az-d1-56-q1', 'az-d1-56-q2', 'az-d1-56-q3']) {
+      sameDay = recordAnswer(sameDay, { questionId: qid, band: '3-4', area: 'day-1', tags: ['calc'], correct: false, choiceCount: 4, now: d1 }).profile;
+      sameDay = recordAnswer(sameDay, { questionId: qid, band: '3-4', area: 'day-1', tags: ['calc'], correct: true, choiceCount: 4, now: d1 }).profile;
+    }
+    sameDay = recordMission(sameDay, { missionId: 'day-1', stamp: 'wakatta', now: d1 }).profile;
+    const day1Badge = deriveBadges(sameDay).find((b) => b.area === 'day-1');
+    expect(day1Badge?.level).toBe(2);
+  });
 });
 

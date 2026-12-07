@@ -1097,6 +1097,9 @@ export function deriveBadges(profile: AiZemiProfileV2): BadgeState[] {
       ...reviewDates.map((d) => weekKeyForDate(d)),
     ]);
 
+    const catProgress = deriveCurriculumProgress(profile).categories.find((c) => c.id === area);
+    const hasMasteredMultipleSteps = (catProgress?.masteredCount ?? 0) >= 2;
+
     const meetsGold =
       (areaQuestions.length >= 2 && firstTryCorrectCount / areaQuestions.length >= 0.8) ||
       (area === 'day-4' && distinctDates.size >= 2);
@@ -1110,7 +1113,12 @@ export function deriveBadges(profile: AiZemiProfileV2): BadgeState[] {
         level = 4;
       } else if (meetsGold) {
         level = 3;
-      } else if (distinctDates.size >= 2 || hasDifferentDayReview || hasSolvedMultipleBands) {
+      } else if (
+        distinctDates.size >= 2 ||
+        hasDifferentDayReview ||
+        hasSolvedMultipleBands ||
+        hasMasteredMultipleSteps
+      ) {
         level = 2;
       } else {
         level = 1;
@@ -1821,7 +1829,7 @@ export const MASTERY_CURRICULUM: CurriculumCategory[] = [
         shortDesc: 'ねだん・仕入れ・コストのつながりを実験',
         href: '/manabi-commons/ai-zemi/day-3-world-simulator/#step-1',
         questionIds: ['az-d3-q1'],
-        missionId: 'day-3',
+        missionId: 'sim:juice-1day',
       },
       {
         id: 'sim-2',
@@ -1830,7 +1838,7 @@ export const MASTERY_CURRICULUM: CurriculumCategory[] = [
         title: '5日間実験：天気と食品ロス',
         shortDesc: '天気の変化とロス率20%以下に挑戦',
         href: '/manabi-commons/ai-zemi/day-3-world-simulator/#step-2',
-        missionId: 'day-3',
+        missionId: 'sim:juice-5day',
       },
       {
         id: 'sim-3',
@@ -1863,7 +1871,7 @@ export const MASTERY_CURRICULUM: CurriculumCategory[] = [
         title: '身近なねだん・量・道具の観察',
         shortDesc: '紙とえんぴつで買い物・道具を調査スケッチ',
         href: '/manabi-commons/ai-zemi/day-4-real-world/#step-1',
-        missionId: 'day-4',
+        missionId: 'day-4-step-1',
       },
       {
         id: 'real-2',
@@ -1872,7 +1880,7 @@ export const MASTERY_CURRICULUM: CurriculumCategory[] = [
         title: '家族インタビューとまとめ',
         shortDesc: '質問と「どうして？」の深掘りメモ',
         href: '/manabi-commons/ai-zemi/day-4-real-world/#step-2',
-        missionId: 'day-4',
+        missionId: 'day-4-step-2',
       },
       {
         id: 'real-3',
@@ -1905,7 +1913,7 @@ export const MASTERY_CURRICULUM: CurriculumCategory[] = [
         title: 'AIのしくみ：事実と問いを分ける',
         shortDesc: '生成AIの仕組みとハルシネーションを学ぶ',
         href: '/manabi-commons/ai-zemi/day-5-future-news/#step-1',
-        questionIds: ['az-d5-q1'],
+        questionIds: ['az-d5-fact-1', 'az-d5-fact-2', 'az-d5-q1'],
         missionId: 'day-5',
       },
       {
@@ -1936,6 +1944,30 @@ export const MASTERY_CURRICULUM: CurriculumCategory[] = [
   },
 ];
 
+const CURRENT_ID_TO_LEGACY_KEY: Record<string, string> = {
+  'az-d1-34-q1': toLegacyQuizKey(KNOWN_LEGACY_QUIZ_QUESTIONS[0]),
+  'az-d1-34-q2': toLegacyQuizKey(KNOWN_LEGACY_QUIZ_QUESTIONS[1]),
+  'az-d1-34-q3': toLegacyQuizKey(KNOWN_LEGACY_QUIZ_QUESTIONS[2]),
+  'az-d1-56-q1': toLegacyQuizKey(KNOWN_LEGACY_QUIZ_QUESTIONS[3]),
+  'az-d1-56-q2': toLegacyQuizKey(KNOWN_LEGACY_QUIZ_QUESTIONS[4]),
+  'az-d1-56-q3': toLegacyQuizKey(KNOWN_LEGACY_QUIZ_QUESTIONS[5]),
+  'az-d3-q1': toLegacyQuizKey(KNOWN_LEGACY_QUIZ_QUESTIONS[6]),
+  'az-d5-q1': toLegacyQuizKey(KNOWN_LEGACY_QUIZ_QUESTIONS[7]),
+};
+
+function findQuestionRecord(profile: AiZemiProfileV2, qid: string) {
+  const direct = profile.questions[qid];
+  if (direct) return direct;
+  const legacyKey = CURRENT_ID_TO_LEGACY_KEY[qid];
+  if (!legacyKey) return undefined;
+  return profile.questions[`legacy:${legacyKey}`] ?? profile.questions[legacyKey];
+}
+
+function isQuestionSolved(rec: AiZemiProfileV2['questions'][string] | undefined): boolean {
+  if (!rec) return false;
+  return Boolean(rec.lastCorrectAt || (rec.firstResult === 'unknown' && rec.lifetimeRewardClaimed));
+}
+
 export function deriveCurriculumProgress(profile: AiZemiProfileV2): CurriculumProgressSummary {
   let masteredCount = 0;
   let availableCount = 0;
@@ -1954,8 +1986,8 @@ export function deriveCurriculumProgress(profile: AiZemiProfileV2): CurriculumPr
 
       const qIds = unit.questionIds ?? [];
       const totalQuestions = qIds.length;
-      const solvedCount = qIds.filter((qid) => Boolean(profile.questions[qid]?.lastCorrectAt)).length;
-      const attemptedCount = qIds.filter((qid) => Boolean(profile.questions[qid])).length;
+      const solvedCount = qIds.filter((qid) => isQuestionSolved(findQuestionRecord(profile, qid))).length;
+      const attemptedCount = qIds.filter((qid) => Boolean(findQuestionRecord(profile, qid))).length;
       const missionDone = unit.missionId
         ? Boolean(profile.missions[unit.missionId]?.completedAt || profile.missions[unit.missionId]?.legacyRecordedAt)
         : false;
@@ -2017,5 +2049,3 @@ export function deriveCurriculumProgress(profile: AiZemiProfileV2): CurriculumPr
     recommendedUnit: globalRecommended,
   };
 }
-
-

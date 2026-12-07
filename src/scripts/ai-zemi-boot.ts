@@ -611,7 +611,7 @@ function renderAll(profile: AiZemiProfileV2): void {
   });
 
   document.querySelectorAll<HTMLElement>('[data-az-progress-bar]').forEach((el) => {
-    const ratio = curriculum.totalAvailable > 0 ? curriculum.totalMastered / curriculum.totalAvailable : 0;
+    const ratio = curriculum.availableCount > 0 ? curriculum.masteredCount / curriculum.availableCount : 0;
     el.style.width = `${Math.round(ratio * 100)}%`;
   });
 
@@ -640,7 +640,11 @@ function renderAll(profile: AiZemiProfileV2): void {
   renderManapikoFace(statusMsg.mood);
 
   const mapProgress = deriveMapProgress(profile);
-  const completedAreaIds = badges.filter((b) => b.level >= 1).map((b) => b.area);
+  const completedAreaSet = new Set<string>(badges.filter((b) => b.level >= 1).map((b) => b.area));
+  curriculum.categories.forEach((cat) => {
+    if (cat.masteredCount >= 1) completedAreaSet.add(cat.id);
+  });
+  const completedAreaIds = [...completedAreaSet];
   document.querySelectorAll<HTMLElement>('[data-az-map-webgl]').forEach((el) => {
     el.hidden = false;
     const ok = renderWebGLAdventureMap(
@@ -669,7 +673,7 @@ function renderAll(profile: AiZemiProfileV2): void {
   });
 
   document.querySelectorAll<HTMLElement>('[data-az-curriculum-summary]').forEach((el) => {
-    el.textContent = `${curriculum.totalMastered} / ${curriculum.totalAvailable} 単元マスター`;
+    el.textContent = `${curriculum.masteredCount} / ${curriculum.availableCount} 単元マスター`;
   });
   document.querySelectorAll<HTMLElement>('[data-az-curriculum-map]').forEach((container) => {
     container.textContent = '';
@@ -681,7 +685,7 @@ function renderAll(profile: AiZemiProfileV2): void {
       head.className = 'az-curriculum-cat-head';
       const title = document.createElement('div');
       title.className = 'az-curriculum-cat-title';
-      title.textContent = `${cat.icon} ${cat.title}`;
+      title.textContent = `${cat.icon} ${cat.name}`;
       const sub = document.createElement('span');
       sub.className = 'az-curriculum-cat-sub';
       sub.textContent = `${cat.subtitle}（${cat.masteredCount}/${cat.availableCount} マスター）`;
@@ -693,7 +697,7 @@ function renderAll(profile: AiZemiProfileV2): void {
       cat.units.forEach((unit) => {
         const isAvailable = Boolean(unit.href);
         const card = document.createElement(isAvailable ? 'a' : 'div');
-        card.className = `az-unit-card az-unit-card--${unit.status}`;
+        card.className = `az-unit-card az-unit-card--${isAvailable ? unit.status : 'upcoming'}`;
         if (unit.isRecommended) card.classList.add('az-unit-card--recommended');
         if (isAvailable && unit.href) {
           (card as HTMLAnchorElement).href = unit.href;
@@ -707,17 +711,17 @@ function renderAll(profile: AiZemiProfileV2): void {
 
         const stateBadge = document.createElement('span');
         stateBadge.className = 'az-unit-state';
-        if (unit.status === 'mastered') {
-          stateBadge.textContent = '★ マスター';
-        } else if (unit.status === 'upcoming') {
+        const progressLabel =
+          unit.totalQuestions > 0 ? `${unit.solvedCount}/${unit.totalQuestions}` : '挑戦中';
+        if (!isAvailable) {
           stateBadge.textContent = '🔒 じゅんび中';
+        } else if (unit.status === 'mastered') {
+          stateBadge.textContent = '★ マスター';
         } else if (unit.isRecommended) {
           stateBadge.textContent =
-            unit.status === 'in_progress'
-              ? `✨ 挑戦中 ${unit.completedCount}/${unit.requiredCount}`
-              : '✨ つぎはここ！';
+            unit.status === 'in_progress' ? `✨ 挑戦中 ${progressLabel}` : '✨ つぎはここ！';
         } else if (unit.status === 'in_progress') {
-          stateBadge.textContent = `▶ ${unit.completedCount}/${unit.requiredCount}`;
+          stateBadge.textContent = `▶ ${progressLabel}`;
         } else {
           stateBadge.textContent = 'GO →';
         }
@@ -729,7 +733,7 @@ function renderAll(profile: AiZemiProfileV2): void {
 
         const uDesc = document.createElement('div');
         uDesc.className = 'az-unit-desc';
-        uDesc.textContent = unit.summary;
+        uDesc.textContent = unit.shortDesc;
 
         card.append(top, uTitle, uDesc);
         unitGrid.appendChild(card);
@@ -1113,6 +1117,7 @@ function initControls(): void {
 function initCompletionAndReset(): void {
   document.querySelectorAll<HTMLElement>('[data-az-complete-box]').forEach((box) => {
     const id = box.getAttribute('data-az-complete-box');
+    const parentId = box.getAttribute('data-az-parent-mission');
     box.querySelectorAll<HTMLButtonElement>('[data-az-stamp-btn]').forEach((btn) => {
       if (btn.dataset.azBound === 'true') return;
       btn.dataset.azBound = 'true';
@@ -1121,8 +1126,21 @@ function initCompletionAndReset(): void {
         if (!id || !stamp) return;
         let missionRes: ReturnType<typeof recordMission> | null = null;
         const { ok, profile } = updateProfile((p) => {
-          missionRes = recordMission(p, { missionId: id, stamp });
-          return missionRes.profile;
+          const stepRes = recordMission(p, { missionId: id, stamp });
+          if (parentId && parentId !== id) {
+            const parentRes = recordMission(stepRes.profile, { missionId: parentId, stamp });
+            missionRes = {
+              ...parentRes,
+              pointsAwarded: stepRes.pointsAwarded,
+              profile: {
+                ...parentRes.profile,
+                points: stepRes.profile.points,
+              },
+            };
+            return missionRes.profile;
+          }
+          missionRes = stepRes;
+          return stepRes.profile;
         });
         renderAll(profile);
         if (!ok || !missionRes) return;
@@ -1346,7 +1364,9 @@ function initSparkWidget(): void {
   root.dataset.azBound = 'true';
 
   let mode: ChallengeMode = 'spark';
+  let level: 'all' | '3-4' | '5-6' = 'all';
   let index = 0;
+
   const tagEl = root.querySelector<HTMLElement>('[data-spark-tag]');
   const qEl = root.querySelector<HTMLElement>('[data-spark-q]');
   const choicesEl = root.querySelector<HTMLElement>('[data-spark-choices]');
@@ -1354,6 +1374,7 @@ function initSparkWidget(): void {
   const nextBtn = root.querySelector<HTMLButtonElement>('[data-spark-next]');
   const petBtn = root.querySelector<HTMLButtonElement>('[data-spark-pet]');
   const modeBtns = root.querySelectorAll<HTMLButtonElement>('[data-spark-mode]');
+  const levelBtns = root.querySelectorAll<HTMLButtonElement>('[data-spark-level]');
 
   // Persist pet assistance per question ID across tab switches/re-renders.
   const petAssistByQuestion = new Map<
@@ -1363,7 +1384,10 @@ function initSparkWidget(): void {
   let renderedItem: SparkQuestion | null = null;
 
   function currentList(): SparkQuestion[] {
-    return CHALLENGE_BANK.filter((q) => q.mode === mode);
+    const byMode = CHALLENGE_BANK.filter((q) => q.mode === mode);
+    if (level === 'all') return byMode;
+    const filtered = byMode.filter((q) => !q.band || q.band === level);
+    return filtered.length > 0 ? filtered : byMode;
   }
 
   function updatePetButton(item: SparkQuestion | null): void {
@@ -1552,6 +1576,21 @@ function initSparkWidget(): void {
       if (!target) return;
       mode = target;
       index = 0;
+      render();
+    });
+  });
+
+  levelBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const target = btn.getAttribute('data-spark-level') as 'all' | '3-4' | '5-6' | null;
+      if (!target) return;
+      level = target;
+      index = 0;
+      levelBtns.forEach((b) => {
+        const active = b.getAttribute('data-spark-level') === level;
+        b.classList.toggle('az-spark-tab--active', active);
+        b.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
       render();
     });
   });
