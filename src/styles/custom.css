@@ -5803,7 +5803,6 @@ main:has(.bench-memo) h1 {
   border: 1.5px solid var(--az-border);
   height: 13.5rem;
   margin-bottom: 0.65rem;
-  touch-action: none;
   cursor: grab;
 }
 
@@ -5815,6 +5814,12 @@ main:has(.bench-memo) h1 {
   display: block;
   width: 100%;
   height: 100%;
+  touch-action: pan-y;
+}
+
+.az-webgl-canvas:focus-visible {
+  outline: 3px solid var(--az-primary);
+  outline-offset: -3px;
 }
 
 .az-pixel-avatar {
@@ -5836,12 +5841,6 @@ main:has(.bench-memo) h1 {
   border: 1.5px solid var(--az-border);
   background: var(--sl-color-bg, #ffffff);
   height: 12.5rem;
-  touch-action: none;
-  cursor: grab;
-}
-
-.az-base-stage:active {
-  cursor: grabbing;
 }
 
 .az-base-svg {

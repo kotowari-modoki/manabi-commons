@@ -140,13 +140,20 @@ export function renderPhase3BaseAndAvatar(profile: AiZemiProfileV2): void {
   const buildingSvg = BASE_BUILDING_SVG[stage.level];
 
   document.querySelectorAll<HTMLElement>('[data-az-base-stage]').forEach((el) => {
-    const renderedWebGL = renderWebGLBaseScene(el, {
-      theme: profile.settings.theme,
-      level: stage.level,
-      placedItems: profile.base.placedItems,
-    });
-    if (!renderedWebGL) {
+    const renderSvgFallback = () => {
       el.innerHTML = `<svg viewBox="0 0 320 150" class="az-base-svg" role="img" aria-label="基地レベル${stage.level} ${stage.name}">${bgSvg}${buildingSvg}</svg>`;
+    };
+    const renderedWebGL = renderWebGLBaseScene(
+      el,
+      {
+        theme: profile.settings.theme,
+        level: stage.level,
+        placedItems: profile.base.placedItems,
+      },
+      renderSvgFallback,
+    );
+    if (!renderedWebGL) {
+      renderSvgFallback();
     }
   });
 
@@ -313,7 +320,9 @@ export function renderPhase3Shop(
       if (nextBtn && !nextBtn.disabled) {
         nextBtn.focus();
       } else {
-        const fallback = grid.querySelector<HTMLButtonElement>('button:not(:disabled)');
+        const fallback =
+          grid.querySelector<HTMLButtonElement>('button:not(:disabled)') ??
+          document.querySelector<HTMLButtonElement>('[data-az-shop-tab][aria-selected="true"]');
         fallback?.focus();
       }
     }

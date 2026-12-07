@@ -423,9 +423,28 @@ describe('Phase 2: mastery, weekly chart, review queue, map progress, and Lv.3-4
 
     // Second wrong attempt consumes Fox protection -> subsequent correct gets regular retry 10 XP
     const fox2Wrong1 = recordAnswer(foxRetryOk.profile, { questionId: 'az-q14', band: '3-4', area: 'day-1', tags: ['calc'], correct: false, choiceCount: 4, assisted: true, rewardProtected: true, now: d1 });
-    const fox2Wrong2 = recordAnswer(fox2Wrong1.profile, { questionId: 'az-q14', band: '3-4', area: 'day-1', tags: ['calc'], correct: false, choiceCount: 4, assisted: true, rewardProtected: true, now: d1 });
-    const fox2Correct = recordAnswer(fox2Wrong2.profile, { questionId: 'az-q14', band: '3-4', area: 'day-1', tags: ['calc'], correct: true, choiceCount: 4, assisted: true, rewardProtected: true, now: d1 });
+    const fox2Wrong2 = recordAnswer(fox2Wrong1.profile, { questionId: 'az-q14', band: '3-4', area: 'day-1', tags: ['calc'], correct: false, choiceCount: 4, assisted: true, now: d1 });
+    const fox2Correct = recordAnswer(fox2Wrong2.profile, { questionId: 'az-q14', band: '3-4', area: 'day-1', tags: ['calc'], correct: true, choiceCount: 4, assisted: true, now: d1 });
     expect(fox2Correct.pointsAwarded).toBe(10);
+
+    // Fox activated before answer survives reload (still awards 30 XP) and blocks duplicate charge on same question
+    let foxProf = createEmptyProfile();
+    foxProf.pet.unlockedPets.push('pet-fox');
+    foxProf.pet.activePetId = 'pet-fox';
+    const foxAct = usePetAbility(foxProf, d1, 'az-q16');
+    expect(foxAct.ok).toBe(true);
+    const foxDup = usePetAbility(foxAct.profile, d1, 'az-q16');
+    expect(foxDup.ok).toBe(false);
+    const foxReloaded = normalizeStore({ version: 2, activeProfileId: 'default', profiles: { default: foxAct.profile } }).store.profiles.default;
+    const foxFirstAfterReload = recordAnswer(foxReloaded, { questionId: 'az-q16', band: '3-4', area: 'day-1', tags: ['calc'], correct: true, choiceCount: 4, now: d1 });
+    expect(foxFirstAfterReload.pointsAwarded).toBe(30);
+
+    // Fox activated AFTER an initial wrong answer still protects the same-day retry
+    const wrongBeforeFox = recordAnswer(foxFirstAfterReload.profile, { questionId: 'az-q17', band: '3-4', area: 'day-1', tags: ['calc'], correct: false, choiceCount: 4, now: d1 });
+    const foxAfterWrong = usePetAbility(wrongBeforeFox.profile, d1, 'az-q17');
+    expect(foxAfterWrong.ok).toBe(true);
+    const retryAfterFox = recordAnswer(foxAfterWrong.profile, { questionId: 'az-q17', band: '3-4', area: 'day-1', tags: ['calc'], correct: true, choiceCount: 4, now: d1 });
+    expect(retryAfterFox.pointsAwarded).toBe(30);
 
     // Pet ability persists assistedQuestionIds across reloads
     let petProf = createEmptyProfile();

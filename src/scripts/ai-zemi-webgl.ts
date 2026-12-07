@@ -176,13 +176,20 @@ function compileShader(gl: WebGLRenderingContext, type: number, src: string): We
 interface GLScene {
   canvas: HTMLCanvasElement;
   gl: WebGLRenderingContext;
-  setMesh: (mesh: MeshBuilder, bg: [number, number, number]) => void;
+  setMesh: (mesh: MeshBuilder, bg: [number, number, number], redraw?: boolean) => void;
   setAngles: (yaw: number, pitch: number, dist: number) => void;
   startLoop: (onFrame: (t: number) => void) => void;
   renderOnce: () => void;
+  dispose: () => void;
 }
 
-function createGLScene(canvas: HTMLCanvasElement, initialYaw: number, initialPitch: number, initialDist: number): GLScene | null {
+function createGLScene(
+  canvas: HTMLCanvasElement,
+  initialYaw: number,
+  initialPitch: number,
+  initialDist: number,
+  onContextLost?: () => void,
+): GLScene | null {
   const gl = canvas.getContext('webgl', { antialias: true, alpha: false });
   if (!gl) return null;
 
@@ -213,6 +220,8 @@ function createGLScene(canvas: HTMLCanvasElement, initialYaw: number, initialPit
   let pitch = initialPitch;
   let dist = initialDist;
   let dragging = false;
+  let paused = false;
+  let disposed = false;
   let lastX = 0;
   let lastY = 0;
   let rafId: number | null = null;
@@ -230,6 +239,7 @@ function createGLScene(canvas: HTMLCanvasElement, initialYaw: number, initialPit
   }
 
   function renderOnce(): void {
+    if (disposed || gl.isContextLost()) return;
     resize();
     gl.enable(gl.DEPTH_TEST);
     gl.clearColor(bgColor[0], bgColor[1], bgColor[2], 1.0);
@@ -238,11 +248,12 @@ function createGLScene(canvas: HTMLCanvasElement, initialYaw: number, initialPit
 
     gl.useProgram(prog);
     const aspect = canvas.width / Math.max(1, canvas.height);
+    const effectiveDist = aspect < 1.5 ? dist * (1.5 / Math.max(0.85, aspect)) : dist;
     const proj = mat4Perspective((42 * Math.PI) / 180, aspect, 0.1, 60);
     const eye: [number, number, number] = [
-      Math.sin(yaw) * Math.cos(pitch) * dist,
-      Math.sin(pitch) * dist,
-      Math.cos(yaw) * Math.cos(pitch) * dist,
+      Math.sin(yaw) * Math.cos(pitch) * effectiveDist,
+      Math.sin(pitch) * effectiveDist,
+      Math.cos(yaw) * Math.cos(pitch) * effectiveDist,
     ];
     const view = mat4LookAt(eye, [0, 0.3, 0], [0, 1, 0]);
     const mvp = mat4Multiply(proj, view);
@@ -264,6 +275,54 @@ function createGLScene(canvas: HTMLCanvasElement, initialYaw: number, initialPit
 
     gl.drawArrays(gl.TRIANGLES, 0, vertexCount);
   }
+
+  function dispose(): void {
+    if (disposed) return;
+    disposed = true;
+    if (rafId !== null) {
+      window.cancelAnimationFrame(rafId);
+      rafId = null;
+    }
+    frameCb = null;
+    if (!gl.isContextLost()) {
+      gl.deleteBuffer(posBuf);
+      gl.deleteBuffer(normBuf);
+      gl.deleteBuffer(colBuf);
+      gl.deleteProgram(prog);
+      gl.deleteShader(vs);
+      gl.deleteShader(fs);
+    }
+  }
+
+  canvas.addEventListener('webglcontextlost', (e) => {
+    e.preventDefault();
+    dispose();
+    onContextLost?.();
+  });
+
+  canvas.tabIndex = 0;
+  canvas.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft') {
+      e.preventDefault();
+      yaw -= 0.22;
+      renderOnce();
+    } else if (e.key === 'ArrowRight') {
+      e.preventDefault();
+      yaw += 0.22;
+      renderOnce();
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      pitch = Math.min(1.15, pitch + 0.1);
+      renderOnce();
+    } else if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      pitch = Math.max(0.25, pitch - 0.1);
+      renderOnce();
+    } else if (e.key === ' ' || e.key === 'Enter') {
+      e.preventDefault();
+      paused = !paused;
+    }
+  });
 
   canvas.addEventListener('pointerdown', (e) => {
     dragging = true;
@@ -287,7 +346,8 @@ function createGLScene(canvas: HTMLCanvasElement, initialYaw: number, initialPit
   canvas.addEventListener('pointerup', endDrag);
   canvas.addEventListener('pointercancel', endDrag);
 
-  function setMesh(mesh: MeshBuilder, bg: [number, number, number]): void {
+  function setMesh(mesh: MeshBuilder, bg: [number, number, number], redraw = true): void {
+    if (disposed || gl.isContextLost()) return;
     bgColor = bg;
     vertexCount = mesh.positions.length / 3;
     gl.bindBuffer(gl.ARRAY_BUFFER, posBuf);
@@ -296,7 +356,7 @@ function createGLScene(canvas: HTMLCanvasElement, initialYaw: number, initialPit
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(mesh.normals), gl.DYNAMIC_DRAW);
     gl.bindBuffer(gl.ARRAY_BUFFER, colBuf);
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(mesh.colors), gl.DYNAMIC_DRAW);
-    renderOnce();
+    if (redraw) renderOnce();
   }
 
   function startLoop(onFrame: (t: number) => void): void {
@@ -309,8 +369,12 @@ function createGLScene(canvas: HTMLCanvasElement, initialYaw: number, initialPit
     }
     if (rafId !== null) return;
     const tick = (t: number) => {
+      if (disposed || !canvas.isConnected) {
+        dispose();
+        return;
+      }
       if (!document.hidden && frameCb) {
-        if (!dragging) yaw += 0.0022;
+        if (!dragging && !paused) yaw += 0.0022;
         frameCb(t * 0.001);
         renderOnce();
       }
@@ -331,6 +395,7 @@ function createGLScene(canvas: HTMLCanvasElement, initialYaw: number, initialPit
     },
     startLoop,
     renderOnce,
+    dispose,
   };
 }
 
@@ -425,17 +490,25 @@ function buildMapMesh(state: WebGLMapState, t: number): { mesh: MeshBuilder; bg:
   return { mesh: b, bg: pal.bg };
 }
 
-export function renderWebGLAdventureMap(container: HTMLElement, state: WebGLMapState): boolean {
+export function renderWebGLAdventureMap(
+  container: HTMLElement,
+  state: WebGLMapState,
+  onContextLost?: () => void,
+): boolean {
   let ctrl = mapControllers.get(container);
   if (!ctrl) {
     const canvas = document.createElement('canvas');
     canvas.className = 'az-webgl-canvas';
-    canvas.setAttribute('aria-label', '3D冒険マップ（ドラッグで回転できます）');
+    canvas.setAttribute('aria-label', '3D冒険マップ（ドラッグまたは矢印キーで回転、スペースキーで一時停止できます）');
     canvas.setAttribute('role', 'img');
     container.textContent = '';
     container.appendChild(canvas);
 
-    const scene = createGLScene(canvas, 0.12, 0.62, 7.6);
+    const scene = createGLScene(canvas, 0.12, 0.62, 7.6, () => {
+      mapControllers.delete(container);
+      container.textContent = '';
+      onContextLost?.();
+    });
     if (!scene) {
       container.textContent = '';
       return false;
@@ -444,14 +517,14 @@ export function renderWebGLAdventureMap(container: HTMLElement, state: WebGLMapS
     let currentState = state;
     scene.startLoop((t) => {
       const built = buildMapMesh(currentState, t);
-      scene.setMesh(built.mesh, built.bg);
+      scene.setMesh(built.mesh, built.bg, false);
     });
 
     ctrl = {
       update(next) {
         currentState = next;
         const built = buildMapMesh(currentState, 0);
-        scene.setMesh(built.mesh, built.bg);
+        scene.setMesh(built.mesh, built.bg, true);
       },
     };
     mapControllers.set(container, ctrl);
@@ -547,17 +620,25 @@ function buildBaseMesh(state: WebGLBaseState, t: number): { mesh: MeshBuilder; b
   return { mesh: b, bg: pal.bg };
 }
 
-export function renderWebGLBaseScene(container: HTMLElement, state: WebGLBaseState): boolean {
+export function renderWebGLBaseScene(
+  container: HTMLElement,
+  state: WebGLBaseState,
+  onContextLost?: () => void,
+): boolean {
   let ctrl = baseControllers.get(container);
   if (!ctrl) {
     const canvas = document.createElement('canvas');
     canvas.className = 'az-webgl-canvas';
-    canvas.setAttribute('aria-label', `3D探検ベース レベル${state.level}（ドラッグで回転できます）`);
+    canvas.setAttribute('aria-label', `3D探検ベース レベル${state.level}（ドラッグまたは矢印キーで回転、スペースキーで一時停止できます）`);
     canvas.setAttribute('role', 'img');
     container.textContent = '';
     container.appendChild(canvas);
 
-    const scene = createGLScene(canvas, 0.48, 0.52, 6.2);
+    const scene = createGLScene(canvas, 0.48, 0.52, 6.2, () => {
+      baseControllers.delete(container);
+      container.textContent = '';
+      onContextLost?.();
+    });
     if (!scene) {
       container.textContent = '';
       return false;
@@ -566,15 +647,15 @@ export function renderWebGLBaseScene(container: HTMLElement, state: WebGLBaseSta
     let currentState = state;
     scene.startLoop((t) => {
       const built = buildBaseMesh(currentState, t);
-      scene.setMesh(built.mesh, built.bg);
+      scene.setMesh(built.mesh, built.bg, false);
     });
 
     ctrl = {
       update(next) {
         currentState = next;
-        canvas.setAttribute('aria-label', `3D探検ベース レベル${next.level}（ドラッグで回転できます）`);
+        canvas.setAttribute('aria-label', `3D探検ベース レベル${next.level}（ドラッグまたは矢印キーで回転、スペースキーで一時停止できます）`);
         const built = buildBaseMesh(currentState, 0);
-        scene.setMesh(built.mesh, built.bg);
+        scene.setMesh(built.mesh, built.bg, true);
       },
     };
     baseControllers.set(container, ctrl);

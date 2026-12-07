@@ -638,13 +638,20 @@ function renderAll(profile: AiZemiProfileV2): void {
   const mapProgress = deriveMapProgress(profile);
   const completedAreaIds = badges.filter((b) => b.level >= 1).map((b) => b.area);
   document.querySelectorAll<HTMLElement>('[data-az-map-webgl]').forEach((el) => {
-    const ok = renderWebGLAdventureMap(el, {
-      theme: profile.settings.theme,
-      completedAreas: completedAreaIds,
-      reviewAreas: mapProgress.reviewAreas,
-      boatUnlocked: mapProgress.boatUnlocked,
-    });
-    el.hidden = !ok;
+    el.hidden = false;
+    const ok = renderWebGLAdventureMap(
+      el,
+      {
+        theme: profile.settings.theme,
+        completedAreas: completedAreaIds,
+        reviewAreas: mapProgress.reviewAreas,
+        boatUnlocked: mapProgress.boatUnlocked,
+      },
+      () => {
+        el.hidden = true;
+      },
+    );
+    if (!ok) el.hidden = true;
   });
   document.querySelectorAll<HTMLElement>('[data-az-boat-banner]').forEach((el) => {
     el.textContent = mapProgress.boatUnlocked
@@ -1298,7 +1305,10 @@ function initSparkWidget(): void {
       return;
     }
     const assist = petAssistByQuestion.get(item.id);
-    const alreadyUsed = Boolean(assist?.assisted);
+    const persistedToday =
+      profile.pet.abilityUsedDate === localDateKey() &&
+      (profile.pet.assistedQuestionIds ?? []).includes(item.id);
+    const alreadyUsed = Boolean(assist?.assisted) || persistedToday;
     const rem = getPetRemainingUses(profile);
     petBtn.hidden = false;
     petBtn.disabled = rem <= 0 || alreadyUsed;

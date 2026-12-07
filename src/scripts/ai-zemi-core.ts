@@ -81,6 +81,7 @@ export interface AiZemiProfileV2 {
     abilityUsedDate: string | null;
     abilityUsedCount: number;
     assistedQuestionIds?: string[];
+    foxProtectedQuestionIds?: string[];
   };
   quizTracking: {
     legacyKeys: string[];
@@ -494,6 +495,9 @@ export function normalizeProfile(raw: unknown, id = 'default'): AiZemiProfileV2 
       ...(Array.isArray(rawPet.assistedQuestionIds)
         ? { assistedQuestionIds: asStringArray(rawPet.assistedQuestionIds) }
         : {}),
+      ...(Array.isArray(rawPet.foxProtectedQuestionIds)
+        ? { foxProtectedQuestionIds: asStringArray(rawPet.foxProtectedQuestionIds) }
+        : {}),
     },
     quizTracking: {
       legacyKeys: asStringArray(rawTracking.legacyKeys),
@@ -869,6 +873,11 @@ export function recordAnswer(rawProfile: AiZemiProfileV2, input: AnswerInput): A
     input.assisted === true ||
     (profile.pet.abilityUsedDate === todayKey &&
       (profile.pet.assistedQuestionIds ?? []).includes(input.questionId));
+  const hasPersistedFox =
+    profile.pet.abilityUsedDate === todayKey &&
+    (profile.pet.foxProtectedQuestionIds ?? []).includes(input.questionId);
+  const wasFoxProtectedToday = input.rewardProtected === true || hasPersistedFox;
+  let consumePersistedFox = false;
 
   let nextRecord: QuestionRecord;
   let requestedPoints = 0;
@@ -879,20 +888,21 @@ export function recordAnswer(rawProfile: AiZemiProfileV2, input: AnswerInput): A
     // Assisted answers record honestly as 'wrong' for mastery/badge accuracy;
     // rewardProtected preserves full first-try XP across at most one same-day wrong attempt.
     const honestFirstCorrect = input.correct && !wasAssistedToday;
+    consumePersistedFox = hasPersistedFox;
     nextRecord = {
       band: input.band,
       area: input.area,
       tags: [...input.tags],
       firstResult: honestFirstCorrect ? 'correct' : 'wrong',
       assisted: wasAssistedToday,
-      ...(input.rewardProtected === true && !input.correct ? { rewardProtected: true } : {}),
+      ...(wasFoxProtectedToday && !input.correct ? { rewardProtected: true } : {}),
       firstAt: todayKey,
       lastCorrectAt: input.correct ? todayKey : null,
       reviewCorrectDates: [],
       lifetimeRewardClaimed: input.correct,
     };
     if (input.correct) {
-      const fullReward = honestFirstCorrect || input.rewardProtected === true;
+      const fullReward = honestFirstCorrect || wasFoxProtectedToday;
       requestedPoints = fullReward ? (isBinaryChoice ? 15 : 30) : (isBinaryChoice ? 3 : 10);
     }
   } else if (!existing.lifetimeRewardClaimed) {
@@ -904,7 +914,8 @@ export function recordAnswer(rawProfile: AiZemiProfileV2, input: AnswerInput): A
         ? [...existing.reviewCorrectDates, todayKey]
         : existing.reviewCorrectDates;
     // Fox protection applies only on the same day for a single retry (consumed on either outcome).
-    const protectedActive = !isDifferentDay && existing.rewardProtected === true;
+    const protectedActive = !isDifferentDay && (existing.rewardProtected === true || wasFoxProtectedToday);
+    consumePersistedFox = hasPersistedFox;
 
     nextRecord = {
       ...existing,
@@ -951,8 +962,16 @@ export function recordAnswer(rawProfile: AiZemiProfileV2, input: AnswerInput): A
     }
   }
 
+  const nextPet = consumePersistedFox
+    ? {
+        ...profile.pet,
+        foxProtectedQuestionIds: (profile.pet.foxProtectedQuestionIds ?? []).filter((id) => id !== input.questionId),
+      }
+    : profile.pet;
+
   profile = {
     ...profile,
+    pet: nextPet,
     questions: {
       ...profile.questions,
       [input.questionId]: nextRecord,
@@ -1595,12 +1614,17 @@ export function usePetAbility(
   const todayKey = localDateKey(now);
   const sameDay = profile.pet.abilityUsedDate === todayKey;
   const used = sameDay ? profile.pet.abilityUsedCount : 0;
-  if (used >= PET_DAILY_ABILITY_LIMIT) {
-    return { ok: false, profile, remaining: 0, petId };
+  const prevIds = sameDay ? (profile.pet.assistedQuestionIds ?? []) : [];
+  if (used >= PET_DAILY_ABILITY_LIMIT || (questionId && prevIds.includes(questionId))) {
+    return { ok: false, profile, remaining: Math.max(0, PET_DAILY_ABILITY_LIMIT - used), petId };
   }
   const nextUsed = used + 1;
-  const prevIds = sameDay ? (profile.pet.assistedQuestionIds ?? []) : [];
-  const nextIds = questionId && !prevIds.includes(questionId) ? [...prevIds, questionId] : prevIds;
+  const nextIds = questionId ? [...prevIds, questionId] : prevIds;
+  const prevFoxIds = sameDay ? (profile.pet.foxProtectedQuestionIds ?? []) : [];
+  const nextFoxIds =
+    petId === 'pet-fox' && questionId && !prevFoxIds.includes(questionId)
+      ? [...prevFoxIds, questionId]
+      : prevFoxIds;
   return {
     ok: true,
     profile: {
@@ -1610,6 +1634,7 @@ export function usePetAbility(
         abilityUsedDate: todayKey,
         abilityUsedCount: nextUsed,
         assistedQuestionIds: nextIds,
+        ...(nextFoxIds.length > 0 ? { foxProtectedQuestionIds: nextFoxIds } : {}),
       },
     },
     remaining: PET_DAILY_ABILITY_LIMIT - nextUsed,
