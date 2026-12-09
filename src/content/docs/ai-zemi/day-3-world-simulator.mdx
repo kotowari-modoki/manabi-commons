@@ -28,7 +28,7 @@ content_status:
   related_pages:
     - /math/grade-5-cosmo-quest/
     - /social/field-trip-notebook/
-  update_note: "AIゼミ PoC Day 3 教材として新規作成。決定論的シミュレーション（LLM不使用）で条件変更と結果観察を学ぶ。"
+  update_note: "同じ計算ルールで天気・容器を比べるプリセットと、売上や客数に連動する3D表示を追加。"
 ---
 
 import Quiz from '../../../components/Quiz.astro';
@@ -77,16 +77,20 @@ import AiZemiBoot from '../../../components/AiZemiBoot.astro';
 <section class="az-section-box" data-az-simulator="juice" aria-label="ジューススタンド シミュレーター">
   <h2 style="margin:0;">🏪 お店の条件をきめよう</h2>
   <div class="az-sim-stage" aria-label="お店の様子プレビュー">
-    <svg viewBox="0 0 420 120" width="100%" height="120" role="img" aria-label="ジューススタンドのイラスト">
+    <canvas class="az-lab-canvas" data-lab-webgl hidden role="img" aria-label="3Dジューススタンド。矢印キーで回転、スペースキーで動きを止められます。" />
+    <svg data-lab-fallback viewBox="0 0 420 120" width="100%" height="120" role="img" aria-label="ジューススタンドのイラスト">
       <rect x="0" y="0" width="420" height="90" rx="12" fill="#bae6fd" data-sim-stage-sky />
       <rect x="0" y="88" width="420" height="32" rx="6" fill="#d6d3d1" />
       <rect x="130" y="34" width="160" height="18" rx="4" fill="#ea580c" />
       <rect x="142" y="52" width="136" height="44" rx="4" fill="#fffbeb" stroke="#92400e" stroke-width="3" />
       <rect x="164" y="62" width="92" height="24" rx="6" fill="#fef08a" stroke="#ca8a04" stroke-width="2" />
       <text x="210" y="79" text-anchor="middle" font-size="14" font-weight="bold" fill="#78350f">JUICE LAB</text>
-      <circle cx="52" cy="34" r="16" fill="#facc15" />
+      <circle data-sim-sky-icon="sunny" cx="52" cy="34" r="16" fill="#facc15" />
+      <path data-sim-sky-icon="cloud" display="none" d="M28 45a10 10 0 0 1 2-20 16 16 0 0 1 30-2 11 11 0 1 1 4 22Z" fill="#f8fafc" />
+      <path data-sim-sky-icon="rain" display="none" d="m35 51-4 8m16-8-4 8m16-8-4 8" stroke="#1e40af" stroke-width="3" />
     </svg>
     <div class="az-sim-stage-meta">
+      <strong data-sim-stage-revenue></strong>
       <span data-sim-stage-weather>☀️ 晴れ</span>
       <span>ねだん：<strong data-sim-stage-price>150円</strong></span>
       <span data-sim-stage-eco>🥤 ふつう容器</span>
@@ -97,6 +101,16 @@ import AiZemiBoot from '../../../components/AiZemiBoot.astro';
     きほんの費用：材料費 <strong>80円 / 1杯</strong> ＋ お店をひらく費用 <strong>400円 / 1日</strong>
   </p>
 
+  <div>
+    <h3>実験プリセット</h3>
+    <p>どれも150円、仕入れは30杯。「晴れの日」と「雨の週末」で、天気だけを変えたら何杯売れるかな？</p>
+    <div class="az-sim-actions">
+      <button type="button" class="az-step-pill" data-sim-preset="sunny">☀️ 晴れの日</button>
+      <button type="button" class="az-step-pill" data-sim-preset="rainy">☔ 雨の週末</button>
+      <button type="button" class="az-step-pill" data-sim-preset="festival">🌱 晴れのエコ祭り</button>
+    </div>
+    <small>お店の人形1人はお客さん約6人分。レジの金色の板は1枚で売上1,000円分だよ。</small>
+  </div>
   <div class="az-sim-controls">
     <label class="az-sim-field">
       <span>1杯のねだん：<strong data-sim-price-val>150円</strong></span>
@@ -182,6 +196,7 @@ import AiZemiBoot from '../../../components/AiZemiBoot.astro';
     <button type="button" class="az-stamp-btn" data-az-stamp-btn="shirabetai" aria-pressed="false">🔎 もっと調べたい</button>
   </div>
   <div>
+    <a class="az-cta" href="/manabi-commons/ai-zemi/unit-eco-power-lab/">しくみ実験 Step 3「まちのエコ発電ラボ」へ →</a>
     <a class="az-cta az-cta--secondary" href="/manabi-commons/ai-zemi/day-4-real-world/">つぎは Day 4（リアルワールドミッション）へ →</a>
   </div>
 </section>

@@ -40,6 +40,9 @@ import {
 } from './ai-zemi-phase3';
 import { renderWebGLAdventureMap } from './ai-zemi-webgl';
 
+import { mountLabScene } from './ai-zemi-lab-scenes';
+import { initDayThreeLabs } from './ai-zemi-labs';
+
 type ManapikoMood = 'normal' | 'happy' | 'spark' | 'surprised' | 'cheer';
 
 const STAMP_LABELS: Record<StampId, string> = {
@@ -1786,19 +1789,32 @@ function initJuiceSimulator(): void {
     return { demand, sold, leftover, missed, revenue, totalCost, profit, lossRate };
   }
 
-  function updateStageVisual(demand?: number): void {
+  const skyIcons = root.querySelectorAll<SVGElement>('[data-sim-sky-icon]');
+  const scene = mountLabScene(root);
+  const revenueLabel = root.querySelector<HTMLElement>('[data-sim-stage-revenue]')!;
+  const multipliers: Record<string, number> = { sunny: 1.2, cloudy: 1, rainy: 0.65 };
+  const weatherLabels: Record<string, string> = { sunny: '☀️ 晴れ', cloudy: '☁️ くもり', rainy: '☔ 雨' };
+
+  function updateStageVisual(
+    weather = state.weatherMode,
+    sales = simulateSingleDay(state.price, state.stock, multipliers[weather], state.ecoCup),
+    caption = '1日テストの予想',
+  ): void {
     const skyMap: Record<string, string> = { sunny: '#bae6fd', cloudy: '#cbd5e1', rainy: '#94a3b8' };
-    const iconMap: Record<string, string> = { sunny: '☀️ 晴れ', cloudy: '☁️ くもり', rainy: '☔ 雨' };
-    if (stageSky) stageSky.setAttribute('fill', skyMap[state.weatherMode] ?? '#bae6fd');
-    if (stageWeather) stageWeather.textContent = iconMap[state.weatherMode] ?? '☀️ 晴れ';
-    if (stagePrice) stagePrice.textContent = `${state.price}円`;
-    if (stageEco) stageEco.textContent = state.ecoCup ? '🌱 エコ容器ON' : '🥤 ふつう容器';
-    if (stageCrowd) {
-      const mult = state.weatherMode === 'sunny' ? 1.2 : state.weatherMode === 'rainy' ? 0.65 : 1.0;
-      const people = typeof demand === 'number' ? demand : calcDemand(state.price, mult, state.ecoCup);
-      const icons = Math.max(1, Math.min(8, Math.round(people / 6)));
-      stageCrowd.textContent = `${'🧍'.repeat(icons)}（よそう ${people}人）`;
+    if (stageSky) stageSky.setAttribute('fill', skyMap[weather]);
+    for (const icon of skyIcons) {
+      const type = icon.dataset.simSkyIcon;
+      const visible = (type === 'sunny' && weather === 'sunny')
+        || (type === 'cloud' && weather !== 'sunny')
+        || (type === 'rain' && weather === 'rainy');
+      icon.style.display = visible ? 'inline' : 'none';
     }
+    if (stageWeather) stageWeather.textContent = weatherLabels[weather];
+    if (stagePrice) stagePrice.textContent = `${state.price}円`;
+    if (stageEco) stageEco.textContent = state.ecoCup ? '🌱 エコ容器' : '🥤 ふつう容器';
+    if (stageCrowd) stageCrowd.textContent = `買いたい人 ${sales.demand}人`;
+    revenueLabel.textContent = `${caption}・売上 ${sales.revenue}円`;
+    scene({ kind: 'juice', weather, people: sales.demand, revenue: sales.revenue, eco: state.ecoCup });
   }
 
   function syncLabels(): void {
@@ -1857,13 +1873,12 @@ function initJuiceSimulator(): void {
   }
 
   function runSingle(): void {
-    const multMap: Record<string, number> = { sunny: 1.2, cloudy: 1.0, rainy: 0.65 };
-    const labelMap: Record<string, string> = { sunny: '晴れ ☀️', cloudy: 'くもり ☁️', rainy: '雨 ☔' };
-    const res = simulateSingleDay(state.price, state.stock, multMap[state.weatherMode] ?? 1.0, state.ecoCup);
+    const res = simulateSingleDay(state.price, state.stock, multipliers[state.weatherMode] ?? 1.0, state.ecoCup);
 
     if (resultBox) {
       resultBox.hidden = false;
       resultBox.innerHTML = `
+        <strong>1日テストの結果（${weatherLabels[state.weatherMode]}・${state.price}円・仕入れ${state.stock}杯・${state.ecoCup ? 'エコ容器' : 'ふつう容器'}）</strong>
         <div class="az-sim-kpis">
           <div class="az-sim-kpi"><span>買いたい人</span><strong>${res.demand}人</strong></div>
           <div class="az-sim-kpi"><span>売れた数</span><strong>${res.sold}杯</strong></div>
@@ -1872,8 +1887,9 @@ function initJuiceSimulator(): void {
         </div>
       `;
     }
-    renderBars([{ ...res, label: `1日テスト（${labelMap[state.weatherMode]}）` }]);
+    renderBars([{ ...res, label: `1日テスト（${weatherLabels[state.weatherMode]}）` }]);
     renderPredictionFeedback(res);
+    updateStageVisual(state.weatherMode, res, '1日テストの結果');
 
     const achievedSingle = res.profit > 0 && res.leftover <= 5;
     const { ok: simSaved, profile } = updateProfile((p) => recordSimulatorRun(p, 'juice-1day', achievedSingle).profile);
@@ -1914,6 +1930,7 @@ function initJuiceSimulator(): void {
     if (resultBox) {
       resultBox.hidden = false;
       resultBox.innerHTML = `
+        <strong>5日間実験の結果（${state.price}円・毎日${state.stock}杯・${state.ecoCup ? 'エコ容器' : 'ふつう容器'}）</strong>
         <div class="az-sim-kpis">
           <div class="az-sim-kpi"><span>5日間の合計販売</span><strong>${totalSold}杯</strong></div>
           <div class="az-sim-kpi"><span>5日間の売れ残り</span><strong>${totalLeftover}杯 (${lossRate}%)</strong></div>
@@ -1923,6 +1940,7 @@ function initJuiceSimulator(): void {
       `;
     }
     renderBars(rows);
+    updateStageVisual('sunny', rows[4], '5日間実験の最終日');
     renderPredictionFeedback({ profit: totalProfit, leftover: totalLeftover, missed: totalMissed });
 
     let simRes: ReturnType<typeof recordSimulatorRun> | null = null;
@@ -1954,6 +1972,23 @@ function initJuiceSimulator(): void {
         b.setAttribute('aria-pressed', selected ? 'true' : 'false');
         b.classList.toggle('az-predict-btn--active', selected);
       });
+    });
+  });
+
+  const presets = {
+    sunny: { weatherMode: 'sunny', ecoCup: false },
+    rainy: { weatherMode: 'rainy', ecoCup: false },
+    festival: { weatherMode: 'sunny', ecoCup: true },
+  };
+  root.querySelectorAll<HTMLButtonElement>('[data-sim-preset]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const preset = presets[btn.dataset.simPreset as keyof typeof presets];
+      Object.assign(state, preset, { price: 150, stock: 30 });
+      if (priceInput) priceInput.value = String(state.price);
+      if (stockInput) stockInput.value = String(state.stock);
+      if (weatherSelect) weatherSelect.value = state.weatherMode;
+      if (ecoCheckbox) ecoCheckbox.checked = state.ecoCup;
+      syncLabels();
     });
   });
 
@@ -2056,6 +2091,11 @@ export function bootAiZemi(): void {
   initSparkWidget();
   initDetectiveCards();
   initJuiceSimulator();
+  initDayThreeLabs((lab, cleared) => {
+    const { profile, ok } = updateProfile(p => recordSimulatorRun(p, lab, cleared).profile);
+    renderAll(profile);
+    return ok;
+  });
   initFactCheckers();
   initPhase3Widgets(() => getActiveProfile(loadStore()), updateProfile, renderAll, showToast);
   renderAll(getActiveProfile(loadStore()));

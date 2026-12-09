@@ -1849,16 +1849,20 @@ export const MASTERY_CURRICULUM: CurriculumCategory[] = [
         categoryId: 'day-3',
         step: 3,
         title: 'まちのエコ発電ラボ',
-        shortDesc: '太陽・風・蓄電池のバランス実験（準備中）',
-        href: null,
+        shortDesc: '太陽・風・電池を組み合わせて夜も明るいまちに',
+        href: '/manabi-commons/ai-zemi/unit-eco-power-lab/',
+        missionId: 'sim:eco-power',
+        questionIds: ['az-sim-eco-q1'],
       },
       {
         id: 'sim-4',
         categoryId: 'day-3',
         step: 4,
         title: '生態系バランス実験室',
-        shortDesc: '自然の循環を3Dで観察しよう（準備中）',
-        href: null,
+        shortDesc: '草・ウサギ・キツネの10ターンをたどろう',
+        href: '/manabi-commons/ai-zemi/unit-ecosystem-lab/',
+        missionId: 'sim:ecosystem',
+        questionIds: ['az-sim-eco-balance-q1'],
       },
     ],
   },
@@ -2060,4 +2064,59 @@ export function deriveCurriculumProgress(profile: AiZemiProfileV2): CurriculumPr
     totalCount,
     recommendedUnit: globalRecommended,
   };
+}
+
+export const TOWN_BUDGET = 28;
+export const POWER_PERIODS = ['朝', '昼', '夕方', '夜'] as const;
+const TOWN_DEMAND = [4, 5, 6, 5];
+const POWER_WEATHER = {
+  sunny: { solar: [2, 4, 1, 0], wind: 1 },
+  windy: { solar: [1, 2, 1, 0], wind: 3 },
+  cloudy: { solar: [1, 2, 0, 0], wind: 2 },
+};
+
+export interface TownPlan {
+  panels: number;
+  turbines: number;
+  capacity: number;
+  weather: keyof typeof POWER_WEATHER;
+}
+
+export function simulateEcoPowerTown(plan: TownPlan) {
+  const sky = POWER_WEATHER[plan.weather];
+  let stored = 0;
+  const periods = TOWN_DEMAND.map((demand, i) => {
+    const generated = plan.panels * sky.solar[i] + plan.turbines * sky.wind;
+    const balance = generated + stored - demand;
+    stored = Math.min(plan.capacity, Math.max(0, balance));
+    return { generated, demand, stored, unmet: Math.max(0, -balance) };
+  });
+  const generated = periods.reduce((sum, period) => sum + period.generated, 0);
+  const demand = periods.reduce((sum, period) => sum + period.demand, 0);
+  const unmet = periods.reduce((sum, period) => sum + period.unmet, 0);
+  const cost = plan.panels * 4 + plan.turbines * 7 + plan.capacity;
+  return { periods, generated, demand, unmet, co2Saved: demand - unmet, cost, cleared: unmet === 0 && cost <= TOWN_BUDGET };
+}
+
+export interface MeadowPopulation {
+  grass: number;
+  rabbits: number;
+  foxes: number;
+}
+
+export function simulateEcosystemCycles(plan: MeadowPopulation & { rain: 'regular' | 'dry' }) {
+  const history: MeadowPopulation[] = [{ grass: plan.grass, rabbits: plan.rabbits, foxes: plan.foxes }];
+  for (let turn = 1; turn <= 10; turn++) {
+    const last = history[turn - 1];
+    const grown = last.grass > 0 ? Math.min(40, last.grass + (plan.rain === 'dry' ? 2 : 8)) : 0;
+    const fedRabbits = Math.min(grown, last.rabbits);
+    const caught = Math.min(fedRabbits, last.foxes);
+    history.push({
+      grass: grown - fedRabbits,
+      rabbits: fedRabbits - caught + Math.floor(fedRabbits / 3),
+      foxes: caught + Math.floor(caught / 3),
+    });
+  }
+  const last = history[10];
+  return { history, cleared: last.grass > 0 && last.rabbits > 0 && last.foxes > 0 };
 }

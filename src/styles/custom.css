@@ -6312,3 +6312,32 @@ a.az-unit-card:hover {
     width: 100%;
   }
 }
+
+.az-lab-canvas {
+  display: block;
+  width: 100%;
+  height: clamp(12rem, 29vw, 18rem);
+  border-radius: 0.65rem;
+  touch-action: pan-y;
+}
+
+.az-lab-canvas[hidden], [data-lab-fallback][hidden], [data-lab-result]:empty {
+  display: none;
+}
+
+.az-meadow-chart svg {
+  display: block;
+  width: 100%;
+  max-width: 36rem;
+  margin-inline: auto;
+}
+
+.az-meadow-chart text {
+  fill: currentColor;
+  font-size: 12px;
+}
+
+.az-meadow-chart figcaption span {
+  display: block;
+  font-size: 0.9rem;
+}

@@ -16,17 +16,17 @@ export interface WebGLBaseState {
   placedItems: string[];
 }
 
-interface MeshBuilder {
+export interface MeshBuilder {
   positions: number[];
   normals: number[];
   colors: number[];
 }
 
-function createBuilder(): MeshBuilder {
+export function createBuilder(): MeshBuilder {
   return { positions: [], normals: [], colors: [] };
 }
 
-function pushBox(
+export function pushBox(
   b: MeshBuilder,
   cx: number,
   cy: number,
@@ -178,12 +178,12 @@ interface GLScene {
   gl: WebGLRenderingContext;
   setMesh: (mesh: MeshBuilder, bg: [number, number, number], redraw?: boolean) => void;
   setAngles: (yaw: number, pitch: number, dist: number) => void;
-  startLoop: (onFrame: (t: number) => void) => void;
+  startLoop: (onFrame: (t: number) => void, orbit?: boolean) => void;
   renderOnce: () => void;
   dispose: () => void;
 }
 
-function createGLScene(
+export function createGLScene(
   canvas: HTMLCanvasElement,
   initialYaw: number,
   initialPitch: number,
@@ -359,7 +359,7 @@ function createGLScene(
     if (redraw) renderOnce();
   }
 
-  function startLoop(onFrame: (t: number) => void): void {
+  function startLoop(onFrame: (t: number) => void, orbit = true): void {
     frameCb = onFrame;
     const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
     if (reduced) {
@@ -368,13 +368,15 @@ function createGLScene(
       return;
     }
     if (rafId !== null) return;
+    let lastFrame = -Infinity;
     const tick = (t: number) => {
       if (disposed || !canvas.isConnected) {
         dispose();
         return;
       }
-      if (!document.hidden && frameCb) {
-        if (!dragging && !paused) yaw += 0.0022;
+      if (!document.hidden && frameCb && (orbit || (!paused && t - lastFrame >= 50))) {
+        lastFrame = t;
+        if (orbit && !dragging && !paused) yaw += 0.0022;
         frameCb(t * 0.001);
         renderOnce();
       }

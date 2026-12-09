@@ -1,0 +1,75 @@
+---
+# ABOUTME: しくみ実験 Step 3 で、太陽光・風力・電池を組み合わせてまちに電気を届けます。
+# ABOUTME: 時間ごとの電気の出入りを見て、停電と費用の両方を確かめる教材です。
+title: "まちのエコ発電ラボ"
+description: 昼は電気が余っているのに、夜になると家の明かりが消えるのはなぜ？ 電池の大きさを変えて試そう。
+template: splash
+sidebar:
+  label: "Step 3：まちのエコ発電ラボ"
+learning_context:
+  grade: 小学3〜6年
+  subject: 理科・算数・総合的な学習の時間
+  unit: 電気をつくる・ためる・使う
+  curriculum_ref: "小学校理科 第6学年 A(4) 電気の利用に関連。費用とCO₂の比較は発展的なモデル実験。"
+review:
+  source_ref:
+    - "文部科学省 小学校学習指導要領（平成29年告示）解説 理科編、第6学年 A(4) 電気の利用"
+  ai_process: [structure, synthesize, critique]
+  confidence: medium
+  human_review: required
+  safety_review: required
+  age_level_review: required
+content_status:
+  claim_status: tentative
+  related_pages: [/ai-zemi/day-3-world-simulator/, /ai-zemi/unit-ecosystem-lab/]
+  update_note: "③ しくみ実験 Step 3 の新規教材。電気・費用・CO₂は比較用の架空の目もりで表す。"
+---
+
+import AiZemiBoot from '../../../components/AiZemiBoot.astro';
+import AiZemiLab from '../../../components/AiZemiLab.astro';
+import Quiz from '../../../components/Quiz.astro';
+
+<div class="az-shell">
+<nav class="az-topbar" aria-label="AIゼミ ナビゲーション">
+  <a class="az-back-link" href="/manabi-commons/ai-zemi/">← 探検基地にもどる</a>
+  <a class="az-step-pill" href="/manabi-commons/ai-zemi/day-3-world-simulator/#step-2">しくみ実験 Step 2 へ</a>
+</nav>
+
+<details class="az-review-banner">
+  <summary>保護者の方へ（レビュー前の教材）</summary>
+  <p>発電・蓄電の考え方を学ぶ模型です。電気の量、価格、CO₂の数値はこの実験用に決めたもので、実際の発電所の測定値とは異なります。</p>
+</details>
+
+<section class="az-hero">
+  <span class="az-hero-kicker">③ しくみ実験 ・ Step 3</span>
+  <p>昼、屋根のパネルがたくさん電気をつくったよ。でも夕ごはんのころ、家の明かりが消えてしまった。昼の電気を夜に届けるには、何を用意したらいいかな？</p>
+</section>
+
+## 予算は28コイン。夜まで明かりをともそう
+
+太陽光パネルは光で、風車は風の力で電気をつくるよ。まちが使いきれなかった電気は、電池（蓄電池・ちくでんち）に空きがあればためておけるよ。朝、電池は空っぽだよ。模型の家の窓が暗くなったら、まちのどこかで電気が足りない合図だよ。
+
+| 買うもの | 費用 |
+| --- | --- |
+| 太陽光パネル | 1枚で4コイン |
+| 風車 | 1台で7コイン |
+| 電池 | ためられる量を1目もりふやすごとに1コイン |
+
+1. まずは晴れ、パネル3枚、風車1台、電池0のまま実験しよう。電気が最初に足りなくなるのはいつかな？
+2. 次は**電池だけ**を大きくしよう。「見たい時間」のつまみを昼と夜に合わせ、電池の残りを読み取ろう。
+3. **停電ゼロで28コイン以内**ならクリア！　このまちのくもりの日は、晴れの日より光が弱く、風は少し強いよ。同じ組み合わせで足りるかな？
+
+<AiZemiLab lab="eco-power" />
+
+電気は朝に4、昼に5、夕方に6、夜に5目もり必要だよ。このまちでは、燃料を燃やしてつくる電気を太陽や風の電気で1目もりおきかえると、二酸化炭素（CO₂）を1ポイント減らせたと数えるよ。余って使わなかった分はポイントに入らないよ。
+
+## わかったことをたしかめよう
+
+<Quiz id="az-sim-eco-q1" area="day-3" tags={['system']}
+  question="昼に余った電気を、太陽がしずんだあとに使うには？"
+  choices={['夜になってから太陽光パネルをふやす', '昼のうちに電池にためておく', '昼に余った分をその場で使いきる']}
+  answer={1} explanation="昼に使いきれない電気を電池にためておけば、夜に取り出せるよ。電池がいっぱいになると、それ以上はためられないよ。" />
+
+<a class="az-cta" href="/manabi-commons/ai-zemi/unit-ecosystem-lab/">Step 4「生態系バランス実験室」へ →</a>
+</div>
+<AiZemiBoot />

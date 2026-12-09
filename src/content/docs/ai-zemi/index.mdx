@@ -33,6 +33,7 @@ content_status:
   update_note: "AIゼミ Phase 1 基盤更新：案内ロボを「まなピコ」へ改称し、v2 学習きろく（週間リズム・お休みチケット・XP・バッジLv.1〜2・手動バックアップ）とお祝い演出を追加。未レビュー教材のため保護者確認を必須としている。"
 ---
 
+import { MASTERY_CURRICULUM } from '../../../scripts/ai-zemi-core';
 import AiZemiBoot from '../../../components/AiZemiBoot.astro';
 
 <div class="az-shell">
@@ -118,7 +119,7 @@ import AiZemiBoot from '../../../components/AiZemiBoot.astro';
 <section class="az-base-map" aria-label="完全習得・単元マップ">
   <div class="az-progress-head">
     <span>🗺️ 5つの力・完全習得マップ（Step 1〜4 をじぶんのペースで！どの単元からも挑戦OK）</span>
-    <span data-az-curriculum-summary>0 / 13 単元マスター</span>
+    <span data-az-curriculum-summary>0 / {MASTERY_CURRICULUM.flatMap(category => category.units).filter(unit => unit.href).length} 単元マスター</span>
   </div>
   <div class="az-progress-track" aria-hidden="true">
     <div class="az-progress-fill" data-az-progress-bar></div>

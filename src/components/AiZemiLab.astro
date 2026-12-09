@@ -1,0 +1,59 @@
+---
+// ABOUTME: Accessible experiment controls, miniature stage and timeline for the two Day 3 labs.
+// ABOUTME: The meadow chart and its numeric readout share the same turn selector.
+interface Props { lab: 'eco-power' | 'ecosystem' }
+const { lab } = Astro.props;
+const town = lab === 'eco-power';
+const fields = town ? [
+  { key: 'panels', name: '太陽光パネル', unit: '枚', max: 6, value: 3 },
+  { key: 'turbines', name: '風車', unit: '台', max: 4, value: 1 },
+  { key: 'capacity', name: '電池にためられる量', unit: '目もり', max: 12, value: 0 },
+] : [
+  { key: 'grass', name: 'はじめの草', unit: '区画', max: 40, value: 30 },
+  { key: 'rabbits', name: 'はじめのウサギ', unit: '匹', max: 16, value: 6 },
+  { key: 'foxes', name: 'はじめのキツネ', unit: '匹', max: 8, value: 2 },
+];
+const stageName = town ? '発電するまち' : '草・ウサギ・キツネの島';
+---
+<section class="az-section-box" data-az-lab={lab}>
+  <h2>{town ? 'まちの発電所を組み立てよう' : '島のはじめの様子を決めよう'}</h2>
+  <div class="az-sim-controls">
+    {fields.map(field => <label class="az-sim-field">
+      <span>{field.name}　<strong data-reading={field.key}>{field.value}</strong> {field.unit}</span>
+      <input type="range" name={field.key} min="0" max={field.max} value={field.value} />
+    </label>)}
+    <label class="az-sim-field">{town ? 'この日の天気' : '雨のふり方'}
+      {town ? <select name="weather">
+        <option value="sunny">晴れ</option><option value="windy">風の強い日</option><option value="cloudy">くもり</option>
+      </select> : <select name="rain">
+        <option value="regular">ほどよい雨</option><option value="dry">雨が少ない</option>
+      </select>}
+    </label>
+  </div>
+  <button type="button" class="az-sim-btn" data-lab-run>{town ? '1日分を実験する' : '10ターン実験する'}</button>
+  <p data-lab-result aria-live="polite"></p>
+
+  <div class="az-sim-stage">
+    <canvas class="az-lab-canvas" data-lab-webgl hidden role="img" aria-label={stageName + '。矢印キーで回転、スペースキーで動きを止められます。'}></canvas>
+    <canvas class="az-lab-canvas" data-lab-fallback width="440" height="220" role="img" aria-label={stageName + 'の見取り図'}></canvas>
+    <label class="az-sim-field">
+      <span>{town ? '見たい時間' : '見たいターン'}　<strong data-lab-time></strong></span>
+      <input name="time" type="range" min="0" max={town ? 3 : 10} value="0" />
+    </label>
+    <p data-lab-readout></p>
+  </div>
+  {!town && <figure class="az-meadow-chart">
+    <figcaption>島の変化　<span>草（実線・区画）／ウサギ（破線・匹）／キツネ（点線・匹）</span></figcaption>
+    <svg viewBox="0 0 360 130" role="img" aria-label="0から10ターンの折れ線グラフ。各ターンの数は上のつまみで読めます。">
+      <path d="M32 12V102H342" fill="none" stroke="currentColor" />
+      <text x="3" y="18" data-chart-max></text><text x="14" y="105">0</text>
+      <text x="30" y="122">0</text><text x="176" y="122">5</text><text x="288" y="122">10ターン</text>
+      <line y1="12" y2="102" stroke="currentColor" opacity="0.35" data-chart-time />
+      <g fill="none" stroke-width="3">
+        <polyline data-series="grass" stroke="#278451" />
+        <polyline data-series="rabbits" stroke="#3684bd" stroke-dasharray="7 3" />
+        <polyline data-series="foxes" stroke="#d16b27" stroke-dasharray="2 3" />
+      </g>
+    </svg>
+  </figure>}
+</section>

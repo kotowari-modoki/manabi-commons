@@ -29,6 +29,8 @@ import {
   recordStudyTimerComplete,
   selectActivePet,
   settleWeeks,
+  simulateEcoPowerTown,
+  simulateEcosystemCycles,
   togglePlacedBaseItem,
   toLegacyQuizKey,
   usePetAbility,
@@ -591,8 +593,8 @@ describe('Phase 3: base level, point shop, avatar, pet abilities, and co-study t
     const initial = deriveCurriculumProgress(p);
     expect(initial.categories).toHaveLength(5);
     expect(initial.totalCount).toBe(20);
-    expect(initial.availableCount).toBe(18);
-    expect(initial.categories.map((category) => category.availableCount)).toEqual([4, 4, 2, 4, 4]);
+    expect(initial.availableCount).toBe(20);
+    expect(initial.categories.map((category) => category.availableCount)).toEqual([4, 4, 4, 4, 4]);
     expect(initial.masteredCount).toBe(0);
     expect(initial.categories[0].units[0].isRecommended).toBe(true);
     expect(initial.categories[0].units[1].isRecommended).toBe(false);
@@ -697,3 +699,57 @@ describe('Phase 3: base level, point shop, avatar, pet abilities, and co-study t
   });
 });
 
+
+describe('Day 3 lab models', () => {
+  const town = { panels: 3, turbines: 1, capacity: 8, weather: 'sunny' } as const;
+
+  it('uses stored surplus after sunset and counts only energy delivered for CO₂ savings', () => {
+    const run = simulateEcoPowerTown(town);
+    expect(run).toEqual(simulateEcoPowerTown(town));
+    expect(run.periods.map(p => p.generated)).toEqual([7, 13, 4, 1]);
+    expect(run.periods.map(p => p.stored)).toEqual([3, 8, 6, 2]);
+    expect(run).toMatchObject({ generated: 25, demand: 20, unmet: 0, co2Saved: 20, cost: 27, cleared: true });
+    const empty = simulateEcoPowerTown({ ...town, capacity: 0 });
+    expect(empty).toMatchObject({ unmet: 6, co2Saved: 14, cleared: false });
+  });
+
+  it('requires both a reliable supply and an affordable town, including on windy and cloudy days', () => {
+    expect(simulateEcoPowerTown({ ...town, weather: 'cloudy' }).unmet).toBeGreaterThan(0);
+    expect(simulateEcoPowerTown({ panels: 2, turbines: 2, capacity: 3, weather: 'cloudy' }).cleared).toBe(true);
+    expect(simulateEcoPowerTown({ ...town, panels: 0, turbines: 2, capacity: 0, weather: 'windy' }).cleared).toBe(true);
+    expect(simulateEcoPowerTown({ ...town, turbines: 3 })).toMatchObject({ unmet: 0, cleared: false });
+    expect(simulateEcoPowerTown({ ...town, panels: 0, turbines: 0 })).toMatchObject({ generated: 0, unmet: 20, co2Saved: 0 });
+  });
+
+  const meadow = { grass: 30, rabbits: 6, foxes: 2, rain: 'regular' } as const;
+
+  it('keeps the initial state and ten feeding cycles with a reproducible balanced outcome', () => {
+    const run = simulateEcosystemCycles(meadow);
+    expect(run).toEqual(simulateEcosystemCycles(meadow));
+    expect(run.history).toHaveLength(11);
+    expect(run.history[0]).toEqual({ grass: 30, rabbits: 6, foxes: 2 });
+    expect(run.history[1]).toEqual({ grass: 32, rabbits: 6, foxes: 2 });
+    expect(run.cleared).toBe(true);
+    expect(simulateEcosystemCycles({ ...meadow, rain: 'dry' }).cleared).toBe(false);
+  });
+
+  it('never creates food or animals from an extinct population', () => {
+    const run = simulateEcosystemCycles({ ...meadow, grass: 0 });
+    expect(run.history.slice(1)).toEqual(Array(10).fill({ grass: 0, rabbits: 0, foxes: 0 }));
+    expect(run.cleared).toBe(false);
+    expect(simulateEcosystemCycles({ ...meadow, foxes: 0 }).history.every(s => s.foxes === 0)).toBe(true);
+  });
+
+  it.each([
+    ['eco-power', 'az-sim-eco-q1', 'sim-3'],
+    ['ecosystem', 'az-sim-eco-balance-q1', 'sim-4'],
+  ])('requires a successful %s experiment and its own quiz', (lab, questionId, unitId) => {
+    let profile = recordSimulatorRun(createEmptyProfile(), lab, false).profile;
+    const unit = () => deriveCurriculumProgress(profile).categories[2].units.find(u => u.id === unitId);
+    profile = recordAnswer(profile, { questionId, area: 'day-3', band: '3-4', tags: ['system'], correct: true, choiceCount: 3 }).profile;
+    expect(unit()?.status).toBe('in_progress');
+    profile = recordSimulatorRun(profile, lab, true).profile;
+    expect(unit()?.status).toBe('mastered');
+    expect(deriveCurriculumProgress(profile).masteredCount).toBe(1);
+  });
+});
