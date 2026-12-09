@@ -1,0 +1,129 @@
+---
+# ABOUTME: AIゼミ「① 考える力」Step 4 の独立教材です。
+# ABOUTME: 条件・順番・見本（例）をそろえて、相手にもAIにも正確に伝える設計図の作り方を学びます。
+title: "プロンプト思考・つたえる設計図"
+description: 条件・順番・見本（例）をそろえて、人にもAIにもわかりやすく正確に伝えるコツを学びます。
+template: splash
+sidebar:
+  label: "Step 4：プロンプト思考・つたえる設計図"
+learning_context:
+  grade: 小学3〜6年
+  subject: 国語・総合的な学習の時間・情報活用
+  unit: 目的と条件を整理して伝える表現
+  curriculum_ref: "国語（目的や相手に応じた情報の整理と伝達）・小学校プログラミング教育（手順の明確化）に関連"
+  prerequisite: 箇条書きや手順の順番を整理できる
+review:
+  source_ref:
+    - "文部科学省 小学校学習指導要領（平成29年告示）解説 国語編"
+    - "文部科学省 小学校プログラミング教育の手引（第三版）"
+  ai_process: [structure, synthesize, critique]
+  confidence: medium
+  human_review: required
+  safety_review: required
+  age_level_review: required
+content_status:
+  claim_status: tentative
+  related_pages:
+    - /ai-zemi/unit-logic-puzzle/
+    - /ai-zemi/day-1-foundations/
+  update_note: "① 考える力 Step 4 の新規教材。"
+---
+
+import AiZemiBoot from '../../../components/AiZemiBoot.astro';
+import Quiz from '../../../components/Quiz.astro';
+
+<div class="az-shell">
+
+<nav class="az-topbar" aria-label="AIゼミ ナビゲーション">
+  <a class="az-back-link" href="/manabi-commons/ai-zemi/">← 探検基地にもどる</a>
+  <a class="az-step-pill" href="/manabi-commons/ai-zemi/unit-logic-puzzle/">① 考える力の Step 3 へ</a>
+</nav>
+
+<details class="az-review-banner">
+  <summary>保護者の方へ（レビュー前の教材）</summary>
+  <p>対象は小学3〜6年です。内容・安全性・学年に合った表現について、人による確認を予定しています。</p>
+</details>
+
+<section class="az-hero">
+  <span class="az-hero-kicker">① 考える力 ・ Step 4</span>
+  <p>友だちやロボットに「おすすめをおしえて！」とだけ言うと、思っていたのとちがう答えが返ってくることがあるよね。<strong>だれに・条件・順番・見本</strong>の4つをそろえる「つたえる設計図」をマスターしよう。</p>
+  <figure class="az-cover-art">
+    <img src="/manabi-commons/images/ai-zemi/prompt-blueprint.svg" alt="あいまいなお願いと、だれに・条件・順番・見本の4つをそろえた設計図をくらべた図。" width="480" height="240" />
+  </figure>
+</section>
+
+## カギ①　「だれに・条件」をハッキリ書く
+
+「遠足の持ち物をおしえて」だけだと、夏の海なのか、秋の山なのか、相手にはわからないよ。相手がまよわないように**条件**をそえよう。
+
+- あいまい：「遠足の持ち物をおしえて」
+- 設計図あり：「小学4年生の秋の山への遠足で、リュックに入る持ち物を5つ以内で、雨対策も1つ入れておしえて」
+
+<Quiz
+  id="az-prompt-condition"
+  area="day-1"
+  tags={['reading']}
+  question="図書館で読みたい本を司書（ししょ）さんやAIにたずねるとき、いちばん思い通りの答えが返ってきやすい聞き方はどれ？"
+  choices={[
+    '「おもしろい本をおしえて！」',
+    '「動物が出てくる本をぜんぶおしえて！」',
+    '「小学4年生でも読みやすくて、海の生きもののひみつがわかる本を3さつおしえて！」',
+  ]}
+  answer={2}
+  explanation="対象（小学4年生）・テーマ（海の生きもの）・数（3さつ）の条件がそろっていると、相手もぴったりな本をえらびやすいよ。"
+/>
+
+## カギ②　「順番・形」をステップで伝える
+
+ロボットや人にやり方を伝えるときは、**1つずつ順番に**書くとまちがいが減るよ。また「表にして」「番号つきリストで」と**答えの形**を伝えると、読みやすくなるよ。
+
+<Quiz
+  id="az-prompt-order"
+  area="day-1"
+  tags={['reading']}
+  question="紙ひこうきの折り方を友だちに伝えるメモとして、いちばんわかりやすいのはどれ？"
+  choices={[
+    '「紙を半分に折って、つばさを作って、うまいこと飛ばせる形にする。」',
+    '「①たてに半分に折って開く ②上の角を真ん中の線に合わせる ③もう一度折ってつばさを作る」',
+    '「よく飛ぶ紙ひこうきをていねいに折る。」',
+  ]}
+  answer={1}
+  explanation="①②③と手順を分けると、どこで何をすればよいか一目でわかるね。「うまいこと」「ていねいに」のようなあいまいな言葉を減らすのがコツだよ。"
+/>
+
+## カギ③　「見本（例）」を1つそえる
+
+言葉だけで説明しにくいときは、**「たとえば、こんな形にしてね」**と1つだけ見本を見せると、ぐんと伝わりやすくなるよ。
+
+> 例：「日本の都道府県のクイズを3問作って。見本：『Q. りんごの生産が多い東北の県は？ A. 青森県』」
+
+<Quiz
+  id="az-prompt-example"
+  area="day-1"
+  tags={['reading']}
+  question="見本（例）を1つそえて頼むと、どんないいことがあるかな？"
+  choices={[
+    '長さや書き方のイメージが相手にそのまま伝わり、ズレが減る',
+    '相手がまったく同じ問題しか作れなくなる',
+    '条件を1つも書かなくてよくなる',
+  ]}
+  answer={0}
+  explanation="見本を1つ見せると、文の長さや「QとAの並べ方」などのルールがひと目で伝わるよ。条件と組み合わせるとさらに強いね！"
+/>
+
+## おうちワーク　わたしの「つたえる設計図」
+
+紙ノートに、下の4マスをうめて「家族に今日のお手伝いをたずねるメモ」か「好きなテーマの調べものメモ」を書いてみよう。
+
+| 設計図のマス | 自分のメモを書いてみよう |
+| --- | --- |
+| 1. だれに・目的 | （例：おうちの人に、夕ごはんのお手伝いを聞く） |
+| 2. 条件 | （例：10分でできて、火を使わないこと） |
+| 3. 順番・形 | （例：やることを①②③で3つだけ） |
+| 4. 見本（例） | （例：「①はしを4人分ならべる」） |
+
+<a class="az-cta" href="/manabi-commons/ai-zemi/">探検基地で単元マップを見る →</a>
+
+</div>
+
+<AiZemiBoot />

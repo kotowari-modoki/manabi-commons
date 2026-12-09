@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 240" width="480" height="240" role="img" aria-label="あいまいなお願いと、4つの要素をそろえた設計図の比較">
+  <rect width="480" height="240" rx="16" fill="#f8fafc"/>
+  <!-- Left: vague request -->
+  <rect x="18" y="24" width="184" height="192" rx="14" fill="#fff1f2" stroke="#fda4af" stroke-width="2"/>
+  <text x="110" y="52" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="700" fill="#9f1239">あいまいな伝え方</text>
+  <rect x="34" y="72" width="152" height="58" rx="10" fill="#ffffff" stroke="#fecdd3" stroke-width="1.5"/>
+  <text x="110" y="98" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#475569">「遠足の準備を</text>
+  <text x="110" y="117" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#475569">おしえて！」</text>
+  <text x="110" y="160" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#be123c">季節は？ 行き先は？</text>
+  <text x="110" y="180" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#be123c">だれが使うの？</text>
+  <text x="110" y="200" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" fill="#9f1239">→ 答えがズレやすい</text>
+
+  <!-- Arrow -->
+  <path d="M210 120 H236 M228 111 L238 120 L228 129" fill="none" stroke="#0f766e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Right: structured blueprint -->
+  <rect x="246" y="18" width="216" height="204" rx="14" fill="#f0fdfa" stroke="#2dd4bf" stroke-width="2"/>
+  <text x="354" y="44" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="700" fill="#115e59">つたえる設計図（4つのカギ）</text>
+
+  <rect x="262" y="56" width="184" height="34" rx="8" fill="#ffffff" stroke="#5eead4" stroke-width="1.5"/>
+  <text x="274" y="78" font-family="sans-serif" font-size="12.5" font-weight="700" fill="#0f766e">1. だれに・目的</text>
+  <text x="372" y="78" font-family="sans-serif" font-size="11.5" fill="#475569">小4・秋の山</text>
+
+  <rect x="262" y="96" width="184" height="34" rx="8" fill="#ffffff" stroke="#5eead4" stroke-width="1.5"/>
+  <text x="274" y="118" font-family="sans-serif" font-size="12.5" font-weight="700" fill="#0f766e">2. 条件</text>
+  <text x="330" y="118" font-family="sans-serif" font-size="11.5" fill="#475569">5こ以内・雨対策あり</text>
+
+  <rect x="262" y="136" width="184" height="34" rx="8" fill="#ffffff" stroke="#5eead4" stroke-width="1.5"/>
+  <text x="274" y="158" font-family="sans-serif" font-size="12.5" font-weight="700" fill="#0f766e">3. 順番・形</text>
+  <text x="348" y="158" font-family="sans-serif" font-size="11.5" fill="#475569">番号つきリスト</text>
+
+  <rect x="262" y="176" width="184" height="34" rx="8" fill="#ffffff" stroke="#5eead4" stroke-width="1.5"/>
+  <text x="274" y="198" font-family="sans-serif" font-size="12.5" font-weight="700" fill="#0f766e">4. 見本（例）</text>
+  <text x="356" y="198" font-family="sans-serif" font-size="11.5" fill="#475569">「①水とう：理由」</text>
+</svg>

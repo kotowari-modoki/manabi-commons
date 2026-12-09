@@ -1,0 +1,114 @@
+---
+# ABOUTME: AIゼミ「⑤ 世界と未来」Step 3 の独立教材です。
+# ABOUTME: 点字ブロックや字幕・音声読み上げ・翻訳など、くらしを支える技術の広がりを事実と意見で読み解きます。
+title: "ほんとうのニュース②：くらしと技術"
+description: 点字ブロックや字幕・音声案内など、だれかの困りごとから生まれた技術がみんなのくらしをどう広げているか学びます。
+template: splash
+sidebar:
+  label: "Step 3：ほんとうのニュース②：くらしと技術"
+learning_context:
+  grade: 小学3〜6年
+  subject: 社会・総合的な学習の時間・国語
+  unit: ユニバーサルデザインとくらしを支える技術
+  curriculum_ref: "社会（くらしを支える工夫）・総合的な学習の時間（福祉・情報）・国語（事実と意見）に関連"
+  prerequisite: 事実と意見を分けて読める
+review:
+  source_ref:
+    - "文部科学省 小学校学習指導要領（平成29年告示）解説 社会編・国語編"
+    - "国土交通省 道路の移動等円滑化に関するガイドライン（視覚障害者誘導用ブロック）"
+    - "社会福祉法人 日本視覚障害者団体連合（点字ブロックの歴史：1967年岡山県での初敷設）"
+  ai_process: [structure, synthesize, critique]
+  confidence: medium
+  human_review: required
+  safety_review: required
+  age_level_review: required
+content_status:
+  claim_status: tentative
+  related_pages:
+    - /ai-zemi/unit-real-news-1/
+    - /ai-zemi/unit-future-report/
+  update_note: "⑤ 世界と未来 Step 3 の新規教材。"
+---
+
+import AiZemiBoot from '../../../components/AiZemiBoot.astro';
+import Quiz from '../../../components/Quiz.astro';
+
+<div class="az-shell">
+
+<nav class="az-topbar" aria-label="AIゼミ ナビゲーション">
+  <a class="az-back-link" href="/manabi-commons/ai-zemi/">← 探検基地にもどる</a>
+  <a class="az-step-pill" href="/manabi-commons/ai-zemi/unit-real-news-1/">⑤ 世界と未来の Step 2 へ</a>
+</nav>
+
+<details class="az-review-banner">
+  <summary>保護者の方へ（レビュー前の教材）</summary>
+  <p>対象は小学3〜6年です。内容・安全性・学年に合った表現について、人による確認を予定しています。</p>
+</details>
+
+<section class="az-hero">
+  <span class="az-hero-kicker">⑤ 世界と未来 ・ Step 3</span>
+  <p>駅や道で見かける黄色いブロックや、動画の字幕（じまく）。じつは「だれかの困りごとを助けたい」という工夫から始まって、たくさんの人の毎日を便利にしている技術があるよ。</p>
+  <figure class="az-cover-art">
+    <img src="/manabi-commons/images/ai-zemi/barrier-free-tech.svg" alt="点字ブロック、字幕・音声読み上げ、翻訳・音声案内の3つの支援技術を紹介する図。" width="480" height="240" />
+  </figure>
+</section>
+
+<article class="az-news-article">
+  <h2>日本生まれの「点字ブロック」から、声と文字の技術へ</h2>
+  <p>歩道や駅のホームで見かける黄色い「点字ブロック（視覚障害者誘導用ブロック）」は、1967年に岡山県ではじめて道に敷（し）かれたと伝えられているよ。線（せん）の形は「進む方向」、点（てん）の形は「止まる・注意」を足うらや白杖（はくじょう）で感じられるしくみだよ。</p>
+  <h3>声・文字・翻訳をつなぐ新しい技術</h3>
+  <p>今ではスマートフォンやAIの技術も使って、画面の文字を声で読み上げたり、話した声をその場で文字（字幕）にしたり、ちがう国の言葉に翻訳したりする道具が広がっているよ。</p>
+  <h3>ひとりのための工夫が、みんなのためにもなる</h3>
+  <p>たとえば字幕は、耳が聞こえにくい人のために大切なしくみだけれど、音を出せない電車の中や、外国語を学ぶときにも役立つよね。こんなふうに、できるだけ多くの人が使いやすい工夫を<strong>ユニバーサルデザイン</strong>と呼ぶよ。</p>
+  <p><strong>記者のひとこと</strong>　わたしは、身のまわりの道具の中で「字幕」がいちばんすごい発明だと思うよ。みんなはどんな技術がすごいと感じるかな？</p>
+</article>
+
+## 編集会議　事実かな、意見かな？
+
+<div class="az-fact-item" data-az-fact-item data-az-fact-id="news2-fact-1" data-az-fact-answer="fact" data-az-fact-explain="点字ブロックの線の形と点の形には、それぞれ進む方向・注意を伝える役割があるよ。ガイドラインや実際のブロックでも確かめられるね。">
+  <p>「点字ブロックには、線の形と点の形があり、足うらや白杖で方向や注意を感じられる。」</p>
+  <div class="az-fact-buttons">
+    <button type="button" class="az-fact-btn" data-az-fact-btn="fact" aria-pressed="false">📌 事実</button>
+    <button type="button" class="az-fact-btn" data-az-fact-btn="opinion" aria-pressed="false">💭 意見</button>
+  </div>
+  <div class="az-fact-result" data-az-fact-result hidden aria-live="polite"></div>
+</div>
+
+<div class="az-fact-item" data-az-fact-item data-az-fact-id="news2-fact-2" data-az-fact-answer="opinion" data-az-fact-explain="「いちばんすごい発明だと思う」は記者の考えだね。ほかの人は点字ブロックや翻訳がいちばんすごいと思うかもしれないよ。">
+  <p>「身のまわりの道具の中で、字幕がいちばんすごい発明だと思う。」</p>
+  <div class="az-fact-buttons">
+    <button type="button" class="az-fact-btn" data-az-fact-btn="fact" aria-pressed="false">📌 事実</button>
+    <button type="button" class="az-fact-btn" data-az-fact-btn="opinion" aria-pressed="false">💭 意見</button>
+  </div>
+  <div class="az-fact-result" data-az-fact-result hidden aria-live="polite"></div>
+</div>
+
+<Quiz
+  id="az-news2-design"
+  area="day-5"
+  tags={['reading', 'ai-check']}
+  question="新しい技術や道具を工夫するとき、「ユニバーサルデザイン」の考え方にいちばん近いのはどれ？"
+  choices={[
+    '見た目がカッコよければ、使いにくくてもかまわない',
+    '困っている人の視点から考えることで、より多くの人にとって使いやすくする',
+    '機械が得意な大人だけが使えるようにする',
+  ]}
+  answer={1}
+  explanation="だれかの「使いにくい・困った」に目を向けて工夫すると、結果として年齢や体のちがいをこえて多くの人にやさしい道具になるよ。"
+/>
+
+<section class="az-complete-box" data-az-complete-box="day-5-step-3" data-az-parent-mission="day-5">
+  <h2 style="margin:0;">🏁 くらしと技術のふり返りスタンプ</h2>
+  <p class="az-complete-status" data-az-complete-status>身近にある「みんなを助ける工夫」を1つ思い出してからスタンプをえらぼう。</p>
+  <div class="az-stamp-row">
+    <button type="button" class="az-stamp-btn" data-az-stamp-btn="wakatta" aria-pressed="false">💡 わかった！</button>
+    <button type="button" class="az-stamp-btn" data-az-stamp-btn="omoshiroi" aria-pressed="false">✨ おもしろかった！</button>
+    <button type="button" class="az-stamp-btn" data-az-stamp-btn="shirabetai" aria-pressed="false">🔎 もっと調べたい</button>
+  </div>
+</section>
+
+<a class="az-cta" href="/manabi-commons/ai-zemi/unit-future-report/">つぎの Step 4：わたしの未来レポートへ →</a>
+
+</div>
+
+<AiZemiBoot />

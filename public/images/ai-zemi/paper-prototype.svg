@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 240" width="480" height="240" role="img" aria-label="困りごと発見からアイデア、紙プロトタイプ、家族テストまでの4ステップ">
+  <rect width="480" height="240" rx="16" fill="#f8fafc"/>
+  <text x="240" y="34" text-anchor="middle" font-family="sans-serif" font-size="15" font-weight="700" fill="#0f172a">くらしの工夫をつくる 4ステップ</text>
+
+  <!-- Step 1 -->
+  <rect x="18" y="54" width="98" height="148" rx="12" fill="#fff7ed" stroke="#fb923c" stroke-width="2"/>
+  <circle cx="67" cy="84" r="18" fill="#fdba74"/>
+  <text x="67" y="90" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="700" fill="#7c2d12">1</text>
+  <text x="67" y="122" text-anchor="middle" font-family="sans-serif" font-size="12.5" font-weight="700" fill="#9a3412">発見する</text>
+  <text x="67" y="146" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#475569">「ちょっと困る」</text>
+  <text x="67" y="164" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#475569">をメモする</text>
+
+  <!-- Step 2 -->
+  <rect x="134" y="54" width="98" height="148" rx="12" fill="#fefce8" stroke="#facc15" stroke-width="2"/>
+  <circle cx="183" cy="84" r="18" fill="#fde047"/>
+  <text x="183" y="90" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="700" fill="#713f12">2</text>
+  <text x="183" y="122" text-anchor="middle" font-family="sans-serif" font-size="12.5" font-weight="700" fill="#854d0e">工夫を3つ</text>
+  <text x="183" y="146" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#475569">ちがう案を</text>
+  <text x="183" y="164" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#475569">絵でかく</text>
+
+  <!-- Step 3 -->
+  <rect x="250" y="54" width="98" height="148" rx="12" fill="#f0fdfa" stroke="#2dd4bf" stroke-width="2"/>
+  <circle cx="299" cy="84" r="18" fill="#5eead4"/>
+  <text x="299" y="90" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="700" fill="#134e4a">3</text>
+  <text x="299" y="122" text-anchor="middle" font-family="sans-serif" font-size="12.5" font-weight="700" fill="#115e59">紙で試作</text>
+  <text x="299" y="146" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#475569">紙とテープで</text>
+  <text x="299" y="164" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#475569">小さく作る</text>
+
+  <!-- Step 4 -->
+  <rect x="366" y="54" width="96" height="148" rx="12" fill="#eef2ff" stroke="#818cf8" stroke-width="2"/>
+  <circle cx="414" cy="84" r="18" fill="#a5b4fc"/>
+  <text x="414" y="90" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="700" fill="#312e81">4</text>
+  <text x="414" y="122" text-anchor="middle" font-family="sans-serif" font-size="12.5" font-weight="700" fill="#3730a3">ためす・直す</text>
+  <text x="414" y="146" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#475569">家族に使って</text>
+  <text x="414" y="164" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#475569">もらい改良！</text>
+
+  <!-- Arrows -->
+  <path d="M119 128 H131 M235 128 H247 M351 128 H363" stroke="#64748b" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M414 206 C414 224, 299 224, 299 206" fill="none" stroke="#6366f1" stroke-width="2" stroke-dasharray="4 3"/>
+  <text x="356" y="232" text-anchor="middle" font-family="sans-serif" font-size="10.5" fill="#4338ca">うまくいかない所は作り直せる</text>
+</svg>

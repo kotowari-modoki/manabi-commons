@@ -1,0 +1,113 @@
+---
+# ABOUTME: AIゼミ「② 見ぬく力」Step 4 の独立教材です。
+# ABOUTME: 一次情報・複数照合・AIの限界をくらべて、正しい情報をたしかめる力を育てます。
+title: "情報源くらべとAIの限界"
+description: 一次情報・複数の情報源・AIの回答をくらべながら、うわさや誤りにまどわされない確かめ方を学びます。
+template: splash
+sidebar:
+  label: "Step 4：情報源くらべとAIの限界"
+learning_context:
+  grade: 小学3〜6年
+  subject: 国語・社会・情報活用
+  unit: 情報の信頼性と複数情報源の照合
+  curriculum_ref: "国語（情報の扱い方）・社会（資料の活用と多角的な検討）に関連"
+  prerequisite: 事実と意見の違いがわかる
+review:
+  source_ref:
+    - "文部科学省 小学校学習指導要領（平成29年告示）解説 国語編・社会編"
+    - "文部科学省 初等中等教育段階における生成AIの利活用に関するガイドライン"
+  ai_process: [structure, synthesize, critique]
+  confidence: medium
+  human_review: required
+  safety_review: required
+  age_level_review: required
+content_status:
+  claim_status: tentative
+  related_pages:
+    - /ai-zemi/unit-graph-detective/
+    - /ai-zemi/day-2-ai-detective/
+  update_note: "② 見ぬく力 Step 4 の新規教材。"
+---
+
+import AiZemiBoot from '../../../components/AiZemiBoot.astro';
+import Quiz from '../../../components/Quiz.astro';
+
+<div class="az-shell">
+
+<nav class="az-topbar" aria-label="AIゼミ ナビゲーション">
+  <a class="az-back-link" href="/manabi-commons/ai-zemi/">← 探検基地にもどる</a>
+  <a class="az-step-pill" href="/manabi-commons/ai-zemi/unit-graph-detective/">② 見ぬく力の Step 3 へ</a>
+</nav>
+
+<details class="az-review-banner">
+  <summary>保護者の方へ（レビュー前の教材）</summary>
+  <p>対象は小学3〜6年です。内容・安全性・学年に合った表現について、人による確認を予定しています。</p>
+</details>
+
+<section class="az-hero">
+  <span class="az-hero-kicker">② 見ぬく力 ・ Step 4</span>
+  <p>同じできごとでも、話す人やサイトによって中身がちがうことがあるよ。<strong>一次情報（おおもと）・べつの情報源・AIの答え</strong>の3つをくらべる「三角チェック」を身につけよう。</p>
+  <figure class="az-cover-art">
+    <img src="/manabi-commons/images/ai-zemi/source-triangle.svg" alt="一次情報、べつの情報源、AIの答えの3つをくらべて確かめる三角チェックの図。" width="480" height="240" />
+  </figure>
+</section>
+
+## ワザ①　「一次情報（おおもと）」をさがす
+
+だれかが実際に調べたり発表したりした**おおもとの記録**を「一次情報」というよ。人づてのうわさ（「〜らしいよ」）より、おおもとに近いほどまちがいが少ないんだ。
+
+<Quiz
+  id="az-source-primary"
+  area="day-2"
+  tags={['ai-check', 'reading']}
+  question="明日の運動会が雨で延期になるかどうか知りたいよ。いちばん確実な情報源はどれ？"
+  choices={[
+    '友だちの「たぶん休みじゃないかな」という予想',
+    '学校から配られたおたよりや、学校の公式れんらく',
+    '去年の運動会の写真',
+  ]}
+  answer={1}
+  explanation="延期を決める学校じしんが出す公式れんらくが「一次情報」だよ。予想や去年の記録だけでは今年の判断はできないね。"
+/>
+
+## ワザ②　1つだけで決めず「複数くらべる」
+
+たった1人の感想や、1つの動画だけを見ると、**かたより（バイアス）**に気づきにくいことがあるよ。たとえば、商品を売る会社はよいところを中心に紹介するよね。ちがう立場の情報もくらべよう。
+
+<Quiz
+  id="az-source-cross"
+  area="day-2"
+  tags={['ai-check', 'reading']}
+  question="ある動画で「この文房具はぜったい一番！」と紹介されていたよ。買う前にできるよい確かめ方はどれ？"
+  choices={[
+    '同じ動画をもう3回くり返し見る',
+    '使った人のちがう感想や、お店の現物（使いやすさ・大きさ）もくらべる',
+    'タイトルに「一番」と書いてあるからすぐ決める',
+  ]}
+  answer={1}
+  explanation="1つの情報源をくり返し見ても新しい視点は増えないよ。ちがう人の意見や実物とくらべる「複数照合」が大切だね。"
+/>
+
+## ワザ③　AIの得意なこと・苦手なこと（限界）を知る
+
+生成AIは、文章をわかりやすく言い換えたり、アイデアを広げたりするのが得意だよ。でも、**最新の出来事・きみの地域だけのルール・細かい数字**は、もっともらしい言葉でまちがえることがあるよ。
+
+<Quiz
+  id="az-source-ai-limit"
+  area="day-2"
+  tags={['ai-check']}
+  question="AIに「きみの町の図書館の今日の閉館時間」を聞いたとき、一番安心できる行動はどれ？"
+  choices={[
+    'AIが自信ありそうに答えたので、そのまま出かける',
+    'AIの答えは参考にして、図書館の公式サイトや掲示板でも確かめる',
+    'AIにもう一度同じ質問をして、同じ答えなら信じる',
+  ]}
+  answer={1}
+  explanation="地域の最新スケジュールや臨時休館は変わることがあるよ。AIの答えはきっかけにして、最後は公式情報（一次情報）で確かめよう。"
+/>
+
+<a class="az-cta" href="/manabi-commons/ai-zemi/">探検基地で単元マップを見る →</a>
+
+</div>
+
+<AiZemiBoot />

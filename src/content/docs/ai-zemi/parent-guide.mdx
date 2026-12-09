@@ -27,7 +27,7 @@ content_status:
     - /ai-zemi/
     - /parent-guide/habit-tracking-sheet/
     - /about/ai-agent/
-  update_note: "v2 学習きろく（localStorage 保存項目・手動バックアップ・Safari「ホーム画面に追加」・AiZemiBoot.astro への移行）に合わせてプライバシー・運用手順を更新。"
+  update_note: "5カテゴリー × Step 1〜4 の完全習得（マスタリー）単元マップ移行（学年コース切替の廃止）に合わせて、検証チェックリスト・保存項目・教材追加手順を更新。"
 ---
 
 import AiZemiBoot from '../../../components/AiZemiBoot.astro';
@@ -79,18 +79,17 @@ http://<PCのローカルIP>:4321/manabi-commons/ai-zemi/
 ## 2. iPad 実機での検証チェックリスト
 
 - [ ] Safari で `/manabi-commons/ai-zemi/` がレイアウト崩れなく表示される（縦向き・横向き）
-- [ ] コース切替ボタン（3〜4年生 / 5〜6年生）が指で押しやすく、表示内容が切り替わる
-- [ ] Day 1 の `AnimatedStep` と `Quiz` がタップ操作だけで最後まで進められる
-- [ ] Day 2 の AI探偵団で各文をタップして解説が表示され、色だけでなく記号・文章で判別できる
-- [ ] Day 3 のジューススタンドシミュレーターでスライダーとボタンが操作でき、結果グラフが表示される
-- [ ] 各ミッションのスタンプを押すと、探検基地の「冒険のきろく」に反映される
+- [ ] 5カテゴリー × Step 1〜4 の完全習得単元マップと「おすすめ！つぎはここ」がタップしやすく表示される
+- [ ] ①〜⑤の各単元（`AnimatedStep`・`Quiz`・AI探偵・事実/意見チェック）がタップ操作だけで最後まで進められる
+- [ ] ③ しくみ実験のジューススタンドシミュレーターでスライダーとボタンが操作でき、結果グラフが表示される
+- [ ] 各単元をクリアすると、単元マップの習得数やバッジレベル、探検基地・アバターに反映される
 - [ ] 既存教材（水族館ドリル・コスモクエスト・図工・1か月記録シート）へのリンクが正常に開く
 - [ ] Safari のプライベートブラウズや履歴消去で `localStorage` が消える挙動を保護者が把握している
 
 ## 3. プライバシー・レビュー・記録保持の方針
 
 - **外部送信なし**：外部 AI API、外部フォント、外部 CDN、解析ツールは使用していません。
-- **最小限のローカル保存（v2）**：端末内 `localStorage`（`ai-zemi:v2:state`）に保存するのは、学年コース・テーマ・ミッション完了スタンプ・クイズの回答履歴（問題IDと正誤・回数）・活動日・お休みチケット・XP のみです。氏名や自由記述は保存しません。
+- **最小限のローカル保存（v2）**：端末内 `localStorage`（`ai-zemi:v2:state`）に保存するのは、テーマ・ミッション完了スタンプ・クイズの回答履歴（問題IDと正誤・回数）・活動日・お休みチケット・XP・基地/アバター/ペットの解放状態のみです。氏名や自由記述は保存しません。
 - **Safari での記録保持（7日間制限対策）**：iPad / iPhone の Safari は7日以上サイトを開かないと `localStorage` を自動削除する場合があります。長く使う場合は、Safari の共有メニューから **「ホーム画面に追加」** してアイコンから開くか、探検基地の下部にある **「きろくのバックアップ・復元」** で `AZ2:` コードをメモ帳に控えておくと安心です。
 - **未レビュー表示**：PoC 教材にはすべて frontmatter に `human_review: required` を設定し、画面上部にも「保護者確認用（未レビュー PoC 教材）」バナーを表示しています。保護者が内容・学年相応性・安全性を確認したうえでご利用ください。
 
@@ -101,7 +100,7 @@ http://<PCのローカルIP>:4321/manabi-commons/ai-zemi/
 1. 既存の `day-1-foundations.mdx` などをコピーして新規ファイルを作成します。
 2. frontmatter に `learning_context`・`review`・`content_status` を記入します（新規・大幅更新時は `human_review: required` を付与）。
 3. 既存の `<Quiz>`（`id="az-..."`・`area`・`tags` を指定）や `<AnimatedStep>`、`<AiZemiBoot />` を再利用し、計算やシミュレーションは決定論的な TypeScript（`src/scripts/ai-zemi-core.ts` / `ai-zemi-boot.ts`）で実装します。
-4. `src/content/docs/ai-zemi/index.mdx` にミッションカードを追加します。
+4. `src/scripts/ai-zemi-core.ts` の `MASTERY_CURRICULUM` と `astro.config.mjs` のサイドバーに新単元を登録します。
 5. `pnpm test:unit` と `pnpm build` でスキーマ検証・表示確認を行います。
 
 </div>
