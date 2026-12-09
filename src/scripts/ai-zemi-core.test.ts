@@ -591,6 +591,8 @@ describe('Phase 3: base level, point shop, avatar, pet abilities, and co-study t
     const initial = deriveCurriculumProgress(p);
     expect(initial.categories).toHaveLength(5);
     expect(initial.totalCount).toBe(20);
+    expect(initial.availableCount).toBe(13);
+    expect(initial.categories.map((category) => category.availableCount)).toEqual([3, 3, 2, 3, 2]);
     expect(initial.masteredCount).toBe(0);
     expect(initial.categories[0].units[0].isRecommended).toBe(true);
     expect(initial.categories[0].units[1].isRecommended).toBe(false);
@@ -609,6 +611,39 @@ describe('Phase 3: base level, point shop, avatar, pet abilities, and co-study t
     expect(mastered1.categories[0].units[1].isRecommended).toBe(true);
     expect(mastered1.masteredCount).toBe(1);
     expect(mastered1.recommendedUnit?.id).toBe('logic-2');
+  });
+
+  it.each([
+    ['day-1', 'logic-3', ['az-logic-table', 'az-logic-order', 'az-logic-venn']],
+    ['day-2', 'detective-3', ['az-graph-axis', 'az-graph-median', 'az-graph-ratio']],
+    ['day-5', 'news-2', ['az-d5-news1-fact-1', 'az-d5-news1-fact-2', 'az-news1-source']],
+  ] as const)('tracks the questions of %s unit %s independently', (area, unitId, ids) => {
+    let profile = createEmptyProfile();
+    const unit = () => deriveCurriculumProgress(profile).categories
+      .find((category) => category.id === area)?.units.find((entry) => entry.id === unitId);
+    expect(unit()?.status).toBe('not_started');
+    for (const [index, questionId] of ids.entries()) {
+      profile = recordAnswer(profile, {
+        questionId, area, band: '3-4', tags: [], correct: true, choiceCount: 3,
+      }).profile;
+      expect(unit()?.solvedCount).toBe(index + 1);
+      if (index < ids.length - 1) expect(unit()?.status).toBe('in_progress');
+    }
+    if (unitId === 'news-2') {
+      profile = recordMission(profile, { missionId: 'day-5', stamp: 'wakatta' }).profile;
+      expect(unit()?.status).toBe('in_progress');
+      profile = recordMission(profile, { missionId: 'day-5-step-2', stamp: 'wakatta' }).profile;
+    }
+    expect(unit()?.status).toBe('mastered');
+    expect(deriveCurriculumProgress(profile).masteredCount).toBe(1);
+  });
+
+  it('keeps the experiment notebook stamp independent of earlier fieldwork', () => {
+    let profile = recordMission(createEmptyProfile(), { missionId: 'day-4', stamp: 'wakatta' }).profile;
+    const fieldwork = () => deriveCurriculumProgress(profile).categories[3].units;
+    expect(fieldwork()[2].status).toBe('not_started');
+    profile = recordMission(profile, { missionId: 'day-4-step-3', stamp: 'wakatta' }).profile;
+    expect(fieldwork().map((unit) => unit.status)).toEqual(['not_started', 'not_started', 'mastered', 'not_started']);
   });
 
   it('tracks simulator goals, separated Day 4 steps, Day 5 fact checks, legacy migrated quizzes, and Lv.2 badge upgrade via 2 mastered steps', () => {

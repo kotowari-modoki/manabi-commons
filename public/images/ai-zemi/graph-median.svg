@@ -1,0 +1,18 @@
+<!-- ABOUTME: 5人が読んだ冊数を小さい順に並べたカード図。 -->
+<!-- ABOUTME: 中央値の位置と、合計を等分する平均の計算を示す。 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 214" font-family="sans-serif" fill="#19394b">
+  <rect width="480" height="214" fill="#f5faf9"/>
+  <text x="24" y="39" font-size="25" font-weight="bold">5人が読んだ冊数</text>
+  <g fill="#e0eeec" stroke="#658e8b" stroke-width="2">
+    <rect x="24" y="59" width="72" height="62" rx="8"/><rect x="114" y="59" width="72" height="62" rx="8"/>
+    <rect x="204" y="59" width="72" height="62" rx="8" fill="#ffe5a8" stroke="#895619"/>
+    <rect x="294" y="59" width="72" height="62" rx="8"/><rect x="384" y="59" width="72" height="62" rx="8"/>
+  </g>
+  <g font-size="28" text-anchor="middle" font-weight="bold">
+    <text x="60" y="100">1</text><text x="150" y="100">2</text><text x="240" y="100">2</text>
+    <text x="330" y="100">3</text><text x="420" y="100">12</text>
+  </g>
+  <path d="M240 123v12" stroke="#895619" stroke-width="3"/>
+  <text x="240" y="158" text-anchor="middle" font-size="21">真ん中は2冊</text>
+  <text x="240" y="194" text-anchor="middle" font-size="21">平均は 20冊 ÷ 5人 ＝ 4冊</text>
+</svg>

@@ -1,0 +1,13 @@
+<!-- ABOUTME: 図書係がカードを二つの輪で分類するベン図。 -->
+<!-- ABOUTME: 色だけでなく位置と文字で、それぞれ片方と両方の条件を示す。 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 240" font-family="sans-serif" fill="#19394b">
+  <rect width="480" height="240" fill="#fff9ec"/>
+  <text x="24" y="38" font-size="25" font-weight="bold">本のカードを分けよう</text>
+  <text x="125" y="75" font-size="22" text-anchor="middle">海が出てくる本</text>
+  <text x="359" y="75" font-size="22" text-anchor="middle">動物が出てくる本</text>
+  <ellipse cx="174" cy="154" rx="130" ry="61" fill="#c2e9ee" stroke="#276e7e" stroke-width="3"/>
+  <ellipse cx="306" cy="154" rx="130" ry="61" fill="#f2d279" fill-opacity=".55" stroke="#94621b" stroke-width="3"/>
+  <g text-anchor="middle" font-size="21" font-weight="bold">
+    <text x="117" y="161">海だけ</text><text x="240" y="161">両方</text><text x="362" y="161">動物だけ</text>
+  </g>
+</svg>

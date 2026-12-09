@@ -880,8 +880,10 @@ function renderAll(profile: AiZemiProfileV2): void {
       const title = document.createElement('span');
       title.className = 'az-log-title';
       const badgeText = item.reason === 'resurrect' ? '🔄 ふっかつ（もう一度！）' : '📅 おさらい';
-      const areaName = AREA_TITLES[item.area] ?? 'ウォームアップ問題';
-      title.textContent = `${badgeText}：${areaName}`;
+      const unit = curriculum.categories.find((category) => category.id === item.area)
+        ?.units.find((entry) => entry.questionIds?.includes(item.questionId));
+      const reviewHref = unit?.href ?? AREA_URLS[item.area];
+      title.textContent = `${badgeText}：${unit?.title ?? AREA_TITLES[item.area] ?? 'ウォームアップ問題'}`;
 
       const inlineQ = challengeById.get(item.questionId);
       if (inlineQ) {
@@ -948,11 +950,11 @@ function renderAll(profile: AiZemiProfileV2): void {
         panel.append(qText, choicesWrap, fb);
         head.append(title, openBtn);
         li.append(head, panel);
-      } else if (AREA_URLS[item.area]) {
+      } else if (reviewHref) {
         const a = document.createElement('a');
         a.className = 'az-reset-btn';
         a.style.textDecoration = 'none';
-        a.href = AREA_URLS[item.area];
+        a.href = reviewHref;
         a.textContent = 'ページで復習する →';
         head.append(title, a);
         li.append(head);

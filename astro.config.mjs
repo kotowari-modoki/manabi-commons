@@ -145,7 +145,19 @@ export default defineConfig({
         {
           label: "AIゼミ（実験PoC）",
           collapsed: true,
-          items: [{ autogenerate: { directory: "ai-zemi" } }],
+          items: [
+            "ai-zemi",
+            "ai-zemi/day-1-foundations",
+            "ai-zemi/unit-logic-puzzle",
+            "ai-zemi/day-2-ai-detective",
+            "ai-zemi/unit-graph-detective",
+            "ai-zemi/day-3-world-simulator",
+            "ai-zemi/day-4-real-world",
+            "ai-zemi/unit-hypothesis-lab",
+            "ai-zemi/day-5-future-news",
+            "ai-zemi/unit-real-news-1",
+            "ai-zemi/parent-guide",
+          ],
         },
         {
           label: "このサイトについて",

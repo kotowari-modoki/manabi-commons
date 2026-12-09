@@ -1,0 +1,107 @@
+---
+# ABOUTME: AIゼミ「① 考える力」Step 3 の独立教材です。
+# ABOUTME: 図書室の手がかりを表・順序・ベン図に書きかえて、条件に合う答えを見つけます。
+title: "条件を整理する論理パズル"
+description: 図書室の手がかりを表・順序・ベン図に書きかえて、条件に合う答えを見つけます。
+template: splash
+sidebar:
+  label: "Step 3：条件を整理する論理パズル"
+learning_context:
+  grade: 小学3〜6年
+  subject: 算数・国語
+  unit: 条件の整理と筋道を立てた説明
+  curriculum_ref: "算数（数学的活動）・国語（情報と情報との関係）に関連する発展課題"
+  prerequisite: 短い文から手がかりを見つけられる
+review:
+  source_ref:
+    - "文部科学省 小学校学習指導要領（平成29年告示）解説 算数編・国語編"
+  ai_process: [structure, synthesize, critique]
+  confidence: medium
+  human_review: required
+  safety_review: required
+  age_level_review: required
+content_status:
+  claim_status: tentative
+  related_pages:
+    - /ai-zemi/day-1-foundations/
+  update_note: "① 考える力 Step 3 の新規教材。"
+---
+
+import AiZemiBoot from '../../../components/AiZemiBoot.astro';
+import Quiz from '../../../components/Quiz.astro';
+
+<div class="az-shell">
+
+<nav class="az-topbar" aria-label="AIゼミ ナビゲーション">
+  <a class="az-back-link" href="/manabi-commons/ai-zemi/">← 探検基地にもどる</a>
+  <a class="az-step-pill" href="/manabi-commons/ai-zemi/day-1-foundations/#step-2">① 考える力の Step 2 へ</a>
+</nav>
+
+<details class="az-review-banner">
+  <summary>保護者の方へ（レビュー前の教材）</summary>
+  <p>対象は小学3〜6年です。内容・安全性・学年に合った表現について、人による確認を予定しています。</p>
+</details>
+
+<section class="az-hero">
+  <span class="az-hero-kicker">① 考える力 ・ Step 3</span>
+  <p>図書室の係から、本を分けるための輪が二つ届いたよ。二つとも当てはまる本はどこかな？　ほかの手がかりも、書く場所を決めると考えやすいよ。</p>
+  <figure class="az-cover-art">
+    <img src="/manabi-commons/images/ai-zemi/logic-venn.svg" alt="海が出てくる本の輪と、動物が出てくる本の輪。重なりに両方に当てはまる本を置く。" width="480" height="240" />
+  </figure>
+</section>
+
+## 手がかり①　表の空きをうめよう
+
+あお、りん、そらの3人が、詩・図かん・物語を1冊ずつ借りたよ。同じ本を借りた人はいないよ。あおは図かんを借りたよ。りんが借りたのは、詩以外の本だよ。
+
+| 人 | 詩 | 図かん | 物語 |
+| --- | --- | --- | --- |
+| あお | × | ○ | × |
+| りん | × | × | ？ |
+| そら | ？ | × | ？ |
+
+○は「借りた」、×は「借りていない」、？は「これから考える」だよ。りんの図かんに×をつけられた理由を、あおの行から説明できるかな？
+
+<Quiz
+  id="az-logic-table"
+  area="day-1"
+  tags={['reading']}
+  question="3つの手がかりを全部使うと、そらが借りた本はどれ？"
+  choices={['物語', '詩', '図かん']}
+  answer={1}
+  explanation="図かんはあおが借りたね。りんは詩も図かんも借りていないから物語。残った詩を借りたのがそらだよ。"
+/>
+
+## 手がかり②　早いほうから矢印でつなごう
+
+本のしょうかいをするのは3人。順番のメモは「りんはあおより後」「そらはあおより前」の2まいだけ。**先 → 後**の向きに書き直すと、1まい目は「あお → りん」、2まい目は「そら → あお」になるよ。同じ名前を重ねて、1本の矢印の列にしよう。
+
+<Quiz
+  id="az-logic-order"
+  area="day-1"
+  tags={['reading']}
+  question="先に話す人から順に並べたのはどれ？"
+  choices={['あお → そら → りん', 'りん → あお → そら', 'そら → あお → りん']}
+  answer={2}
+  explanation="そらの後にあお、あおの後にりんが来ると、2まいのメモにどちらも合うよ。"
+/>
+
+## 手がかり③　二つの輪の重なりを使おう
+
+いちばん上の図のように、なかまを輪で分けた図を**ベン図**というよ。図書係は「海が出てくる」「動物が出てくる」の二つの条件で分けることにしたよ。どちらにも当てはまらない本は、二つの輪の外に置こう。
+
+<Quiz
+  id="az-logic-venn"
+  area="day-1"
+  tags={['reading']}
+  question="輪の重なったところに置けるのは、どんなお話？"
+  choices={['海でウミガメが泳ぐお話', '森でリスが木の実を集めるお話', '動物の出てこない海の波のお話']}
+  answer={0}
+  explanation="海が出てきて、ウミガメという動物も出てくるね。森のリスは動物の輪だけ、波のお話は海の輪だけに入るよ。"
+/>
+
+<a class="az-cta" href="/manabi-commons/ai-zemi/">探検基地で単元マップを見る →</a>
+
+</div>
+
+<AiZemiBoot />

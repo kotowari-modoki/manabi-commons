@@ -1,0 +1,110 @@
+---
+# ABOUTME: AIゼミ「⑤ 世界と未来」Step 2 の独立教材です。
+# ABOUTME: 火星で飛んだ小さなヘリの記事を読み、飛行の記録と記者の意見を読み分けます。
+title: "ほんとうのニュース①：宇宙・自然・エネルギー"
+description: 火星で飛んだ小さなヘリの記事を読み、飛行の記録と記者の意見を読み分けます。
+template: splash
+sidebar:
+  label: "Step 2：ほんとうのニュース①：宇宙・自然・エネルギー"
+learning_context:
+  grade: 小学3〜6年
+  subject: 理科・国語
+  unit: 科学記事の事実と意見
+  curriculum_ref: "国語（事実と感想・意見との関係）・理科（第6学年 A 電気の利用）に関連"
+  prerequisite: 事実と意見という言葉を知っている
+review:
+  source_ref:
+    - "文部科学省 小学校学習指導要領（平成29年告示）解説 国語編・理科編"
+    - "NASA, NASA’s Ingenuity Mars Helicopter Succeeds in Historic First Flight (2021-04-19)"
+    - "NASA Science, Ingenuity Mars Helicopter"
+  ai_process: [structure, synthesize, critique]
+  confidence: medium
+  human_review: required
+  safety_review: required
+  age_level_review: required
+content_status:
+  claim_status: tentative
+  related_pages:
+    - /ai-zemi/day-5-future-news/
+  update_note: "⑤ 世界と未来 Step 2 の新規教材。"
+---
+
+import AiZemiBoot from '../../../components/AiZemiBoot.astro';
+import Quiz from '../../../components/Quiz.astro';
+
+<div class="az-shell">
+
+<nav class="az-topbar" aria-label="AIゼミ ナビゲーション">
+  <a class="az-back-link" href="/manabi-commons/ai-zemi/">← 探検基地にもどる</a>
+  <a class="az-step-pill" href="/manabi-commons/ai-zemi/day-5-future-news/#step-1">⑤ 世界と未来の Step 1 へ</a>
+</nav>
+
+<details class="az-review-banner">
+  <summary>保護者の方へ（レビュー前の教材）</summary>
+  <p>対象は小学3〜6年です。内容・安全性・学年に合った表現について、人による確認を予定しています。</p>
+</details>
+
+<section class="az-hero">
+  <span class="az-hero-kicker">⑤ 世界と未来 ・ Step 2</span>
+  <p>火星から届いた写真に、小さなヘリのかげが写っていたよ。だれが、いつ、何を記録したのかな？　科学新聞の記者になって読んでみよう。</p>
+  <figure class="az-cover-art">
+    <img src="/manabi-commons/images/ai-zemi/mars-helicopter.svg" alt="火星の地面の上を飛ぶヘリの模式図。羽根の上に太陽電池があり、機体の中に充電池がある。" width="480" height="280" />
+  </figure>
+</section>
+
+<article class="az-news-article">
+  <h2>火星の空で、ヘリがふわり</h2>
+  <p>2021年4月19日、アメリカの宇宙機関NASA（ナサ）の小さなヘリ「インジェニュイティ」が、火星の地面から飛び上がり、着陸したよ。NASAは、ヘリから届いた飛行の記録を調べたんだ。探査車（たんさしゃ）も、近くから飛ぶようすをさつえいしたよ。</p>
+  <h3>自然の条件　火星の空気はうすい</h3>
+  <p>ヘリは羽根を回し、まわりの空気を下に押して浮かぶよ。火星にも空気はあるけれど、地球よりずっとうすいんだ。そこで、このヘリは軽い体と、速く回る大きな羽根で飛べるように作られたよ。</p>
+  <h3>エネルギー　羽根を回す電気はどこから？</h3>
+  <p>機体のてっぺんには、太陽の光を電気に変える太陽電池があるよ。その電気を充電池にため、飛ぶときにモーターで羽根を回すんだ。</p>
+  <p><strong>記者のひとこと</strong>　わたしは、ヘリが地面をはなれた場面がいちばんわくわくしたよ。きみなら、どの場面を友だちに伝えたい？</p>
+  <p>飛行した日とかげの写真は <a href="https://www.nasa.gov/news-release/nasas-ingenuity-mars-helicopter-succeeds-in-historic-first-flight/">NASAの初飛行の発表（英語、2021年4月19日）</a>で、機体のしくみは <a href="https://science.nasa.gov/mission/mars-2020-perseverance/ingenuity-mars-helicopter/">NASAの機体紹介（英語）</a>で見られるよ。</p>
+</article>
+
+## 編集会議　事実かな、意見かな？
+
+<div class="az-fact-item" data-az-fact-item data-az-fact-id="news1-fact-1" data-az-fact-answer="fact" data-az-fact-explain="飛んだ日と場所はNASAの発表に書かれているよ。飛行記録や写真とも照らし合わせられるね。">
+  <p>「2021年4月19日、インジェニュイティが火星で飛んだ。」</p>
+  <div class="az-fact-buttons">
+    <button type="button" class="az-fact-btn" data-az-fact-btn="fact" aria-pressed="false">📌 事実</button>
+    <button type="button" class="az-fact-btn" data-az-fact-btn="opinion" aria-pressed="false">💭 意見</button>
+  </div>
+  <div class="az-fact-result" data-az-fact-result hidden aria-live="polite"></div>
+</div>
+
+<div class="az-fact-item" data-az-fact-item data-az-fact-id="news1-fact-2" data-az-fact-answer="opinion" data-az-fact-explain="「いちばんわくわくした」は記者の感じ方だね。同じ映像を見ても、着陸にわくわくする人もいるよ。">
+  <p>「地面をはなれた場面がいちばんわくわくした。」</p>
+  <div class="az-fact-buttons">
+    <button type="button" class="az-fact-btn" data-az-fact-btn="fact" aria-pressed="false">📌 事実</button>
+    <button type="button" class="az-fact-btn" data-az-fact-btn="opinion" aria-pressed="false">💭 意見</button>
+  </div>
+  <div class="az-fact-result" data-az-fact-result hidden aria-live="polite"></div>
+</div>
+
+<Quiz
+  id="az-news1-source"
+  area="day-5"
+  tags={['ai-check', 'reading']}
+  question="友だちに「火星でほんとうに飛んだの？」と聞かれたよ。いっしょに見るならどれ？"
+  choices={['記者のいちばん好きな場面', '火星の空を想像して描いた絵', 'NASAが発表した飛行記録と探査車が撮った映像']}
+  answer={2}
+  explanation="飛行を調べたチームが出した記録と映像には、いつ何が起きたかをたしかめる手がかりがあるよ。"
+/>
+
+<section class="az-complete-box" data-az-complete-box="day-5-step-2">
+  <h2 style="margin:0;">🏁 科学新聞のふり返りスタンプ</h2>
+  <p class="az-complete-status" data-az-complete-status>事実をどうやってたしかめたか、思い出してからスタンプをえらぼう。</p>
+  <div class="az-stamp-row">
+    <button type="button" class="az-stamp-btn" data-az-stamp-btn="wakatta" aria-pressed="false">💡 わかった！</button>
+    <button type="button" class="az-stamp-btn" data-az-stamp-btn="omoshiroi" aria-pressed="false">✨ おもしろかった！</button>
+    <button type="button" class="az-stamp-btn" data-az-stamp-btn="shirabetai" aria-pressed="false">🔎 もっと調べたい</button>
+  </div>
+</section>
+
+<a class="az-cta" href="/manabi-commons/ai-zemi/">探検基地で単元マップを見る →</a>
+
+</div>
+
+<AiZemiBoot />
