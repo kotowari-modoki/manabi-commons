@@ -197,22 +197,23 @@ export function renderPhase3BaseAndAvatar(profile: AiZemiProfileV2): void {
 
   document.querySelectorAll<HTMLElement>('[data-az-avatar-equip]').forEach((el) => {
     el.textContent = '';
-    const equippedIds = [
-      profile.avatar.outfit,
-      profile.avatar.hat,
-      profile.avatar.item,
+    const equippedItems = [
+      profile.avatar.equipped.outfit,
+      profile.avatar.equipped.hat,
+      profile.avatar.equipped.item,
       profile.pet.activePetId,
-    ].filter((id): id is string => Boolean(id));
-    if (equippedIds.length === 0) {
+    ]
+      .filter((id): id is string => Boolean(id))
+      .map((id) => SHOP_ITEM_MAP.get(id))
+      .filter((item): item is NonNullable<typeof item> => Boolean(item));
+    if (equippedItems.length === 0) {
       const hint = document.createElement('span');
       hint.className = 'az-base-placed-empty';
       hint.textContent = 'ショップで帽子や持ちものをゲットしてきせかえよう！';
       el.appendChild(hint);
       return;
     }
-    equippedIds.forEach((id) => {
-      const item = SHOP_ITEM_MAP.get(id);
-      if (!item) return;
+    equippedItems.forEach((item) => {
       const chip = document.createElement('span');
       chip.className = 'az-base-placed-chip';
       chip.textContent = `${item.icon} ${item.label}`;

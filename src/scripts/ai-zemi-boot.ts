@@ -1047,18 +1047,21 @@ function renderAll(profile: AiZemiProfileV2): void {
 
   document.querySelectorAll<HTMLElement>('[data-az-complete-box]').forEach((box) => {
     const id = box.getAttribute('data-az-complete-box');
+    const parentId = box.getAttribute('data-az-parent-mission');
     const statusEl = box.querySelector<HTMLElement>('[data-az-complete-status]');
     const entry = id ? profile.missions[id] : undefined;
-    const b = id ? badgeMap.get(id) : undefined;
+    const badgeArea = parentId ?? (id?.match(/^(day-[1-5])/)?.[1] ?? id);
+    const b = badgeArea ? badgeMap.get(badgeArea) : undefined;
     if (statusEl) {
-      if (entry && b && b.level >= 1) {
+      if (entry) {
         const stampLabel = entry.stamp ? STAMP_LABELS[entry.stamp] : '✅ クリア';
         const dateText =
           entry.completedDates[entry.completedDates.length - 1] ??
           entry.completedAt ??
           entry.legacyRecordedAt ??
           '';
-        statusEl.textContent = `✓ きろく済み（Lv.${b.level}・${stampLabel}${dateText ? `・${dateText}` : ''}）`;
+        const lvPrefix = b && b.level >= 1 ? `Lv.${b.level}・` : '';
+        statusEl.textContent = `✓ きろく済み（${lvPrefix}${stampLabel}${dateText ? `・${dateText}` : ''}）`;
         statusEl.classList.add('az-complete-status--done');
       } else {
         statusEl.textContent = 'スタンプを1つえらんで、きろくに残そう！';

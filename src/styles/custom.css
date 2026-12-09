@@ -4563,6 +4563,7 @@ main:has(.bench-memo) h1 {
   padding: 1.25rem;
   background: var(--sl-color-bg, #ffffff);
   display: grid;
+  align-content: start;
   gap: 0.9rem;
 }
 
@@ -4632,13 +4633,14 @@ main:has(.bench-memo) h1 {
 
 .az-sim-controls {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
   gap: 1rem;
 }
 
 .az-sim-field {
   display: grid;
   gap: 0.4rem;
+  min-width: 0;
   padding: 0.85rem;
   border-radius: 0.85rem;
   border: 1px solid var(--sl-color-gray-5, #cbd5e1);
@@ -4651,6 +4653,10 @@ main:has(.bench-memo) h1 {
 }
 
 .az-sim-field select {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
   min-height: 44px;
   padding: 0.45rem 0.6rem;
   border-radius: 0.5rem;
@@ -4957,7 +4963,7 @@ main:has(.bench-memo) h1 {
   min-height: 44px;
   padding: 0.4rem 0.85rem;
   border-radius: 0.7rem;
-  border: 1.5px solid var(--az-border);
+  border: 1.5px solid var(--az-border, var(--sl-color-gray-5, #cbd5e1));
   background: var(--sl-color-bg, #ffffff);
   color: var(--sl-color-text);
   font: inherit;
@@ -5983,7 +5989,7 @@ main:has(.bench-memo) h1 {
   height: 12.5rem;
   padding: 0.75rem 1rem 0.5rem;
   border-radius: 0.9rem;
-  border: 1.5px solid var(--az-border);
+  border: 1.5px solid var(--az-border, var(--sl-color-gray-5, #cbd5e1));
   background:
     linear-gradient(
       to bottom,
