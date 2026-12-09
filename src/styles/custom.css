@@ -4894,11 +4894,81 @@ main:has(.bench-memo) h1 {
   min-height: 44px;
   padding: 0.45rem 0.95rem;
   border-radius: 0.7rem;
-  border: 1px solid var(--sl-color-gray-4, #94a3b8);
-  background: transparent;
+  border: 1.5px solid var(--az-border, #94a3b8);
+  background: var(--sl-color-bg, #ffffff);
   color: var(--sl-color-text, #0f172a);
   font: inherit;
+  font-size: 0.88rem;
+  font-weight: 700;
   cursor: pointer;
+  transition: transform 0.14s ease, border-color 0.14s ease, background-color 0.14s ease;
+}
+
+.az-reset-btn:hover,
+.az-reset-btn:focus-visible {
+  border-color: var(--az-primary);
+  background: var(--az-surface-tint);
+  transform: translateY(-1px);
+}
+
+.az-reset-btn[aria-pressed='true'] {
+  border-color: var(--az-primary);
+  background: var(--az-primary);
+  color: #ffffff;
+}
+
+.az-complete-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  min-height: 44px;
+  padding: 0.5rem 1.15rem;
+  border-radius: 0.75rem;
+  border: 1.5px solid var(--az-primary);
+  background: var(--az-primary);
+  color: #ffffff;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 4px 10px -4px color-mix(in srgb, var(--az-primary) 55%, transparent);
+  transition: transform 0.14s ease, filter 0.14s ease, box-shadow 0.14s ease;
+}
+
+.az-complete-btn:hover,
+.az-complete-btn:focus-visible {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 14px -4px color-mix(in srgb, var(--az-primary) 65%, transparent);
+}
+
+.az-complete-btn:active {
+  transform: translateY(0);
+}
+
+.az-complete-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.az-costudy-select {
+  min-height: 44px;
+  padding: 0.4rem 0.85rem;
+  border-radius: 0.7rem;
+  border: 1.5px solid var(--az-border);
+  background: var(--sl-color-bg, #ffffff);
+  color: var(--sl-color-text);
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.az-costudy-select:focus-visible {
+  outline: 2px solid var(--az-primary);
+  outline-offset: 1px;
 }
 
 .az-checklist {
@@ -5376,6 +5446,40 @@ main:has(.bench-memo) h1 {
   font-size: 0.72rem;
   font-weight: 800;
   color: var(--az-primary);
+}
+
+.az-labot-avatar {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.az-manapiko-img {
+  display: block;
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  border: 2.5px solid var(--az-primary);
+  box-shadow: 0 4px 12px -4px rgba(15, 23, 42, 0.25);
+  object-fit: cover;
+}
+
+.az-manapiko-mood {
+  position: absolute;
+  right: -4px;
+  bottom: -2px;
+  width: 1.55rem;
+  height: 1.55rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--sl-color-bg, #ffffff);
+  border: 1.5px solid var(--az-primary);
+  font-size: 0.85rem;
+  line-height: 1;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.18);
 }
 
 @keyframes az-bounce {
@@ -5871,23 +5975,34 @@ main:has(.bench-memo) h1 {
   opacity: 0.8;
 }
 
-.az-avatar-row {
+.az-avatar-stage {
   display: flex;
-  align-items: center;
-  gap: 0.85rem;
-}
-
-.az-avatar-preview {
-  flex: 0 0 auto;
-  border-radius: 0.75rem;
-  border: 2px solid var(--az-primary);
-  background: #e0f2fe;
+  align-items: flex-end;
+  justify-content: center;
+  width: 100%;
+  height: 12.5rem;
+  padding: 0.75rem 1rem 0.5rem;
+  border-radius: 0.9rem;
+  border: 1.5px solid var(--az-border);
+  background:
+    linear-gradient(
+      to bottom,
+      color-mix(in srgb, var(--az-primary) 16%, #e0f2fe) 0%,
+      color-mix(in srgb, var(--az-primary) 8%, #f0f9ff) 72%,
+      color-mix(in srgb, var(--az-primary) 26%, #bbf7d0) 72%,
+      color-mix(in srgb, var(--az-primary) 34%, #86efac) 100%
+    );
   overflow: hidden;
   line-height: 0;
 }
 
-.az-avatar-meta {
-  min-width: 0;
+.az-pixel-avatar {
+  display: block;
+  width: auto;
+  height: 100%;
+  max-width: 100%;
+  aspect-ratio: 20 / 16;
+  image-rendering: pixelated;
 }
 
 .az-shop-header {

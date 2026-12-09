@@ -532,6 +532,16 @@ function renderManapikoFace(mood: ManapikoMood): void {
   document.querySelectorAll<SVGElement>('[data-az-manapiko-face]').forEach((g) => {
     g.innerHTML = faceSvg[mood] ?? faceSvg.normal;
   });
+  const moodEmoji: Record<ManapikoMood, string> = {
+    normal: '😊',
+    happy: '✨',
+    spark: '💡',
+    cheer: '🎉',
+    surprised: '😮',
+  };
+  document.querySelectorAll<HTMLElement>('[data-az-manapiko-mood]').forEach((el) => {
+    el.textContent = moodEmoji[mood] ?? moodEmoji.normal;
+  });
 }
 
 function getManapikoStatusMessage(profile: AiZemiProfileV2): { text: string; mood: ManapikoMood } {

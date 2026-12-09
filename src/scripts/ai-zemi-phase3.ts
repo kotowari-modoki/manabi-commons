@@ -131,7 +131,7 @@ function buildAvatarSvg(profile: AiZemiProfileV2): string {
     );
   }
 
-  return `<svg viewBox="0 0 20 16" width="110" height="88" class="az-pixel-avatar" shape-rendering="crispEdges" role="img" aria-label="ドット絵アバター">${layers.join('')}</svg>`;
+  return `<svg viewBox="0 0 20 16" class="az-pixel-avatar" shape-rendering="crispEdges" role="img" aria-label="ドット絵アバター">${layers.join('')}</svg>`;
 }
 
 export function renderPhase3BaseAndAvatar(profile: AiZemiProfileV2): void {
@@ -193,6 +193,31 @@ export function renderPhase3BaseAndAvatar(profile: AiZemiProfileV2): void {
 
   document.querySelectorAll<HTMLElement>('[data-az-avatar-preview]').forEach((el) => {
     el.innerHTML = buildAvatarSvg(profile);
+  });
+
+  document.querySelectorAll<HTMLElement>('[data-az-avatar-equip]').forEach((el) => {
+    el.textContent = '';
+    const equippedIds = [
+      profile.avatar.outfit,
+      profile.avatar.hat,
+      profile.avatar.item,
+      profile.pet.activePetId,
+    ].filter((id): id is string => Boolean(id));
+    if (equippedIds.length === 0) {
+      const hint = document.createElement('span');
+      hint.className = 'az-base-placed-empty';
+      hint.textContent = 'ショップで帽子や持ちものをゲットしてきせかえよう！';
+      el.appendChild(hint);
+      return;
+    }
+    equippedIds.forEach((id) => {
+      const item = SHOP_ITEM_MAP.get(id);
+      if (!item) return;
+      const chip = document.createElement('span');
+      chip.className = 'az-base-placed-chip';
+      chip.textContent = `${item.icon} ${item.label}`;
+      el.appendChild(chip);
+    });
   });
 
   document.querySelectorAll<HTMLElement>('[data-az-pet-status]').forEach((el) => {
