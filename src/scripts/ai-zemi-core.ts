@@ -1098,7 +1098,9 @@ export function deriveBadges(profile: AiZemiProfileV2): BadgeState[] {
     ]);
 
     const catProgress = deriveCurriculumProgress(profile).categories.find((c) => c.id === area);
-    const hasMasteredMultipleSteps = (catProgress?.masteredCount ?? 0) >= 2;
+    const masteredUnits = catProgress?.masteredCount ?? 0;
+    const areaCompleted = completed || masteredUnits >= 1;
+    const hasMasteredMultipleSteps = masteredUnits >= 2;
 
     const meetsGold =
       (areaQuestions.length >= 2 && firstTryCorrectCount / areaQuestions.length >= 0.8) ||
@@ -1108,7 +1110,7 @@ export function deriveBadges(profile: AiZemiProfileV2): BadgeState[] {
       (activityWeeks.size >= 2 && distinctDates.size >= 3 && (solvedCount >= 1 || area === 'day-4'));
 
     let level: BadgeLevel = 0;
-    if (completed) {
+    if (areaCompleted) {
       if (meetsRainbow) {
         level = 4;
       } else if (meetsGold) {
@@ -1128,7 +1130,7 @@ export function deriveBadges(profile: AiZemiProfileV2): BadgeState[] {
     return {
       area,
       level,
-      completions: distinctDates.size || (completed ? 1 : 0),
+      completions: distinctDates.size || (areaCompleted ? Math.max(1, masteredUnits) : 0),
       stamp: mission?.stamp,
     };
   });
@@ -2007,17 +2009,21 @@ export function deriveCurriculumProgress(profile: AiZemiProfileV2): CurriculumPr
       const missionDone = unit.missionId
         ? Boolean(profile.missions[unit.missionId]?.completedAt || profile.missions[unit.missionId]?.legacyRecordedAt)
         : false;
+      const missionAttempted = unit.missionId
+        ? Object.values(profile.streak.activityLog).some((actions) => actions.includes(unit.missionId!))
+        : false;
 
       let status: MasteryStatus = 'not_started';
       if (isAvailable) {
         if (totalQuestions > 0 && unit.missionId) {
           if (solvedCount >= totalQuestions && missionDone) status = 'mastered';
-          else if (attemptedCount > 0 || missionDone) status = 'in_progress';
+          else if (attemptedCount > 0 || missionDone || missionAttempted) status = 'in_progress';
         } else if (totalQuestions > 0) {
           if (solvedCount >= totalQuestions) status = 'mastered';
           else if (attemptedCount > 0) status = 'in_progress';
         } else if (unit.missionId) {
           if (missionDone) status = 'mastered';
+          else if (missionAttempted) status = 'in_progress';
         }
       }
 

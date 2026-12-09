@@ -1991,6 +1991,18 @@ function initJuiceSimulator(): void {
       if (stockInput) stockInput.value = String(state.stock);
       if (weatherSelect) weatherSelect.value = state.weatherMode;
       if (ecoCheckbox) ecoCheckbox.checked = state.ecoCup;
+      if (predictResultBox) {
+        predictResultBox.hidden = true;
+        predictResultBox.textContent = '';
+      }
+      if (insightBox) {
+        insightBox.hidden = true;
+        insightBox.textContent = '';
+      }
+      if (resultBox) {
+        resultBox.hidden = true;
+        resultBox.innerHTML = '';
+      }
       syncLabels();
     });
   });

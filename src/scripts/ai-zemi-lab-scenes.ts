@@ -150,7 +150,9 @@ function drawFallback(canvas: HTMLCanvasElement, state: LabScene) {
   const rgb = (c: number[]) => 'rgb(' + c.map(v => Math.round(v * 255)).join(',') + ')';
   ctx.fillStyle = rgb(sky);
   ctx.fillRect(0, 0, canvas.width, canvas.height);
-  const faces = [];
+  const groundEnd = 2 * 6 * 18;
+  const groundFaces = [];
+  const objectFaces = [];
   for (let i = 0; i < mesh.positions.length; i += 18) {
     const light = mesh.normals[i] * 0.35 + mesh.normals[i + 1] * 0.6 + mesh.normals[i + 2];
     if (light <= 0) continue;
@@ -165,11 +167,15 @@ function drawFallback(canvas: HTMLCanvasElement, state: LabScene) {
       depth += 0.35 * x + 0.51 * y + z;
     }
     path.closePath();
-    faces.push({ path, depth, color: rgb(mesh.colors.slice(i, i + 3).map(v => v * (0.63 + 0.32 * light))) });
+    const face = { path, depth, color: rgb(mesh.colors.slice(i, i + 3).map(v => v * (0.63 + 0.32 * light))) };
+    if (i < groundEnd) groundFaces.push(face);
+    else objectFaces.push(face);
   }
-  for (const face of faces.sort((a, b) => a.depth - b.depth)) {
-    ctx.fillStyle = face.color;
-    ctx.fill(face.path);
+  for (const layer of [groundFaces, objectFaces]) {
+    for (const face of layer.sort((a, b) => a.depth - b.depth)) {
+      ctx.fillStyle = face.color;
+      ctx.fill(face.path);
+    }
   }
 }
 

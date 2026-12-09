@@ -696,6 +696,16 @@ describe('Phase 3: base level, point shop, avatar, pet abilities, and co-study t
     sameDay = recordMission(sameDay, { missionId: 'day-1', stamp: 'wakatta', now: d1 }).profile;
     const day1Badge = deriveBadges(sameDay).find((b) => b.area === 'day-1');
     expect(day1Badge?.level).toBe(2);
+    // 6. Mastering Day 5 Step 3 directly earns the Day 5 badge without marking Step 1 complete
+    let directDay5 = createEmptyProfile();
+    for (const qid of ['az-d5-news2-fact-1', 'az-d5-news2-fact-2', 'az-news2-design']) {
+      directDay5 = recordAnswer(directDay5, { questionId: qid, band: '5-6', area: 'day-5', tags: ['news'], correct: true, choiceCount: 3, now: d1 }).profile;
+    }
+    directDay5 = recordMission(directDay5, { missionId: 'day-5-step-3', stamp: 'wakatta', now: d1 }).profile;
+    const directDay5Progress = deriveCurriculumProgress(directDay5).categories[4];
+    expect(directDay5Progress.units[0].status).toBe('not_started');
+    expect(directDay5Progress.units[2].status).toBe('mastered');
+    expect(deriveBadges(directDay5).find((b) => b.area === 'day-5')?.level).toBeGreaterThanOrEqual(1);
   });
 });
 
@@ -746,6 +756,7 @@ describe('Day 3 lab models', () => {
   ])('requires a successful %s experiment and its own quiz', (lab, questionId, unitId) => {
     let profile = recordSimulatorRun(createEmptyProfile(), lab, false).profile;
     const unit = () => deriveCurriculumProgress(profile).categories[2].units.find(u => u.id === unitId);
+    expect(unit()?.status).toBe('in_progress');
     profile = recordAnswer(profile, { questionId, area: 'day-3', band: '3-4', tags: ['system'], correct: true, choiceCount: 3 }).profile;
     expect(unit()?.status).toBe('in_progress');
     profile = recordSimulatorRun(profile, lab, true).profile;
