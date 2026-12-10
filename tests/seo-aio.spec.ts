@@ -1,8 +1,29 @@
 // ABOUTME: SEO および AIO（LLMO）対策の E2E テストです。
-// ABOUTME: 言語属性・OGP・JSON-LD 構造化データ・robots.txt・llms.txt の出力を検証します。
+// ABOUTME: 言語属性・OGP・JSON-LD 構造化データ・アイコン・robots.txt・llms.txt の出力を検証します。
 import { expect, test } from "@playwright/test";
 
 test.describe("SEO & AIO metadata", () => {
+  test("pages link icons under the base path so browsers do not probe the domain root", async ({
+    page,
+  }) => {
+    await page.goto("/manabi-commons/");
+
+    const touchIcon = page.locator('link[rel="apple-touch-icon"]');
+    await expect(touchIcon).toHaveAttribute("href", "/manabi-commons/apple-touch-icon.png");
+    const icoIcon = page.locator('link[rel="icon"][href$=".ico"]');
+    await expect(icoIcon).toHaveAttribute("href", "/manabi-commons/favicon.ico");
+
+    const png = await page.request.get("/manabi-commons/apple-touch-icon.png");
+    expect(png.status()).toBe(200);
+    const pngBody = await png.body();
+    expect(pngBody.subarray(0, 8).toString("hex")).toBe("89504e470d0a1a0a");
+    expect(pngBody.readUInt32BE(16)).toBe(180);
+
+    const ico = await page.request.get("/manabi-commons/favicon.ico");
+    expect(ico.status()).toBe(200);
+    expect((await ico.body()).subarray(0, 4).toString("hex")).toBe("00000100");
+  });
+
   test("homepage has Japanese lang, OGP, deduplicated title, and WebSite JSON-LD", async ({
     page,
   }) => {
