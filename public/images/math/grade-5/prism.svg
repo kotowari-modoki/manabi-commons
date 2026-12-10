@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 255" role="img" aria-labelledby="title desc">
+  <!-- ABOUTME: 三角柱の見取図と展開図を示す算数の図です。 -->
+  <!-- ABOUTME: 二つの底面を同じ色で示し、展開図の長方形には対応する辺と横の長さを記す。 -->
+  <title id="title">三角柱の見取図と展開図</title>
+  <desc id="desc">二つの底面を同じ色で示し、展開図の長方形には対応する辺と横の長さを記す。</desc>
+  <style>text { font: 15px sans-serif; fill: #183447 } .head { font-weight: bold } .line { fill: none; stroke: #234660; stroke-width: 2 } .fold { fill: none; stroke: #37687c; stroke-width: 2; stroke-dasharray: 5 4 }</style>
+  <rect width="440" height="255" rx="8" fill="#f7fbfa"/>
+<g text-anchor="middle" class="head"><text x="85" y="26">見取図</text><text x="317" y="26">展開図</text></g>
+  <path d="M32 108 128 108 80 67Z" fill="#b5e3da" stroke="#234660" stroke-width="2"/>
+  <path d="M32 108v96h96v-96" fill="#e6eef6" stroke="#234660" stroke-width="2"/>
+  <path d="M80 67v96l-48 41m48-41 48 41" class="fold"/>
+  <g text-anchor="middle"><text x="22" y="106">A</text><text x="140" y="109">B</text><text x="80" y="61">C</text><text x="158" y="168">6 cm</text></g>
+  <path d="M207 94v-48l64 48m-64 96v48l64-48" fill="#b5e3da" stroke="#234660" stroke-width="2"/>
+  <rect x="207" y="94" width="192" height="96" fill="#e6eef6" stroke="#234660" stroke-width="2"/>
+  <path d="M271 94v96m80-96v96" class="fold"/>
+  <g text-anchor="middle"><text x="239" y="133">AB</text><text x="311" y="133">BC</text><text x="375" y="133">CA</text>
+    <text x="239" y="159">4 cm</text><text x="311" y="159">5 cm</text><text x="375" y="159">3 cm</text></g>
+  <text x="190" y="91">A</text><text x="269" y="89">B</text><text x="196" y="44">C</text>
+</svg>

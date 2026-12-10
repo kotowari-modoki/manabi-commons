@@ -1,0 +1,16 @@
+<!-- ABOUTME: 半径と直径を示す小3算数の図。 -->
+<!-- ABOUTME: 中心から円のふちまでの半径と、中心を通って反対のふちまでの直径を示す。 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 362 254" role="img" aria-labelledby="title desc" lang="ja">
+  <title id="title">半径と直径</title>
+  <desc id="desc">中心から円のふちまでの半径と、中心を通って反対のふちまでの直径を示す。</desc>
+  <rect width="362" height="254" fill="#fff"/>
+  <g font-family="sans-serif" font-size="18" text-anchor="middle" fill="#172e3d">
+    <circle cx="181" cy="124" r="99" fill="#eff8fb" stroke="#185f83" stroke-width="3"/>
+    <path d="M82 124H280" fill="none" stroke="#185f83" stroke-width="3" />
+    <path d="M181 124L181 25" fill="none" stroke="#8b440d" stroke-width="3" />
+    <circle cx="181" cy="124" r="5" fill="#172e3d"/>
+    <text x="206" y="77" >半径</text>
+    <text x="158" y="150" >中心</text>
+    <text x="229" y="117" >直径</text>
+  </g>
+</svg>

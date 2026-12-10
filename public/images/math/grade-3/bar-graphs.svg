@@ -1,0 +1,22 @@
+<!-- ABOUTME: 休み時間にしたい遊びを示す小3算数の図。 -->
+<!-- ABOUTME: 横軸の一目盛りは2人。なわとび6人、おにごっこ4人、ドッジボール2人。 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 490 252" role="img" aria-labelledby="title desc" lang="ja">
+  <title id="title">休み時間にしたい遊び</title>
+  <desc id="desc">横軸の一目盛りは2人。なわとび6人、おにごっこ4人、ドッジボール2人。</desc>
+  <rect width="490" height="252" fill="#fff"/>
+  <g font-family="sans-serif" font-size="18" text-anchor="middle" fill="#172e3d">
+    <text x="244" y="30" font-weight="bold">休み時間にしたい遊び</text>
+    <text x="130" y="75" text-anchor="end">なわとび</text>
+    <text x="130" y="123" text-anchor="end">おにごっこ</text>
+    <text x="130" y="171" text-anchor="end">ドッジボール</text>
+    <path d="M150 47v134h282 M244 47v134 M338 47v134 M432 47v134" fill="none" stroke="#9aaab0" stroke-width="3" />
+    <rect x="150" y="55" width="282" height="23" fill="#185f83"/>
+    <rect x="150" y="103" width="188" height="23" fill="#185f83"/>
+    <rect x="150" y="151" width="94" height="23" fill="#185f83"/>
+    <text x="150" y="204" >0</text>
+    <text x="244" y="204" >2</text>
+    <text x="338" y="204" >4</text>
+    <text x="432" y="204" >6</text>
+    <text x="286" y="237" >人数（人）</text>
+  </g>
+</svg>

@@ -1,0 +1,17 @@
+<!-- ABOUTME: 鳥の紙版と、左右が反転した刷り上がりを横に並べた図です。 -->
+<!-- ABOUTME: くちばしの位置を目じるしに、上下をそろえて比較できます。 -->
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="235" viewBox="0 0 560 235" role="img" aria-labelledby="title">
+  <title id="title">紙版の鳥は右向き、刷った鳥は左向き</title>
+  <rect width="560" height="235" rx="8" fill="#f7f4eb"/>
+  <rect x="16" y="14" width="248" height="160" rx="3" fill="#e8d5ab" stroke="#917853" stroke-width="2"/>
+  <rect x="296" y="14" width="248" height="160" rx="3" fill="white" stroke="#89939a" stroke-width="2"/>
+  <defs>
+    <path id="bird" d="M52 84 L98 97 Q116 91 138 65 Q147 49 164 52 Q181 52 185 67 L212 75 L184 84 Q176 123 143 133 Q103 147 79 122 Z"/>
+  </defs>
+  <use href="#bird" fill="#ba8355" stroke="#775030" stroke-width="3" stroke-linejoin="round"/>
+  <use href="#bird" transform="translate(560 0) scale(-1 1)" fill="#235a72"/>
+  <g font-family="sans-serif" font-size="24" text-anchor="middle" fill="#233f49">
+    <text x="140" y="212">紙版</text>
+    <text x="420" y="212">刷った紙</text>
+  </g>
+</svg>
