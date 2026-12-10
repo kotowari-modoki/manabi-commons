@@ -1,0 +1,17 @@
+<!-- ABOUTME: 平行四辺形ABCDを表す算数教材の図です。 -->
+<!-- ABOUTME: 二組の平行な辺を一つと二つの矢じりで示します。 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 205" role="img" aria-labelledby="title desc">
+  <title id="title">平行四辺形ABCD</title>
+  <desc id="desc">二組の平行な辺を一つと二つの矢じりで示します。</desc>
+  <rect width="400" height="205" rx="10" fill="#fbfaf6"/>
+  <g font-family="sans-serif" font-size="18" fill="#172e3d">
+    <path d="M65 156 L265 156 L337 60 L137 60 Z" fill="#e1f3ee" stroke="#175f60" stroke-width="3"/>
+    <g fill="none" stroke="#175f60" stroke-width="2.5">
+      <path d="M162 150 l8 6 -8 6 M234 54 l8 6 -8 6"/>
+      <path d="M94 114 l9 -3 0 10 M99 107 l9 -3 0 10 M294 114 l9 -3 0 10 M299 107 l9 -3 0 10"/>
+    </g>
+    <text x="44" y="173">A</text><text x="270" y="176">B</text>
+    <text x="340" y="59">C</text><text x="119" y="52">D</text>
+    <text x="145" y="188">5 cm</text><text x="48" y="104">3 cm</text>
+  </g>
+</svg>

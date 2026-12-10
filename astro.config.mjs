@@ -42,12 +42,35 @@ export default defineConfig({
           label: "国語",
           items: [
             "japanese",
+            "japanese/grade-3-4/expository",
             "japanese/elementary-kanji-by-grade",
+            {
+              label: "3・4年生の国語",
+              collapsed: true,
+              items: [
+                { autogenerate: { directory: "japanese/grade-3" } },
+                { autogenerate: { directory: "japanese/grade-3-4" } },
+              ],
+            },
             {
               label: "3年生の漢字 水族館ドリル",
               collapsed: true,
               items: [
                 { autogenerate: { directory: "japanese/grade-3-kanji-aquarium" } },
+              ],
+            },
+            {
+              label: "4年生の漢字 森の案内隊ドリル",
+              collapsed: true,
+              items: [
+                { autogenerate: { directory: "japanese/grade-4-kanji-forest" } },
+              ],
+            },
+            {
+              label: "5年生の漢字 総復習ドリル（鉄道の旅）",
+              collapsed: true,
+              items: [
+                { autogenerate: { directory: "japanese/grade-5-kanji-railway" } },
               ],
             },
             {
@@ -59,6 +82,11 @@ export default defineConfig({
             },
             "japanese/hyakunin-isshu",
             "japanese/hyakunin-isshu-complete",
+            {
+              label: "5・6年生の国語",
+              collapsed: true,
+              items: [{ autogenerate: { directory: "japanese/grade-5-6" } }],
+            },
             "japanese/junior-high-japanese-overview",
           ],
         },
@@ -85,6 +113,21 @@ export default defineConfig({
         {
           label: "体育",
           items: [{ autogenerate: { directory: "physical-education" } }],
+        },
+        {
+          label: "家庭科",
+          items: [{ autogenerate: { directory: "home-economics" } }],
+        },
+        {
+          label: "道徳",
+          items: [{ autogenerate: { directory: "moral-education" } }],
+        },
+        {
+          label: "特別活動・総合的な学習の時間",
+          items: [
+            { autogenerate: { directory: "special-activities" } },
+            { autogenerate: { directory: "integrated-studies" } },
+          ],
         },
         {
           label: "おうちの方へ",

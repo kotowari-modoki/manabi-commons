@@ -1,0 +1,25 @@
+<!-- ABOUTME: 見取図と展開図を表す算数教材の図です。 -->
+<!-- ABOUTME: かくれた辺を点線にした箱と、六つの正方形を並べた立方体の展開図です。 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 490 210" role="img" aria-labelledby="title desc">
+  <title id="title">見取図と展開図</title>
+  <desc id="desc">かくれた辺を点線にした箱と、六つの正方形を並べた立方体の展開図です。</desc>
+  <rect width="490" height="210" rx="10" fill="#fbfaf6"/>
+  <g font-family="sans-serif" font-size="18" fill="#172e3d">
+    <g stroke="#254d60" stroke-width="2.5" stroke-linejoin="round">
+      <path d="M35 85 l40 -28 h100 l-40 28Z" fill="#c9e6df"/>
+      <path d="M135 85 l40 -28 v77 l-40 28Z" fill="#99c9c5"/>
+      <path d="M35 85 h100 v77 H35Z" fill="#eaf3f0"/>
+      <path d="M35 162 l40 -28 V57 M75 134 h100" fill="none" stroke-dasharray="5 4"/>
+    </g>
+    <g fill="#eaf3f0" stroke="#254d60" stroke-width="2">
+      <rect x="244" y="79" width="46" height="46"/><rect x="290" y="79" width="46" height="46" fill="#f8db9e"/>
+      <rect x="336" y="79" width="46" height="46"/><rect x="382" y="79" width="46" height="46"/>
+      <rect x="290" y="33" width="46" height="46"/><rect x="290" y="125" width="46" height="46"/>
+    </g>
+    <g text-anchor="middle">
+      <text x="267" y="109">A</text><text x="313" y="109">B</text><text x="359" y="109">C</text>
+      <text x="405" y="109">D</text><text x="313" y="63">E</text><text x="313" y="155">F</text>
+      <text x="105" y="196">見取図</text><text x="336" y="196">展開図</text>
+    </g>
+  </g>
+</svg>

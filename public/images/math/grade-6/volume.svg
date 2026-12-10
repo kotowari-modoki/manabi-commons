@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 450 210" role="img" aria-labelledby="title desc">
+  <!-- ABOUTME: 三角柱の底面と柱の高さを示す教材図です。 -->
+  <!-- ABOUTME: 左は底面の直角三角形。右は手前と奥に同じ三角形がある柱。 -->
+  <title id="title">三角柱の底面と柱の高さ</title>
+  <desc id="desc">左は底面の直角三角形。右は手前と奥に同じ三角形がある柱。</desc>
+  <rect width="450" height="210" rx="10" fill="#fff"/>
+  <g font-family="sans-serif" font-size="16" fill="#17364a">
+<text x="86" y="25" text-anchor="middle">底面を正面から</text>
+<path d="M32 146 L32 66 L152 146 Z" fill="#c2e7ec" stroke="#24536b" stroke-width="2"/>
+<path d="M32 135 h11 v11" fill="none" stroke="#24536b"/>
+<text x="49" y="173">底辺 6 cm</text>
+<text x="38" y="127" font-size="14">高さ 4 cm</text>
+<text x="311" y="25" text-anchor="middle">三角柱</text>
+<path d="M219 149 L219 69 L283 44 L283 124 Z" fill="#e5eef2" stroke="#36586d" stroke-width="2"/>
+<path d="M219 69 L283 44 L403 124 L339 149 Z" fill="#f8e3be" stroke="#36586d" stroke-width="2"/>
+<path d="M219 149 L219 69 L339 149 Z" fill="#c2e7ec" stroke="#24536b" stroke-width="2"/>
+<text x="229" y="137">底面</text>
+<path d="M341 156 L405 131" stroke="#8e4e1a" stroke-width="3"/>
+<text x="316" y="180">柱の高さ 7 cm</text>
+  </g>
+</svg>

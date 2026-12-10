@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 395 254" role="img" aria-labelledby="title desc">
+  <!-- ABOUTME: 毎分2 L入れるときの時間と水の量を示す教材図です。 -->
+  <!-- ABOUTME: 時間と水の量の関係を原点を通る直線で示す。 -->
+  <title id="title">毎分2 L入れるときの時間と水の量</title>
+  <desc id="desc">時間と水の量の関係を原点を通る直線で示す。</desc>
+  <rect width="395" height="254" rx="10" fill="#fff"/>
+  <g font-family="sans-serif" font-size="16" fill="#17364a">
+<path d="M55 41 V197" stroke="#d1dce2"/>
+<text x="55" y="218" text-anchor="middle">0</text>
+<path d="M105 41 V197" stroke="#d1dce2"/>
+<text x="105" y="218" text-anchor="middle">1</text>
+<path d="M155 41 V197" stroke="#d1dce2"/>
+<text x="155" y="218" text-anchor="middle">2</text>
+<path d="M205 41 V197" stroke="#d1dce2"/>
+<text x="205" y="218" text-anchor="middle">3</text>
+<path d="M255 41 V197" stroke="#d1dce2"/>
+<text x="255" y="218" text-anchor="middle">4</text>
+<path d="M305 41 V197" stroke="#d1dce2"/>
+<text x="305" y="218" text-anchor="middle">5</text>
+<path d="M355 41 V197" stroke="#d1dce2"/>
+<text x="355" y="218" text-anchor="middle">6</text>
+<path d="M55 197 H355" stroke="#d1dce2"/>
+<text x="45" y="202" text-anchor="end">0</text>
+<path d="M55 171 H355" stroke="#d1dce2"/>
+<text x="45" y="176" text-anchor="end">2</text>
+<path d="M55 145 H355" stroke="#d1dce2"/>
+<text x="45" y="150" text-anchor="end">4</text>
+<path d="M55 119 H355" stroke="#d1dce2"/>
+<text x="45" y="124" text-anchor="end">6</text>
+<path d="M55 93 H355" stroke="#d1dce2"/>
+<text x="45" y="98" text-anchor="end">8</text>
+<path d="M55 67 H355" stroke="#d1dce2"/>
+<text x="45" y="72" text-anchor="end">10</text>
+<path d="M55 41 H355" stroke="#d1dce2"/>
+<text x="45" y="46" text-anchor="end">12</text>
+<path d="M55 35 V197 H364" stroke="#254a60" stroke-width="2" fill="none"/>
+<text x="18" y="23">水の量（L）</text>
+<text x="355" y="243" text-anchor="end">時間（分）</text>
+<polyline points="55,197 355,41" fill="none" stroke="#11678b" stroke-width="3"/>
+<circle cx="55" cy="197" r="4" fill="#134e70"/>
+<circle cx="105" cy="171" r="4" fill="#134e70"/>
+<circle cx="155" cy="145" r="4" fill="#134e70"/>
+<circle cx="205" cy="119" r="4" fill="#134e70"/>
+<circle cx="255" cy="93" r="4" fill="#134e70"/>
+<circle cx="355" cy="41" r="4" fill="#134e70"/>
+  </g>
+</svg>

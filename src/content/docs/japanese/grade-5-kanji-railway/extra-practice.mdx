@@ -1,0 +1,129 @@
+---
+title: 旅の記者チャレンジ・まちがい漢字練習帳
+description: 鉄道の旅の各駅で使う2まいのシート。思い出した漢字で旅のお知らせを書き、まちがえた字を10字まで練習できます。
+sidebar:
+  order: 10
+  label: 全エリア共通 発展・練習帳
+learning_context:
+  grade: 小学5年
+  subject: 国語
+  unit: 5年生の漢字
+  curriculum_ref: "小学校学習指導要領 国語 第5学年及び第6学年〔知識及び技能〕⑴エ、別表「学年別漢字配当表」第5学年"
+  prerequisite:
+    - 鉄道の旅のいずれかのエリア
+review:
+  source_ref:
+    - "文部科学省 小学校学習指導要領（平成29年告示） 国語 別表「学年別漢字配当表」第5学年（44ページ）"
+    - "まなびコモンズ 小学校で習う漢字一覧"
+  ai_process: [structure, synthesize, fact_check]
+  confidence: medium
+  human_review: required
+  safety_review: required
+  age_level_review: required
+content_status:
+  claim_status: tentative
+  related_pages:
+    - /japanese/grade-5-kanji-railway/
+  update_note: "各駅の漢字を使う発展課題と、10字分の復習用紙を追加。"
+---
+
+<div class="km-noprint">
+
+どのエリアでも、5つのミッションを終えたあとに使える2まいの追加シートです。
+
+- **旅の記者チャレンジ**：その駅の24字か25字を思い出し、ことばや文の中で使います。
+- **まちがい漢字練習帳**：まちがえた漢字を10字まで選び、見ないで書けるかたしかめます。
+
+<button class="km-print-button" type="button" onclick="window.print()">2まいを<ruby>印刷<rt>いんさつ</rt></ruby>する</button>
+
+（A4たてで、1シートが1まいになります。1まいだけ必要なときは、印刷画面でページを選んでください。）
+
+</div>
+
+<section class="km-mission km-extra-sheet">
+
+## 旅の記者チャレンジ　1〜8共通
+
+<div class="km-intro">
+
+終わったエリアのページをいったんとじて、習った漢字を思い出そう。
+全部書けなくてもだいじょうぶ。あとでページを見てたしかめよう。
+
+</div>
+
+<div class="km-sheet-meta"><span>名前：</span><span>エリア：　　　</span><span>日づけ：　　月　　日</span><span>時間：　　　分</span></div>
+
+### 1　駅で習った字を思い出そう
+
+大きなますに、一字ずつ書こう。エリア1〜7は24字、エリア8は25字です。あとでページと見くらべ、思い出せなかった字は小さなますに書こう。
+
+<div class="km-recall-grid">
+  {Array.from({ length: 25 }, (_, index) => <span><b></b><i></i></span>)}
+</div>
+
+### 2　ことばを作ろう
+
+思い出した漢字から6字選ぼう。ますに漢字を一字、右の線にその字を使うことばを書こう。
+
+<div class="km-word-builder">
+  {Array.from({ length: 6 }, () => <span><b></b><i>　　　　</i></span>)}
+</div>
+
+### 3　漢字を一字、説明しよう
+
+一字えらび、読みと、どんなことばで使うかを説明しましょう。
+
+<div class="km-explain-kanji"><span>えらんだ漢字 <b></b></span><span>読み <i>　　　</i></span><span>説明 <i>　　　　　　　　</i></span></div>
+
+### 4　次の旅人へのお知らせ
+
+次にこの駅でおりる人に、見てほしいものを知らせよう。この駅の漢字を3字以上使い、その字に○をつけよう。
+
+<div class="km-lines km-lines--compact"><span></span><span></span></div>
+
+<div class="km-selfcheck"><span>思い出した字：　　／　　字</span><span>ことばにできた（　）</span><span>説明できた（　）</span><span>文の中で使えた（　）</span></div>
+
+</section>
+
+<section class="km-mission km-extra-sheet km-review-sheet">
+
+## まちがい漢字練習帳
+
+<div class="km-intro">
+
+左の二つのますに正しい字を書き、読みとことばをひらがなで書こう。左を紙でかくし、ヒントを見て「かくして」に書こう。次の日は、昨日の答えもかくしてもう一度。
+
+</div>
+
+<div class="km-sheet-meta"><span>名前：</span><span>日づけ：　　月　　日</span><span>エリア・ミッション：　　　　　</span></div>
+
+<div class="km-review-table">
+  <div class="km-review-cover-guide"><span>ここを紙でかくす</span><span>読みとことばがヒント</span></div>
+  <div class="km-review-head"><span></span><span>正しい字</span><span>見て書く</span><span>読み<br />（ひらがな）</span><span>この字を使うことば<br />（ひらがな）</span><span>かくして</span><span>つぎの日</span></div>
+  {Array.from({ length: 10 }, (_, index) => (
+    <div class="km-review-row">
+      <span class="km-review-number">{index + 1}</span>
+      <b class="km-review-box"></b>
+      <b class="km-review-box"></b>
+      <i class="km-review-line km-review-prompt"></i>
+      <i class="km-review-line"></i>
+      <b class="km-review-box"></b>
+      <b class="km-review-box"></b>
+    </div>
+  ))}
+</div>
+
+<div class="km-selfcheck"><span>正しく書けた字に○をつけよう。</span><span>もう一度やる日：　　月　　日</span></div>
+
+</section>
+
+<div class="km-noprint">
+
+## 記者チャレンジのたしかめ方
+
+終わったエリアのページをもう一度開き、「きょうの漢字」とくらべます。
+ことばや文は、漢字が正しく使われ、意味が通っていれば正解です。
+
+[鉄道の旅の使い方](../)へもどる
+
+</div>

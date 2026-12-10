@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 352 233" role="img" aria-labelledby="title desc">
+  <!-- ABOUTME: 円を六等分してかく正六角形を示す算数の図です。 -->
+  <!-- ABOUTME: 円の中心から右の半径を出発線にして60度ずつ回り、となり合う点を結ぶ。 -->
+  <title id="title">円を六等分してかく正六角形</title>
+  <desc id="desc">円の中心から右の半径を出発線にして60度ずつ回り、となり合う点を結ぶ。</desc>
+  <style>text { font: 15px sans-serif; fill: #183447 } .head { font-weight: bold } .line { fill: none; stroke: #234660; stroke-width: 2 } .fold { fill: none; stroke: #37687c; stroke-width: 2; stroke-dasharray: 5 4 }</style>
+  <rect width="352" height="233" rx="8" fill="#f7fbfa"/>
+<circle cx="164" cy="117" r="90" fill="white" stroke="#568091" stroke-width="2"/>
+  <path d="M254 117 209 39.06H119l-45 77.94L119 194.94h90Z" fill="#d8efe9" stroke="#155e5a" stroke-width="3"/>
+  <path d="M74 117h180m-135-77.94 90 155.88m-90 0 90-155.88" class="fold"/>
+  <path d="M164 117h29a29 29 0 0 0-14.5-25.11Z" fill="#ffda84" stroke="#80642d"/>
+  <circle cx="164" cy="117" r="3" fill="#183447"/><text x="137" y="138">中心</text>
+  <text x="194" y="105">60°</text><circle cx="254" cy="117" r="4" fill="#183447"/><text x="261" y="122">最初の点</text>
+</svg>

@@ -1,0 +1,24 @@
+<!-- ABOUTME: 駅から二つの交差点を通る道案内用の地図。 -->
+<!-- ABOUTME: 目的地への経路は示さず、聞き手が角と向きを選べるようにする。 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 300" role="img" aria-labelledby="title desc">
+  <title id="title">駅から四つの場所へ</title>
+  <desc id="desc">駅から上に進む。一つ目の交差点の左に公園、右に学校。二つ目の交差点の左に図書館、右に博物館。</desc>
+  <rect width="520" height="300" rx="12" fill="#eff6f0"/>
+  <path d="M260 255V35 M85 65H435 M85 162H435" fill="none" stroke="#475864" stroke-width="24"/>
+  <path d="M260 255V35 M85 65H435 M85 162H435" fill="none" stroke="#fff" stroke-width="18"/>
+  <g fill="#fff3cf" stroke="#70542a" stroke-width="2">
+    <rect x="23" y="43" width="106" height="44" rx="7"/>
+    <rect x="391" y="43" width="106" height="44" rx="7"/>
+    <rect x="23" y="140" width="106" height="44" rx="7"/>
+    <rect x="391" y="140" width="106" height="44" rx="7"/>
+  </g>
+  <g fill="#243742" text-anchor="middle" font-family="sans-serif" font-weight="bold" font-size="21">
+    <text x="76" y="72">図書館</text>
+    <text x="444" y="72">博物館</text>
+    <text x="76" y="170">公園</text>
+    <text x="444" y="170">学校</text>
+  </g>
+  <path d="M260 246V210 m-7 8 7-9 7 9" fill="none" stroke="#145b59" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="193" y="247" width="134" height="38" rx="7" fill="#145b59"/>
+  <text x="260" y="273" text-anchor="middle" fill="white" font-family="sans-serif" font-weight="bold" font-size="20">駅・出発</text>
+</svg>
