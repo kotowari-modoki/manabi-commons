@@ -80,6 +80,10 @@ export default defineConfig({
           items: [{ autogenerate: { directory: "physical-education" } }],
         },
         {
+          label: "道徳",
+          items: [{ autogenerate: { directory: "moral-education" } }],
+        },
+        {
           label: "おうちの方へ",
           items: [{ autogenerate: { directory: "parent-guide" } }],
         },
