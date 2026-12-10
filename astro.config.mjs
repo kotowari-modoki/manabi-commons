@@ -73,6 +73,13 @@ export default defineConfig({
                 { autogenerate: { directory: "japanese/grade-5-kanji-railway" } },
               ],
             },
+            {
+              label: "6年生の漢字 総復習ドリル ことばの博物館",
+              collapsed: true,
+              items: [
+                { autogenerate: { directory: "japanese/grade-6-kanji-museum" } },
+              ],
+            },
             "japanese/hyakunin-isshu",
             "japanese/hyakunin-isshu-complete",
             {
