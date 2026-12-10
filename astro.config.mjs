@@ -61,6 +61,11 @@ export default defineConfig({
             },
             "japanese/hyakunin-isshu",
             "japanese/hyakunin-isshu-complete",
+            {
+              label: "5・6年生の国語",
+              collapsed: true,
+              items: [{ autogenerate: { directory: "japanese/grade-5-6" } }],
+            },
             "japanese/junior-high-japanese-overview",
           ],
         },
