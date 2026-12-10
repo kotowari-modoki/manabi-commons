@@ -1,0 +1,34 @@
+<!-- ABOUTME: そろばんで0.35を置いたときの珠と位を示します。 -->
+<!-- ABOUTME: はりに寄せた珠がどのけたにあるかを読み取る図です。 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 220" role="img" aria-labelledby="title desc">
+  <title id="title">そろばんに置いた0.35</title>
+  <desc id="desc">一の位は空け、0.1の位は下の三つ、0.01の位は上の一つをはりに寄せます。</desc>
+  <rect width="360" height="220" rx="10" fill="#fbfaf6"/>
+  <g stroke="#65513b" stroke-width="4">
+    <path d="M90 24 V191 M180 24 V191 M270 24 V191"/>
+  </g>
+  <g stroke="#624331" fill="#e5ba85">
+      <path d="M70 38 l8 -7 h24 l8 7 -8 7 h-24Z"/>
+      <path d="M70 130 l8 -7 h24 l8 7 -8 7 h-24Z"/>
+      <path d="M70 146 l8 -7 h24 l8 7 -8 7 h-24Z"/>
+      <path d="M70 162 l8 -7 h24 l8 7 -8 7 h-24Z"/>
+      <path d="M70 178 l8 -7 h24 l8 7 -8 7 h-24Z"/>
+      <path d="M160 38 l8 -7 h24 l8 7 -8 7 h-24Z"/>
+      <path d="M160 89 l8 -7 h24 l8 7 -8 7 h-24Z"/>
+      <path d="M160 105 l8 -7 h24 l8 7 -8 7 h-24Z"/>
+      <path d="M160 121 l8 -7 h24 l8 7 -8 7 h-24Z"/>
+      <path d="M160 178 l8 -7 h24 l8 7 -8 7 h-24Z"/>
+      <path d="M250 63 l8 -7 h24 l8 7 -8 7 h-24Z"/>
+      <path d="M250 130 l8 -7 h24 l8 7 -8 7 h-24Z"/>
+      <path d="M250 146 l8 -7 h24 l8 7 -8 7 h-24Z"/>
+      <path d="M250 162 l8 -7 h24 l8 7 -8 7 h-24Z"/>
+      <path d="M250 178 l8 -7 h24 l8 7 -8 7 h-24Z"/>
+  </g>
+  <g fill="#624331">
+    <rect x="47" y="70" width="266" height="12"/><circle cx="90" cy="76" r="3.5" fill="#fff7df"/>
+    <path d="M47 20 H313 V25 H47Z M47 190 H313 V195 H47Z"/>
+  </g>
+  <g text-anchor="middle" font-family="sans-serif" font-size="15" fill="#273c40">
+    <text x="90" y="215">一の位</text><text x="180" y="215">0.1の位</text><text x="270" y="215">0.01の位</text>
+  </g>
+</svg>
