@@ -3,6 +3,99 @@
 // @ts-check
 import { defineConfig } from "astro/config";
 import starlight from "@astrojs/starlight";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+import { fileURLToPath } from "node:url";
+
+// 教科フォルダの中身からサイドバーのグループを作る。
+// 教科のトップと単発ページ → 学年フォルダ（日本語ラベル、3年→6年）→ ドリルなどのフォルダ → 中学のページ、の順に並べる。
+const docsDir = fileURLToPath(new URL("./src/content/docs/", import.meta.url));
+
+function frontmatter(file) {
+  const text = readFileSync(file, "utf8");
+  const fm = text.match(/^---\n([\s\S]*?)\n---/)?.[1] ?? "";
+  const sidebar = fm.match(/^sidebar:\n((?:[ \t]+.*\n?)*)/m)?.[1] ?? "";
+  return {
+    title: fm.match(/^title:\s*["']?(.+?)["']?\s*$/m)?.[1] ?? "",
+    label: sidebar.match(/^\s+label:\s*["']?(.+?)["']?\s*$/m)?.[1],
+    order: Number(sidebar.match(/^\s+order:\s*([\d.]+)/m)?.[1] ?? Infinity),
+  };
+}
+
+function gradeRange(name) {
+  const m = name.match(/^grade-(\d)(?:-(\d))?$/);
+  return m ? [Number(m[1]), Number(m[2] ?? m[1])] : null;
+}
+
+function gradeLabel([from, to]) {
+  if (from === to) return `${from}年生`;
+  return to - from === 1 ? `${from}・${to}年生` : `${from}〜${to}年生`;
+}
+
+function folderLabel(subject, name) {
+  const index = ["index.md", "index.mdx"].map((f) => join(docsDir, subject, name, f)).find(existsSync);
+  if (!index) return name;
+  const fm = frontmatter(index);
+  return fm.title || name;
+}
+
+function pageEntries(subject) {
+  return readdirSync(join(docsDir, subject))
+    .filter((f) => /\.mdx?$/.test(f))
+    .map((f) => {
+      const slug = f.replace(/\.mdx?$/, "");
+      const fm = frontmatter(join(docsDir, subject, f));
+      return { slug: slug === "index" ? subject : `${subject}/${slug}`, isIndex: slug === "index", isJuniorHigh: slug.startsWith("junior-high"), ...fm };
+    })
+    .sort((a, b) => Number(b.isIndex) - Number(a.isIndex) || a.order - b.order || a.title.localeCompare(b.title, "ja"));
+}
+
+function subjectGroup(label, subjects, { folderGroups = {} } = {}) {
+  const pages = subjects.flatMap(pageEntries);
+  const folders = subjects.flatMap((subject) =>
+    readdirSync(join(docsDir, subject), { withFileTypes: true })
+      .filter((d) => d.isDirectory())
+      .map((d) => ({ subject, name: d.name, range: gradeRange(d.name) })),
+  );
+  const grades = new Map();
+  for (const f of folders.filter((f) => f.range)) {
+    const key = f.range.join("-");
+    grades.set(key, [...(grades.get(key) ?? []), f]);
+  }
+  const gradeItems = [...grades.values()]
+    .sort((a, b) => a[0].range[0] - b[0].range[0] || a[0].range[1] - b[0].range[1])
+    .map((group) => ({
+      label: gradeLabel(group[0].range),
+      collapsed: true,
+      items: group.map((f) => ({ autogenerate: { directory: `${f.subject}/${f.name}` } })),
+    }));
+  const otherFolders = folders.filter((f) => !f.range);
+  const otherItems = [];
+  for (const [groupLabel, match] of Object.entries(folderGroups)) {
+    const members = otherFolders.filter((f) => match.test(f.name)).sort((a, b) => a.name.localeCompare(b.name));
+    if (members.length) {
+      otherItems.push({
+        label: groupLabel,
+        collapsed: true,
+        items: members.map((f) => ({ label: folderLabel(f.subject, f.name), collapsed: true, items: [{ autogenerate: { directory: `${f.subject}/${f.name}` } }] })),
+      });
+    }
+  }
+  for (const f of otherFolders.filter((f) => !Object.values(folderGroups).some((m) => m.test(f.name)))) {
+    otherItems.push({ label: folderLabel(f.subject, f.name), collapsed: true, items: [{ autogenerate: { directory: `${f.subject}/${f.name}` } }] });
+  }
+  return {
+    label,
+    collapsed: true,
+    items: [
+      ...pages.filter((p) => !p.isJuniorHigh).map((p) => p.slug),
+      ...gradeItems,
+      ...otherItems,
+      ...pages.filter((p) => p.isJuniorHigh).map((p) => p.slug),
+    ],
+  };
+}
+
 
 export default defineConfig({
   site: "https://kotowari-modoki.github.io/",
@@ -29,106 +122,22 @@ export default defineConfig({
         PageTitle: "./src/components/overrides/PageTitle.astro",
       },
       customCss: ["./src/styles/custom.css"],
-      sidebar: [
+sidebar: [
         {
           label: "学びのガイド",
           items: [{ autogenerate: { directory: "school-guide" } }],
         },
-        {
-          label: "算数・数学",
-          items: [{ autogenerate: { directory: "math" } }],
-        },
-        {
-          label: "国語",
-          items: [
-            "japanese",
-            "japanese/grade-3-4/expository",
-            "japanese/elementary-kanji-by-grade",
-            {
-              label: "3・4年生の国語",
-              collapsed: true,
-              items: [
-                { autogenerate: { directory: "japanese/grade-3" } },
-                { autogenerate: { directory: "japanese/grade-3-4" } },
-              ],
-            },
-            {
-              label: "3年生の漢字 水族館ドリル",
-              collapsed: true,
-              items: [
-                { autogenerate: { directory: "japanese/grade-3-kanji-aquarium" } },
-              ],
-            },
-            {
-              label: "4年生の漢字 森の案内隊ドリル",
-              collapsed: true,
-              items: [
-                { autogenerate: { directory: "japanese/grade-4-kanji-forest" } },
-              ],
-            },
-            {
-              label: "5年生の漢字 総復習ドリル（鉄道の旅）",
-              collapsed: true,
-              items: [
-                { autogenerate: { directory: "japanese/grade-5-kanji-railway" } },
-              ],
-            },
-            {
-              label: "6年生の漢字 総復習ドリル ことばの博物館",
-              collapsed: true,
-              items: [
-                { autogenerate: { directory: "japanese/grade-6-kanji-museum" } },
-              ],
-            },
-            "japanese/hyakunin-isshu",
-            "japanese/hyakunin-isshu-complete",
-            {
-              label: "5・6年生の国語",
-              collapsed: true,
-              items: [{ autogenerate: { directory: "japanese/grade-5-6" } }],
-            },
-            "japanese/junior-high-japanese-overview",
-          ],
-        },
-        {
-          label: "理科",
-          items: [{ autogenerate: { directory: "science" } }],
-        },
-        {
-          label: "社会",
-          items: [{ autogenerate: { directory: "social" } }],
-        },
-        {
-          label: "外国語",
-          items: [{ autogenerate: { directory: "english" } }],
-        },
-        {
-          label: "音楽",
-          items: [{ autogenerate: { directory: "music" } }],
-        },
-        {
-          label: "図工・アート",
-          items: [{ autogenerate: { directory: "art" } }],
-        },
-        {
-          label: "体育",
-          items: [{ autogenerate: { directory: "physical-education" } }],
-        },
-        {
-          label: "家庭科",
-          items: [{ autogenerate: { directory: "home-economics" } }],
-        },
-        {
-          label: "道徳",
-          items: [{ autogenerate: { directory: "moral-education" } }],
-        },
-        {
-          label: "特別活動・総合的な学習の時間",
-          items: [
-            { autogenerate: { directory: "special-activities" } },
-            { autogenerate: { directory: "integrated-studies" } },
-          ],
-        },
+        subjectGroup("算数・数学", ["math"]),
+        subjectGroup("国語", ["japanese"], { folderGroups: { "漢字ドリル": /-kanji-/ } }),
+        subjectGroup("理科", ["science"]),
+        subjectGroup("社会", ["social"]),
+        subjectGroup("外国語", ["english"]),
+        subjectGroup("音楽", ["music"]),
+        subjectGroup("図工・アート", ["art"]),
+        subjectGroup("体育", ["physical-education"]),
+        subjectGroup("家庭科", ["home-economics"]),
+        subjectGroup("道徳", ["moral-education"]),
+        subjectGroup("特別活動・総合的な学習の時間", ["special-activities", "integrated-studies"]),
         {
           label: "おうちの方へ",
           items: [{ autogenerate: { directory: "parent-guide" } }],
