@@ -1,0 +1,13 @@
+<!-- ABOUTME: 鑑賞の対話で同じところを指さして見られるハンカチの図です。 -->
+<!-- ABOUTME: 波のような三本の線と一つの丸の位置や間隔を見比べられます。 -->
+<svg xmlns="http://www.w3.org/2000/svg" width="430" height="280" viewBox="0 0 430 280" role="img" aria-labelledby="title">
+  <title id="title">青い波線が三本と黄色い丸が一つあるハンカチ</title>
+  <rect x="93" y="17" width="244" height="244" rx="5" fill="#fffdf6" stroke="#405e68" stroke-width="3"/>
+  <rect x="100" y="24" width="230" height="230" rx="3" fill="none" stroke="#899ba0" stroke-dasharray="4 4"/>
+  <circle cx="257" cy="76" r="20" fill="#f5be43"/>
+  <g fill="none" stroke="#247aaf" stroke-width="9" stroke-linecap="round">
+    <path id="wave" d="M113 136 Q138 103 165 136 T217 136 T269 136 Q291 106 315 131"/>
+    <use href="#wave" y="34"/>
+    <use href="#wave" y="68"/>
+  </g>
+</svg>
