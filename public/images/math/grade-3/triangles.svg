@@ -1,0 +1,19 @@
+<!-- ABOUTME: 辺の長さでくらべる二つの三角形を示す小3算数の図。 -->
+<!-- ABOUTME: 左は5・5・6 cm、右は5・5・5 cm。同じ長さの辺に短い線をつけた。 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 228" role="img" aria-labelledby="title desc" lang="ja">
+  <title id="title">辺の長さでくらべる二つの三角形</title>
+  <desc id="desc">左は5・5・6 cm、右は5・5・5 cm。同じ長さの辺に短い線をつけた。</desc>
+  <rect width="512" height="228" fill="#fff"/>
+  <g font-family="sans-serif" font-size="18" text-anchor="middle" fill="#172e3d">
+    <path d="M120 40 L36 152 H204 Z M380 31 L310 152 H450 Z" fill="none" stroke="#185f83" stroke-width="3" />
+    <path d="M71 91l14 10 M155 101l14 -10 M337 88l14 8 M408 96l14 -8 M380 144v16" fill="none" stroke="#8b440d" stroke-width="3" />
+    <text x="48" y="92" >5 cm</text>
+    <text x="192" y="92" >5 cm</text>
+    <text x="120" y="177" >6 cm</text>
+    <text x="310" y="84" >5 cm</text>
+    <text x="450" y="84" >5 cm</text>
+    <text x="380" y="177" >5 cm</text>
+    <text x="120" y="210" >二等辺三角形</text>
+    <text x="380" y="210" >正三角形</text>
+  </g>
+</svg>

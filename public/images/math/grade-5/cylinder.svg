@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 207" role="img" aria-labelledby="title desc">
+  <!-- ABOUTME: 円柱の見取図と展開図を示す算数の図です。 -->
+  <!-- ABOUTME: 見取図では底面をだ円に見せ、展開図では円と長方形の接する向きを示す。 -->
+  <title id="title">円柱の見取図と展開図</title>
+  <desc id="desc">見取図では底面をだ円に見せ、展開図では円と長方形の接する向きを示す。</desc>
+  <style>text { font: 15px sans-serif; fill: #183447 } .head { font-weight: bold } .line { fill: none; stroke: #234660; stroke-width: 2 } .fold { fill: none; stroke: #37687c; stroke-width: 2; stroke-dasharray: 5 4 }</style>
+  <rect width="420" height="207" rx="8" fill="#f7fbfa"/>
+<g class="head" text-anchor="middle"><text x="82" y="23">見取図</text><text x="282" y="23">展開図</text></g>
+  <path d="M37 68v88a45 13 0 0 0 90 0V68" fill="#e6eef6" stroke="#234660" stroke-width="2"/>
+  <ellipse cx="82" cy="68" rx="45" ry="13" fill="#b5e3da" stroke="#234660" stroke-width="2"/>
+  <path d="M37 156a45 13 0 0 1 90 0" class="fold"/>
+  <g fill="#b5e3da" stroke="#234660" stroke-width="2"><circle cx="275" cy="53" r="20"/><circle cx="275" cy="162" r="20"/></g>
+  <rect x="212" y="73" width="126" height="69" fill="#e6eef6" stroke="#234660" stroke-width="2"/>
+  <text x="275" y="114" text-anchor="middle">横は円周</text><text x="346" y="113">高さ</text>
+</svg>
