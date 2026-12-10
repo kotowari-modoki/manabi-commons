@@ -13,8 +13,8 @@ const docsDir = fileURLToPath(new URL("./src/content/docs/", import.meta.url));
 
 function frontmatter(file) {
   const text = readFileSync(file, "utf8");
-  const fm = text.match(/^---\n([\s\S]*?)\n---/)?.[1] ?? "";
-  const sidebar = fm.match(/^sidebar:\n((?:[ \t]+.*\n?)*)/m)?.[1] ?? "";
+  const fm = text.match(/^---\r?\n([\s\S]*?)\r?\n---/)?.[1] ?? "";
+  const sidebar = fm.match(/^sidebar:\r?\n((?:[ \t]+.*\r?\n?)*)/m)?.[1] ?? "";
   return {
     title: fm.match(/^title:\s*["']?(.+?)["']?\s*$/m)?.[1] ?? "",
     label: sidebar.match(/^\s+label:\s*["']?(.+?)["']?\s*$/m)?.[1],
@@ -122,7 +122,7 @@ export default defineConfig({
         PageTitle: "./src/components/overrides/PageTitle.astro",
       },
       customCss: ["./src/styles/custom.css"],
-sidebar: [
+      sidebar: [
         {
           label: "学びのガイド",
           items: [{ autogenerate: { directory: "school-guide" } }],
