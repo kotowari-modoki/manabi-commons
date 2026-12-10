@@ -42,6 +42,7 @@ export default defineConfig({
           label: "国語",
           items: [
             "japanese",
+            "japanese/grade-3-4/expository",
             "japanese/elementary-kanji-by-grade",
             {
               label: "3年生の漢字 水族館ドリル",
