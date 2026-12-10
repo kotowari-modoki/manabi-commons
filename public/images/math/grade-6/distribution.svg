@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 354 235" role="img" aria-labelledby="title desc">
+  <!-- ABOUTME: 二つの組のドットプロットを示す教材図です。 -->
+  <!-- ABOUTME: 両方の図で横の目盛りをそろえ、同じ値の点を縦に積む。 -->
+  <title id="title">二つの組のドットプロット</title>
+  <desc id="desc">両方の図で横の目盛りをそろえ、同じ値の点を縦に積む。</desc>
+  <rect width="354" height="235" rx="10" fill="#fff"/>
+  <g font-family="sans-serif" font-size="16" fill="#17364a">
+<text x="10" y="55">A組</text>
+<path d="M48 77 H318" stroke="#36566b" stroke-width="2"/>
+<path d="M55 77 v4" stroke="#36566b"/>
+<text x="55" y="98" text-anchor="middle">2</text>
+<path d="M91 77 v4" stroke="#36566b"/>
+<text x="91" y="98" text-anchor="middle">3</text>
+<path d="M127 77 v4" stroke="#36566b"/>
+<text x="127" y="98" text-anchor="middle">4</text>
+<path d="M163 77 v4" stroke="#36566b"/>
+<text x="163" y="98" text-anchor="middle">5</text>
+<path d="M199 77 v4" stroke="#36566b"/>
+<text x="199" y="98" text-anchor="middle">6</text>
+<path d="M235 77 v4" stroke="#36566b"/>
+<text x="235" y="98" text-anchor="middle">7</text>
+<path d="M271 77 v4" stroke="#36566b"/>
+<text x="271" y="98" text-anchor="middle">8</text>
+<path d="M307 77 v4" stroke="#36566b"/>
+<text x="307" y="98" text-anchor="middle">9</text>
+<circle cx="55" cy="69" r="6" fill="#185f83"/>
+<circle cx="91" cy="69" r="6" fill="#185f83"/>
+<circle cx="91" cy="54" r="6" fill="#185f83"/>
+<circle cx="91" cy="39" r="6" fill="#185f83"/>
+<circle cx="127" cy="69" r="6" fill="#185f83"/>
+<circle cx="307" cy="69" r="6" fill="#185f83"/>
+<text x="10" y="150">B組</text>
+<path d="M48 172 H318" stroke="#36566b" stroke-width="2"/>
+<path d="M55 172 v4" stroke="#36566b"/>
+<text x="55" y="193" text-anchor="middle">2</text>
+<path d="M91 172 v4" stroke="#36566b"/>
+<text x="91" y="193" text-anchor="middle">3</text>
+<path d="M127 172 v4" stroke="#36566b"/>
+<text x="127" y="193" text-anchor="middle">4</text>
+<path d="M163 172 v4" stroke="#36566b"/>
+<text x="163" y="193" text-anchor="middle">5</text>
+<path d="M199 172 v4" stroke="#36566b"/>
+<text x="199" y="193" text-anchor="middle">6</text>
+<path d="M235 172 v4" stroke="#36566b"/>
+<text x="235" y="193" text-anchor="middle">7</text>
+<path d="M271 172 v4" stroke="#36566b"/>
+<text x="271" y="193" text-anchor="middle">8</text>
+<path d="M307 172 v4" stroke="#36566b"/>
+<text x="307" y="193" text-anchor="middle">9</text>
+<circle cx="55" cy="164" r="6" fill="#9b5320"/>
+<circle cx="91" cy="164" r="6" fill="#9b5320"/>
+<circle cx="127" cy="164" r="6" fill="#9b5320"/>
+<circle cx="127" cy="149" r="6" fill="#9b5320"/>
+<circle cx="163" cy="164" r="6" fill="#9b5320"/>
+<circle cx="199" cy="164" r="6" fill="#9b5320"/>
+<text x="197" y="221" text-anchor="middle">入った回数（回）　● は1人</text>
+  </g>
+</svg>

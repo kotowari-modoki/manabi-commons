@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 395 254" role="img" aria-labelledby="title desc">
+  <!-- ABOUTME: 12 Lを入れる速さと時間を示す教材図です。 -->
+  <!-- ABOUTME: 毎分1 Lから6 Lまでの関係を曲線で示す。 -->
+  <title id="title">12 Lを入れる速さと時間</title>
+  <desc id="desc">毎分1 Lから6 Lまでの関係を曲線で示す。</desc>
+  <rect width="395" height="254" rx="10" fill="#fff"/>
+  <g font-family="sans-serif" font-size="16" fill="#17364a">
+<path d="M55 41 V197" stroke="#d1dce2"/>
+<text x="55" y="218" text-anchor="middle">0</text>
+<path d="M105 41 V197" stroke="#d1dce2"/>
+<text x="105" y="218" text-anchor="middle">1</text>
+<path d="M155 41 V197" stroke="#d1dce2"/>
+<text x="155" y="218" text-anchor="middle">2</text>
+<path d="M205 41 V197" stroke="#d1dce2"/>
+<text x="205" y="218" text-anchor="middle">3</text>
+<path d="M255 41 V197" stroke="#d1dce2"/>
+<text x="255" y="218" text-anchor="middle">4</text>
+<path d="M305 41 V197" stroke="#d1dce2"/>
+<text x="305" y="218" text-anchor="middle">5</text>
+<path d="M355 41 V197" stroke="#d1dce2"/>
+<text x="355" y="218" text-anchor="middle">6</text>
+<path d="M55 197 H355" stroke="#d1dce2"/>
+<text x="45" y="202" text-anchor="end">0</text>
+<path d="M55 171 H355" stroke="#d1dce2"/>
+<text x="45" y="176" text-anchor="end">2</text>
+<path d="M55 145 H355" stroke="#d1dce2"/>
+<text x="45" y="150" text-anchor="end">4</text>
+<path d="M55 119 H355" stroke="#d1dce2"/>
+<text x="45" y="124" text-anchor="end">6</text>
+<path d="M55 93 H355" stroke="#d1dce2"/>
+<text x="45" y="98" text-anchor="end">8</text>
+<path d="M55 67 H355" stroke="#d1dce2"/>
+<text x="45" y="72" text-anchor="end">10</text>
+<path d="M55 41 H355" stroke="#d1dce2"/>
+<text x="45" y="46" text-anchor="end">12</text>
+<path d="M55 35 V197 H364" stroke="#254a60" stroke-width="2" fill="none"/>
+<text x="18" y="23">時間（分）</text>
+<text x="355" y="243" text-anchor="end">1分あたりの量（L）</text>
+<polyline points="105,41 107.5,48.43 110,55.18 112.5,61.35 115,67 117.5,72.2 120,77 122.5,81.44 125,85.57 127.5,89.41 130,93 132.5,96.35 135,99.5 137.5,102.45 140,105.24 142.5,107.86 145,110.33 147.5,112.68 150,114.89 152.5,117 155,119 157.5,120.9 160,122.71 162.5,124.44 165,126.09 167.5,127.67 170,129.17 172.5,130.62 175,132 177.5,133.33 180,134.6 182.5,135.82 185,137 187.5,138.13 190,139.22 192.5,140.27 195,141.29 197.5,142.26 200,143.21 202.5,144.12 205,145 207.5,145.85 210,146.68 212.5,147.48 215,148.25 217.5,149 220,149.73 222.5,150.43 225,151.12 227.5,151.78 230,152.43 232.5,153.06 235,153.67 237.5,154.26 240,154.84 242.5,155.4 245,155.95 247.5,156.48 250,157 252.5,157.51 255,158 257.5,158.48 260,158.95 262.5,159.41 265,159.86 267.5,160.29 270,160.72 272.5,161.14 275,161.55 277.5,161.94 280,162.33 282.5,162.71 285,163.09 287.5,163.45 290,163.81 292.5,164.16 295,164.5 297.5,164.84 300,165.16 302.5,165.48 305,165.8 307.5,166.11 310,166.41 312.5,166.71 315,167 317.5,167.29 320,167.57 322.5,167.84 325,168.11 327.5,168.38 330,168.64 332.5,168.89 335,169.14 337.5,169.39 340,169.63 342.5,169.87 345,170.1 347.5,170.33 350,170.56 352.5,170.78 355,171" fill="none" stroke="#11678b" stroke-width="3"/>
+<circle cx="105" cy="41" r="4" fill="#134e70"/>
+<circle cx="155" cy="119" r="4" fill="#134e70"/>
+<circle cx="205" cy="145" r="4" fill="#134e70"/>
+<circle cx="255" cy="158" r="4" fill="#134e70"/>
+<circle cx="355" cy="171" r="4" fill="#134e70"/>
+  </g>
+</svg>

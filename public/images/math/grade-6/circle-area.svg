@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 184" role="img" aria-labelledby="title desc">
+  <!-- ABOUTME: 円を等分して並べ替えるを示す教材図です。 -->
+  <!-- ABOUTME: 同じ大きさの16個のおうぎ形を交互に並べる。 -->
+  <title id="title">円を等分して並べ替える</title>
+  <desc id="desc">同じ大きさの16個のおうぎ形を交互に並べる。</desc>
+  <rect width="420" height="184" rx="10" fill="#fff"/>
+  <g font-family="sans-serif" font-size="16" fill="#17364a">
+<path d="M85 87 L85 29 A58 58 0 0 1 107.2 33.41 Z" fill="#bfddf1" stroke="#345269"/>
+<path d="M85 87 L107.2 33.41 A58 58 0 0 1 126.01 45.99 Z" fill="#ffe0aa" stroke="#345269"/>
+<path d="M85 87 L126.01 45.99 A58 58 0 0 1 138.59 64.8 Z" fill="#bfddf1" stroke="#345269"/>
+<path d="M85 87 L138.59 64.8 A58 58 0 0 1 143 87 Z" fill="#ffe0aa" stroke="#345269"/>
+<path d="M85 87 L143 87 A58 58 0 0 1 138.59 109.2 Z" fill="#bfddf1" stroke="#345269"/>
+<path d="M85 87 L138.59 109.2 A58 58 0 0 1 126.01 128.01 Z" fill="#ffe0aa" stroke="#345269"/>
+<path d="M85 87 L126.01 128.01 A58 58 0 0 1 107.2 140.59 Z" fill="#bfddf1" stroke="#345269"/>
+<path d="M85 87 L107.2 140.59 A58 58 0 0 1 85 145 Z" fill="#ffe0aa" stroke="#345269"/>
+<path d="M85 87 L85 145 A58 58 0 0 1 62.8 140.59 Z" fill="#bfddf1" stroke="#345269"/>
+<path d="M85 87 L62.8 140.59 A58 58 0 0 1 43.99 128.01 Z" fill="#ffe0aa" stroke="#345269"/>
+<path d="M85 87 L43.99 128.01 A58 58 0 0 1 31.41 109.2 Z" fill="#bfddf1" stroke="#345269"/>
+<path d="M85 87 L31.41 109.2 A58 58 0 0 1 27 87 Z" fill="#ffe0aa" stroke="#345269"/>
+<path d="M85 87 L27 87 A58 58 0 0 1 31.41 64.8 Z" fill="#bfddf1" stroke="#345269"/>
+<path d="M85 87 L31.41 64.8 A58 58 0 0 1 43.99 45.99 Z" fill="#ffe0aa" stroke="#345269"/>
+<path d="M85 87 L43.99 45.99 A58 58 0 0 1 62.8 33.41 Z" fill="#bfddf1" stroke="#345269"/>
+<path d="M85 87 L62.8 33.41 A58 58 0 0 1 85 29 Z" fill="#ffe0aa" stroke="#345269"/>
+<path d="M212.32 114.89 L201 58 A58 58 0 0 1 223.63 58 Z" fill="#bfddf1" stroke="#345269"/>
+<path d="M201 58 A58 58 0 0 1 223.63 58" fill="none" stroke="#174f73" stroke-width="3"/>
+<path d="M223.63 58 L212.32 114.89 A58 58 0 0 0 234.95 114.89 Z" fill="#ffe0aa" stroke="#345269"/>
+<path d="M212.32 114.89 A58 58 0 0 0 234.95 114.89" fill="none" stroke="#174f73" stroke-width="3"/>
+<path d="M234.95 114.89 L223.63 58 A58 58 0 0 1 246.26 58 Z" fill="#bfddf1" stroke="#345269"/>
+<path d="M223.63 58 A58 58 0 0 1 246.26 58" fill="none" stroke="#174f73" stroke-width="3"/>
+<path d="M246.26 58 L234.95 114.89 A58 58 0 0 0 257.58 114.89 Z" fill="#ffe0aa" stroke="#345269"/>
+<path d="M234.95 114.89 A58 58 0 0 0 257.58 114.89" fill="none" stroke="#174f73" stroke-width="3"/>
+<path d="M257.58 114.89 L246.26 58 A58 58 0 0 1 268.89 58 Z" fill="#bfddf1" stroke="#345269"/>
+<path d="M246.26 58 A58 58 0 0 1 268.89 58" fill="none" stroke="#174f73" stroke-width="3"/>
+<path d="M268.89 58 L257.58 114.89 A58 58 0 0 0 280.21 114.89 Z" fill="#ffe0aa" stroke="#345269"/>
+<path d="M257.58 114.89 A58 58 0 0 0 280.21 114.89" fill="none" stroke="#174f73" stroke-width="3"/>
+<path d="M280.21 114.89 L268.89 58 A58 58 0 0 1 291.52 58 Z" fill="#bfddf1" stroke="#345269"/>
+<path d="M268.89 58 A58 58 0 0 1 291.52 58" fill="none" stroke="#174f73" stroke-width="3"/>
+<path d="M291.52 58 L280.21 114.89 A58 58 0 0 0 302.84 114.89 Z" fill="#ffe0aa" stroke="#345269"/>
+<path d="M280.21 114.89 A58 58 0 0 0 302.84 114.89" fill="none" stroke="#174f73" stroke-width="3"/>
+<path d="M302.84 114.89 L291.52 58 A58 58 0 0 1 314.15 58 Z" fill="#bfddf1" stroke="#345269"/>
+<path d="M291.52 58 A58 58 0 0 1 314.15 58" fill="none" stroke="#174f73" stroke-width="3"/>
+<path d="M314.15 58 L302.84 114.89 A58 58 0 0 0 325.47 114.89 Z" fill="#ffe0aa" stroke="#345269"/>
+<path d="M302.84 114.89 A58 58 0 0 0 325.47 114.89" fill="none" stroke="#174f73" stroke-width="3"/>
+<path d="M325.47 114.89 L314.15 58 A58 58 0 0 1 336.78 58 Z" fill="#bfddf1" stroke="#345269"/>
+<path d="M314.15 58 A58 58 0 0 1 336.78 58" fill="none" stroke="#174f73" stroke-width="3"/>
+<path d="M336.78 58 L325.47 114.89 A58 58 0 0 0 348.1 114.89 Z" fill="#ffe0aa" stroke="#345269"/>
+<path d="M325.47 114.89 A58 58 0 0 0 348.1 114.89" fill="none" stroke="#174f73" stroke-width="3"/>
+<path d="M348.1 114.89 L336.78 58 A58 58 0 0 1 359.41 58 Z" fill="#bfddf1" stroke="#345269"/>
+<path d="M336.78 58 A58 58 0 0 1 359.41 58" fill="none" stroke="#174f73" stroke-width="3"/>
+<path d="M359.41 58 L348.1 114.89 A58 58 0 0 0 370.73 114.89 Z" fill="#ffe0aa" stroke="#345269"/>
+<path d="M348.1 114.89 A58 58 0 0 0 370.73 114.89" fill="none" stroke="#174f73" stroke-width="3"/>
+<path d="M370.73 114.89 L359.41 58 A58 58 0 0 1 382.04 58 Z" fill="#bfddf1" stroke="#345269"/>
+<path d="M359.41 58 A58 58 0 0 1 382.04 58" fill="none" stroke="#174f73" stroke-width="3"/>
+<path d="M382.04 58 L370.73 114.89 A58 58 0 0 0 393.36 114.89 Z" fill="#ffe0aa" stroke="#345269"/>
+<path d="M370.73 114.89 A58 58 0 0 0 393.36 114.89" fill="none" stroke="#174f73" stroke-width="3"/>
+<circle cx="85" cy="87" r="58" fill="none" stroke="#174f73" stroke-width="3"/>
+<text x="156" y="94" font-size="24">→</text>
+<text x="85" y="170" text-anchor="middle">16等分</text>
+<text x="299" y="148" text-anchor="middle">上と下に8枚ずつ</text>
+  </g>
+</svg>
