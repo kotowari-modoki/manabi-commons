@@ -50,6 +50,13 @@ export default defineConfig({
                 { autogenerate: { directory: "japanese/grade-3-kanji-aquarium" } },
               ],
             },
+            {
+              label: "4年生の漢字 森の案内隊ドリル",
+              collapsed: true,
+              items: [
+                { autogenerate: { directory: "japanese/grade-4-kanji-forest" } },
+              ],
+            },
             "japanese/hyakunin-isshu",
             "japanese/hyakunin-isshu-complete",
             "japanese/junior-high-japanese-overview",
