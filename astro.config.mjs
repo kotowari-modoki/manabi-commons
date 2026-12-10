@@ -50,6 +50,13 @@ export default defineConfig({
                 { autogenerate: { directory: "japanese/grade-3-kanji-aquarium" } },
               ],
             },
+            {
+              label: "5年生の漢字 総復習ドリル（鉄道の旅）",
+              collapsed: true,
+              items: [
+                { autogenerate: { directory: "japanese/grade-5-kanji-railway" } },
+              ],
+            },
             "japanese/hyakunin-isshu",
             "japanese/hyakunin-isshu-complete",
             "japanese/junior-high-japanese-overview",
