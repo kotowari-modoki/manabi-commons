@@ -80,6 +80,12 @@ export default defineConfig({
           items: [{ autogenerate: { directory: "physical-education" } }],
         },
         {
+          label: "特別活動・総合的な学習の時間",
+          items: [
+            { autogenerate: { directory: "integrated-studies" } },
+          ],
+        },
+        {
           label: "おうちの方へ",
           items: [{ autogenerate: { directory: "parent-guide" } }],
         },
