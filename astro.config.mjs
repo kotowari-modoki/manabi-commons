@@ -82,6 +82,7 @@ export default defineConfig({
         {
           label: "特別活動・総合的な学習の時間",
           items: [
+            { autogenerate: { directory: "special-activities" } },
             { autogenerate: { directory: "integrated-studies" } },
           ],
         },
