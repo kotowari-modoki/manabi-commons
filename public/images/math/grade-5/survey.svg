@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 316" role="img" aria-labelledby="title desc">
+  <!-- ABOUTME: 読み聞かせで一番聞きたい本を示す算数の図です。 -->
+  <!-- ABOUTME: 同じ長さの帯で1組と2組を比べ、1組の割合は円でも示す。 -->
+  <title id="title">読み聞かせで一番聞きたい本</title>
+  <desc id="desc">同じ長さの帯で1組と2組を比べ、1組の割合は円でも示す。</desc>
+  <style>text { font: 15px sans-serif; fill: #183447 } .head { font-weight: bold } .line { fill: none; stroke: #234660; stroke-width: 2 } .fold { fill: none; stroke: #37687c; stroke-width: 2; stroke-dasharray: 5 4 }</style>
+  <rect width="540" height="316" rx="8" fill="#f7fbfa"/>
+<text x="18" y="25" class="head">読み聞かせで一番聞きたい本</text>
+  <g text-anchor="middle"><text x="120" y="53">0％</text><text x="320" y="53">50％</text><text x="520" y="53">100％</text></g>
+  <g stroke="#234660"><path d="M120 61h200v35H120Z" fill="#9fd6ca"/><path d="M320 61h120v35H320Z" fill="#f4d083"/><path d="M440 61h80v35H440Z" fill="#c3d6f1"/>
+    <path d="M120 105h160v35H120Z" fill="#9fd6ca"/><path d="M280 105h160v35H280Z" fill="#f4d083"/><path d="M440 105h80v35H440Z" fill="#c3d6f1"/></g>
+  <text x="15" y="84">1組（20人）</text><text x="15" y="129">2組（30人）</text>
+  <g text-anchor="middle"><text x="220" y="84">物語 50％</text><text x="380" y="84">科学 30％</text><text x="480" y="84">他 20％</text>
+  <text x="200" y="129">物語 40％</text><text x="360" y="129">科学 40％</text><text x="480" y="129">他 20％</text></g>
+  <g stroke="#234660"><path d="M265 229v-65a65 65 0 0 1 0 130Z" fill="#9fd6ca"/>
+  <path d="M265 229v65a65 65 0 0 1-61.819-85.086Z" fill="#f4d083"/>
+  <path d="M265 229l-61.819-20.086A65 65 0 0 1 265 164Z" fill="#c3d6f1"/></g>
+  <text x="15" y="234">1組（20人）</text>
+  <path d="M241 190l-30-22h-33m51 88-32 19h-35m149-46h32" class="line"/>
+  <text x="111" y="165">その他 20％</text><text x="96" y="284">科学 30％</text><text x="355" y="234">物語 50％</text>
+</svg>

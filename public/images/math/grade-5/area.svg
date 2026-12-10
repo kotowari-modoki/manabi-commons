@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 172" role="img" aria-labelledby="title desc">
+  <!-- ABOUTME: 平行四辺形を長方形に組みかえるを示す算数の図です。 -->
+  <!-- ABOUTME: 同じ三角形を左から右へ移し、高さと底辺を保った長方形にする。 -->
+  <title id="title">平行四辺形を長方形に組みかえる</title>
+  <desc id="desc">同じ三角形を左から右へ移し、高さと底辺を保った長方形にする。</desc>
+  <style>text { font: 15px sans-serif; fill: #183447 } .head { font-weight: bold } .line { fill: none; stroke: #234660; stroke-width: 2 } .fold { fill: none; stroke: #37687c; stroke-width: 2; stroke-dasharray: 5 4 }</style>
+  <rect width="480" height="172" rx="8" fill="#f7fbfa"/>
+<g class="head" text-anchor="middle"><text x="105" y="24">はしを切る</text><text x="367" y="24">右に移す</text></g>
+  <path d="M30 134 60 54h120l-30 80Z" fill="#c6e7df" stroke="#234660" stroke-width="2"/>
+  <path d="M30 134 60 54v80Z" fill="#f6d390" stroke="#234660" stroke-width="2"/>
+  <path d="M60 126h8v8" class="line"/>
+  <text x="66" y="103">4 cm</text><text x="76" y="157">6 cm</text>
+  <path d="M207 94h38m-8-7 8 7-8 7" class="line"/>
+  <rect x="298" y="54" width="120" height="80" fill="#c6e7df" stroke="#234660" stroke-width="2"/>
+  <path d="M388 134 418 54v80Z" fill="#f6d390" stroke="#234660" stroke-width="2"/>
+  <text x="424" y="101">4 cm</text><text x="340" y="157">6 cm</text>
+</svg>
