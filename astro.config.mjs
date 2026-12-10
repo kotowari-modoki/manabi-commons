@@ -45,6 +45,14 @@ export default defineConfig({
             "japanese/grade-3-4/expository",
             "japanese/elementary-kanji-by-grade",
             {
+              label: "3・4年生の国語",
+              collapsed: true,
+              items: [
+                { autogenerate: { directory: "japanese/grade-3" } },
+                { autogenerate: { directory: "japanese/grade-3-4" } },
+              ],
+            },
+            {
               label: "3年生の漢字 水族館ドリル",
               collapsed: true,
               items: [
