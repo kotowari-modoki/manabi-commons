@@ -1,0 +1,18 @@
+<!-- ABOUTME: 活字体の B、b、d、p を同じ四線上に置いた手書きの見本。 -->
+<!-- ABOUTME: 字の高さ、丸の向き、基線より下への棒の伸びを比較できる。 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 150" role="img" aria-labelledby="title desc">
+  <title id="title">四線に書いた B、b、d、p</title>
+  <desc id="desc">上から三本目が基線。小文字の丸は真ん中の二線の間に収まり、p の棒は基線の下にのびる。</desc>
+  <rect width="420" height="150" rx="10" fill="#fffaf0"/>
+  <g fill="none" stroke="#7d8b90">
+    <path d="M14 23H406 M14 125H406"/>
+    <path d="M14 57H406" stroke-dasharray="5 3"/>
+    <path d="M14 91H406" stroke="#526876" stroke-width="2"/>
+  </g>
+  <g fill="none" stroke="#163e55" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M48 91V23H65 C92 23 92 56 66 56H48 M65 56 C95 56 95 91 67 91H48"/>
+    <path d="M147 23V91 M147 74 C147 52 177 50 177 74 C177 97 147 97 147 74Z"/>
+    <path d="M264 23V91 M264 74 C264 52 234 50 234 74 C234 97 264 97 264 74Z"/>
+    <path d="M334 57V125 M334 74 C334 52 364 50 364 74 C364 97 334 97 334 74Z"/>
+  </g>
+</svg>
