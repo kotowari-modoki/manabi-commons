@@ -102,6 +102,13 @@ export default defineConfig({
           items: [{ autogenerate: { directory: "moral-education" } }],
         },
         {
+          label: "特別活動・総合的な学習の時間",
+          items: [
+            { autogenerate: { directory: "special-activities" } },
+            { autogenerate: { directory: "integrated-studies" } },
+          ],
+        },
+        {
           label: "おうちの方へ",
           items: [{ autogenerate: { directory: "parent-guide" } }],
         },
