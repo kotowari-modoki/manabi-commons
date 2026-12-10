@@ -1,0 +1,69 @@
+<!-- ABOUTME: 右の0度から読む分度器を表す算数教材の図です。 -->
+<!-- ABOUTME: 右向きの辺と左回りに60度回した辺を重ね、内外の読みを示します。 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 220" role="img" aria-labelledby="title desc">
+  <title id="title">右の0度から読む分度器</title>
+  <desc id="desc">右向きの辺と左回りに60度回した辺を重ね、内外の読みを示します。</desc>
+  <rect width="400" height="220" rx="10" fill="#fbfaf6"/>
+  <g font-family="sans-serif" font-size="18" fill="#172e3d">
+    <path d="M30 188 A170 170 0 0 1 370 188 Z" fill="#e9f3f3" stroke="#355467" stroke-width="2"/>
+    <g stroke="#355467" stroke-width="1.4">
+      <path d="M370 188 L351 188"/>
+      <path d="M369.35 173.18 L362.38 173.79"/>
+      <path d="M367.42 158.48 L354.61 160.74"/>
+      <path d="M364.21 144 L357.45 145.81"/>
+      <path d="M359.75 129.86 L347.53 134.3"/>
+      <path d="M354.07 116.15 L347.73 119.11"/>
+      <path d="M347.22 103 L330.77 112.5"/>
+      <path d="M339.26 90.49 L333.52 94.51"/>
+      <path d="M330.23 78.73 L320.27 87.08"/>
+      <path d="M320.21 67.79 L315.26 72.74"/>
+      <path d="M309.27 57.77 L300.92 67.73"/>
+      <path d="M297.51 48.74 L293.49 54.48"/>
+      <path d="M285 40.78 L275.5 57.23"/>
+      <path d="M271.85 33.93 L268.89 40.27"/>
+      <path d="M258.14 28.25 L253.7 40.47"/>
+      <path d="M244 23.79 L242.19 30.55"/>
+      <path d="M229.52 20.58 L227.26 33.39"/>
+      <path d="M214.82 18.65 L214.21 25.62"/>
+      <path d="M200 18 L200 37"/>
+      <path d="M185.18 18.65 L185.79 25.62"/>
+      <path d="M170.48 20.58 L172.74 33.39"/>
+      <path d="M156 23.79 L157.81 30.55"/>
+      <path d="M141.86 28.25 L146.3 40.47"/>
+      <path d="M128.15 33.93 L131.11 40.27"/>
+      <path d="M115 40.78 L124.5 57.23"/>
+      <path d="M102.49 48.74 L106.51 54.48"/>
+      <path d="M90.73 57.77 L99.08 67.73"/>
+      <path d="M79.79 67.79 L84.74 72.74"/>
+      <path d="M69.77 78.73 L79.73 87.08"/>
+      <path d="M60.74 90.49 L66.48 94.51"/>
+      <path d="M52.78 103 L69.23 112.5"/>
+      <path d="M45.93 116.15 L52.27 119.11"/>
+      <path d="M40.25 129.86 L52.47 134.3"/>
+      <path d="M35.79 144 L42.55 145.81"/>
+      <path d="M32.58 158.48 L45.39 160.74"/>
+      <path d="M30.65 173.18 L37.62 173.79"/>
+      <path d="M30 188 L49 188"/>
+    </g>
+    <path d="M382 188 H200 L293 26.92" fill="none" stroke="#9b401e" stroke-width="3" stroke-linecap="round" opacity=".82"/>
+    <g text-anchor="middle" font-size="14" stroke="#e9f3f3" stroke-width="3" paint-order="stroke fill">
+      <text x="309" y="184" fill="#0c5156">0</text>
+      <text x="339" y="184" fill="#4b5961">180</text>
+      <text x="294.4" y="138.5" fill="#0c5156">30</text>
+      <text x="320.38" y="123.5" fill="#4b5961">150</text>
+      <text x="254.5" y="98.6" fill="#0c5156">60</text>
+      <text x="269.5" y="72.62" fill="#4b5961">120</text>
+      <text x="200" y="84" fill="#0c5156">90</text>
+      <text x="200" y="54" fill="#4b5961">90</text>
+      <text x="145.5" y="98.6" fill="#0c5156">120</text>
+      <text x="130.5" y="72.62" fill="#4b5961">60</text>
+      <text x="105.6" y="138.5" fill="#0c5156">150</text>
+      <text x="79.62" y="123.5" fill="#4b5961">30</text>
+      <text x="91" y="184" fill="#0c5156">180</text>
+      <text x="61" y="184" fill="#4b5961">0</text>
+    </g>
+    <path d="M241 188 A41 41 0 0 0 220.5 152.5" fill="none" stroke="#9b401e" stroke-width="2"/>
+    <circle cx="200" cy="188" r="4" fill="#9b401e"/>
+    <text x="200" y="211" text-anchor="middle" font-size="15">中心</text>
+  </g>
+</svg>
