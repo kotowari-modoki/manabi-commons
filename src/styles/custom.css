@@ -5578,12 +5578,60 @@ main:has(.bench-memo) h1 {
 
 .az-map-route {
   display: flex;
-  align-items: center;
+  flex-wrap: wrap;
   justify-content: center;
-  gap: 0.5rem;
-  font-size: 0.85rem;
+  gap: 0.5rem 1%;
+  padding: 0.75rem 0;
+  border-radius: 1rem;
+  background: radial-gradient(ellipse at 40% 20%, #d9f9ff, #85d8ef);
+}
+
+.az-map-route .az-island {
+  display: grid;
+  justify-items: center;
+  width: clamp(6rem, 19%, 10rem);
+  perspective: 23rem;
+  color: #11395a;
+  border-radius: 1rem;
+  font-size: 0.9rem;
   font-weight: 700;
-  color: var(--az-secondary);
+  text-decoration: none;
+}
+
+.az-island svg {
+  display: block;
+  width: 100%;
+  color: #92dc80;
+  transform: rotateX(10deg) rotateY(-9deg);
+  filter: drop-shadow(1px 4px 2px #1259863d);
+}
+
+.az-island:nth-child(even) svg { transform: rotateX(10deg) rotateY(9deg); }
+.az-island:nth-child(2) svg { color: #79e7ce; }
+.az-island:nth-child(3) svg { color: #ffdb7b; }
+.az-island:nth-child(4) svg { color: #b5e96c; }
+.az-island:nth-child(5) svg { color: #c3b1fa; }
+.az-island:not([data-mastered]) .az-island-flag { display: none; }
+
+.az-island:is(:focus-visible, :hover) span {
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .az-island svg {
+    transition: transform 240ms ease-out, filter 240ms ease-out;
+  }
+
+  .az-map-route .az-island:is(:hover, :focus-visible) svg {
+    transform: translate3d(0, -4px, 1.1rem) rotateX(-4deg);
+    filter: drop-shadow(1px 9px 4px #12598652);
+  }
+}
+
+.az-curriculum-cat:target {
+  outline: 3px solid var(--az-primary);
+  scroll-margin-top: 6rem;
 }
 
 .az-map-boat {

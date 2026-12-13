@@ -2,6 +2,7 @@
 // ABOUTME: Checks visible feedback, keyboard-compatible buttons and local settings across boots.
 
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import { createEmptyStore, recordMission, STORAGE_KEYS } from './ai-zemi-core';
 import { bootAiZemi } from './ai-zemi-boot';
 
 afterEach(() => {
@@ -79,5 +80,25 @@ describe('Manapiko sound', () => {
     const previous = line.textContent;
     talk.click();
     expect(line.textContent).not.toBe(previous);
+  });
+});
+
+describe('island navigation', () => {
+  it('targets each group without WebGL and marks islands with mastered units', () => {
+    document.body.innerHTML = `
+      <a data-az-island="day-1" href="#island-day-1"></a>
+      <a data-az-island="day-4" href="#island-day-4"></a>
+      <div data-az-curriculum-map></div>`;
+    const store = createEmptyStore();
+    store.profiles.default = recordMission(store.profiles.default, { missionId: 'day-4-step-1', stamp: 'wakatta' }).profile;
+    localStorage.setItem(STORAGE_KEYS.storeV2, JSON.stringify(store));
+    bootAiZemi();
+    const [first, fourth] = document.querySelectorAll('a[data-az-island]');
+    for (const link of [first, fourth]) {
+      const target = document.querySelector(link.getAttribute('href')!);
+      expect(target?.querySelector('a.az-unit-card')).toBeTruthy();
+    }
+    expect(first.hasAttribute('data-mastered')).toBe(false);
+    expect(fourth.hasAttribute('data-mastered')).toBe(true);
   });
 });

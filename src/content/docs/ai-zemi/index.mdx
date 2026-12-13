@@ -131,13 +131,19 @@ import AiZemiBoot from '../../../components/AiZemiBoot.astro';
     ⛵ 1〜3の島のうち2つクリアすると探検ボートが出航！（いまも全エリア自由に入れるよ）
   </div>
   <div class="az-map-webgl" data-az-map-webgl hidden></div>
-  <div class="az-map-route" aria-hidden="true">
-    <span>🏝️ 考える・見ぬく・実験エリア</span>
-    <span>〜〜</span>
-    <span class="az-map-boat" data-az-map-boat>⛵</span>
-    <span>〜〜</span>
-    <span>🌴 リアル探究・世界と未来エリア</span>
-  </div>
+  <p><span class="az-map-boat" data-az-map-boat aria-hidden="true">⛵</span> 島をえらんで、下のマップにとぼう。ひとつでもマスターすると、島に<ruby>旗<rt>はた</rt></ruby>が立つよ。</p>
+  <nav class="az-map-route" aria-label="島から単元をさがす">
+    {MASTERY_CURRICULUM.map(cat => (
+      <a class="az-island" href={'#island-' + cat.id} data-az-island={cat.id}>
+        <svg viewBox="0 0 160 128" aria-hidden="true">
+          <use href="/manabi-commons/images/ai-zemi/islands.svg#land" />
+          <use href={'/manabi-commons/images/ai-zemi/islands.svg#' + cat.id} />
+          <use class="az-island-flag" href="/manabi-commons/images/ai-zemi/islands.svg#flag" />
+        </svg>
+        <span>{cat.name}</span>
+      </a>
+    ))}
+  </nav>
   <div class="az-curriculum-map" data-az-curriculum-map>
     <p class="az-curriculum-fallback">単元マップを読みこみ中…（下の各エリアからも直接入れます）</p>
   </div>

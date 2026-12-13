@@ -457,12 +457,16 @@ function buildMapMesh(state: WebGLMapState, t: number): { mesh: MeshBuilder; bg:
     const review = state.reviewAreas.includes(isl.id);
     const bob = Math.sin(t * 1.4 + idx) * 0.04;
 
-    // Island base + grass/top
-    pushBox(b, isl.x, -0.1 + bob, isl.z, 1.35, 0.36, 1.35, [0.76, 0.62, 0.44]);
-    pushBox(b, isl.x, 0.14 + bob, isl.z, 1.25, 0.16, 1.25, done ? isl.color : pal.ground);
-
-    // Landmark block per island
-    pushBox(b, isl.x, 0.45 + bob, isl.z, 0.46, 0.46, 0.46, done ? [1.0, 0.88, 0.32] : [0.88, 0.92, 0.96]);
+    // A stepped shore, a grassy ledge and a lookout with a contrasting roof.
+    pushBox(b, isl.x, -0.25 + bob, isl.z, 1.5, 0.26, 1.45, [0.96, 0.8, 0.51]);
+    pushBox(b, isl.x, -0.01 + bob, isl.z, 1.21, 0.24, 1.18, [0.65, 0.4, 0.29]);
+    pushBox(b, isl.x, 0.16 + bob, isl.z, 1.29, 0.1, 1.26, done ? isl.color : pal.ground);
+    const height = 0.32 + idx % 3 * 0.12;
+    pushBox(b, isl.x, 0.21 + height / 2 + bob, isl.z, 0.44, height, 0.45, [0.97, 0.94, 0.85]);
+    pushBox(b, isl.x, 0.27 + height + bob, isl.z, 0.56, 0.12, 0.54, done ? [1, 0.8, 0.17] : isl.color);
+    pushBox(b, isl.x, 0.32 + bob, isl.z + 0.23, 0.14, 0.22, 0.03, [0.14, 0.23, 0.39]);
+    pushBox(b, isl.x - 0.42, 0.34 + bob, isl.z + 0.23, 0.09, 0.26, 0.09, [0.48, 0.31, 0.21]);
+    pushBox(b, isl.x - 0.42, 0.55 + bob, isl.z + 0.23, 0.27, 0.29, 0.27, [0.1, 0.59, 0.35]);
 
     // Victory flag when cleared
     if (done) {

@@ -692,6 +692,7 @@ function renderAll(profile: AiZemiProfileV2): void {
   const completedAreaSet = new Set<string>(badges.filter((b) => b.level >= 1).map((b) => b.area));
   curriculum.categories.forEach((cat) => {
     if (cat.masteredCount >= 1) completedAreaSet.add(cat.id);
+    document.querySelector(`[data-az-island="${cat.id}"]`)?.toggleAttribute('data-mastered', cat.masteredCount > 0);
   });
   const completedAreaIds = [...completedAreaSet];
   document.querySelectorAll<HTMLElement>('[data-az-map-webgl]').forEach((el) => {
@@ -729,6 +730,8 @@ function renderAll(profile: AiZemiProfileV2): void {
     curriculum.categories.forEach((cat) => {
       const catEl = document.createElement('div');
       catEl.className = 'az-curriculum-cat';
+      catEl.id = `island-${cat.id}`;
+      catEl.tabIndex = -1;
 
       const head = document.createElement('div');
       head.className = 'az-curriculum-cat-head';
