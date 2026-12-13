@@ -289,6 +289,41 @@ const MANAPIKO_TIPS = [
 let storageWarningShown = false;
 let unknownFutureVersion = false;
 let manapikoTapIndex = 0;
+let voice: AudioContext | undefined;
+let previousTone: OscillatorNode | undefined;
+const unsavedSound = new Map<string, boolean>();
+
+function chirp(): void {
+  if (!window.AudioContext) return;
+  try {
+    voice ??= new AudioContext();
+    if (voice.state === 'suspended') void voice.resume().catch(() => {});
+    const now = voice.currentTime;
+    const tone = voice.createOscillator();
+    const volume = voice.createGain();
+    previousTone?.disconnect();
+    tone.frequency.setValueAtTime(523, now);
+    tone.frequency.setValueAtTime(784, now + 0.08);
+    volume.gain.setValueAtTime(0, now);
+    volume.gain.linearRampToValueAtTime(0.035, now + 0.015);
+    volume.gain.linearRampToValueAtTime(0, now + 0.21);
+    tone.connect(volume);
+    volume.connect(voice.destination);
+    tone.start(now);
+    tone.stop(now + 0.22);
+    previousTone = tone;
+  } catch {
+    // Some browsers disable audio. The conversation still works.
+  }
+}
+
+function renderSound(profile: AiZemiProfileV2): void {
+  const enabled = unsavedSound.get(profile.id) ?? profile.settings.soundEnabled;
+  document.querySelectorAll<HTMLButtonElement>('[data-az-sound]').forEach((btn) => {
+    btn.setAttribute('aria-pressed', String(enabled));
+    btn.textContent = enabled ? '♪ 音 オン' : '音 オフ';
+  });
+}
 let toastTimer: number | null = null;
 
 function safeGet(key: string): string | null {
@@ -610,6 +645,7 @@ function applyGradeBand(band: GradeBand): void {
 function renderAll(profile: AiZemiProfileV2): void {
   applyTheme(profile.settings.theme);
   applyGradeBand(profile.settings.gradeBand);
+  renderSound(profile);
 
   const badges = deriveBadges(profile);
   const badgeMap = new Map(badges.map((b) => [b.area, b]));
@@ -1106,11 +1142,26 @@ function initControls(): void {
     });
   });
 
+  document.querySelectorAll<HTMLButtonElement>('[data-az-sound]').forEach((btn) => {
+    if (btn.dataset.azBound) return;
+    btn.dataset.azBound = 'true';
+    btn.addEventListener('click', () => {
+      const soundEnabled = btn.getAttribute('aria-pressed') !== 'true';
+      const { ok, profile } = updateProfile(p => ({
+        ...p, settings: { ...p.settings, soundEnabled },
+      }));
+      if (ok) unsavedSound.delete(profile.id);
+      else unsavedSound.set(profile.id, soundEnabled);
+      renderSound(profile);
+    });
+  });
+
   document.querySelectorAll<HTMLButtonElement>('[data-az-manapiko-btn]').forEach((btn) => {
     if (btn.dataset.azBound === 'true') return;
     btn.dataset.azBound = 'true';
     btn.addEventListener('click', () => {
       const profile = getActiveProfile(loadStore());
+      if (unsavedSound.get(profile.id) ?? profile.settings.soundEnabled) chirp();
       const streak = deriveStreakSummary(profile);
       const dynamicLines = [
         ...MANAPIKO_TIPS,

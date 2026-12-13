@@ -41,6 +41,7 @@ export interface AiZemiProfileV2 {
   settings: {
     gradeBand: GradeBand;
     theme: ThemeId;
+    soundEnabled: boolean;
     weeklyGoalDays: number;
     nextWeeklyGoalDays?: number;
     hidePoints?: boolean;
@@ -276,6 +277,7 @@ export function createEmptyProfile(id = 'default'): AiZemiProfileV2 {
     settings: {
       gradeBand: '3-4',
       theme: 'lab',
+      soundEnabled: true,
       weeklyGoalDays: 3,
       hidePoints: false,
     },
@@ -463,6 +465,7 @@ export function normalizeProfile(raw: unknown, id = 'default'): AiZemiProfileV2 
     settings: {
       gradeBand,
       theme,
+      soundEnabled: rawSettings.soundEnabled !== false,
       weeklyGoalDays,
       ...(nextWeeklyGoalDays !== undefined ? { nextWeeklyGoalDays } : {}),
       hidePoints,
@@ -1280,6 +1283,7 @@ export function createResetStorePreservingSettings(prevStore: AiZemiStoreV2 | nu
   next.profiles.default.settings = {
     gradeBand: prevProfile.settings.gradeBand,
     theme: prevProfile.settings.theme,
+    soundEnabled: prevProfile.settings.soundEnabled,
     weeklyGoalDays: prevProfile.settings.weeklyGoalDays,
     hidePoints: prevProfile.settings.hidePoints === true,
   };

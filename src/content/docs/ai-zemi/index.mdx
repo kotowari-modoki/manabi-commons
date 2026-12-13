@@ -30,7 +30,7 @@ content_status:
     - /japanese/grade-3-kanji-aquarium/
     - /math/grade-5-cosmo-quest/
     - /parent-guide/habit-tracking-sheet/
-  update_note: "AIゼミ Phase 1 基盤更新：案内ロボを「まなピコ」へ改称し、v2 学習きろく（週間リズム・お休みチケット・XP・バッジLv.1〜2・手動バックアップ）とお祝い演出を追加。未レビュー教材のため保護者確認を必須としている。"
+  update_note: "AIゼミ Phase 1 基盤更新：案内ロボを「まなピコ」へ改称し、v2 学習きろく（週間リズム・お休みチケット・XP・バッジLv.1〜2・手動バックアップ）とお祝い演出を追加。まなピコの効果音とオン・オフ設定を追加。未レビュー教材のため保護者確認を必須としている。"
 ---
 
 import { MASTERY_CURRICULUM } from '../../../scripts/ai-zemi-core';
@@ -45,7 +45,7 @@ import AiZemiBoot from '../../../components/AiZemiBoot.astro';
   <ul>
     <li>状態：<code>human_review: required</code> / <code>safety_review: required</code> / <code>age_level_review: required</code></li>
     <li>お子さまに渡す前に、内容・難易度・表現を確認してください。</li>
-    <li>外部サーバーへの送信は一切ありません。端末内の <code>localStorage</code> にのみ、学年コース・テーマ・ミッション完了スタンプ・クイズの回答履歴（IDと正誤・回数）・活動日・XP を保存します（氏名・自由記述は保存しません）。</li>
+    <li>外部サーバーへの送信は一切ありません。端末内の <code>localStorage</code> にのみ、学年コース・テーマ・音の設定・ミッション完了スタンプ・クイズの回答履歴（IDと正誤・回数）・活動日・XP を保存します（氏名・自由記述は保存しません）。</li>
     <li>家庭内Wi-Fiでの起動方法や iPad での記録保持（ホーム画面に追加・バックアップ）は <a href="/manabi-commons/ai-zemi/parent-guide/">おうちの方へ：運用・教材追加ガイド</a> をご覧ください。</li>
   </ul>
 </details>
@@ -84,8 +84,11 @@ import AiZemiBoot from '../../../components/AiZemiBoot.astro';
       <span class="az-manapiko-tap-hint">タップで会話</span>
     </button>
     <div class="az-labot-bubble">
-      <span class="az-labot-name">案内ロボ・まなピコ</span>
-      <span data-az-labot-msg>ようこそ探検基地へ！まなピコだよ。気になる研究棟をタップして、きょうの実験をえらぼう。</span>
+      <div class="az-controls-stack">
+        <span class="az-labot-name">案内ロボ・まなピコ</span>
+        <button type="button" class="az-theme-btn" data-az-sound aria-label="まなピコの音" aria-pressed="true">♪ 音 オン</button>
+      </div>
+      <span data-az-labot-msg aria-live="polite">ようこそ探検基地へ！まなピコだよ。気になる研究棟をタップして、きょうの実験をえらぼう。</span>
     </div>
   </div>
   <div class="az-status-strip" aria-label="今週のきろく">
@@ -431,7 +434,7 @@ import AiZemiBoot from '../../../components/AiZemiBoot.astro';
     <a class="az-reset-btn" style="text-decoration:none; display:inline-flex; align-items:center;" href="/manabi-commons/ai-zemi/parent-guide/">おうちの方へ（運用・追加ガイド）</a>
   </div>
   <div data-az-reset-confirm hidden class="az-reset-row">
-    <span>ほんとうにリセットする？（クリア記録・XP・バッジ・AIゼミのクイズ記録が消えます。学年コースとテーマ設定はそのまま残ります）</span>
+    <span>ほんとうにリセットする？（クリア記録・XP・バッジ・AIゼミのクイズ記録が消えます。学年コース・テーマ・音の設定はそのまま残ります）</span>
     <button type="button" class="az-reset-btn" data-az-reset-yes>はい、リセットする</button>
     <button type="button" class="az-reset-btn" data-az-reset-no>やめる</button>
   </div>

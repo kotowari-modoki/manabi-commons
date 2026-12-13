@@ -35,3 +35,49 @@ describe('detective choices', () => {
     expect(found.querySelectorAll('.az-claim-label')).toHaveLength(1);
   });
 });
+
+describe('Manapiko sound', () => {
+  function mount() {
+    document.body.innerHTML = `
+      <button data-az-manapiko-btn></button><button data-az-sound></button>
+      <span data-az-labot-msg></span>`;
+    bootAiZemi();
+    return document.querySelectorAll('button');
+  }
+
+  it('plays a quiet short tone on tap only, remembers mute and can unmute', () => {
+    const stop = vi.fn();
+    const ramp = vi.fn();
+    const param = { setValueAtTime: vi.fn(), linearRampToValueAtTime: ramp };
+    vi.stubGlobal('AudioContext', class {
+      currentTime = 0;
+      createOscillator() { return { frequency: param, connect: vi.fn(), disconnect: vi.fn(), start: vi.fn(), stop }; }
+      createGain() { return { gain: param, connect: vi.fn() }; }
+    });
+    const [talk, toggle] = mount();
+    expect(stop).not.toHaveBeenCalled();
+    talk.click();
+    expect(stop).toHaveBeenCalledTimes(1);
+    expect(stop.mock.calls[0][0]).toBeLessThan(0.4);
+    expect(ramp.mock.calls[0][0]).toBeGreaterThan(0);
+    expect(ramp.mock.calls[0][0]).toBeLessThanOrEqual(0.05);
+    toggle.click();
+    const [again, sound] = mount();
+    expect(sound.getAttribute('aria-pressed')).toBe('false');
+    again.click();
+    expect(stop).toHaveBeenCalledTimes(1);
+    sound.click();
+    expect(sound.getAttribute('aria-pressed')).toBe('true');
+    again.click();
+    expect(stop).toHaveBeenCalledTimes(2);
+  });
+
+  it('still talks if audio is unavailable', () => {
+    vi.stubGlobal('AudioContext', undefined);
+    const [talk] = mount();
+    const line = document.querySelector('[data-az-labot-msg]')!;
+    const previous = line.textContent;
+    talk.click();
+    expect(line.textContent).not.toBe(previous);
+  });
+});
