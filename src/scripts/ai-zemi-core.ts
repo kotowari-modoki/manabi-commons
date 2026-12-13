@@ -1685,7 +1685,7 @@ export function recordStudyTimerComplete(
 }
 
 // ============================================================================
-// Mastery Curriculum Map (5 Non-routine Skill Categories x Step 1-4)
+// Mastery Curriculum Map (5 categories, Steps 1-4 and optional features)
 // ============================================================================
 
 export type CurriculumCategoryId = 'day-1' | 'day-2' | 'day-3' | 'day-4' | 'day-5';
@@ -1694,7 +1694,7 @@ export type MasteryStatus = 'not_started' | 'in_progress' | 'mastered';
 export interface CurriculumUnit {
   id: string;
   categoryId: CurriculumCategoryId;
-  step: 1 | 2 | 3 | 4;
+  step: 1 | 2 | 3 | 4 | 'special';
   title: string;
   shortDesc: string;
   href: string | null;
@@ -1869,6 +1869,18 @@ export const MASTERY_CURRICULUM: CurriculumCategory[] = [
         href: '/manabi-commons/ai-zemi/unit-ecosystem-lab/',
         missionId: 'sim:ecosystem',
         questionIds: ['az-sim-eco-balance-q1'],
+      },
+      {
+        id: 'sim-garden', categoryId: 'day-3', step: 'special',
+        title: '花だんの広さくらべ', shortDesc: 'さくが同じ長さでも、広さは変わる？',
+        href: '/manabi-commons/ai-zemi/unit-garden-lab/',
+        missionId: 'sim:garden', questionIds: ['az-sim-garden-q1'],
+      },
+      {
+        id: 'sim-lever', categoryId: 'day-3', step: 'special',
+        title: 'てこのつり合い', shortDesc: '少ないおもりでつり合う場所をさがそう',
+        href: '/manabi-commons/ai-zemi/unit-lever-lab/',
+        missionId: 'sim:lever', questionIds: ['az-sim-lever-q1'],
       },
     ],
   },
@@ -2093,6 +2105,19 @@ export function deriveManapikoGrowth(profile: AiZemiProfileV2, curriculum = deri
   const stars = tried.size + 2 * curriculum.masteredCount;
   const stage = MANAPIKO_STAGES.filter(s => stars >= s.min).length;
   return { stage, stars, ...MANAPIKO_STAGES[stage - 1], next: MANAPIKO_STAGES[stage] ?? null };
+}
+
+export function simulateGarden(height: number, width: number) {
+  const perimeter = 2 * (height + width);
+  const area = height * width;
+  return { perimeter, area, cleared: perimeter === 20 && area === 25 };
+}
+
+export function simulateLever(weights: number, arm: number) {
+  const left = 3 * 2;
+  const right = weights * arm;
+  const down = left === right ? 'level' : left > right ? 'left' : 'right';
+  return { left, right, down, cleared: down === 'level' && weights < 3 };
 }
 
 export const TOWN_BUDGET = 28;

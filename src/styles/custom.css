@@ -6503,3 +6503,26 @@ a.az-unit-card:hover {
   display: block;
   font-size: 0.9rem;
 }
+
+.az-trial {
+  display: block;
+  width: 100%;
+  max-width: 29rem;
+  margin-inline: auto;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.az-beam {
+  transform-origin: 170px 58px;
+  transform: rotate(var(--az-angle, 0deg));
+}
+
+.az-hanger {
+  transform-origin: 0 58px;
+  transform: rotate(calc(-1 * var(--az-angle, 0deg)));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .az-beam, .az-hanger { transition: transform 450ms ease-in-out; }
+}

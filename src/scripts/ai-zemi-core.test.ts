@@ -32,6 +32,8 @@ import {
   settleWeeks,
   simulateEcoPowerTown,
   simulateEcosystemCycles,
+  simulateGarden,
+  simulateLever,
   togglePlacedBaseItem,
   toLegacyQuizKey,
   usePetAbility,
@@ -593,9 +595,9 @@ describe('Phase 3: base level, point shop, avatar, pet abilities, and co-study t
     let p = createEmptyProfile();
     const initial = deriveCurriculumProgress(p);
     expect(initial.categories).toHaveLength(5);
-    expect(initial.totalCount).toBe(20);
-    expect(initial.availableCount).toBe(20);
-    expect(initial.categories.map((category) => category.availableCount)).toEqual([4, 4, 4, 4, 4]);
+    expect(initial.totalCount).toBe(22);
+    expect(initial.availableCount).toBe(22);
+    expect(initial.categories.map((category) => category.availableCount)).toEqual([4, 4, 6, 4, 4]);
     expect(initial.masteredCount).toBe(0);
     expect(initial.categories[0].units[0].isRecommended).toBe(true);
     expect(initial.categories[0].units[1].isRecommended).toBe(false);
@@ -754,6 +756,8 @@ describe('Day 3 lab models', () => {
   it.each([
     ['eco-power', 'az-sim-eco-q1', 'sim-3'],
     ['ecosystem', 'az-sim-eco-balance-q1', 'sim-4'],
+    ['garden', 'az-sim-garden-q1', 'sim-garden'],
+    ['lever', 'az-sim-lever-q1', 'sim-lever'],
   ])('requires a successful %s experiment and its own quiz', (lab, questionId, unitId) => {
     let profile = recordSimulatorRun(createEmptyProfile(), lab, false).profile;
     const unit = () => deriveCurriculumProgress(profile).categories[2].units.find(u => u.id === unitId);
@@ -763,6 +767,24 @@ describe('Day 3 lab models', () => {
     profile = recordSimulatorRun(profile, lab, true).profile;
     expect(unit()?.status).toBe('mastered');
     expect(deriveCurriculumProgress(profile).masteredCount).toBe(1);
+  });
+});
+
+describe('geometry and balance simulations', () => {
+  it('compares area with a fixed 20 m fence and accepts only the largest garden', () => {
+    expect(simulateGarden(2, 8)).toEqual({ perimeter: 20, area: 16, cleared: false });
+    expect(simulateGarden(8, 2)).toEqual(simulateGarden(2, 8));
+    expect(simulateGarden(6, 6)).toEqual({ perimeter: 24, area: 36, cleared: false });
+    expect(simulateGarden(5, 5)).toEqual({ perimeter: 20, area: 25, cleared: true });
+  });
+
+  it('compares turns around the pivot and rewards balancing with fewer weights', () => {
+    expect(simulateLever(2, 2)).toMatchObject({ down: 'left', cleared: false });
+    expect(simulateLever(2, 4)).toMatchObject({ down: 'right', cleared: false });
+    expect(simulateLever(3, 2)).toMatchObject({ down: 'level', cleared: false });
+    for (const [weights, arm] of [[1, 6], [2, 3]]) {
+      expect(simulateLever(weights, arm)).toEqual({ left: 6, right: 6, down: 'level', cleared: true });
+    }
   });
 });
 

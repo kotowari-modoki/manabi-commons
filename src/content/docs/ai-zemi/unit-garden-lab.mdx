@@ -1,0 +1,71 @@
+---
+# ABOUTME: 小4算数の長方形の周りと面積を、花だんの形を変えて比べます。
+# ABOUTME: さくの長さをそろえた実験と確認問題を組み合わせます。
+title: 花だんの広さくらべ
+description: 20 mのさくを使い切って、花を植えられるマスがいちばん多くなる形を探そう。
+template: splash
+sidebar:
+  label: "特集：花だんの広さくらべ"
+learning_context:
+  grade: 小学4年（小5・6の復習にも）
+  subject: 算数
+  unit: 長方形・正方形の面積と周りの長さ
+  curriculum_ref: "小学校算数 第4学年 B(4) 平面図形の面積。周長を固定した比較は発展。"
+review:
+  source_ref:
+    - "文部科学省 小学校学習指導要領（平成29年告示）解説 算数編 第4学年 B(4) https://www.mext.go.jp/content/20211102-mxt_kyoiku02-100002607_04.pdf#page=214"
+  ai_process: [structure, synthesize, fact_check]
+  confidence: medium
+  human_review: required
+  safety_review: required
+  age_level_review: required
+content_status:
+  claim_status: tentative
+  related_pages: [/ai-zemi/day-3-world-simulator/, /math/grade-4/area/]
+  update_note: "しくみ実験の特集。長方形の辺を1 mずつ変えて周りと面積を比べる。"
+---
+
+import AiZemiBoot from '../../../components/AiZemiBoot.astro';
+import AiZemiLab from '../../../components/AiZemiLab.astro';
+import Quiz from '../../../components/Quiz.astro';
+
+<div class="az-shell">
+<nav class="az-topbar" aria-label="AIゼミ ナビゲーション">
+  <a class="az-back-link" href="/manabi-commons/ai-zemi/">← 探検基地にもどる</a>
+  <a class="az-step-pill" href="/manabi-commons/ai-zemi/day-3-world-simulator/">しくみ実験へ</a>
+</nav>
+
+<details class="az-review-banner">
+  <summary>保護者の方へ（レビュー前の教材）</summary>
+  <p>小4の面積の発展問題です。正方形を含む長方形を、整数の辺の長さに限って比較します。<a href="https://www.mext.go.jp/content/20211102-mxt_kyoiku02-100002607_04.pdf#page=214">文部科学省「小学校学習指導要領解説 算数編」第4学年 B(4)</a></p>
+</details>
+
+<section class="az-hero">
+  <span class="az-hero-kicker">しくみ実験 ・ 小4 算数</span>
+  <p>学校の花だんを作るよ。さくは全部で20 m。まなピコは「さくの長さが同じなら、どんな長方形でも同じ広さだよ」と言うけれど、本当かな？</p>
+</section>
+
+## さくは20 m。いちばん広い形をさがそう
+
+たてと横は1 mから9 mまで、1 mずつ変えられるよ。さくの<ruby>厚<rt>あつ</rt></ruby>さや出入り口は考えず、四つの辺を全部かこむよ。
+
+1. たて2 m、横8 mで実験。花のマスが何こあるか、先に数えてみよう。
+2. 次はたて3 m、横7 m。周りの長さと<ruby>面積<rt>めんせき</rt></ruby>のうち、どちらが変わると思う？
+3. たてと横をたすと10 mになる組を、ほかにも試そう。**周りが20 mで、面積がいちばん大きい形**ならクリア！
+
+<AiZemiLab lab="garden" />
+
+**考えるヒント**　周りは、たてと横が2本ずつ。面積は、1 m²（1平方メートル）のマスが何こ入るかだよ。たてと横を入れかえても、同じマスの数になるかな？
+
+## まなピコに教えよう
+
+<Quiz id="az-sim-garden-q1" area="day-3" tags={['system', 'calc']}
+  question="たて2 m、横8 mの花だんを、たて4 m、横6 mにするとどうなる？"
+  choices={['周りも面積も同じ', '周りは同じで、面積は8 m²ふえる', '周りが8 m長くなる']}
+  answer={1} explanation="周りはどちらも（たて＋横）×2で20 m。面積は2×8＝16 m²から4×6＝24 m²になり、24−16＝8 m²ふえるよ。" />
+
+実験をクリアして、クイズにも正解するとマスターだよ。[教科書で面積をたしかめる](/manabi-commons/math/grade-4/area/)
+
+<a class="az-cta" href="/manabi-commons/ai-zemi/unit-lever-lab/">てこのつり合いも試そう →</a>
+</div>
+<AiZemiBoot />

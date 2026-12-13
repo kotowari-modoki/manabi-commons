@@ -3,6 +3,7 @@
 
 import {
   POWER_PERIODS, TOWN_BUDGET, simulateEcoPowerTown, simulateEcosystemCycles,
+  simulateGarden, simulateLever,
   type TownPlan, type MeadowPopulation,
 } from './ai-zemi-core';
 import { mountLabScene } from './ai-zemi-lab-scenes';
@@ -21,13 +22,66 @@ export function initDayThreeLabs(record: (lab: string, cleared: boolean) => bool
   if (!root || root.dataset.azBound) return;
   root.dataset.azBound = 'true';
   const lab = root.dataset.azLab!;
-  const scene = mountLabScene(root);
   const field = (name: string) => root.querySelector<HTMLInputElement | HTMLSelectElement>(`[name="${name}"]`)!;
   const count = (name: string) => Number(field(name).value);
+  const result = root.querySelector<HTMLElement>('[data-lab-result]')!;
+  const runButton = root.querySelector<HTMLButtonElement>('[data-lab-run]')!;
+  root.addEventListener('input', (event) => {
+    const input = event.target as HTMLInputElement;
+    if (input.name === 'time') return;
+    const reading = root.querySelector(`[data-reading="${input.name}"]`);
+    if (reading) reading.textContent = input.value;
+    result.textContent = '';
+  });
+
+  if (lab === 'garden' || lab === 'lever') {
+    const history = root.querySelector<HTMLElement>('[data-trials]')!;
+    const list = history.querySelector('ol')!;
+    const preview = () => {
+      if (lab === 'garden') {
+        const height = count('height'), width = count('width');
+        root.querySelector('[data-garden]')!.setAttribute('transform', `translate(${159 - width * 11} ${114 - height * 11})`);
+        const plot = root.querySelector('[data-plot]')!;
+        plot.setAttribute('height', String(height * 22));
+        plot.setAttribute('width', String(width * 22));
+        const vertical = root.querySelector('[data-height]')!;
+        vertical.setAttribute('y', String(height * 11 + 5));
+        vertical.textContent = `${height} m`;
+        const horizontal = root.querySelector('[data-width]')!;
+        horizontal.setAttribute('x', String(width * 11));
+        horizontal.setAttribute('y', String(height * 22 + 22));
+        horizontal.textContent = `${width} m`;
+      } else {
+        root.style.setProperty('--az-angle', '0deg');
+        root.querySelector('[data-hook="left"]')!.setAttribute('transform', 'translate(122 0)');
+        const right = root.querySelector('[data-hook="right"]')!;
+        right.setAttribute('transform', `translate(${170 + count('arm') * 24} 0)`);
+        right.querySelectorAll('rect').forEach((weight, index) => {
+          weight.style.display = index < count('weights') ? '' : 'none';
+        });
+      }
+    };
+    preview();
+    root.addEventListener('input', preview);
+    runButton.addEventListener('click', () => {
+      const trial = lab === 'garden'
+        ? gardenTrial(count('height'), count('width'))
+        : leverTrial(root, count('weights'), count('arm'));
+      const saved = record(lab, trial.cleared);
+      result.textContent = trial.message + (saved ? '' : ' この端末に記録を保存できませんでした。');
+      const row = document.createElement('li');
+      row.textContent = trial.summary;
+      list.prepend(row);
+      if (list.children.length > 3) list.lastElementChild?.remove();
+      history.hidden = false;
+    });
+    return;
+  }
+
+  const scene = mountLabScene(root);
   const time = root.querySelector<HTMLInputElement>('[name="time"]')!;
   const label = root.querySelector<HTMLElement>('[data-lab-time]')!;
   const readout = root.querySelector<HTMLElement>('[data-lab-readout]')!;
-  const result = root.querySelector<HTMLElement>('[data-lab-result]')!;
 
   const prepareTown = () => {
     const plan: TownPlan = {
@@ -91,14 +145,10 @@ export function initDayThreeLabs(record: (lab: string, cleared: boolean) => bool
       show(time.valueAsNumber);
       return;
     }
-    const input = event.target as HTMLInputElement;
-    const reading = root.querySelector(`[data-reading="${input.name}"]`);
-    if (reading) reading.textContent = input.value;
-    result.textContent = '';
     experiment = prepare();
     show(0);
   });
-  root.querySelector('[data-lab-run]')!.addEventListener('click', () => {
+  runButton.addEventListener('click', () => {
     window.clearInterval(timer);
     const saved = record(lab, experiment.cleared);
     result.textContent = experiment.message + (saved ? '' : ' この端末に記録を保存できませんでした。');
@@ -115,4 +165,25 @@ export function initDayThreeLabs(record: (lab: string, cleared: boolean) => bool
     }, 700);
   });
   show(0);
+}
+
+function gardenTrial(height: number, width: number) {
+  const { perimeter, area, cleared } = simulateGarden(height, width);
+  const summary = `たて${height} m、横${width} m。周り${perimeter} m、面積${area} m²。`;
+  const tip = perimeter > 20 ? `さくが${perimeter - 20} m足りないよ。`
+    : perimeter < 20 ? `さくが${20 - perimeter} mあまるよ。`
+    : cleared ? 'クリア！ 正方形でいちばん広くなったよ。'
+    : 'さくはぴったり！ 長い辺を1 m短く、短い辺を1 m長くしたらどうなる？';
+  return { cleared, summary, message: `周りは（${height}＋${width}）×2＝${perimeter} m。面積は${height}×${width}＝${area} m²。${tip}` };
+}
+
+function leverTrial(root: HTMLElement, weights: number, arm: number) {
+  const { left, right, down, cleared } = simulateLever(weights, arm);
+  root.style.setProperty('--az-angle', down === 'level' ? '0deg' : down === 'left' ? '-12deg' : '12deg');
+  const outcome = down === 'level' ? 'つり合ったよ。' : down === 'left' ? '左が下がったよ。' : '右が下がったよ。';
+  const summary = `左 3×2＝${left}、右 ${weights}×${arm}＝${right}。${outcome}`;
+  const tip = cleared ? 'クリア！ 右のおもりのほうが少ないね。'
+    : down === 'level' ? '次は右を1こか2こにしてみよう。'
+    : '右のかけ算の答えを、左と同じにできるかな？';
+  return { cleared, summary, message: summary + tip };
 }

@@ -156,6 +156,8 @@ export default defineConfig({
             "ai-zemi/day-3-world-simulator",
             "ai-zemi/unit-eco-power-lab",
             "ai-zemi/unit-ecosystem-lab",
+            "ai-zemi/unit-garden-lab",
+            "ai-zemi/unit-lever-lab",
             "ai-zemi/day-4-real-world",
             "ai-zemi/unit-hypothesis-lab",
             "ai-zemi/unit-design-solution",

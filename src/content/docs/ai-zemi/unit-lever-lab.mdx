@@ -1,0 +1,71 @@
+---
+# ABOUTME: 小6理科のてこの規則性を、おもりの数と位置から調べます。
+# ABOUTME: 左側の条件を固定し、つり合いと傾く向きだけを図に示します。
+title: てこのつり合い
+description: 右のおもりを減らしても、てこを水平にできるかな？ 数と位置を変えて予想を試そう。
+template: splash
+sidebar:
+  label: "特集：てこのつり合い"
+learning_context:
+  grade: 小学6年
+  subject: 理科
+  unit: てこの規則性
+  curriculum_ref: "小学校理科 第6学年 A(3) てこの規則性"
+review:
+  source_ref:
+    - "文部科学省 小学校学習指導要領（平成29年告示）解説 理科編 第6学年 A(3) https://www.mext.go.jp/content/20211020-mxt_kyoiku02-100002607_05.pdf#page=86"
+  ai_process: [structure, synthesize, fact_check]
+  confidence: medium
+  human_review: required
+  safety_review: required
+  age_level_review: required
+content_status:
+  claim_status: tentative
+  related_pages: [/ai-zemi/day-3-world-simulator/, /science/grade-6/levers/]
+  update_note: "しくみ実験の特集。傾きの角度や速さは再現せず、水平な状態から動き出す向きを示す。"
+---
+
+import AiZemiBoot from '../../../components/AiZemiBoot.astro';
+import AiZemiLab from '../../../components/AiZemiLab.astro';
+import Quiz from '../../../components/Quiz.astro';
+
+<div class="az-shell">
+<nav class="az-topbar" aria-label="AIゼミ ナビゲーション">
+  <a class="az-back-link" href="/manabi-commons/ai-zemi/">← 探検基地にもどる</a>
+  <a class="az-step-pill" href="/manabi-commons/ai-zemi/day-3-world-simulator/">しくみ実験へ</a>
+</nav>
+
+<details class="az-review-banner">
+  <summary>保護者の方へ（レビュー前の教材）</summary>
+  <p>左右の目盛りの間隔が等しい、実験用てこの模型です。画面の中だけで試せます。<a href="https://www.mext.go.jp/content/20211020-mxt_kyoiku02-100002607_05.pdf#page=86">文部科学省「小学校学習指導要領解説 理科編」第6学年 A(3)</a></p>
+</details>
+
+<section class="az-hero">
+  <span class="az-hero-kicker">しくみ実験 ・ 小6 理科</span>
+  <p>左のおもりは3こ。右には2こしかないよ。まなピコは「数がちがうから、左が下がるはず」と予想したよ。右のどこにかけても、そうなるかな？</p>
+</section>
+
+## 少ないおもりで水平にしよう
+
+ぼうを支えるまん中の点を**<ruby>支点<rt>してん</rt></ruby>**というよ。何もかけないと、ぼうは水平。おもりはどれも同じ重さだよ。図は下がる向きだけを表すよ。どれくらいかたむくかはわからないよ。
+
+1. 左は3こを支点から2目もりのところにかけたまま。右も2目もりのところに2こかけて、どちらが下がるか予想しよう。
+2. 右の数は2このまま、場所だけを1目もりずつ遠くに変えよう。どこでつり合い、どこから右が下がるかな？
+3. **右が1こか2こで、水平につり合えば**クリア！ もう一つのつり合う組もさがしてみよう。
+
+<AiZemiLab lab="lever" />
+
+**考えるヒント**　この実験では、ぼうをかたむけるはたらきを「おもりの数 × 支点からの目もりの数」でくらべられるよ。つり合ったときの左右のかけ算を見てみよう。
+
+## ちがう場所でも予想できるかな
+
+<Quiz id="az-sim-lever-q1" area="day-3" tags={['system', 'calc']}
+  question="今度は左に2こを支点から4目もりのところにかけたよ。右に4こをかけるなら、何目もりでつり合う？"
+  choices={['1目もり', '4目もり', '2目もり']}
+  answer={2} explanation="左は2×4＝8。右も4×2＝8で、はたらきが同じになるよ。重さが2倍なら、支点からのきょりは半分でいいね。" />
+
+実験をクリアして、クイズにも正解するとマスターだよ。[教科書でてこをたしかめる](/manabi-commons/science/grade-6/levers/)
+
+<a class="az-cta" href="/manabi-commons/ai-zemi/unit-garden-lab/">花だんの広さもくらべよう →</a>
+</div>
+<AiZemiBoot />

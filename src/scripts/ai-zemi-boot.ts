@@ -778,7 +778,7 @@ function renderAll(profile: AiZemiProfileV2): void {
         top.className = 'az-unit-top';
         const stepBadge = document.createElement('span');
         stepBadge.className = 'az-unit-step';
-        stepBadge.textContent = `Step ${unit.step}`;
+        stepBadge.textContent = unit.step === 'special' ? '特集' : `Step ${unit.step}`;
 
         const stateBadge = document.createElement('span');
         stateBadge.className = 'az-unit-state';
