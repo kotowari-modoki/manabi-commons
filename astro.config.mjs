@@ -161,6 +161,14 @@ export default defineConfig({
         },
         {
           tag: "link",
+          attrs: { rel: "icon", href: "/manabi-commons/favicon.ico", sizes: "32x32" },
+        },
+        {
+          tag: "link",
+          attrs: { rel: "apple-touch-icon", href: "/manabi-commons/apple-touch-icon.png" },
+        },
+        {
+          tag: "link",
           attrs: {
             rel: "alternate",
             type: "text/plain",
