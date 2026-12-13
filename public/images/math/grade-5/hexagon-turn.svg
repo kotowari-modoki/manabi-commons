@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 200" role="img" aria-labelledby="title desc">
+  <!-- ABOUTME: 正六角形の上の辺を右に進み、次の辺へ曲がる頂点を拡大した図です。 -->
+  <!-- ABOUTME: 内角と曲がる角が合わさって一直線になる様子を、辺の延長と矢印で示します。 -->
+  <title id="title">正六角形の内角と曲がる角</title>
+  <desc id="desc">上の辺を右にのばした点線から、右下に進む次の辺までが曲がる角。内角120°と合わせると180°になる。</desc>
+  <style>
+    text { font: 16px sans-serif; fill: #183447; text-anchor: middle }
+    .angle { font-weight: bold; font-size: 19px }
+  </style>
+  <rect width="360" height="200" rx="8" fill="#f7fbfa"/>
+  <path d="M162 54H104a58 58 0 0 0 87 50.23Z" fill="#d8efe9" stroke="#155e5a" stroke-width="2"/>
+  <path d="M162 54h72a72 72 0 0 1-36 62.35Z" fill="#ffebbd"/>
+  <path d="M162 54H338" stroke="#46667b" stroke-width="2.5" stroke-dasharray="6 5"/>
+  <path d="M327 48l12 6-12 6Z" fill="#46667b"/>
+  <path d="M28 54H162l67 116.05" fill="none" stroke="#183447" stroke-width="4"/>
+  <path d="M78 45l18 9-18 9Z" fill="#183447"/>
+  <path d="M0-9l18 9-18 9Z" transform="translate(208 133.67) rotate(60)" fill="#183447"/>
+  <circle cx="162" cy="54" r="5" fill="#183447"/>
+  <path d="M234 54a72 72 0 0 1-27.67 56.74" fill="none" stroke="#914509" stroke-width="3"/>
+  <path d="M198 116.35l9-13 7 10Z" fill="#914509"/>
+  <text x="90" y="31">進んできた向き</text>
+  <text x="262" y="31">まっすぐ進む向き</text>
+  <text x="85" y="100">内角</text>
+  <text x="85" y="125" class="angle">120°</text>
+  <text x="282" y="100">曲がる角</text>
+  <text x="282" y="125" class="angle">？°</text>
+  <text x="277" y="176">次の辺</text>
+</svg>
