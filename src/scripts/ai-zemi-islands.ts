@@ -74,11 +74,29 @@ export function project(m: Float32Array, x: number, y: number, z: number): Vec3 
   ];
 }
 
+export function mapPins(m: Float32Array, width: number, height: number) {
+  const shores = islands.map(island => {
+    const [u, v, depth] = project(m, island.x, 0, island.z);
+    const rx = island.radius * Math.hypot(m[0], m[8]) * width / 2;
+    const ry = island.radius * Math.hypot(m[1], m[9]) * height / 2;
+    const rise = island.height * m[5] * height / 2;
+    return { x: (1 + u) * width / 2, y: (1 - v) * height / 2, rx, ry, rise, depth };
+  });
+  return shores.map(shore => {
+    const x = shore.x, y = shore.y + shore.ry;
+    // Leave the nearer island tappable even when its neighbour is directly behind it.
+    const covered = shores.some(other =>
+      other.depth < shore.depth && Math.abs(x - other.x) < 0.9 * other.rx &&
+      y > other.y - other.ry - other.rise - 8 && y < other.y + other.ry + 12);
+    return { x, y, visible: !covered && x > 12 && x < width - 12 && y > 8 && y < height - 8 };
+  });
+}
+
 // Interpolate depth only at the tap. This avoids a second GPU pass or a pixel readback.
-export function pickIsland(models: ReturnType<typeof buildIslands>, m: Float32Array, u: number, v: number) {
+export function pickIsland(models: ReturnType<typeof buildIslands>, m: Float32Array, u: number, v: number, time = 0) {
   let best = Infinity;
   let hit: CurriculumCategoryId | undefined;
-  for (const { id, mesh } of models) {
+  function check(id: CurriculumCategoryId, mesh: MeshBuilder) {
     const p = mesh.positions;
     for (let i = 0; i < p.length; i += 9) {
       const [ax, ay, az] = project(m, p[i], p[i + 1], p[i + 2]);
@@ -95,6 +113,10 @@ export function pickIsland(models: ReturnType<typeof buildIslands>, m: Float32Ar
         hit = id;
       }
     }
+  }
+  for (const { id, mesh } of models) {
+    check(id, mesh);
+    if (id === 'day-3') check(id, windmillBlades(time));
   }
   return hit;
 }
@@ -182,6 +204,23 @@ function manapiko(mesh: MeshBuilder, { x, height: y, z }: Island, stage: number)
   }
 }
 
+const mill = islands.find(island => island.id === 'day-3')!;
+export const hub: Vec3 = [mill.x, mill.height + 0.88, mill.z + 0.43];
+export const bladeAngle = (time: number) => -0.62 * time;
+
+// The GPU rotates the initial mesh. Only a tap needs the rotated vertices on the CPU.
+export function windmillBlades(time: number) {
+  const mesh = createBuilder();
+  for (let i = 0; i < 4; i++) {
+    const a = 0.6 + i * Math.PI / 2 + bladeAngle(time);
+    const blade = (r: number, w: number): Vec3 =>
+      [hub[0] + r * Math.cos(a) - w * Math.sin(a), hub[1] + r * Math.sin(a) + w * Math.cos(a), hub[2]];
+    triangle(mesh, blade(0, 0), blade(0.73, -0.1), blade(0.73, 0.1), navy);
+    triangle(mesh, blade(0, 0), blade(0.73, 0.1), blade(0.32, 0.08), rgb(0x1686a6));
+  }
+  return mesh;
+}
+
 function landmark(mesh: MeshBuilder, island: Island, stage: number) {
   const { id, x, height: y, z } = island;
   switch (id) {
@@ -201,14 +240,7 @@ function landmark(mesh: MeshBuilder, island: Island, stage: number) {
       tower(mesh, x, y, z, 0.41, 0.27, 0.88, cream);
       tower(mesh, x, y + 0.88, z, 0.4, 0, 0.39, rgb(0xef6339));
       pushBox(mesh, x, y + 0.15, z + 0.38, 0.17, 0.3, 0.06, rgb(0x894626));
-      for (let i = 0; i < 4; i++) {
-        const a = 0.6 + i * Math.PI / 2;
-        const blade = (r: number, w: number): Vec3 =>
-          [x + r * Math.cos(a) - w * Math.sin(a), y + 0.88 + r * Math.sin(a) + w * Math.cos(a), z + 0.43];
-        triangle(mesh, blade(0, 0), blade(0.73, -0.1), blade(0.73, 0.1), navy);
-        triangle(mesh, blade(0, 0), blade(0.73, 0.1), blade(0.32, 0.08), rgb(0x1686a6));
-      }
-      oval(mesh, x, y + 0.88, z + 0.45, 0.14, 0.14, 0.12, gold);
+      oval(mesh, ...hub, 0.14, 0.14, 0.12, gold);
       break;
     case 'day-4':
       tower(mesh, x, y, z, 0.2, 0.12, 1.1, rgb(0xa0522b));
@@ -254,4 +286,12 @@ export function buildIslands(state: WebGLMapState) {
     }
     return { ...island, mesh };
   });
+}
+
+export function boatPosition(unlocked: boolean, time: number): Vec3 {
+  return [
+    unlocked ? 0.84 * Math.sin(time * 0.47) : -0.48,
+    0.07 + 0.035 * Math.sin(time * 2.5),
+    -3.18 + 0.05 * Math.cos(time * 1.3),
+  ];
 }

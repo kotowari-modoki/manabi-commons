@@ -4,7 +4,7 @@
 import { describe, expect, it } from 'vitest';
 import { MISSION_AREAS } from './ai-zemi-core';
 import {
-  buildIslands, homeView, mapCamera, moveView, pickIsland, project, type WebGLMapState,
+  boatPosition, buildIslands, homeView, mapCamera, mapPins, moveView, pickIsland, project, windmillBlades, type WebGLMapState,
 } from './ai-zemi-islands';
 
 const initial: WebGLMapState = {
@@ -95,4 +95,61 @@ describe('map camera and hit testing', () => {
     expect(low.zoom).toBeGreaterThan(0);
     expect([low.offsetX, low.offsetY]).toEqual([0, 0]);
   });
+});
+
+it('keeps the boat anchored until unlocked and sails through open water afterwards', () => {
+  expect(boatPosition(false, 0)[0]).toBe(boatPosition(false, 3)[0]);
+  expect(boatPosition(true, 0)[0]).not.toBe(boatPosition(true, 3)[0]);
+  const models = buildIslands(initial);
+  for (let t = 0; t < 20; t += 0.5) {
+    const [x, y, z] = boatPosition(true, t);
+    expect(Math.abs(y)).toBeLessThan(0.15);
+    for (const island of models) {
+      expect(Math.hypot(island.x - x, island.z - z)).toBeGreaterThan(island.radius + 0.16);
+    }
+  }
+});
+
+it('keeps the boat visible beyond the windmill in the initial view', () => {
+  const matrix = mapCamera(homeView, 1.72);
+  const models = buildIslands(initial);
+  for (const unlocked of [false, true]) {
+    for (const t of [0, 3.3, 6.7, 10]) {
+      const [x, y, z] = boatPosition(unlocked, t);
+      const [u, v] = project(matrix, x, y, z);
+      expect(pickIsland(models, matrix, u, v)).toBeUndefined();
+      expect(Math.abs(project(matrix, x, y + 0.83, z)[1])).toBeLessThan(1);
+    }
+  }
+});
+
+it('rotates windmill blades about a fixed hub and picks their visible tips', () => {
+  const matrix = mapCamera(homeView, 1.72);
+  const models = buildIslands(initial);
+  const still = windmillBlades(0);
+  const moving = windmillBlades(1);
+  expect(moving.positions.slice(0, 3)).toEqual(still.positions.slice(0, 3));
+  expect(moving.positions.slice(3, 6)).not.toEqual(still.positions.slice(3, 6));
+  for (const t of [0, 1, 2, 3]) {
+    const p = windmillBlades(t).positions;
+    const tip = (i: number) => 0.1 * p[i] + 0.45 * (p[i + 3] + p[i + 6]);
+    const [u, v] = project(matrix, tip(0), tip(1), tip(2));
+    expect(pickIsland(models, matrix, u, v, t)).toBe('day-3');
+  }
+});
+
+it('keeps all five labels at home and hides labels that would cover a nearer island on rotation', () => {
+  for (const [width, height] of [[278, 240], [330, 240], [948, 551]]) {
+    const front = mapPins(mapCamera(homeView, width / height), width, height);
+    expect(front.filter(p => p.visible)).toHaveLength(5);
+    for (const { x, y } of front) {
+      expect(x).toBeGreaterThan(16);
+      expect(x).toBeLessThan(width - 16);
+      expect(y).toBeLessThan(height - 10);
+    }
+  }
+  const fromSide = mapCamera({ ...homeView, yaw: Math.PI / 2, pitch: 0.42 }, 1.72);
+  const pins = mapPins(fromSide, 688, 400);
+  expect(pins[4].visible).toBe(true);
+  expect(pins[0].visible).toBe(false);
 });

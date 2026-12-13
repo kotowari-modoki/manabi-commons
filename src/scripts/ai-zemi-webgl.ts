@@ -2,7 +2,12 @@
 // ABOUTME: Gracefully falls back to static SVG when WebGL is unavailable and respects prefers-reduced-motion.
 
 import type { ThemeId } from './ai-zemi-core';
-import type { WebGLMapState } from './ai-zemi-islands';
+import {
+  bladeAngle, boatPosition, buildIslands, homeView, hub, islands, mapCamera, mapPins,
+  pickIsland, windmillBlades, type WebGLMapState,
+} from './ai-zemi-islands';
+import { clouds, gulls, mapFragment, mapVertex, ocean, sailboat } from './ai-zemi-map-art';
+import { bindMapControls } from './ai-zemi-map-controls';
 import { createBuilder, pushBox, type MeshBuilder } from './ai-zemi-mesh';
 export { createBuilder, pushBox, type MeshBuilder } from './ai-zemi-mesh';
 export type { WebGLMapState } from './ai-zemi-islands';
@@ -108,6 +113,14 @@ const FRAG_SRC = `
   }
 `;
 
+function getWebGL(canvas: HTMLCanvasElement) {
+  try {
+    return canvas.getContext('webgl', { antialias: true, alpha: false });
+  } catch {
+    return null;
+  }
+}
+
 function compileShader(gl: WebGLRenderingContext, type: number, src: string): WebGLShader | null {
   const sh = gl.createShader(type);
   if (!sh) return null;
@@ -137,7 +150,7 @@ export function createGLScene(
   initialDist: number,
   onContextLost?: () => void,
 ): GLScene | null {
-  const gl = canvas.getContext('webgl', { antialias: true, alpha: false });
+  const gl = getWebGL(canvas);
   if (!gl) return null;
 
   const vs = compileShader(gl, gl.VERTEX_SHADER, VERT_SRC);
@@ -173,6 +186,12 @@ export function createGLScene(
   let lastY = 0;
   let rafId: number | null = null;
   let frameCb: ((t: number) => void) | null = null;
+  // The explorer base shares the home page with the map, usually several screens below it.
+  let visible = !('IntersectionObserver' in window);
+  const visibility = visible ? null : new IntersectionObserver(entries => {
+    visible = entries[entries.length - 1].isIntersecting;
+  });
+  visibility?.observe(canvas);
 
   function resize(): void {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -226,6 +245,7 @@ export function createGLScene(
   function dispose(): void {
     if (disposed) return;
     disposed = true;
+    visibility?.disconnect();
     if (rafId !== null) {
       window.cancelAnimationFrame(rafId);
       rafId = null;
@@ -321,7 +341,7 @@ export function createGLScene(
         dispose();
         return;
       }
-      if (!document.hidden && frameCb && (orbit || (!paused && t - lastFrame >= 50))) {
+      if (visible && !document.hidden && frameCb && (orbit || (!paused && t - lastFrame >= 50))) {
         lastFrame = t;
         if (orbit && !dragging && !paused) yaw += 0.0022;
         frameCb(t * 0.001);
@@ -382,65 +402,93 @@ const THEME_PALETTE: Record<
 // ============================================================================
 
 const mapControllers = new WeakMap<HTMLElement, { update: (state: WebGLMapState) => void }>();
+const failedMaps = new WeakSet<HTMLElement>();
 
-function buildMapMesh(state: WebGLMapState, t: number): { mesh: MeshBuilder; bg: [number, number, number] } {
-  const pal = THEME_PALETTE[state.theme] ?? THEME_PALETTE.lab;
-  const b = createBuilder();
+function createMapPainter(gl: WebGLRenderingContext) {
+  const vs = compileShader(gl, gl.VERTEX_SHADER, mapVertex);
+  const fs = compileShader(gl, gl.FRAGMENT_SHADER, mapFragment);
+  const program = gl.createProgram();
+  const buffer = gl.createBuffer();
+  if (!vs || !fs || !program || !buffer) {
+    gl.deleteShader(vs);
+    gl.deleteShader(fs);
+    gl.deleteProgram(program);
+    gl.deleteBuffer(buffer);
+    return null;
+  }
+  gl.attachShader(program, vs);
+  gl.attachShader(program, fs);
+  gl.linkProgram(program);
+  gl.deleteShader(vs);
+  gl.deleteShader(fs);
+  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
+    gl.deleteBuffer(buffer);
+    gl.deleteProgram(program);
+    return null;
+  }
 
-  // Sea / space plane
-  pushBox(b, 0, -0.45, 0, 9.6, 0.25, 4.6, pal.water);
-
-  // 5 islands along an adventure curve
-  const islands: Array<{ id: string; x: number; z: number; color: [number, number, number] }> = [
-    { id: 'day-1', x: -3.4, z: 0.7, color: [0.32, 0.82, 0.56] },
-    { id: 'day-2', x: -1.7, z: -0.65, color: [0.36, 0.78, 0.88] },
-    { id: 'day-3', x: 0.0, z: 0.55, color: [0.98, 0.78, 0.34] },
-    { id: 'day-4', x: 1.85, z: -0.55, color: [0.44, 0.85, 0.44] },
-    { id: 'day-5', x: 3.5, z: 0.45, color: [0.68, 0.56, 0.96] },
-  ];
-
-  islands.forEach((isl, idx) => {
-    const done = state.completedAreas.includes(isl.id);
-    const review = state.reviewAreas.includes(isl.id);
-    const bob = Math.sin(t * 1.4 + idx) * 0.04;
-
-    // A stepped shore, a grassy ledge and a lookout with a contrasting roof.
-    pushBox(b, isl.x, -0.25 + bob, isl.z, 1.5, 0.26, 1.45, [0.96, 0.8, 0.51]);
-    pushBox(b, isl.x, -0.01 + bob, isl.z, 1.21, 0.24, 1.18, [0.65, 0.4, 0.29]);
-    pushBox(b, isl.x, 0.16 + bob, isl.z, 1.29, 0.1, 1.26, done ? isl.color : pal.ground);
-    const height = 0.32 + idx % 3 * 0.12;
-    pushBox(b, isl.x, 0.21 + height / 2 + bob, isl.z, 0.44, height, 0.45, [0.97, 0.94, 0.85]);
-    pushBox(b, isl.x, 0.27 + height + bob, isl.z, 0.56, 0.12, 0.54, done ? [1, 0.8, 0.17] : isl.color);
-    pushBox(b, isl.x, 0.32 + bob, isl.z + 0.23, 0.14, 0.22, 0.03, [0.14, 0.23, 0.39]);
-    pushBox(b, isl.x - 0.42, 0.34 + bob, isl.z + 0.23, 0.09, 0.26, 0.09, [0.48, 0.31, 0.21]);
-    pushBox(b, isl.x - 0.42, 0.55 + bob, isl.z + 0.23, 0.27, 0.29, 0.27, [0.1, 0.59, 0.35]);
-
-    // Victory flag when cleared
-    if (done) {
-      pushBox(b, isl.x + 0.36, 0.68 + bob, isl.z - 0.25, 0.06, 0.75, 0.06, [0.4, 0.25, 0.15]);
-      pushBox(b, isl.x + 0.54, 0.95 + bob, isl.z - 0.25, 0.32, 0.2, 0.06, [0.98, 0.45, 0.12]);
-    }
-    // Floating review beacon
-    if (review) {
-      const pulse = 1.15 + Math.sin(t * 4) * 0.12;
-      pushBox(b, isl.x, pulse + bob, isl.z, 0.24, 0.24, 0.24, [0.98, 0.36, 0.24]);
-    }
+  gl.useProgram(program);
+  gl.enable(gl.DEPTH_TEST);
+  gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+  ['aPos', 'aNormal', 'aColor'].forEach((name, i) => {
+    const loc = gl.getAttribLocation(program, name);
+    gl.enableVertexAttribArray(loc);
+    gl.vertexAttribPointer(loc, 3, gl.FLOAT, false, 36, i * 12);
   });
+  const uniform = (name: string) => gl.getUniformLocation(program, name);
+  const camera = uniform('uMvp'), time = uniform('uTime'), boat = uniform('uBoat');
+  const part = uniform('uPart'), water = uniform('uWater'), rotor = uniform('uRotor');
+  gl.uniform3fv(uniform('uCoast[0]'), islands.flatMap(i => [i.x, i.z, i.radius]));
+  const ranges: Array<{ first: number; count: number }> = [];
 
-  // Stepping bridges between Day 1-2-3
-  pushBox(b, -2.55, -0.15, 0.02, 0.7, 0.08, 0.26, [0.82, 0.66, 0.42]);
-  pushBox(b, -0.85, -0.15, -0.05, 0.7, 0.08, 0.26, [0.82, 0.66, 0.42]);
+  function upload(models: ReturnType<typeof buildIslands>, state: WebGLMapState) {
+    // One interleaved buffer. The ranges correspond to uPart in the map shaders.
+    const groups = [
+      [ocean()], models.map(i => i.mesh), [sailboat(state.boatUnlocked)],
+      [clouds()], [gulls()], [windmillBlades(0)],
+    ];
+    const size = groups.flat().reduce((sum, m) => sum + m.positions.length * 3, 0);
+    const data = new Float32Array(size);
+    ranges.length = 0;
+    let offset = 0;
+    for (const group of groups) {
+      const first = offset / 9;
+      for (const mesh of group) {
+        for (let i = 0; i < mesh.positions.length; i += 3) {
+          for (const values of [mesh.positions, mesh.normals, mesh.colors]) {
+            data[offset++] = values[i];
+            data[offset++] = values[i + 1];
+            data[offset++] = values[i + 2];
+          }
+        }
+      }
+      ranges.push({ first, count: offset / 9 - first });
+    }
+    gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW);
+    gl.uniform3fv(water, THEME_PALETTE[state.theme].water);
+  }
 
-  // 3D Explorer Boat sailing between Day 3 and Day 4
-  const boatProgress = state.boatUnlocked ? 0.5 + Math.sin(t * 0.9) * 0.32 : 0.0;
-  const bx = 0.75 + boatProgress * 0.55;
-  const bz = 0.05 + Math.sin(t * 1.8) * 0.08;
-  const by = -0.18 + Math.sin(t * 2.5) * 0.04;
-  pushBox(b, bx, by, bz, 0.56, 0.18, 0.28, [0.76, 0.38, 0.14]);
-  pushBox(b, bx, by + 0.32, bz, 0.05, 0.52, 0.05, [0.95, 0.92, 0.85]);
-  pushBox(b, bx + 0.14, by + 0.38, bz, 0.26, 0.3, 0.04, state.boatUnlocked ? [1.0, 0.95, 0.45] : [0.95, 0.98, 1.0]);
+  function draw(matrix: Float32Array, seconds: number, unlocked: boolean) {
+    gl.viewport(0, 0, gl.drawingBufferWidth, gl.drawingBufferHeight);
+    gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+    gl.uniformMatrix4fv(camera, false, matrix);
+    gl.uniform1f(time, seconds);
+    gl.uniform3fv(boat, boatPosition(unlocked, seconds));
+    const angle = bladeAngle(seconds);
+    gl.uniform4f(rotor, hub[0], hub[1], Math.cos(angle), Math.sin(angle));
+    ranges.forEach(({ first, count }, i) => {
+      gl.uniform1i(part, i);
+      gl.drawArrays(gl.TRIANGLES, first, count);
+    });
+  }
 
-  return { mesh: b, bg: pal.bg };
+  return {
+    upload, draw,
+    dispose() {
+      gl.deleteBuffer(buffer);
+      gl.deleteProgram(program);
+    },
+  };
 }
 
 export function renderWebGLAdventureMap(
@@ -448,42 +496,145 @@ export function renderWebGLAdventureMap(
   state: WebGLMapState,
   onContextLost?: () => void,
 ): boolean {
-  let ctrl = mapControllers.get(container);
-  if (!ctrl) {
-    const canvas = document.createElement('canvas');
-    canvas.className = 'az-webgl-canvas';
-    canvas.setAttribute('aria-label', '3D冒険マップ（ドラッグまたは矢印キーで回転、スペースキーで一時停止できます）');
-    canvas.setAttribute('role', 'img');
-    container.textContent = '';
-    container.appendChild(canvas);
-
-    const scene = createGLScene(canvas, 0.12, 0.62, 7.6, () => {
-      mapControllers.delete(container);
-      container.textContent = '';
-      onContextLost?.();
-    });
-    if (!scene) {
-      container.textContent = '';
-      return false;
-    }
-
-    let currentState = state;
-    scene.startLoop((t) => {
-      const built = buildMapMesh(currentState, t);
-      scene.setMesh(built.mesh, built.bg, false);
-    });
-
-    ctrl = {
-      update(next) {
-        currentState = next;
-        const built = buildMapMesh(currentState, 0);
-        scene.setMesh(built.mesh, built.bg, true);
-      },
-    };
-    mapControllers.set(container, ctrl);
-  } else {
-    ctrl.update(state);
+  const current = mapControllers.get(container);
+  if (current) {
+    current.update(state);
+    return true;
   }
+  if (failedMaps.has(container)) return false;
+  const canvas = container.querySelector('canvas');
+  if (!canvas) return false;
+  const gl = getWebGL(canvas);
+  const painter = gl && createMapPainter(gl);
+  if (!gl || !painter) {
+    failedMaps.add(container);
+    return false;
+  }
+
+  const controller = new AbortController();
+  const { signal } = controller;
+  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const pause = container.querySelector<HTMLButtonElement>('[data-map-action="Enter"]')!;
+  const pins = Array.from(container.querySelectorAll<HTMLElement>('[data-az-pin]'));
+  let view = homeView;
+  let matrix = mapCamera(view, 1);
+  let models = buildIslands(state);
+  painter.upload(models, state);
+
+  // Position the labels in CSS pixels only when the projection changes.
+  const resize = () => {
+    const width = canvas.clientWidth, height = canvas.clientHeight;
+    if (!width || !height) return;
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    const w = Math.round(width * dpr), h = Math.round(height * dpr);
+    if (canvas.width !== w) canvas.width = w;
+    if (canvas.height !== h) canvas.height = h;
+    matrix = mapCamera(view, width / height);
+    const layout = mapPins(matrix, width, height);
+    pins.forEach((pin, i) => {
+      const { x, y, visible } = layout[i];
+      pin.hidden = !visible;
+      pin.style.left = x + 'px';
+      pin.style.top = y + 'px';
+    });
+  };
+
+  let visible = !('IntersectionObserver' in window);
+  let paused = false;
+  let seconds = 0;
+  let last: number | undefined;
+  let request: number | undefined;
+  let dirty = true;
+
+  function schedule() {
+    if (signal.aborted || !visible || document.hidden || request !== undefined) return;
+    if (dirty || (!paused && !motion.matches)) request = requestAnimationFrame(frame);
+  }
+  const frame = (now: number) => {
+    request = undefined;
+    if (!canvas.isConnected) return dispose();
+    if (!visible || document.hidden || gl.isContextLost()) return;
+    const elapsed = last === undefined ? 0 : now - last;
+    if (dirty || elapsed >= 1000 / 30 - 1) {
+      if (!paused && !motion.matches) seconds += Math.min(elapsed, 100) / 1000;
+      last = now;
+      painter.draw(matrix, seconds, state.boatUnlocked);
+      dirty = false;
+    }
+    schedule();
+  };
+  function refresh() {
+    dirty = true;
+    schedule();
+  }
+  function syncAnimation() {
+    if (request !== undefined) cancelAnimationFrame(request);
+    request = last = undefined;
+    pause.hidden = motion.matches;
+    pause.textContent = paused ? '動かす' : '動きを止める';
+    refresh();
+  }
+
+  const observer = visible ? null : new IntersectionObserver(entries => {
+    visible = entries[entries.length - 1].isIntersecting;
+    syncAnimation();
+  });
+  observer?.observe(canvas);
+  const sizeObserver = new ResizeObserver(() => {
+    resize();
+    refresh();
+  });
+  sizeObserver.observe(canvas);
+  motion.addEventListener('change', syncAnimation, { signal });
+  document.addEventListener('visibilitychange', syncAnimation, { signal });
+
+  const dispose = () => {
+    controller.abort();
+    observer?.disconnect();
+    sizeObserver.disconnect();
+    if (request !== undefined) cancelAnimationFrame(request);
+    if (!gl.isContextLost()) painter.dispose();
+    mapControllers.delete(container);
+  };
+  canvas.addEventListener('webglcontextlost', e => {
+    e.preventDefault();
+    dispose();
+    failedMaps.add(container);
+    onContextLost?.();
+  }, { signal });
+  document.addEventListener('astro:before-swap', dispose, { signal });
+
+  bindMapControls(canvas, next => {
+    view = next;
+    resize();
+    refresh();
+  }, (u, v) => {
+    const rect = canvas.getBoundingClientRect();
+    const x = rect.left + (1 + u) * rect.width / 2;
+    const y = rect.top + (1 - v) * rect.height / 2;
+    const pin = pins.find(el => {
+      if (el.hidden) return false;
+      const box = el.getBoundingClientRect();
+      return x >= box.left && x <= box.right && y >= box.top && y <= box.bottom;
+    });
+    const id = pin?.dataset.azPin ?? pickIsland(models, matrix, u, v, seconds);
+    if (id) container.closest('.az-base-map')?.querySelector<HTMLAnchorElement>(`[data-az-island="${id}"]`)?.click();
+  }, () => {
+    if (!motion.matches) paused = !paused;
+    syncAnimation();
+  }, signal);
+  resize();
+  syncAnimation();
+
+  mapControllers.set(container, {
+    update(next) {
+      if (JSON.stringify(state) === JSON.stringify(next)) return;
+      state = next;
+      models = buildIslands(state);
+      painter.upload(models, state);
+      refresh();
+    },
+  });
   return true;
 }
 

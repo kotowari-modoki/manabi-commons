@@ -3,6 +3,7 @@
 
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { createEmptyStore, recordMission, STORAGE_KEYS } from './ai-zemi-core';
+import { bindMapControls } from './ai-zemi-map-controls';
 import { bootAiZemi } from './ai-zemi-boot';
 
 afterEach(() => {
@@ -87,10 +88,14 @@ describe('island navigation', () => {
   it('targets each group without WebGL and marks islands with mastered units', () => {
     document.body.innerHTML = `
       <a data-az-island="day-1" href="#island-day-1"></a>
-      <a data-az-island="day-4" href="#island-day-4"></a>
+      <a data-az-island="day-4" href="#island-day-4"><small data-az-map-status></small></a>
       <div data-az-curriculum-map></div>`;
     const store = createEmptyStore();
     store.profiles.default = recordMission(store.profiles.default, { missionId: 'day-4-step-1', stamp: 'wakatta' }).profile;
+    store.profiles.default.questions['az-review'] = {
+      area: 'day-4', band: '3-4', firstAt: '2025-01-01', firstResult: 'wrong', assisted: false,
+      lastCorrectAt: null, reviewCorrectDates: [], lifetimeRewardClaimed: false, tags: [],
+    };
     localStorage.setItem(STORAGE_KEYS.storeV2, JSON.stringify(store));
     bootAiZemi();
     const [first, fourth] = document.querySelectorAll('a[data-az-island]');
@@ -100,6 +105,7 @@ describe('island navigation', () => {
     }
     expect(first.hasAttribute('data-mastered')).toBe(false);
     expect(fourth.hasAttribute('data-mastered')).toBe(true);
+    expect(fourth.textContent).toContain('クリア・復習');
   });
 });
 
@@ -115,4 +121,66 @@ it('shows Manapiko growing after an answer and on return, without tapping to far
   robot.click();
   bootAiZemi();
   expect(document.querySelector('[data-az-growth]')!.textContent).toBe(grown);
+});
+
+describe('adventure map input', () => {
+  function mount() {
+    document.body.innerHTML = '<div><canvas></canvas><button data-map-action="Home"></button></div>';
+    const canvas = document.querySelector('canvas')!;
+    vi.spyOn(canvas, 'getBoundingClientRect').mockReturnValue(new DOMRect(20, 10, 300, 200));
+    const change = vi.fn(), tap = vi.fn(), pause = vi.fn();
+    const controller = new AbortController();
+    bindMapControls(canvas, change, tap, pause, controller.signal);
+    function pointer(type: string, id: number, x: number, y = 60) {
+      const event = new MouseEvent(type, { clientX: x, clientY: y });
+      Object.defineProperty(event, 'pointerId', { value: id });
+      canvas.dispatchEvent(event);
+    }
+    return { canvas, change, tap, pause, pointer, controller };
+  }
+
+  it('accepts a slightly wobbly tap but never a drag, cancel or remaining finger of a pinch', () => {
+    const { canvas, pointer, change, tap } = mount();
+    pointer('pointerdown', 1, 94);
+    pointer('pointermove', 1, 95);
+    pointer('pointerup', 1, 95);
+    expect(tap).not.toHaveBeenCalled();
+    canvas.click();
+    expect(tap).toHaveBeenCalledWith(-0.5, 0.5);
+    expect(change).not.toHaveBeenCalled();
+    pointer('pointerdown', 2, 30);
+    pointer('pointermove', 2, 75);
+    pointer('pointerup', 2, 30);
+    canvas.click();
+    expect(change.mock.lastCall![0].yaw).not.toBe(0);
+    pointer('pointerdown', 3, 90);
+    pointer('pointerdown', 4, 190);
+    pointer('pointermove', 4, 240);
+    expect(change.mock.lastCall![0].zoom).toBeCloseTo(1.5);
+    pointer('pointerup', 4, 240);
+    pointer('pointerup', 3, 90);
+    canvas.click();
+    pointer('pointerdown', 5, 45);
+    pointer('pointercancel', 5, 45);
+    pointer('pointerup', 5, 45);
+    canvas.click();
+    pointer('pointerdown', 6, 60);
+    pointer('pointerup', 6, 160);
+    canvas.click();
+    expect(tap).toHaveBeenCalledTimes(1);
+  });
+
+  it('supports wheel, keyboard and reset, and releases controls on context loss', () => {
+    const { canvas, controller, change, pause } = mount();
+    canvas.dispatchEvent(new WheelEvent('wheel', { deltaY: -80, clientX: 170, clientY: 110 }));
+    expect(change.mock.lastCall![0].zoom).toBeGreaterThan(1);
+    canvas.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight' }));
+    expect(change.mock.lastCall![0].yaw).toBeGreaterThan(0);
+    document.querySelector('button')!.click();
+    expect(change.mock.lastCall![0]).toMatchObject({ zoom: 1, yaw: 0 });
+    canvas.dispatchEvent(new KeyboardEvent('keydown', { key: ' ' }));
+    controller.abort();
+    canvas.dispatchEvent(new KeyboardEvent('keydown', { key: ' ' }));
+    expect(pause).toHaveBeenCalledTimes(1);
+  });
 });

@@ -30,7 +30,7 @@ content_status:
     - /japanese/grade-3-kanji-aquarium/
     - /math/grade-5-cosmo-quest/
     - /parent-guide/habit-tracking-sheet/
-  update_note: "AIゼミ Phase 1 基盤更新：案内ロボを「まなピコ」へ改称し、v2 学習きろく（週間リズム・お休みチケット・XP・バッジLv.1〜2・手動バックアップ）とお祝い演出を追加。まなピコの効果音と、学習で育つ5段階の姿を追加。未レビュー教材のため保護者確認を必須としている。"
+  update_note: "AIゼミ Phase 1 基盤更新：案内ロボを「まなピコ」へ改称し、v2 学習きろく（週間リズム・お休みチケット・XP・バッジLv.1〜2・手動バックアップ）とお祝い演出を追加。まなピコの効果音と、学習で育つ5段階の姿を追加。3Dの島からも単元を選べるようにし、島のリンクにクリアと復習を表示。未レビュー教材のため保護者確認を必須としている。"
 ---
 
 import { MASTERY_CURRICULUM } from '../../../scripts/ai-zemi-core';
@@ -148,17 +148,33 @@ import AiZemiBoot from '../../../components/AiZemiBoot.astro';
   <div class="az-voyage-banner" data-az-boat-banner>
     ⛵ 1〜3の島のうち2つクリアすると探検ボートが出航！（いまも全エリア自由に入れるよ）
   </div>
-  <div class="az-map-webgl" data-az-map-webgl hidden></div>
-  <p><span class="az-map-boat" data-az-map-boat aria-hidden="true">⛵</span> 島をえらんで、下のマップにとぼう。ひとつでもマスターすると、島に<ruby>旗<rt>はた</rt></ruby>が立つよ。</p>
+  <div class="az-map-webgl" data-az-map-webgl hidden>
+    <div class="az-map-window">
+      <canvas class="az-webgl-canvas" role="img" tabindex="0" aria-label="5つの島の3Dマップ。矢印キーで回転、＋と－で大きさを変えます。島は下のリンクからも選べます。"></canvas>
+      {MASTERY_CURRICULUM.map((cat, i) => (
+        <span class="az-map-pin" data-az-pin={cat.id} aria-hidden="true"><span>Day </span>{i + 1}</span>
+      ))}
+    </div>
+    <div class="az-map-tools" role="group" aria-label="3Dマップの操作">
+      <button type="button" data-map-action="-" aria-label="遠ざける">－</button>
+      <button type="button" data-map-action="+" aria-label="近づける">＋</button>
+      <button type="button" data-map-action="Home">もとに戻す</button>
+      <button type="button" data-map-action="Enter">動きを止める</button>
+    </div>
+    <p>島をタップしてみよう。指でなぞると地図が回るよ。2本の指を広げたり、マウスのホイールを回したりすると、近くで見られるよ。オレンジの「！」は復習の合図。</p>
+  </div>
+  <p><span class="az-map-boat" data-az-map-boat aria-hidden="true">⛵</span> 島をえらんで、下の単元にとぼう。ひとつでもマスターすると、島に<ruby>旗<rt>はた</rt></ruby>が立つよ。</p>
   <nav class="az-map-route" aria-label="島から単元をさがす">
-    {MASTERY_CURRICULUM.map(cat => (
+    {MASTERY_CURRICULUM.map((cat, i) => (
       <a class="az-island" href={'#island-' + cat.id} data-az-island={cat.id}>
         <svg viewBox="0 0 160 128" aria-hidden="true">
           <use href="/manabi-commons/images/ai-zemi/islands.svg#land" />
           <use href={'/manabi-commons/images/ai-zemi/islands.svg#' + cat.id} />
           <use class="az-island-flag" href="/manabi-commons/images/ai-zemi/islands.svg#flag" />
         </svg>
+        <small>Day {i + 1}</small>
         <span>{cat.name}</span>
+        <small data-az-map-status></small>
       </a>
     ))}
   </nav>

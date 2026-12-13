@@ -6016,16 +6016,104 @@ main:has(.bench-memo) h1 {
 }
 
 .az-map-webgl {
-  border-radius: 0.9rem;
-  overflow: hidden;
-  border: 1.5px solid var(--az-border);
-  height: 13.5rem;
-  margin-bottom: 0.65rem;
-  cursor: grab;
+  display: grid;
+  min-width: 0;
+  gap: 0.65rem;
+  font-size: 0.9rem;
 }
 
-.az-map-webgl:active {
+.az-map-window {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1.72;
+  min-height: 15rem;
+  border-radius: 1rem;
+  overflow: hidden;
+  background: #36afd6;
+  box-shadow: 0 6px 14px -8px #003b69a8;
+}
+
+.az-map-window .az-webgl-canvas {
+  position: absolute;
+  inset: 0;
+  cursor: grab;
+  touch-action: none;
+}
+
+.az-map-window .az-webgl-canvas:active {
   cursor: grabbing;
+}
+
+.az-map-pin {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  padding: 0.12rem 0.6rem;
+  border: 2px solid #fff;
+  border-radius: 99px;
+  background: #123c5b;
+  color: #fff;
+  font-weight: 800;
+  font-size: clamp(0.75rem, 1.5vw, 0.95rem);
+  line-height: 1.35;
+  white-space: nowrap;
+  box-shadow: 0 3px 6px #083d6366;
+  pointer-events: none;
+  user-select: none;
+}
+
+.az-map-tools {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.4rem;
+}
+
+.az-map-tools button {
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0.35rem 0.75rem;
+  border-radius: 1.5rem;
+  border: 1.5px solid var(--az-primary);
+  background: var(--sl-color-bg);
+  color: var(--sl-color-text);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.az-map-tools button:is(:hover, :focus-visible) {
+  color: white;
+  background: var(--az-primary);
+}
+
+.az-map-webgl:not([hidden]) ~ .az-map-route svg {
+  max-width: 5.5rem;
+}
+
+.az-map-route .az-island {
+  align-content: start;
+}
+
+@media (max-width: 34rem) {
+  .az-base-map {
+    padding: 0.75rem;
+  }
+
+  .az-map-tools button {
+    font-size: 0.82rem;
+    padding-inline: 0.43rem;
+  }
+
+  .az-map-pin {
+    width: 1.55rem;
+    line-height: 1.3rem;
+    padding: 0;
+    text-align: center;
+  }
+
+  .az-map-pin span {
+    display: none;
+  }
 }
 
 .az-webgl-canvas {

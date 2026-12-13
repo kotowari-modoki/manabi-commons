@@ -711,7 +711,14 @@ function renderAll(profile: AiZemiProfileV2): void {
   const completedAreaSet = new Set<string>(badges.filter((b) => b.level >= 1).map((b) => b.area));
   curriculum.categories.forEach((cat) => {
     if (cat.masteredCount >= 1) completedAreaSet.add(cat.id);
-    document.querySelector(`[data-az-island="${cat.id}"]`)?.toggleAttribute('data-mastered', cat.masteredCount > 0);
+    const link = document.querySelector(`[data-az-island="${cat.id}"]`);
+    const done = completedAreaSet.has(cat.id);
+    link?.toggleAttribute('data-mastered', done);
+    const status = link?.querySelector('[data-az-map-status]');
+    if (status) {
+      const review = mapProgress.reviewAreas.includes(cat.id);
+      status.textContent = [done && 'クリア', review && '復習'].filter(Boolean).join('・');
+    }
   });
   const completedAreaIds = [...completedAreaSet];
   document.querySelectorAll<HTMLElement>('[data-az-map-webgl]').forEach((el) => {
