@@ -1,6 +1,6 @@
 ---
 # ABOUTME: AIゼミ Day 4 のリアルワールドミッション（iPadをとじて実世界で学ぶ課題）です。
-# ABOUTME: 価格調査・身近な道具の観察・家族インタビューの3つから選び、紙とえんぴつで探究します。
+# ABOUTME: 三つの調査と、架空の子の言葉と行動を比べる紙上の探究を案内します。
 title: "Day 4：iPadをとじて、身近な「ふしぎ」を調査せよ！"
 description: iPadを閉じて紙とえんぴつで取り組む実世界ミッション。買い物調べ・道具の観察スケッチ・家族インタビューから選べます。
 template: splash
@@ -9,16 +9,19 @@ sidebar:
   label: "Day 4：リアルワールド"
 learning_context:
   grade: 小学3〜6年
-  subject: 総合・理科・社会・図工
-  unit: 観察・調査・インタビューとまとめ
-  curriculum_ref: "小学校学習指導要領 総合的な学習の時間（課題の設定・情報の収集・整理分析・まとめ表現）"
+  subject: 総合・理科・社会・図工・特別活動
+  unit: 観察・調査・インタビューとまとめ、学習の始め方
+  curriculum_ref: "小学校学習指導要領（平成29年告示）第5章 総合的な学習の時間 第1（2）、総則 第3の1（6）、特別活動 学級活動（3）ウに関連"
 review:
   source_ref:
+    - "文部科学省『小学校学習指導要領（平成29年告示）』総則・総合的な学習の時間・特別活動 https://www.mext.go.jp/content/20230120-mxt_kyoiku02-100002604_01.pdf"
+    - "文部科学省『小学校学習指導要領（平成29年告示）解説 特別活動編』第3章 第1節 学級活動 https://www.mext.go.jp/content/20221213-mxt_kyoiku02-100002607_014.pdf"
     - "文部科学省 小学校学習指導要領（平成29年告示）総合的な学習の時間編"
     - "まなびコモンズ 自学ノート・図工教材"
   ai_process:
     - structure
     - synthesize
+    - fact_check
   confidence: medium
   human_review: required
   safety_review: required
@@ -28,8 +31,9 @@ content_status:
   related_pages:
     - /art/kansatsu-shite-kaku/
     - /school-guide/self-study-notebook-guide/
+    - /school-guide/kodomo-no-jikan-tsukaikata/
     - /parent-guide/habit-tracking-sheet/
-  update_note: "AIゼミ PoC Day 4 教材。3つの調査ミッションそれぞれに持ち物・手順1〜3・ノートの書き方例を追加し、子どもが一人で進めやすい構成へ改善。"
+  update_note: "三つの調査とスタンプはそのままに、宿題の声かけと始め方を比べる任意の紙上活動を追加。気持ちや家族を採点せず、観察と推測を分けて考える。"
 ---
 
 import AiZemiBoot from '../../../components/AiZemiBoot.astro';
@@ -41,6 +45,7 @@ import AiZemiBoot from '../../../components/AiZemiBoot.astro';
   <div class="az-step-jump" role="navigation" aria-label="ステップ移動">
     <a class="az-step-pill" href="#step-1">Step 1（観察・しらべ）</a>
     <a class="az-step-pill" href="#step-2">Step 2（インタビュー）</a>
+    <a class="az-step-pill" href="#homework">紙で考える（宿題の声かけ）</a>
     <a class="az-step-pill" href="/manabi-commons/ai-zemi/unit-hypothesis-lab/">Step 3（実験ノート）</a>
   </div>
 </nav>
@@ -49,6 +54,7 @@ import AiZemiBoot from '../../../components/AiZemiBoot.astro';
   <summary>⚠️ 保護者確認用（未レビュー PoC 教材）</summary>
   <ul>
     <li>このミッションは画面上で入力させず、紙のノートや実物での観察・会話を促します。</li>
+    <li>声かけの例は創作です。学習の始め方を選ぶ活動として扱い、家庭での体験の発表や家族の評価は求めません。</li>
     <li>お店や屋外に出る場合は、必ず保護者と一緒に行うか、家の中にあるもので取り組めるように案内してください。</li>
     <li>レビュー状態：<code>human_review: required</code> / <code>safety_review: required</code> / <code>age_level_review: required</code></li>
   </ul>
@@ -58,7 +64,8 @@ import AiZemiBoot from '../../../components/AiZemiBoot.astro';
   <span class="az-hero-kicker">🌿 Day 4 ・ リアルワールドミッション</span>
   <p>
     きょうの主役は、iPadではなく<strong>きみの目・手・紙とえんぴつ</strong>！<br />
-    下の3つから<strong>好きなものを1つ</strong>えらんだら、iPadをとじて調査に出発しよう。
+    下の3つから<strong>好きなものを1つ</strong>えらんだら、iPadをとじて調査に出発しよう。<br />
+    紙とえんぴつだけで、<a href="#homework">宿題の声かけ</a>を考えることもできるよ。
   </p>
   <figure class="az-cover-art">
     <img src="/manabi-commons/images/ai-zemi/day-4-field-mission.webp" alt="タブレットを閉じて、紙のノートと色えんぴつ、虫めがねで葉っぱや身近な道具をスケッチしている子どもとまなピコのイラスト" width="1100" height="734" loading="eager" decoding="async" />
@@ -145,6 +152,39 @@ import AiZemiBoot from '../../../components/AiZemiBoot.astro';
     <label><input type="checkbox" /> 3. 「気づいたこと」と「新しくうまれたギモン（なぜ？）」を1つずつ紙に書いた</label>
     <label><input type="checkbox" /> 4. おうちの人に1分だけ報告してみた（話すと頭が整理されるよ！）</label>
   </div>
+</section>
+
+<section class="az-section-box" id="homework">
+  <h2>宿題の声かけでやる気はどう変わる？</h2>
+  <p>夕方4時。算数と音読の宿題があるよ。おうちの人が、時間を知らせようと「宿題をやろう」と声をかけたよ。</p>
+  <div class="az-grid" style="grid-template-columns:repeat(auto-fit,minmax(min(17rem,100%),1fr))">
+    <article class="az-card">
+      <h3>えんぴつを手にした子</h3>
+      <p>「今やろうと思ってたのに。ちょっとやる気が下がった」と言って、えんぴつをおいた。5分後もノートはとじたまま。</p>
+    </article>
+    <article class="az-card">
+      <h3>本にむちゅうだった子</h3>
+      <p>「もう4時？　思い出せて助かった！」と言って、本にしおりをはさんだ。5分後には算数の1問目を書いていた。</p>
+    </article>
+  </div>
+  <p>どちらも作り話だよ。どちらの気持ちも大切にしよう。家の人に点をつけたり、きみの家のことを書いたり、話したりしなくていいよ。</p>
+
+  <h3>紙に書いて、2通りの始め方をくらべよう</h3>
+  <ol>
+    <li>「同じ一言で、どうして気持ちがちがったのかな？」のように、ふしぎに思ったことを一つ書こう。</li>
+    <li>どちらかの子をえらぼう。紙に「<strong>声かけ → 気持ち → 何を始めたか → 次の声かけ</strong>」の順に書こう。「まだ始めていない」でもいいよ。次に大人が何と言いそうかは、きみの予想だよ。</li>
+    <li>同じ子、同じ時こく、同じ宿題で、はじめの一言を「音読と算数、どっちから始める？」にかえよう。自分でえらべたら、そのあとの三つはどうなるかな？　下の行に書いて、ちがうところに丸をつけよう。</li>
+  </ol>
+  <p><ruby>矢印<rt>やじるし</rt></ruby>は「こうつながるかも」というしるしだよ。<ruby>観察<rt>かんさつ</rt></ruby>したこと（見たこと・聞いた言葉）には「見た・聞いた」、そこから考えたことには「かも」と書きそえよう。つかれや問題のむずかしさなど、声かけのほかに考えられるわけも一つ書こう。</p>
+  <p>さいごに、その子のつもりで「次は『＿＿』って言ってほしいな」と、たのみたい一言を紙にのこそう。ここまででおしまい。スタンプはいらないよ。</p>
+  <details>
+    <summary>えんぴつをおいた子のメモを見てみる</summary>
+    <p><strong>見た・聞いた</strong>　「宿題をやろう」→「やる気が下がった」→ 5分後もノートはとじたまま。<strong>次の声は予想</strong>　→「いっしょに見ようか？」</p>
+    <p><strong>もしも（ここからは全部予想）</strong>　「どっちから始める？」→「音読ならできそう」→ 教科書を開く →「聞いていようか？」</p>
+    <p>つかれていて、どちらでも休みたかったのかも。ノートを見ただけでは、気持ちまではわからないね。</p>
+    <p><strong>たのみたい一言</strong>　次は「何から始めたい？」って聞いてほしいな。</p>
+  </details>
+  <p><a href="/manabi-commons/school-guide/kodomo-no-jikan-tsukaikata/#はじめる前にかかる時間を小さく考える">「子どもの時間のつかい方」で、小さく始めるくふうを見よう</a></p>
 </section>
 
 <section class="az-section-box">

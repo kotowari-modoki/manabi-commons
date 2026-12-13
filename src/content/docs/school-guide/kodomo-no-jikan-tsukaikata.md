@@ -1,13 +1,31 @@
 ---
+# ABOUTME: 小学3〜6年生向けに、宿題や遊び、休けいの時間の整え方を紹介します。
+# ABOUTME: 課題の分け方と、始め方を選ぶ紙上の探究へ案内します。
 title: 子どもの時間のつかい方
 description: 宿題、遊び、休けいのバランスをとりながら、自分で時間をつかうコツを子ども向けにまとめたページです。
 sidebar:
   order: 4
+learning_context:
+  grade: 小学3〜6年
+  subject: 学びのガイド・特別活動
+  unit: 学習の見通しと時間の使い方
+  curriculum_ref: 小学校学習指導要領（平成29年告示）総則 第3の1（6）、特別活動 学級活動（3）ウに関連
+review:
+  source_ref:
+    - "文部科学省『小学校学習指導要領（平成29年告示）』総則・特別活動 https://www.mext.go.jp/content/20230120-mxt_kyoiku02-100002604_01.pdf"
+    - "文部科学省『小学校学習指導要領（平成29年告示）解説 特別活動編』第3章 第1節 学級活動 https://www.mext.go.jp/content/20221213-mxt_kyoiku02-100002607_014.pdf"
+  ai_process: [structure, synthesize, fact_check]
+  confidence: medium
+  human_review: required
+  safety_review: required
+  age_level_review: required
 content_status:
+  claim_status: tentative
   related_pages:
+    - /ai-zemi/day-4-real-world/
     - /school-guide/how-to-tackle-hard-tasks/
     - /school-guide/shogakko-manabi-no-yakusoku/
-  update_note: "複数の予定を整える方法と、一つの難しい課題を小さくする方法の使い分けが分かるよう、作戦ノートへの案内と関連ページを追加。"
+  update_note: "時間の使い方と作戦ノートへの案内に加え、始め方を自分で選べた場合の気持ちを考えるAIゼミの紙上活動へ接続。"
 ---
 
 > このページは、小学校中学年から高学年の子どもが、毎日の宿題、遊び、休けいの時間を少しずつ自分で整えられるようにするためのガイドです。
@@ -49,6 +67,10 @@ content_status:
 
 このように小さくすると、「まずこれだけやろう」と決めやすくなります。
 やる前から全部を一気に終わらせようとしなくて大丈夫です。
+
+「宿題をやろう」と声をかけられて、ほっとする子も、気持ちがしぼむ子もいます。
+「どっちから始める？」と聞かれたら、どうでしょう。
+[AIゼミ「宿題の声かけでやる気はどう変わる？」](/manabi-commons/ai-zemi/day-4-real-world/#homework)で、作り話の2人を手がかりに、紙の上でくらべてみましょう。
 
 ## 1日の時間わけの例
 
