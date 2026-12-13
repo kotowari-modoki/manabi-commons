@@ -2076,6 +2076,25 @@ export function deriveCurriculumProgress(profile: AiZemiProfileV2): CurriculumPr
   };
 }
 
+const MANAPIKO_STAGES = [
+  { min: 0, name: 'たね', line: '頭の上に、小さなたねをのせたよ。何が出てくるかな？' },
+  { min: 1, name: 'ふたば', line: 'ぴょこっ！ きみが考えたら、ふたばが出たよ。' },
+  { min: 5, name: 'つぼみ', line: 'つぼみがふくらんだよ。どんな色の花がさくと思う？' },
+  { min: 15, name: '花', line: 'いっしょに考えてきたことが、お花になったよ！' },
+  { min: 35, name: '星の花', line: '星の花が光ってる！ きみのいちばんの発見は何だった？' },
+];
+
+export function deriveManapikoGrowth(profile: AiZemiProfileV2, curriculum = deriveCurriculumProgress(profile)) {
+  // The same quiz can have both an imported key and its current ID.
+  const tried = new Set(Object.keys(profile.questions).map(id => id.replace(/^legacy:/, '')));
+  for (const [id, legacy] of Object.entries(CURRENT_ID_TO_LEGACY_KEY)) {
+    if (tried.has(id)) tried.delete(legacy);
+  }
+  const stars = tried.size + 2 * curriculum.masteredCount;
+  const stage = MANAPIKO_STAGES.filter(s => stars >= s.min).length;
+  return { stage, stars, ...MANAPIKO_STAGES[stage - 1], next: MANAPIKO_STAGES[stage] ?? null };
+}
+
 export const TOWN_BUDGET = 28;
 export const POWER_PERIODS = ['朝', '昼', '夕方', '夜'] as const;
 const TOWN_DEMAND = [4, 5, 6, 5];

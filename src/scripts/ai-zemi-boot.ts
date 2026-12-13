@@ -8,6 +8,7 @@ import {
   decodeBackup,
   deriveBadges,
   deriveCurriculumProgress,
+  deriveManapikoGrowth,
   deriveMapProgress,
   deriveReviewQueue,
   deriveStreakSummary,
@@ -654,6 +655,24 @@ function renderAll(profile: AiZemiProfileV2): void {
   const isLower = profile.settings.gradeBand === '3-4';
 
   const curriculum = deriveCurriculumProgress(profile);
+  const growth = deriveManapikoGrowth(profile, curriculum);
+  document.querySelectorAll<HTMLElement>('[data-az-manapiko-btn]').forEach(btn => {
+    btn.dataset.stage = String(growth.stage);
+  });
+  document.querySelectorAll<HTMLElement>('[data-az-growth]').forEach(el => {
+    const goal = growth.next ? `あと${growth.next.min - growth.stars}こで「${growth.next.name}」` : '星の花がさいたよ！';
+    el.textContent = `今は「${growth.name}」　★ ${growth.stars}こ　${goal}`;
+  });
+  document.querySelectorAll<HTMLElement>('.az-topbar').forEach(nav => {
+    let link = nav.querySelector<HTMLAnchorElement>('.az-growth-link');
+    if (!link) {
+      link = document.createElement('a');
+      link.className = 'az-growth-link';
+      link.href = '/manabi-commons/ai-zemi/#manapiko';
+      nav.append(link);
+    }
+    link.textContent = `まなピコ「${growth.name}」 ★ ${growth.stars}こ`;
+  });
 
   document.querySelectorAll<HTMLElement>('[data-az-progress-count]').forEach((el) => {
     el.textContent = `${completedCount} / ${MISSION_AREAS.length}`;
@@ -1167,6 +1186,7 @@ function initControls(): void {
       if (unsavedSound.get(profile.id) ?? profile.settings.soundEnabled) chirp();
       const streak = deriveStreakSummary(profile);
       const dynamicLines = [
+        deriveManapikoGrowth(profile).line,
         ...MANAPIKO_TIPS,
         `いまのたんけん経験値は ${profile.points.totalEarned} XP だよ！`,
         `おやすみチケットは ${streak.restTickets}枚 もっているよ。休みたいときは休んでOK！`,

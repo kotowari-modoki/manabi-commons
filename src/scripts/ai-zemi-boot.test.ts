@@ -102,3 +102,17 @@ describe('island navigation', () => {
     expect(fourth.hasAttribute('data-mastered')).toBe(true);
   });
 });
+
+it('shows Manapiko growing after an answer and on return, without tapping to farm rewards', () => {
+  document.body.innerHTML = '<button data-az-manapiko-btn></button><span data-az-growth></span>';
+  bootAiZemi();
+  const robot = document.querySelector('button')!;
+  expect(robot.dataset.stage).toBe('1');
+  document.dispatchEvent(new CustomEvent('manabi:quiz-answer', { detail: { id: 'az-test', correct: false } }));
+  expect(robot.dataset.stage).toBe('2');
+  const grown = document.querySelector('[data-az-growth]')!.textContent;
+  expect(grown).toContain('ふたば');
+  robot.click();
+  bootAiZemi();
+  expect(document.querySelector('[data-az-growth]')!.textContent).toBe(grown);
+});

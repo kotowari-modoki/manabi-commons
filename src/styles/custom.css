@@ -5479,6 +5479,59 @@ main:has(.bench-memo) h1 {
   object-fit: cover;
 }
 
+#manapiko {
+  scroll-margin-top: 6rem;
+  padding-top: 1.6rem;
+  justify-content: center;
+}
+
+.az-growth {
+  display: grid;
+  margin-top: 0.65rem;
+  border-top: 1px dashed currentColor;
+  padding-top: 0.5rem;
+  font-size: 0.88rem;
+  font-weight: 400;
+}
+
+.az-growth-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 0.88rem;
+}
+
+.az-sprout {
+  position: absolute;
+  bottom: calc(100% - 8px);
+  width: 4.5rem;
+  pointer-events: none;
+  filter: drop-shadow(0 2px 1px #12353a33);
+}
+
+.az-sprout :is(.az-leaves, .az-bud, .az-flower, .az-star-flower) {
+  display: none;
+}
+
+.az-manapiko-btn[data-stage]:not([data-stage='1']) .az-leaves,
+.az-manapiko-btn[data-stage='3'] .az-bud,
+.az-manapiko-btn[data-stage='4'] .az-flower,
+.az-manapiko-btn[data-stage='5'] .az-star-flower {
+  display: inline;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .az-manapiko-bounce .az-sprout {
+    transform-origin: bottom center;
+    animation: az-sprout-wave 480ms ease;
+  }
+}
+
+@keyframes az-sprout-wave {
+  30% { transform: rotate(14deg); }
+  65% { transform: rotate(-9deg); }
+}
+
 .az-manapiko-mood {
   position: absolute;
   right: -4px;

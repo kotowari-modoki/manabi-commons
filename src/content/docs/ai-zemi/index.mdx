@@ -30,7 +30,7 @@ content_status:
     - /japanese/grade-3-kanji-aquarium/
     - /math/grade-5-cosmo-quest/
     - /parent-guide/habit-tracking-sheet/
-  update_note: "AIゼミ Phase 1 基盤更新：案内ロボを「まなピコ」へ改称し、v2 学習きろく（週間リズム・お休みチケット・XP・バッジLv.1〜2・手動バックアップ）とお祝い演出を追加。まなピコの効果音とオン・オフ設定を追加。未レビュー教材のため保護者確認を必須としている。"
+  update_note: "AIゼミ Phase 1 基盤更新：案内ロボを「まなピコ」へ改称し、v2 学習きろく（週間リズム・お休みチケット・XP・バッジLv.1〜2・手動バックアップ）とお祝い演出を追加。まなピコの効果音と、学習で育つ5段階の姿を追加。未レビュー教材のため保護者確認を必須としている。"
 ---
 
 import { MASTERY_CURRICULUM } from '../../../scripts/ai-zemi-core';
@@ -62,7 +62,7 @@ import AiZemiBoot from '../../../components/AiZemiBoot.astro';
     />
   </figure>
   <span class="az-hero-kicker" data-az-theme-kicker>🔭 サイエンス研究所ベース</span>
-  <div class="az-labot-row">
+  <div class="az-labot-row" id="manapiko">
     <button
       type="button"
       class="az-manapiko-btn"
@@ -80,6 +80,20 @@ import AiZemiBoot from '../../../components/AiZemiBoot.astro';
           decoding="async"
         />
         <span class="az-manapiko-mood" data-az-manapiko-mood>😊</span>
+        <svg class="az-sprout" viewBox="0 0 80 54">
+          <ellipse cx="40" cy="47" rx="9" ry="5" fill="#ffcb56" stroke="#76482d" stroke-width="2" />
+          <g class="az-leaves" stroke="#126546" stroke-width="2.5">
+            <path d="M40 47V25" />
+            <path d="M40 41Q20 45 13 24Q34 21 40 41Z" fill="#a0e35f" />
+            <path d="M40 37Q42 19 67 20Q64 39 40 37Z" fill="#39c07b" />
+          </g>
+          <path class="az-bud" d="M40 30Q20 20 40 6Q60 20 40 30Z" fill="#ff868d" stroke="#aa3963" stroke-width="2" />
+          <g class="az-flower">
+            <path d="M33 12Q40 -6 47 12Q67 14 52 26Q54 43 40 33Q26 43 28 26Q13 14 33 12Z" fill="#ff8aa0" stroke="#a82454" stroke-width="2" />
+            <circle cx="40" cy="21" r="7" fill="#ffec77" />
+          </g>
+          <path class="az-star-flower" d="M40 3 46 14 60 16 50 26 53 39 40 32 27 39 30 26 20 16 34 14Z" fill="#ffdf55" stroke="#ab5e0c" stroke-width="2.5" />
+        </svg>
       </div>
       <span class="az-manapiko-tap-hint">タップで会話</span>
     </button>
@@ -89,6 +103,10 @@ import AiZemiBoot from '../../../components/AiZemiBoot.astro';
         <button type="button" class="az-theme-btn" data-az-sound aria-label="まなピコの音" aria-pressed="true">♪ 音 オン</button>
       </div>
       <span data-az-labot-msg aria-live="polite">ようこそ探検基地へ！まなピコだよ。気になる研究棟をタップして、きょうの実験をえらぼう。</span>
+      <div class="az-growth">
+        <strong data-az-growth role="status"></strong>
+        <span>はじめて答えた問題は、まちがえても星が1こ。単元をマスターすると、さらに2こ！ 星でまなピコが育つよ。お休みしてもそのままだよ。</span>
+      </div>
     </div>
   </div>
   <div class="az-status-strip" aria-label="今週のきろく">
@@ -440,7 +458,7 @@ import AiZemiBoot from '../../../components/AiZemiBoot.astro';
     <a class="az-reset-btn" style="text-decoration:none; display:inline-flex; align-items:center;" href="/manabi-commons/ai-zemi/parent-guide/">おうちの方へ（運用・追加ガイド）</a>
   </div>
   <div data-az-reset-confirm hidden class="az-reset-row">
-    <span>ほんとうにリセットする？（クリア記録・XP・バッジ・AIゼミのクイズ記録が消えます。学年コース・テーマ・音の設定はそのまま残ります）</span>
+    <span>ほんとうにリセットする？（クリア記録・XP・バッジ・まなピコの成長・AIゼミのクイズ記録が消えます。学年コース・テーマ・音の設定はそのまま残ります）</span>
     <button type="button" class="az-reset-btn" data-az-reset-yes>はい、リセットする</button>
     <button type="button" class="az-reset-btn" data-az-reset-no>やめる</button>
   </div>

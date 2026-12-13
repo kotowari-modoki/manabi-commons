@@ -10,6 +10,7 @@ import {
   deriveBadges,
   deriveBaseLevel,
   deriveCurriculumProgress,
+  deriveManapikoGrowth,
   deriveMapProgress,
   deriveReviewQueue,
   deriveStreakSummary,
@@ -762,5 +763,42 @@ describe('Day 3 lab models', () => {
     profile = recordSimulatorRun(profile, lab, true).profile;
     expect(unit()?.status).toBe('mastered');
     expect(deriveCurriculumProgress(profile).masteredCount).toBe(1);
+  });
+});
+
+describe('Manapiko growth', () => {
+  const attempt = {
+    questionId: 'az-spark-34-1', band: '3-4', area: 'spark',
+    correct: false, choiceCount: 3, now: new Date(2026, 11, 14),
+  } as const;
+
+  it('counts trying each problem once, even on a miss, and never decays with time', () => {
+    const initial = createEmptyProfile();
+    expect(deriveManapikoGrowth(initial)).toMatchObject({ stage: 1, stars: 0 });
+    const started = recordAnswer(initial, { ...attempt, tags: [] }).profile;
+    expect(deriveManapikoGrowth(started)).toMatchObject({ stage: 2, stars: 1 });
+    const retried = recordAnswer(started, { ...attempt, tags: [], correct: true }).profile;
+    expect(deriveManapikoGrowth(settleWeeks(retried, new Date(2027, 2, 1))))
+      .toEqual(deriveManapikoGrowth(started));
+  });
+
+  it('rewards each mastered unit once, survives backup and stays local to the learner', () => {
+    const store = createEmptyStore();
+    let p = store.profiles.default;
+    for (let i = 0; i < 3; i++) {
+      p = recordAnswer(p, { ...attempt, tags: [], questionId: 'new-' + i }).profile;
+    }
+    expect(deriveManapikoGrowth(p).stars).toBe(3);
+    p = recordSimulatorRun(p, 'juice-5day', true).profile;
+    store.profiles.default = recordSimulatorRun(p, 'juice-5day', true).profile;
+    expect(deriveManapikoGrowth(store.profiles.default)).toMatchObject({ stage: 3, stars: 5 });
+    const restored = decodeBackup(encodeBackup(store));
+    if (!restored.ok) throw new Error(restored.error);
+    expect(deriveManapikoGrowth(restored.store.profiles.default)).toEqual(deriveManapikoGrowth(p));
+    expect(deriveManapikoGrowth(createEmptyProfile('second')).stars).toBe(0);
+    for (let i = 0; i < 60; i++) {
+      p = recordAnswer(p, { ...attempt, tags: [], questionId: 'new-' + i }).profile;
+    }
+    expect(deriveManapikoGrowth(p)).toMatchObject({ stage: 5, next: null });
   });
 });
