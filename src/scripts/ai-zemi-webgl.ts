@@ -2,68 +2,15 @@
 // ABOUTME: Gracefully falls back to static SVG when WebGL is unavailable and respects prefers-reduced-motion.
 
 import type { ThemeId } from './ai-zemi-core';
-
-export interface WebGLMapState {
-  theme: ThemeId;
-  completedAreas: string[];
-  reviewAreas: string[];
-  boatUnlocked: boolean;
-}
+import type { WebGLMapState } from './ai-zemi-islands';
+import { createBuilder, pushBox, type MeshBuilder } from './ai-zemi-mesh';
+export { createBuilder, pushBox, type MeshBuilder } from './ai-zemi-mesh';
+export type { WebGLMapState } from './ai-zemi-islands';
 
 export interface WebGLBaseState {
   theme: ThemeId;
   level: 1 | 2 | 3 | 4 | 5;
   placedItems: string[];
-}
-
-export interface MeshBuilder {
-  positions: number[];
-  normals: number[];
-  colors: number[];
-}
-
-export function createBuilder(): MeshBuilder {
-  return { positions: [], normals: [], colors: [] };
-}
-
-export function pushBox(
-  b: MeshBuilder,
-  cx: number,
-  cy: number,
-  cz: number,
-  sx: number,
-  sy: number,
-  sz: number,
-  rgb: [number, number, number],
-): void {
-  const hx = sx / 2;
-  const hy = sy / 2;
-  const hz = sz / 2;
-  const x0 = cx - hx;
-  const x1 = cx + hx;
-  const y0 = cy - hy;
-  const y1 = cy + hy;
-  const z0 = cz - hz;
-  const z1 = cz + hz;
-
-  const faces: Array<{ n: [number, number, number]; v: Array<[number, number, number]> }> = [
-    { n: [0, 1, 0], v: [[x0, y1, z0], [x0, y1, z1], [x1, y1, z1], [x1, y1, z0]] }, // top
-    { n: [0, -1, 0], v: [[x0, y0, z0], [x1, y0, z0], [x1, y0, z1], [x0, y0, z1]] }, // bottom
-    { n: [0, 0, 1], v: [[x0, y0, z1], [x1, y0, z1], [x1, y1, z1], [x0, y1, z1]] }, // front
-    { n: [0, 0, -1], v: [[x1, y0, z0], [x0, y0, z0], [x0, y1, z0], [x1, y1, z0]] }, // back
-    { n: [1, 0, 0], v: [[x1, y0, z1], [x1, y0, z0], [x1, y1, z0], [x1, y1, z1]] }, // right
-    { n: [-1, 0, 0], v: [[x0, y0, z0], [x0, y0, z1], [x0, y1, z1], [x0, y1, z0]] }, // left
-  ];
-
-  for (const f of faces) {
-    const idx = [0, 1, 2, 0, 2, 3];
-    for (const k of idx) {
-      const p = f.v[k];
-      b.positions.push(p[0], p[1], p[2]);
-      b.normals.push(f.n[0], f.n[1], f.n[2]);
-      b.colors.push(rgb[0], rgb[1], rgb[2]);
-    }
-  }
 }
 
 function mat4Multiply(a: Float32Array, b: Float32Array): Float32Array {

@@ -723,6 +723,7 @@ function renderAll(profile: AiZemiProfileV2): void {
         completedAreas: completedAreaIds,
         reviewAreas: mapProgress.reviewAreas,
         boatUnlocked: mapProgress.boatUnlocked,
+        growthStage: growth.stage,
       },
       () => {
         el.hidden = true;
