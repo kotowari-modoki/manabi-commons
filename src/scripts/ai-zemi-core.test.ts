@@ -595,9 +595,9 @@ describe('Phase 3: base level, point shop, avatar, pet abilities, and co-study t
     let p = createEmptyProfile();
     const initial = deriveCurriculumProgress(p);
     expect(initial.categories).toHaveLength(5);
-    expect(initial.totalCount).toBe(22);
-    expect(initial.availableCount).toBe(22);
-    expect(initial.categories.map((category) => category.availableCount)).toEqual([4, 4, 6, 4, 4]);
+    expect(initial.totalCount).toBe(26);
+    expect(initial.availableCount).toBe(26);
+    expect(initial.categories.map((category) => category.availableCount)).toEqual([8, 4, 6, 4, 4]);
     expect(initial.masteredCount).toBe(0);
     expect(initial.categories[0].units[0].isRecommended).toBe(true);
     expect(initial.categories[0].units[1].isRecommended).toBe(false);
@@ -645,6 +645,25 @@ describe('Phase 3: base level, point shop, avatar, pet abilities, and co-study t
     }
     expect(unit()?.status).toBe('mastered');
     expect(deriveCurriculumProgress(profile).masteredCount).toBe(1);
+  });
+
+  it('tracks word problem sets independently and keeps the four original steps available', () => {
+    let profile = createEmptyProfile();
+    const units = () => deriveCurriculumProgress(profile).categories[0].units;
+    expect(units().slice(0, 4).map(unit => unit.step)).toEqual([1, 2, 3, 4]);
+    const sets = units().filter(unit => unit.step === 'special');
+    expect(sets).toHaveLength(4);
+    expect(new Set(sets.flatMap(unit => unit.questionIds)).size).toBe(12);
+    for (const [index, unit] of sets.entries()) {
+      expect(unit.totalQuestions).toBe(3);
+      for (const [i, questionId] of unit.questionIds!.entries()) {
+        profile = recordAnswer(profile, {
+          questionId, area: 'day-1', band: '3-4', tags: ['calc'], correct: true, choiceCount: 3,
+        }).profile;
+        expect(units().find(u => u.id === unit.id)?.status).toBe(i === 2 ? 'mastered' : 'in_progress');
+      }
+      expect(deriveCurriculumProgress(profile).masteredCount).toBe(index + 1);
+    }
   });
 
   it('keeps the experiment notebook and paper prototype stamps independent of earlier fieldwork', () => {

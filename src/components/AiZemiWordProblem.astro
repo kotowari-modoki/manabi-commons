@@ -1,0 +1,45 @@
+---
+// ABOUTME: Presents a word problem with separate reading, bar model and equation hints.
+// ABOUTME: Equal divisions represent equal quantities, with the shared Quiz recording answers.
+import Quiz from './Quiz.astro';
+
+interface Props {
+  id: string;
+  focus: string;
+  whole: string;
+  parts: string[];
+  mark?: number;
+  markedLabel?: string;
+  draw: string;
+  equation: string;
+  question: string;
+  choices: string[];
+  answer: number;
+  explanation: string;
+}
+
+const { id, focus, whole, parts, mark = 0, markedLabel, draw, equation, question, choices, answer, explanation } = Astro.props;
+---
+<section class="az-section-box az-word">
+  <slot />
+  <details>
+    <summary>ヒント1　何をもとめる？</summary>
+    <p>{focus}</p>
+  </details>
+  <details>
+    <summary>ヒント2　図にかこう</summary>
+    <p>{draw}</p>
+    <div class="az-strip" role="img" aria-label={`線分図。${whole}。同じ長さの${parts.length}つに分けて、左から${parts.join('、')}。${markedLabel ? '左から' + mark + 'つ分が' + markedLabel + '。' : ''}`}>
+      <div class="az-strip-whole">{whole}</div>
+      <div class="az-strip-parts">
+        {parts.map((label, i) => <span class:list={{ 'az-strip-mark': i < mark }}>{label}</span>)}
+      </div>
+      {markedLabel && <div class="az-strip-bracket" style={{ width: `${100 * mark / parts.length}%` }}>{markedLabel}</div>}
+    </div>
+  </details>
+  <details>
+    <summary>ヒント3　式を立てよう</summary>
+    <p>{equation}</p>
+  </details>
+  <Quiz id={id} area="day-1" tags={['calc', 'reading']} question={question} choices={choices} answer={answer} explanation={explanation} />
+</section>

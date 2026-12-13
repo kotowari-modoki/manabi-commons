@@ -1,0 +1,92 @@
+---
+# ABOUTME: 小5の算数「割合と百分率」を使う文章題を3問収録します。
+# ABOUTME: 求める量、線分図、式の順にヒントを開き、答えを確かめます。
+title: "小5の文章題　何が100％？"
+description: 何人、何％、全部でいくつ。もとにする量を図の上に書き、割合の問題を読み分けよう。
+template: splash
+sidebar:
+  label: "特集：小5の文章題"
+learning_context:
+  grade: 小学5年
+  subject: 算数
+  unit: 割合と百分率
+  curriculum_ref: "小学校算数 第5学年 C(3) 割合"
+review:
+  source_ref:
+    - "文部科学省 小学校学習指導要領（平成29年告示）解説 算数編 第5学年 C(3) 割合 https://www.mext.go.jp/content/20211102-mxt_kyoiku02-100002607_04.pdf#page=272"
+  ai_process: [structure, synthesize, fact_check]
+  confidence: medium
+  human_review: required
+  safety_review: required
+  age_level_review: required
+content_status:
+  claim_status: tentative
+  related_pages: [/ai-zemi/day-1-foundations/, /math/grade-5/ratio-and-percent/]
+  update_note: "考える力の特集。各問に線分図と検算を含む解説を追加。"
+---
+
+import AiZemiBoot from '../../../components/AiZemiBoot.astro';
+import Word from '../../../components/AiZemiWordProblem.astro';
+
+<div class="az-shell">
+<nav class="az-topbar" aria-label="AIゼミ ナビゲーション">
+  <a class="az-back-link" href="/manabi-commons/ai-zemi/">← 探検基地にもどる</a>
+  <a class="az-step-pill" href="/manabi-commons/ai-zemi/day-1-foundations/">考える力へ</a>
+</nav>
+
+<details class="az-review-banner">
+  <summary>保護者の方へ（レビュー前の教材）</summary>
+  <p>小5の「割合と百分率」を練習するオリジナル問題です。図の一つ分が何を表すか、お子さんに聞いてみてください。<a href="https://www.mext.go.jp/content/20211102-mxt_kyoiku02-100002607_04.pdf#page=272">文部科学省「小学校学習指導要領解説 算数編」第5学年 C(3) 割合</a></p>
+</details>
+
+<section class="az-hero">
+  <span class="az-hero-kicker">考える力 ・ 小5 算数</span>
+  <p><ruby>割合<rt>わりあい</rt></ruby>の問題では、まず「何を100％と見るのかな？」と考えよう。もとにする量を線全体で表し、同じ長さに区切るよ。</p>
+  <p>こまったら、ヒントを上から一つずつ開こう。3問に正解するとマスターだよ。</p>
+</section>
+
+## 1　畑のトマト
+
+<Word id="az-words-5-1"
+  focus="畑全体が100％で80 m²。求めたいのは、トマトを植えた部分の面積だよ。"
+  draw="100％を4つに等しく分けると、1つ分は25％。その1つ分に「？ m²」と書こう。"
+  whole="畑全体　80 m²（100％）" parts={['25％','25％','25％','25％']} mark={1} markedLabel="？m²"
+  equation="4つのうちの1つ分は80÷4。25％を小数にして、80×0.25でも求められるよ。"
+  question="トマトを植えた面積は？" choices={['20 m²','25 m²','60 m²']} answer={0}
+  explanation="80×0.25＝20。20÷80＝0.25で25％。20 m²を4つ合わせても80 m²になるね。">
+  学校の畑の面積は80 m²です。その25％にトマトを植えました。トマトを植えた面積は何 m²ですか。
+</Word>
+
+## 2　芽が出たたね
+
+<Word id="az-words-5-2"
+  focus="求めるのは、芽が出た割合だよ。まいた40こを100％と見よう。"
+  draw="40こを8こずつに区切ろう。芽が出た24こは、左の3つ分だよ。1つ分は何％かな？"
+  whole="まいた40こ（100％）" parts={['8こ','8こ','8こ','8こ','8こ']} mark={3} markedLabel="24こ"
+  equation="くらべる量÷もとにする量は24÷40。出た小数を100倍して、％で表そう。"
+  question="芽が出た割合は？" choices={['24％','40％','60％']} answer={2}
+  explanation="24÷40＝0.6で60％。40×0.6＝24だから、芽が出た数と合うね。40％は、まだ芽が出ていないほうだよ。">
+  たねを40こまき、今日までに24こから<ruby>芽<rt>め</rt></ruby>が出ました。芽が出たのは、まいたたねの何％ですか。
+</Word>
+
+## 3　全部で何本？
+
+<Word id="az-words-5-3"
+  focus="18本は全体の40％。今回は100％にあたる本数がわからないね。"
+  draw="100％を5つに等しく分けると1つ分は20％。左の2つ分が40％で18本。まず1つ分を出そう。"
+  whole="全部で ？本（100％）" parts={['20％','20％','20％','20％','20％']} mark={2} markedLabel="18本"
+  equation="18÷2で20％分を出して、5倍しよう。□×0.4＝18 から、18÷0.4 としてもいいよ。"
+  question="用意したなえの数は？" choices={['72本','45本','90本']} answer={1}
+  explanation="18÷2＝9、9×5＝45。45×0.4＝18だから、全部で45本だよ。">
+  花のなえを用意しました。朝に植えた18本は、用意したなえ全体の40％です。用意したなえは全部で何本ですか。
+</Word>
+
+## まなピコに教えよう
+
+まなピコが「40％だから18×0.4かな？」と考えたよ。3問目の図を使って、18本がどの部分か教えてあげよう。
+
+[教科書でたしかめる](/manabi-commons/math/grade-5/ratio-and-percent/)
+
+<a class="az-cta" href="/manabi-commons/ai-zemi/unit-words-6/">小6の文章題へ →</a>
+</div>
+<AiZemiBoot />

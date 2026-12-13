@@ -1,0 +1,92 @@
+---
+# ABOUTME: 小3の算数「かけ算とわり算」を使う文章題を3問収録します。
+# ABOUTME: 求める量、線分図、式の順にヒントを開き、答えを確かめます。
+title: "小3の文章題　何こ分かな？"
+description: 同じ数ずつ入れたら、全部で何こ？ 1つ分がわからないときも、図にして考えよう。
+template: splash
+sidebar:
+  label: "特集：小3の文章題"
+learning_context:
+  grade: 小学3年
+  subject: 算数
+  unit: かけ算とわり算
+  curriculum_ref: "小学校算数 第3学年 A(3) 乗法・A(4) 除法"
+review:
+  source_ref:
+    - "文部科学省 小学校学習指導要領（平成29年告示）解説 算数編 第3学年 A(3) 乗法・A(4) 除法 https://www.mext.go.jp/content/20211102-mxt_kyoiku02-100002607_04.pdf#page=147"
+  ai_process: [structure, synthesize, fact_check]
+  confidence: medium
+  human_review: required
+  safety_review: required
+  age_level_review: required
+content_status:
+  claim_status: tentative
+  related_pages: [/ai-zemi/day-1-foundations/, /math/grade-3/division/]
+  update_note: "考える力の特集。各問に線分図と検算を含む解説を追加。"
+---
+
+import AiZemiBoot from '../../../components/AiZemiBoot.astro';
+import Word from '../../../components/AiZemiWordProblem.astro';
+
+<div class="az-shell">
+<nav class="az-topbar" aria-label="AIゼミ ナビゲーション">
+  <a class="az-back-link" href="/manabi-commons/ai-zemi/">← 探検基地にもどる</a>
+  <a class="az-step-pill" href="/manabi-commons/ai-zemi/day-1-foundations/">考える力へ</a>
+</nav>
+
+<details class="az-review-banner">
+  <summary>保護者の方へ（レビュー前の教材）</summary>
+  <p>小3の「かけ算とわり算」を練習するオリジナル問題です。図の一つ分が何を表すか、お子さんに聞いてみてください。<a href="https://www.mext.go.jp/content/20211102-mxt_kyoiku02-100002607_04.pdf#page=147">文部科学省「小学校学習指導要領解説 算数編」第3学年 A(3) 乗法・A(4) 除法</a></p>
+</details>
+
+<section class="az-hero">
+  <span class="az-hero-kicker">考える力 ・ 小3 算数</span>
+  <p>まなピコと、お店のじゅんびをしよう。「1つ分」「いくつ分」「全部」のうち、わかっている数はどれかな？　わからないところに「？」をかこう。</p>
+  <p>こまったら、ヒントを上から一つずつ開こう。3問に正解するとマスターだよ。</p>
+</section>
+
+## 1　クッキーをならべよう
+
+<Word id="az-words-3-1"
+  focus="聞かれたのは、1ふくろの数かな。4ふくろを合わせた数かな。"
+  draw="長い線を同じ長さに4つに分けよう。1つが1ふくろ分だよ。どの区切りにも「6こ」と書こう。"
+  whole="全部で ？こ" parts={['6こ','6こ','6こ','6こ']}
+  equation="6こが4つ分。6＋6＋6＋6を、かけ算で書くと6×4だよ。"
+  question="クッキーは全部で何こ？" choices={['10こ','24こ','18こ']} answer={1}
+  explanation="6×4＝24。24こを4ふくろに同じ数ずつ分けると、24÷4＝6。1ふくろ6こにもどったよ。">
+  1ふくろにクッキーが6こずつ入っています。4ふくろでは、全部で何こありますか。
+</Word>
+
+## 2　シールを分けよう
+
+<Word id="az-words-3-2"
+  focus="今度は全部の数がわかっているよ。聞かれたのは1人分だね。"
+  draw="全部の21まいを1本の線にして、同じ長さに3つに分けよう。1つ分に「？」を書こう。"
+  whole="全部で 21まい" parts={['？まい','？まい','？まい']}
+  equation="1人分が3つで21まい。□×3＝21の□は、21÷3でもとめられるよ。"
+  question="1人分は何まい？" choices={['7まい','18まい','63まい']} answer={0}
+  explanation="21÷3＝7。7まいずつ3人にくばると、7×3＝21まい。あまりはないね。">
+  おまけのシールが21まいあります。3人に同じ数ずつ分けると、1人分は何まいですか。
+</Word>
+
+## 3　リボンを切ろう
+
+<Word id="az-words-3-3"
+  focus="赤の長さが知りたいね。青の長さを1つ分にしよう。"
+  draw="青の8 cmと同じ長さの線を、すきまなく3つつなごう。つないだ線が赤の長さだよ。"
+  whole="赤は ？cm" parts={['8 cm','8 cm','8 cm']}
+  equation="3倍は同じ長さが3つ分。8＋3でいいかな？　8×3で考えよう。"
+  question="赤の長さは？" choices={['11 cm','16 cm','24 cm']} answer={2}
+  explanation="8×3＝24で、赤は24 cm。24÷8＝3だから、たしかに青の3倍だね。">
+  青いリボンは8 cmです。赤いリボンを青いリボンの3<ruby>倍<rt>ばい</rt></ruby>の長さに切ります。赤いリボンは何 cmになりますか。
+</Word>
+
+## まなピコに教えよう
+
+1問目と2問目では、「？」をかいた場所がちがうね。どちらが、全部の数をもとめる問題だったかな？
+
+[教科書でたしかめる](/manabi-commons/math/grade-3/division/)
+
+<a class="az-cta" href="/manabi-commons/ai-zemi/unit-words-4/">小4の文章題へ →</a>
+</div>
+<AiZemiBoot />

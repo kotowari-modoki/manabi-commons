@@ -1779,6 +1779,30 @@ export const MASTERY_CURRICULUM: CurriculumCategory[] = [
         href: '/manabi-commons/ai-zemi/unit-prompt-design/',
         questionIds: ['az-prompt-condition', 'az-prompt-order', 'az-prompt-example'],
       },
+      {
+        id: 'words-3', categoryId: 'day-1', step: 'special',
+        title: '小3 文章題・何こ分？', shortDesc: '1つ分と全部を見分けよう',
+        href: '/manabi-commons/ai-zemi/unit-words-3/',
+        questionIds: ['az-words-3-1', 'az-words-3-2', 'az-words-3-3'],
+      },
+      {
+        id: 'words-4', categoryId: 'day-1', step: 'special',
+        title: '小4 文章題・計算の順番', shortDesc: '先に何を出せばいいかな？',
+        href: '/manabi-commons/ai-zemi/unit-words-4/',
+        questionIds: ['az-words-4-1', 'az-words-4-2', 'az-words-4-3'],
+      },
+      {
+        id: 'words-5', categoryId: 'day-1', step: 'special',
+        title: '小5 文章題・割合', shortDesc: 'もとの量を100％と見て考えよう',
+        href: '/manabi-commons/ai-zemi/unit-words-5/',
+        questionIds: ['az-words-5-1', 'az-words-5-2', 'az-words-5-3'],
+      },
+      {
+        id: 'words-6', categoryId: 'day-1', step: 'special',
+        title: '小6 文章題・比', shortDesc: '合計やちがいから1つ分を見つけよう',
+        href: '/manabi-commons/ai-zemi/unit-words-6/',
+        questionIds: ['az-words-6-1', 'az-words-6-2', 'az-words-6-3'],
+      },
     ],
   },
   {

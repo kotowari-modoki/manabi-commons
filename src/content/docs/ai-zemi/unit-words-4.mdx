@@ -1,0 +1,92 @@
+---
+# ABOUTME: 小4の算数「整数のわり算と計算の順序」を使う文章題を3問収録します。
+# ABOUTME: 求める量、線分図、式の順にヒントを開き、答えを確かめます。
+title: "小4の文章題　先に何を出そう？"
+description: 合計から分ける、残して分ける、分けてから足す。図に書く数を決めて、計算の順番を考えよう。
+template: splash
+sidebar:
+  label: "特集：小4の文章題"
+learning_context:
+  grade: 小学4年
+  subject: 算数
+  unit: 整数のわり算と計算の順序
+  curriculum_ref: "小学校算数 第4学年 A(3) 整数の除法・A(6) 数量の関係を表す式"
+review:
+  source_ref:
+    - "文部科学省 小学校学習指導要領（平成29年告示）解説 算数編 第4学年 A(3) 整数の除法・A(6) 数量の関係を表す式 https://www.mext.go.jp/content/20211102-mxt_kyoiku02-100002607_04.pdf#page=192"
+  ai_process: [structure, synthesize, fact_check]
+  confidence: medium
+  human_review: required
+  safety_review: required
+  age_level_review: required
+content_status:
+  claim_status: tentative
+  related_pages: [/ai-zemi/day-1-foundations/, /math/grade-4/expressions/]
+  update_note: "考える力の特集。各問に線分図と検算を含む解説を追加。"
+---
+
+import AiZemiBoot from '../../../components/AiZemiBoot.astro';
+import Word from '../../../components/AiZemiWordProblem.astro';
+
+<div class="az-shell">
+<nav class="az-topbar" aria-label="AIゼミ ナビゲーション">
+  <a class="az-back-link" href="/manabi-commons/ai-zemi/">← 探検基地にもどる</a>
+  <a class="az-step-pill" href="/manabi-commons/ai-zemi/day-1-foundations/">考える力へ</a>
+</nav>
+
+<details class="az-review-banner">
+  <summary>保護者の方へ（レビュー前の教材）</summary>
+  <p>小4の「整数のわり算と計算の順序」を練習するオリジナル問題です。図の一つ分が何を表すか、お子さんに聞いてみてください。<a href="https://www.mext.go.jp/content/20211102-mxt_kyoiku02-100002607_04.pdf#page=192">文部科学省「小学校学習指導要領解説 算数編」第4学年 A(3) 整数の除法・A(6) 数量の関係を表す式</a></p>
+</details>
+
+<section class="az-hero">
+  <span class="az-hero-kicker">考える力 ・ 小4 算数</span>
+  <p>図書室のお手伝いだよ。何を同じ数ずつ分けるのかな？　分けるものだけを1本の線で表して、式を考えよう。</p>
+  <p>こまったら、ヒントを上から一つずつ開こう。3問に正解するとマスターだよ。</p>
+</section>
+
+## 1　二つの箱の本
+
+<Word id="az-words-4-1"
+  focus="1だんに入れる本の数を聞かれているね。4つに分ける前に、2箱分の本の数を出そう。"
+  draw="2箱の本を合わせて1本の線にしよう。同じ長さに4つに分けて、1だん分を見よう。"
+  whole="68さつ ＋ 84さつ" parts={['？さつ','？さつ','？さつ','？さつ']}
+  equation="先に計算したいところを（　）でかこもう。（68＋84）÷4 だよ。"
+  question="1だんに何さつずつ？" choices={['89さつ','42さつ','38さつ']} answer={2}
+  explanation="68＋84＝152、152÷4＝38。38×4＝152で、2箱の合計にもどるね。">
+  1箱目には68さつ、2箱目には84さつの本があります。全部の本を本だなの4だんに同じ数ずつ入れると、1だんに何さつ入りますか。
+</Word>
+
+## 2　しおりをくばろう
+
+<Word id="az-words-4-2"
+  focus="24まいはくばらないよ。3クラスにくばる分だけを、先に出そう。"
+  draw="180まいから24まいをのぞいた分を1本の線にしよう。それを同じ長さに3つに分けよう。"
+  whole="くばる分　180まい − 24まい" parts={['？まい','？まい','？まい']}
+  equation="先にひいてから、3でわるよ。（180−24）÷3 と書けるね。"
+  question="1クラス分のしおりは？" choices={['52まい','60まい','36まい']} answer={0}
+  explanation="180−24＝156、156÷3＝52。52×3＋24＝180。のこした分を足すと、はじめの数になるね。">
+  しおりが180まいあります。図書室に24まいのこし、あとは3クラスに同じ数ずつくばります。1クラスに何まいくばれますか。
+</Word>
+
+## 3　おすすめの本のカード
+
+<Word id="az-words-4-3"
+  focus="1グループが書いた数と、あとでもらった8まいを合わせよう。8まいはどのグループにも届くよ。"
+  draw="まず、136まいの線を同じ長さに4つに分けよう。しまもようの1つ分に、あとから8まいを足すよ。"
+  whole="はじめの合計　136まい" parts={['？まい','？まい','？まい','？まい']} mark={1} markedLabel="1組分"
+  equation="今度は先にわるよ。136÷4＋8 だね。（136＋8）÷4 だと、8まいも4グループで分けてしまうよ。"
+  question="今、1グループに何まい？" choices={['36まい','42まい','34まい']} answer={1}
+  explanation="136÷4＝34、34＋8＝42。あとでもらった分を引くと、（42−8）×4＝136で、はじめの合計にもどるね。">
+  4グループが同じ数ずつカードを書き、合計136まいになりました。そのあと、先生がどのグループにも8まいずつカードをくれました。今、1グループのカードは何まいですか。
+</Word>
+
+## まなピコに教えよう
+
+2問目の24まいは全体から引いたね。3問目の8まいを足すのは、全体と1グループ分のどちらかな？
+
+[教科書でたしかめる](/manabi-commons/math/grade-4/expressions/)
+
+<a class="az-cta" href="/manabi-commons/ai-zemi/unit-words-5/">小5の文章題へ →</a>
+</div>
+<AiZemiBoot />

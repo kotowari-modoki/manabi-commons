@@ -32,7 +32,7 @@ content_status:
     - /japanese/grade-3-kanji-aquarium/
     - /math/grade-5-cosmo-quest/
     - /math/sho4-hissan-practice/
-  update_note: "AIゼミ PoC Day 1 教材として新規作成。未レビュー状態のため保護者確認が必要。"
+  update_note: "小3〜6の文章題特集を案内し、学年コースの切り替えを廃止した現在の構成に説明を合わせた。"
 ---
 
 import AnimatedStep from '../../../components/AnimatedStep.astro';
@@ -53,7 +53,7 @@ import AiZemiBoot from '../../../components/AiZemiBoot.astro';
 <details class="az-review-banner">
   <summary>⚠️ 保護者確認用（未レビュー PoC 教材）</summary>
   <ul>
-    <li>対象：小学3〜6年（コース切替対応） / 想定時間：10〜15分</li>
+    <li>対象：小学3〜6年 / 想定時間：10〜15分</li>
     <li>正答確認済み：3〜4年（24×5=120、15×4=60分）、5〜6年（400×0.8=320円、3.6÷0.4=9）</li>
     <li>レビュー状態：<code>human_review: required</code> / <code>age_level_review: required</code></li>
   </ul>
@@ -68,6 +68,17 @@ import AiZemiBoot from '../../../components/AiZemiBoot.astro';
   <figure class="az-cover-art">
     <img src="/manabi-commons/images/ai-zemi/day-1-cipher.webp" alt="まなピコと子ども探検隊が、パズルブロックのついた研究所の暗号の扉をといているイラスト" width="1100" height="734" loading="eager" decoding="async" />
   </figure>
+</section>
+
+<section class="az-section-box">
+  <h2>文章題を図にしてみよう</h2>
+  <p>どれも3問ずつ。こまったら、ヒントを一つずつ開いてね。学年は目安だよ。</p>
+  <div class="az-step-jump">
+    <a class="az-step-pill" href="/manabi-commons/ai-zemi/unit-words-3/">小3 何こ分？</a>
+    <a class="az-step-pill" href="/manabi-commons/ai-zemi/unit-words-4/">小4 計算の順番</a>
+    <a class="az-step-pill" href="/manabi-commons/ai-zemi/unit-words-5/">小5 わり合い</a>
+    <a class="az-step-pill" href="/manabi-commons/ai-zemi/unit-words-6/">小6 比</a>
+  </div>
 </section>
 
 <div id="step-1" class="az-step-section">

@@ -1,0 +1,92 @@
+---
+# ABOUTME: 小6の算数「比」を使う文章題を3問収録します。
+# ABOUTME: 求める量、線分図、式の順にヒントを開き、答えを確かめます。
+title: "小6の文章題　比の1つ分をさがそう"
+description: 合計、片方の数、二つの数の差。どこがいくつ分かを線分図で見分けて、比の問題を解こう。
+template: splash
+sidebar:
+  label: "特集：小6の文章題"
+learning_context:
+  grade: 小学6年
+  subject: 算数
+  unit: 比
+  curriculum_ref: "小学校算数 第6学年 C(2) 比"
+review:
+  source_ref:
+    - "文部科学省 小学校学習指導要領（平成29年告示）解説 算数編 第6学年 C(2) 比 https://www.mext.go.jp/content/20211102-mxt_kyoiku02-100002607_04.pdf#page=310"
+  ai_process: [structure, synthesize, fact_check]
+  confidence: medium
+  human_review: required
+  safety_review: required
+  age_level_review: required
+content_status:
+  claim_status: tentative
+  related_pages: [/ai-zemi/day-1-foundations/, /math/grade-6/ratio/]
+  update_note: "考える力の特集。各問に線分図と検算を含む解説を追加。"
+---
+
+import AiZemiBoot from '../../../components/AiZemiBoot.astro';
+import Word from '../../../components/AiZemiWordProblem.astro';
+
+<div class="az-shell">
+<nav class="az-topbar" aria-label="AIゼミ ナビゲーション">
+  <a class="az-back-link" href="/manabi-commons/ai-zemi/">← 探検基地にもどる</a>
+  <a class="az-step-pill" href="/manabi-commons/ai-zemi/day-1-foundations/">考える力へ</a>
+</nav>
+
+<details class="az-review-banner">
+  <summary>保護者の方へ（レビュー前の教材）</summary>
+  <p>小6の「比」を練習するオリジナル問題です。図の一つ分が何を表すか、お子さんに聞いてみてください。<a href="https://www.mext.go.jp/content/20211102-mxt_kyoiku02-100002607_04.pdf#page=310">文部科学省「小学校学習指導要領解説 算数編」第6学年 C(2) 比</a></p>
+</details>
+
+<section class="az-hero">
+  <span class="az-hero-kicker">考える力 ・ 小6 算数</span>
+  <p>まなピコと工作の材料をそろえよう。<ruby>比<rt>ひ</rt></ruby>が2：3なら、同じ長さの区切りを2つと3つかこう。問題に出てくる数は、図のどこを表すかな？</p>
+  <p>こまったら、ヒントを上から一つずつ開こう。3問に正解するとマスターだよ。</p>
+</section>
+
+## 1　2色のビーズ
+
+<Word id="az-words-6-1"
+  focus="45こは赤と白を合わせた数だよ。求めたい赤は、同じ大きさの区切りの2つ分だね。"
+  draw="赤を2つ分、白を3つ分かいて、全部をまとめて45こと書こう。1つ分は何こかな？"
+  whole="合わせて45こ" parts={['赤','赤','白','白','白']} mark={2} markedLabel="？こ"
+  equation="全部で2＋3＝5つ分。45÷5で1つ分を出して、赤の分だけ2倍しよう。"
+  question="赤いビーズの数は？" choices={['9こ','18こ','27こ']} answer={1}
+  explanation="45÷5＝9、9×2＝18。白は45−18＝27こ。18：27は両方を9でわると2：3になるよ。">
+  赤と白のビーズを合わせて45こ使います。赤と白の数の比を2：3にすると、赤は何こ使いますか。
+</Word>
+
+## 2　かざりのひも
+
+<Word id="az-words-6-2"
+  focus="24 cmは青だけの長さだよ。全部の長さとまちがえないように、青に下線を引こう。"
+  draw="青を3つ分、黄を2つ分かこう。左の3つ分だけに24 cmと書き、右の2つ分に「？」を書こう。"
+  whole="青と黄を合わせた長さ" parts={['青','青','青','黄','黄']} mark={3} markedLabel="24 cm"
+  equation="24÷3で1つ分を出そう。黄は2つ分だから、次は2をかけるよ。"
+  question="黄色いひもの長さは？" choices={['16 cm','8 cm','36 cm']} answer={0}
+  explanation="24÷3＝8、8×2＝16。24：16の両方を8でわると3：2。青より短いことも図と合うね。">
+  青と黄のひもの長さの比は3：2です。青いひもが24 cmのとき、黄色いひもは何 cmですか。
+</Word>
+
+## 3　星のシールの差
+
+<Word id="az-words-6-3"
+  focus="16まいは銀と金の差だよ。銀から金と同じ数を取りのぞくと、いくつ分が残るかな？"
+  draw="銀を3つ分、金を1つ分かこう。右の金と、そのとなりの銀1つ分を指でかくそう。残った銀の部分が差だよ。"
+  whole="金と銀を合わせた数" parts={['銀','銀','銀','金']} mark={2} markedLabel="差16まい"
+  equation="差は3−1＝2つ分。16÷2で1つ分を出して、銀の3つ分を求めよう。"
+  question="銀のシールの数は？" choices={['8まい','12まい','24まい']} answer={2}
+  explanation="16÷2＝8、8×3＝24。金は8まい。24−8＝16で差が合い、8：24＝1：3で比も合うよ。">
+  金と銀の星のシールがあります。金と銀のまい数の比は1：3で、銀は金より16まい多くあります。銀は何まいですか。
+</Word>
+
+## まなピコに教えよう
+
+まなピコは「比の二つの数をいつも足せばいいのかな？」と聞いたよ。1問目の45こと3問目の16まいは、それぞれ何を表していたかな？
+
+[教科書でたしかめる](/manabi-commons/math/grade-6/ratio/)
+
+<a class="az-cta" href="/manabi-commons/ai-zemi/">探検基地にもどる →</a>
+</div>
+<AiZemiBoot />
