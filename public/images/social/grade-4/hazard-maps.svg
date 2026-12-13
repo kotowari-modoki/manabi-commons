@@ -1,0 +1,80 @@
+<!-- ABOUTME: 架空のこもれび町を同じ向きと大きさで描いた、教材用の防災地図二枚。 -->
+<!-- ABOUTME: 同じ黄色を使い、洪水は斜線、土砂災害は点で、各図と凡例を対応させる。 -->
+<svg xmlns="http://www.w3.org/2000/svg" width="506" height="583" viewBox="0 0 460 530"
+     role="img" aria-labelledby="title desc" lang="ja" font-family="sans-serif" fill="#18354a">
+  <title id="title">教材用・架空のこもれび町の防災地図</title>
+  <desc id="desc">アは2022年4月1日発行の洪水の地図。公園と広場は黄色のななめ線で、川の水があふれて水につかるおそれがある。イは2025年5月1日発行の土砂災害の地図。広場は黄色の点もようで、がけがくずれて土や石がとどくおそれがある。公園にはもようがない。</desc>
+  <defs>
+    <pattern id="stripes" width="12" height="12" patternUnits="userSpaceOnUse">
+      <rect width="12" height="12" fill="#ffe27c"/>
+      <path d="M-3 3 3-3 M0 12 12 0 M9 15 15 9" stroke="#96621a" stroke-width="2"/>
+    </pattern>
+    <pattern id="dots" width="12" height="12" patternUnits="userSpaceOnUse">
+      <rect width="12" height="12" fill="#ffe27c"/>
+      <circle cx="6" cy="6" r="2.3" fill="#80501e"/>
+    </pattern>
+    <clipPath id="map">
+      <rect x="14" y="49" width="432" height="137" rx="8"/>
+    </clipPath>
+    <g id="tree" stroke="#37715e" stroke-width="2" stroke-linejoin="round">
+      <path d="M0 0v-10"/>
+      <path d="M-8-6 0-24 8-6Z" fill="#72b598"/>
+    </g>
+    <g id="landmarks" font-size="21" font-weight="bold" text-anchor="middle">
+      <path d="M46 42C96 98 19 133 73 193" fill="none" stroke="#387e9d" stroke-width="44"/>
+      <path d="M46 42C96 98 19 133 73 193" fill="none" stroke="#a0e1f7" stroke-width="40"/>
+      <path d="M52 62q14 16 5 39 M48 141q-2 19 11 32" fill="none" stroke="#e6faff" stroke-width="3" stroke-linecap="round"/>
+      <text x="54" y="129" fill="#114c6a">川</text>
+      <path d="M337 46Q293 91 334 126T339 190H450V46Z" fill="#d6edd8" stroke="#497563" stroke-width="3"/>
+      <path d="M354 46Q310 91 351 126T356 190 M374 46Q330 91 371 126T376 190" fill="none" stroke="#8fbea5" stroke-width="2"/>
+      <use href="#tree" x="396" y="87"/>
+      <use href="#tree" x="416" y="98"/>
+      <use href="#tree" x="400" y="168"/>
+      <text x="389" y="128" fill="#214e43">がけ</text>
+      <g stroke="white" stroke-width="3">
+        <circle cx="136" cy="122" r="8"/>
+        <circle cx="250" cy="107" r="8"/>
+      </g>
+      <g stroke="white" stroke-width="6" stroke-linejoin="round" paint-order="stroke">
+        <text x="136" y="155">公園</text>
+        <text x="250" y="89">広場</text>
+      </g>
+    </g>
+    <g id="frame">
+      <rect x="1" y="0" width="458" height="241" fill="#fff" stroke="#b2c7cf" stroke-width="2"/>
+      <rect x="14" y="9" width="34" height="32" rx="7" fill="#116668"/>
+      <rect x="14" y="49" width="432" height="137" rx="8" fill="#f6f5ef" stroke="#b2c7cf"/>
+      <text x="16" y="222" font-size="19" font-weight="bold">凡例</text>
+    </g>
+  </defs>
+
+  <path d="M0 46V12Q0 0 12 0H448Q460 0 460 12V46Z" fill="#18354a"/>
+  <g fill="white">
+    <text x="16" y="31" font-size="21" font-weight="bold">こもれび町の防災地図</text>
+    <text x="444" y="30" text-anchor="end" font-size="18">教材用・架空の町</text>
+  </g>
+  <g transform="translate(0 46)">
+    <use href="#frame"/>
+    <text x="20" y="33" font-size="22" fill="white">ア</text>
+    <text x="59" y="33" font-size="23" font-weight="bold">洪水</text>
+    <text x="444" y="32" text-anchor="end" font-size="20">発行日　2022年4月1日</text>
+    <g clip-path="url(#map)">
+      <path d="M44 46H212Q222 55 261 58C313 63 311 129 265 134Q200 141 194 190H42Z" fill="url(#stripes)" stroke="#96621a" stroke-width="2"/>
+      <use href="#landmarks"/>
+    </g>
+    <rect x="64" y="200" width="40" height="28" rx="3" fill="url(#stripes)" stroke="#80501e"/>
+    <text x="115" y="222" font-size="19">川の水があふれて水につかるおそれ</text>
+  </g>
+  <g transform="translate(0 288)">
+    <use href="#frame"/>
+    <text x="20" y="33" font-size="22" fill="white">イ</text>
+    <text x="59" y="33" font-size="23" font-weight="bold">土砂災害</text>
+    <text x="444" y="32" text-anchor="end" font-size="20">発行日　2025年5月1日</text>
+    <g clip-path="url(#map)">
+      <path d="M257 46H361V190H294Q289 151 248 146C177 138 183 77 223 64Z" fill="url(#dots)" stroke="#96621a" stroke-width="2"/>
+      <use href="#landmarks"/>
+    </g>
+    <rect x="64" y="200" width="40" height="28" rx="3" fill="url(#dots)" stroke="#80501e"/>
+    <text x="115" y="222" font-size="19">がけがくずれて土や石がとどくおそれ</text>
+  </g>
+</svg>
