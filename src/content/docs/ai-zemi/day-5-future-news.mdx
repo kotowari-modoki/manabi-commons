@@ -10,11 +10,13 @@ sidebar:
 learning_context:
   grade: 小学3〜6年
   subject: 総合・情報リテラシー・道徳的思考
-  unit: AIの仕組み・事実と推測の区別・人間とAIの役割
-  curriculum_ref: "小学校学習指導要領 総合的な学習の時間・特別の教科 道徳・情報活用能力"
+  unit: AIの仕組み・事実と推測の区別・答えの検証と利用の記録
+  curriculum_ref: "小学校学習指導要領（平成29年告示）総則 第2の2（1）情報活用能力（情報モラルを含む）、総合的な学習の時間・特別の教科 道徳に関連"
 review:
   source_ref:
-    - "文部科学省 初等中等教育段階における生成AIの利活用に関するガイドライン"
+    - "文部科学省『小学校学習指導要領（平成29年告示）』総則 第2の2（1） https://www.mext.go.jp/content/20230120-mxt_kyoiku02-100002604_01.pdf"
+    - "文部科学省『小学校学習指導要領（平成29年告示）解説 総則編』情報活用能力 https://www.mext.go.jp/content/20230308-mxt_kyoiku02-100002607_001.pdf"
+    - "文部科学省『初等中等教育段階における生成AIの利活用に関するガイドライン』（Ver.2.0）3-2、参考資料 p.25 https://www.mext.go.jp/content/20241226-mxt_shuukyo02-000030823_001.pdf"
     - "まなびコモンズ AI Agentと執筆方針"
   ai_process:
     - structure
@@ -30,7 +32,9 @@ content_status:
   related_pages:
     - /about/ai-agent/
     - /ai-zemi/day-2-ai-detective/
-  update_note: "AIゼミ PoC Day 5 教材。子どもが読みやすい文字サイズ・行間・1行幅の新聞スタイル（az-news-article）へ調整。"
+    - /ai-zemi/unit-prompt-design/
+    - /school-guide/self-study-notebook-guide/
+  update_note: "AIの仕組みと事実・意見の区別に続き、架空の答えを図書室の記録と計算で検証し、自分の言葉とヒントの利用箇所を分ける紙の練習を追加。"
 ---
 
 import Quiz from '../../../components/Quiz.astro';
@@ -49,7 +53,7 @@ import AiZemiBoot from '../../../components/AiZemiBoot.astro';
 <details class="az-review-banner">
   <summary>⚠️ 保護者確認用（未レビュー PoC 教材）</summary>
   <ul>
-    <li>参考情報源：文部科学省「初等中等教育段階における生成AIの利活用に関するガイドライン」、まなびコモンズ「AI Agentと執筆方針」。</li>
+    <li>文部科学省「初等中等教育段階における生成AIの利活用に関するガイドライン」（Ver.2.0）を参考に、実際に入力せず架空の回答を検証します。小学生の直接利用には発達段階に応じた慎重な判断が必要です。</li>
     <li>AIの能力を誇張せず、事実（仕組み）と推測（未来の予想）を明示的に分けて記述しています。</li>
     <li>レビュー状態：<code>human_review: required</code> / <code>safety_review: required</code> / <code>age_level_review: required</code></li>
   </ul>
@@ -70,7 +74,7 @@ import AiZemiBoot from '../../../components/AiZemiBoot.astro';
   <span class="az-news-badge">📌 事実（たしかめられるしくみ）</span>
   <h2>① AIは「つぎに来そうなことば」を予想して文章を作る</h2>
   <p>
-    文章を作るAI（生成AIとよばれます）は、たくさんの文章データから<strong>「この言葉のつぎには、どの言葉がきやすいか」</strong>のパターンを学んでいます。
+    文章を作るAI（<ruby>生成<rt>せいせい</rt></ruby>AIの一つ）は、たくさんの文章データから<strong>「この言葉のつぎには、どの言葉がきやすいか」</strong>のパターンを学んでいます。
   </p>
   <p>
     だから、人間のように本当の意味を「体験して理解している」わけではなく、<strong>それらしい言葉をつなげるのがとても得意</strong>なしくみです。
@@ -129,6 +133,27 @@ import AiZemiBoot from '../../../components/AiZemiBoot.astro';
   explanation="AIは便利な道具ですが、まちがえることもあります。自分の頭と信頼できる情報源でたしかめることが大切です。"
 />
 
+<section class="az-news-article" id="before-using">
+  <span class="az-news-badge">紙で練習 ②　答えを使う前</span>
+  <h2>雨の日は、本をかりる人が多いのかな？</h2>
+  <p>ここでは本物のAIは使いません。使う前には、先生やおうちの人と、学校の決まり、使える年れい、<ruby>利用規約<rt>りようきやく</rt></ruby>（使うときの約束）をたしかめます。<ruby>条件<rt>じょうけん</rt></ruby>に合うときだけ、大人といっしょに使います。</p>
+  <p>ある子が本の数をくらべるヒントを一つ聞いたら、答えまで返ってきました。どこなら自学ノートに生かせるでしょう。メモも答えも作り話です。</p>
+  <p class="az-news-note"><strong>図書室のメモ</strong>　昼休みにかし出した本の数<br />月曜（晴れ）　5さつ<br />火曜（雨）　8さつ</p>
+  <p><strong>AIの答え</strong>　「① 数を表にならべよう。② 火曜は月曜より4さつ多いよ。③ 雨の日はいつも、本をかりる人が多いんだね。」</p>
+  <ul>
+    <li>①〜③を「使いたいくふう」「計算でたしかめること」「メモだけではわからないこと」に分けてみましょう。ヒントを使わず、絵でくらべてもいいですよ。</li>
+    <li>何さつ多いか、メモの数で計算しましょう。もし1人で2さつかりたら、本の数と人の数は同じですか？　2日分で「いつも」と言えるでしょうか。</li>
+    <li>紙を二つに分け、左に「自分の言葉でわかったことと、次の問い」、右に「AIのどの部分を、何に使ったか」を書きましょう。使わなければ、右に自分でくらべた方法を書けます。</li>
+  </ul>
+  <details>
+    <summary>この子のノートを開く</summary>
+    <p><strong>左　自分の言葉</strong>　図書室のメモで計算すると、8 − 5 ＝ 3。火曜のほうが3さつ多かった。かりた人数は書いていないし、ほかの雨の日のこともわからない。もっと長く、晴れの日と雨の日の人数をくらべたらどうなるかな？</p>
+    <p><strong>右　使ったところ</strong>　作り話のAIの答え①「数を表にならべよう」をヒントに、メモの数を表にした。②の「4さつ」は計算とちがい、③はメモから言えないので使わなかった。</p>
+  </details>
+  <p>本当にAIを使ったときは、先生の決まりにそって、使ったサービスの名前、日付、聞いたこと、返ってきた答え、使ったところを分けて記録しましょう。</p>
+  <p><a href="/manabi-commons/ai-zemi/unit-prompt-design/#before-sharing">① AIにわたす前の下書きを見直す</a>　／　<a href="/manabi-commons/school-guide/self-study-notebook-guide/#7生成aiは考える相棒に限定する">自学ノートでのまとめ方を読む</a></p>
+</section>
+
 <section class="az-news-article">
   <h2>💬 おうちの人と話してみよう（正解が1つではない問い）</h2>
   <ul>
@@ -136,7 +161,7 @@ import AiZemiBoot from '../../../components/AiZemiBoot.astro';
     <li>きみなら、AIにどんなことを手伝ってもらって、どんなことは自分でやりたい？</li>
   </ul>
   <p style="font-size:0.9rem; line-height:1.7;">
-    出典・参考：文部科学省「初等中等教育段階における生成AIの利活用に関するガイドライン」／<a href="/manabi-commons/about/ai-agent/">まなびコモンズ「AI Agentと執筆方針」</a>
+    <a href="https://www.mext.go.jp/content/20241226-mxt_shuukyo02-000030823_001.pdf">文部科学省「初等中等教育段階における生成AIの利活用に関するガイドライン」（Ver.2.0）</a>／<a href="/manabi-commons/about/ai-agent/">まなびコモンズ「AI Agentと執筆方針」</a>
   </p>
 </section>
 

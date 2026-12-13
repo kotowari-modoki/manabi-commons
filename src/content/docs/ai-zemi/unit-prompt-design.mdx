@@ -9,14 +9,17 @@ sidebar:
 learning_context:
   grade: 小学3〜6年
   subject: 国語・総合的な学習の時間・情報活用
-  unit: 目的と条件を整理して伝える表現
-  curriculum_ref: "国語（目的や相手に応じた情報の整理と伝達）・小学校プログラミング教育（手順の明確化）に関連"
+  unit: 目的と条件を整理して伝える表現、生成AIに入力する前の判断
+  curriculum_ref: "小学校学習指導要領（平成29年告示）総則 第2の2（1）情報活用能力（情報モラルを含む）、国語（目的や相手に応じた情報の整理と伝達）・小学校プログラミング教育（手順の明確化）に関連"
   prerequisite: 箇条書きや手順の順番を整理できる
 review:
   source_ref:
-    - "文部科学省 小学校学習指導要領（平成29年告示）解説 国語編"
+    - "文部科学省『小学校学習指導要領（平成29年告示）』総則 第2の2（1） https://www.mext.go.jp/content/20230120-mxt_kyoiku02-100002604_01.pdf"
+    - "文部科学省『小学校学習指導要領（平成29年告示）解説 総則編』情報活用能力 https://www.mext.go.jp/content/20230308-mxt_kyoiku02-100002607_001.pdf"
+    - "文部科学省『小学校学習指導要領（平成29年告示）解説 国語編』 https://www.mext.go.jp/content/20220606-mxt_kyoiku02-100002607_002.pdf"
+    - "文部科学省『初等中等教育段階における生成AIの利活用に関するガイドライン』（Ver.2.0）3-2、参考資料 p.25 https://www.mext.go.jp/content/20241226-mxt_shuukyo02-000030823_001.pdf"
     - "文部科学省 小学校プログラミング教育の手引（第三版）"
-  ai_process: [structure, synthesize, critique]
+  ai_process: [structure, synthesize, critique, fact_check]
   confidence: medium
   human_review: required
   safety_review: required
@@ -26,7 +29,9 @@ content_status:
   related_pages:
     - /ai-zemi/unit-logic-puzzle/
     - /ai-zemi/day-1-foundations/
-  update_note: "① 考える力 Step 4 の新規教材。"
+    - /ai-zemi/day-5-future-news/
+    - /school-guide/self-study-notebook-guide/
+  update_note: "条件や見本を加える前に、AIを使わない選択と、個人情報や他人の作品を外す練習を追加。図書室の架空例をDay 5と自学ガイドにつないだ。"
 ---
 
 import AiZemiBoot from '../../../components/AiZemiBoot.astro';
@@ -42,14 +47,39 @@ import Quiz from '../../../components/Quiz.astro';
 <details class="az-review-banner">
   <summary>保護者の方へ（レビュー前の教材）</summary>
   <p>対象は小学3〜6年です。内容・安全性・学年に合った表現について、人による確認を予定しています。</p>
+  <p>生成AIの直接利用には発達段階に応じた慎重な判断が必要です。練習には架空の資料だけを使い、アカウントや実際の入力は不要です。</p>
 </details>
 
 <section class="az-hero">
   <span class="az-hero-kicker">① 考える力 ・ Step 4</span>
-  <p>友だちやロボットに「おすすめをおしえて！」とだけ言うと、思っていたのとちがう答えが返ってくることがあるよね。<strong>だれに・条件・順番・見本</strong>の4つをそろえる「つたえる設計図」をマスターしよう。</p>
+  <p>友だちやロボットに「おすすめをおしえて！」とだけ言うと、思っていたのとちがう答えが返ってくることがあるよね。<strong>だれに・<ruby>条件<rt>じょうけん</rt></ruby>・<ruby>順番<rt>じゅんばん</rt></ruby>・見本</strong>の4つをそろえる「つたえる<ruby>設計図<rt>せっけいず</rt></ruby>」を作ろう。</p>
   <figure class="az-cover-art">
     <img src="/manabi-commons/images/ai-zemi/prompt-blueprint.svg" alt="あいまいなお願いと、だれに・条件・順番・見本の4つをそろえた設計図をくらべた図。" width="480" height="240" />
   </figure>
+</section>
+
+<section class="az-section-box" id="before-sharing">
+  <span class="az-card-tag">紙で練習 ①　AIにわたす前</span>
+  <h2>図書室のメモ、どこまで見せる？</h2>
+  <p><strong>ここでは紙とえんぴつだけを使うよ。</strong>本物の<ruby>生成<rt>せいせい</rt></ruby>AIを使う前には、先生やおうちの人と、学校の決まりと<ruby>利用規約<rt>りようきやく</rt></ruby>（使うときの約束）をたしかめよう。何さいから使えるかな？　おうちの人の「いいよ」がいるかな？　条件に合わないときや、わからないときは使わないよ。使えるときも大人といっしょだよ。</p>
+  <p>「雨の日は、図書室で本をかりる人が多いのかな？」と、ある子が自学ノートの問いを決めたよ。これは作り話だよ。</p>
+  <div class="az-howto">
+    <p class="az-howto-title">まだ送っていない、おねがいの下書き</p>
+    <p class="az-howto-example">「昼休みに図書室がかし出した本は、月曜（晴れ）が5さつ、火曜（雨）が8さつ。写真と絵をつけるから、火曜に多かったわけを考えて、まとめを全部書いて」</p>
+    <p>写真には顔や名ふだ、学校の名前がうつっているよ。絵は友だちがかいたものだよ。</p>
+  </div>
+  <ol>
+    <li><strong>今、送っていい？</strong>　学校の決まりがまだわからないよ。どうする？　AIを使わずにできることも一つ考えよう。</li>
+    <li><strong>何を外す？</strong>　もし決まりをたしかめて、先生といっしょにくらべ方のヒントだけを聞けるとしたら？　紙に「写真・絵・2日分の数・まとめを全部書いて」とだけ書いて、外すものに線を引こう。</li>
+    <li><strong>何でたしかめる？</strong>　おねがいを短く書き直そう。答えが来たら、何を見て、どんな計算をするかも先に決めよう。</li>
+  </ol>
+  <details>
+    <summary>まなピコの作戦とくらべる</summary>
+    <p>「決まりがわからないから、今は送らないよ。紙の上の<ruby>段<rt>だん</rt></ruby>に丸を5こ、下の段に8こかいてみよう。AIを使わずにくらべられるね」</p>
+    <p>顔や名前などの<ruby>個人情報<rt>こじんじょうほう</rt></ruby>が入った写真も、友だちの作品もわたさないよ。「全部書いて」も外そう。自分で考えるところだからね。</p>
+    <p>ヒントを聞くなら「月曜は晴れで5さつ、火曜は雨で8さつ。本の数をくらべるくふうを一つ教えて。答えは書かないで」。数は図書室のもとのメモに<ruby>戻<rt>もど</rt></ruby>って、ひき算でたしかめよう。</p>
+  </details>
+  <p>送らずに、<a href="/manabi-commons/ai-zemi/day-5-future-news/#before-using">② 作り話のAIの答えをたしかめよう</a>。<a href="/manabi-commons/school-guide/self-study-notebook-guide/#7生成aiは考える相棒に限定する">自学ノートでAIを使うときの約束も読めるよ</a>。</p>
 </section>
 
 ## カギ①　「だれに・条件」をハッキリ書く
@@ -93,7 +123,7 @@ import Quiz from '../../../components/Quiz.astro';
 
 ## カギ③　「見本（例）」を1つそえる
 
-言葉だけで説明しにくいときは、**「たとえば、こんな形にしてね」**と1つだけ見本を見せると、ぐんと伝わりやすくなるよ。
+言葉だけで説明しにくいときは、**「たとえば、こんな形にしてね」**と、自分で作った短い見本を一つそえよう。人の名前や写真は入れないよ。
 
 > 例：「日本の都道府県のクイズを3問作って。見本：『Q. りんごの生産が多い東北の県は？ A. 青森県』」
 
