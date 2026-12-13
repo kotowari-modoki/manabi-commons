@@ -7,16 +7,18 @@ template: splash
 sidebar:
   label: "Step 4：情報源くらべとAIの限界"
 learning_context:
-  grade: 小学3〜6年
+  grade: 小学3〜6年（お話会の発展課題は小学5〜6年）
   subject: 国語・社会・情報活用
   unit: 情報の信頼性と複数情報源の照合
-  curriculum_ref: "国語（情報の扱い方）・社会（資料の活用と多角的な検討）に関連"
+  curriculum_ref: "小学校学習指導要領（平成29年告示）総則 第2の2（1）、社会 第5学年 内容（4）ア（ア）（ウ）・イ（ア）、国語 第5・6学年 知識及び技能（2）イに関連"
   prerequisite: 事実と意見の違いがわかる
 review:
   source_ref:
-    - "文部科学省 小学校学習指導要領（平成29年告示）解説 国語編・社会編"
-    - "文部科学省 初等中等教育段階における生成AIの利活用に関するガイドライン"
-  ai_process: [structure, synthesize, critique]
+    - "文部科学省『小学校学習指導要領（平成29年告示）』総則・社会・国語 https://www.mext.go.jp/content/20230120-mxt_kyoiku02-100002604_01.pdf"
+    - "文部科学省『小学校学習指導要領（平成29年告示）解説 国語編』第5学年及び第6学年 https://www.mext.go.jp/content/20220606-mxt_kyoiku02-100002607_002.pdf"
+    - "文部科学省『小学校学習指導要領（平成29年告示）解説 社会編』第5学年 https://www.mext.go.jp/content/20230308-mxt_kyoiku02-100002607_003.pdf"
+    - "文部科学省『初等中等教育段階における生成AIの利活用に関するガイドライン』（Ver.2.0）3-2、参考資料 p.25 https://www.mext.go.jp/content/20241226-mxt_shuukyo02-000030823_001.pdf"
+  ai_process: [structure, synthesize, critique, compare, fact_check]
   confidence: medium
   human_review: required
   safety_review: required
@@ -26,7 +28,8 @@ content_status:
   related_pages:
     - /ai-zemi/unit-graph-detective/
     - /ai-zemi/day-2-ai-detective/
-  update_note: "② 見ぬく力 Step 4 の新規教材。"
+    - /social/grade-5/media/
+  update_note: "AIの答えを照合対象と明示。公式発表にも変更があるため、既存の三択の後に、小5社会のお話会を原文・更新日時・転載元までたどって訂正する紙の練習を追加。"
 ---
 
 import AiZemiBoot from '../../../components/AiZemiBoot.astro';
@@ -41,12 +44,13 @@ import Quiz from '../../../components/Quiz.astro';
 
 <details class="az-review-banner">
   <summary>保護者の方へ（レビュー前の教材）</summary>
-  <p>対象は小学3〜6年です。内容・安全性・学年に合った表現について、人による確認を予定しています。</p>
+  <p>対象は小学3〜6年、最後の発展課題は小学5〜6年です。お話会の資料とAIの回答は架空です。内容・安全性・学年に合った表現について、人による確認を予定しています。</p>
 </details>
 
 <section class="az-hero">
   <span class="az-hero-kicker">② 見ぬく力 ・ Step 4</span>
-  <p>同じできごとでも、話す人やサイトによって中身がちがうことがあるよ。<strong>一次情報（おおもと）・べつの情報源・AIの答え</strong>の3つをくらべる「三角チェック」を身につけよう。</p>
+  <p>「明日はどこで待ち合わせる？」と聞かれたら、何を見て答える？　<strong>AIの答えは、たしかめるもの</strong>だよ。おおもとの発表や、べつの人が調べたこととくらべよう。</p>
+  <p>ここでは本物のAIは使わないよ。使う前には、先生やおうちの人と、学校の決まり、使える年れい、<ruby>利用規約<rt>りようきやく</rt></ruby>（使うときの約束）をたしかめよう。<ruby>条件<rt>じょうけん</rt></ruby>を守れるときだけ、大人といっしょに使おう。</p>
   <figure class="az-cover-art">
     <img src="/manabi-commons/images/ai-zemi/source-triangle.svg" alt="一次情報、べつの情報源、AIの答えの3つをくらべて確かめる三角チェックの図。" width="480" height="240" />
   </figure>
@@ -54,7 +58,7 @@ import Quiz from '../../../components/Quiz.astro';
 
 ## ワザ①　「一次情報（おおもと）」をさがす
 
-だれかが実際に調べたり発表したりした**おおもとの記録**を「一次情報」というよ。人づてのうわさ（「〜らしいよ」）より、おおもとに近いほどまちがいが少ないんだ。
+だれかが自分で調べたり発表したりした**おおもとの<ruby>記録<rt>きろく</rt></ruby>**を「<ruby>一次情報<rt>いちじじょうほう</rt></ruby>」というよ。予定を知りたいときは、決めた人のお知らせを見つけて、その後にかわっていないかも見よう。
 
 <Quiz
   id="az-source-primary"
@@ -90,7 +94,7 @@ import Quiz from '../../../components/Quiz.astro';
 
 ## ワザ③　AIの得意なこと・苦手なこと（限界）を知る
 
-生成AIは、文章をわかりやすく言い換えたり、アイデアを広げたりするのが得意だよ。でも、**最新の出来事・きみの地域だけのルール・細かい数字**は、もっともらしい言葉でまちがえることがあるよ。
+<ruby>生成<rt>せいせい</rt></ruby>AIは、文章をわかりやすく言いかえたり、アイデアを広げたりするのが得意だよ。でも、**新しいできごと・その町だけのルール・細かい数字**は、本当らしい言葉でまちがえることがあるよ。
 
 <Quiz
   id="az-source-ai-limit"
@@ -105,6 +109,42 @@ import Quiz from '../../../components/Quiz.astro';
   answer={1}
   explanation="地域の最新スケジュールや臨時休館は変わることがあるよ。AIの答えはきっかけにして、最後は公式情報（一次情報）で確かめよう。"
 />
+
+<section class="az-section-box" id="story-time">
+  <span class="az-card-tag">小5・6の発展　紙とえんぴつで調べよう</span>
+  <h2>お話会は庭でいい？　友だちに伝える前に</h2>
+  <p>金曜の夕方。「明日、庭で待ってるね」と友だちから手紙がきたよ。二つのサイトにも「庭」とある。どこで会おう？　町も、資料も、AIの答えも作り話だよ。</p>
+  <div class="az-howto">
+    <p class="az-howto-title">AIの答え</p>
+    <p class="az-howto-example">「お話会は土曜の午前10時からです。会場は図書館の庭です。しおりがもらえます。」</p>
+  </div>
+  <p>AIの答えは<ruby>照合<rt>しょうごう</rt></ruby>するもの（資料とつき合わせて調べるもの）だよ。正しいといえる<ruby>根拠<rt>こんきょ</rt></ruby>には数えないよ。紙の左に「。」で区切って、①時こく、②会場、③しおりの3文を書こう。</p>
+
+  <h3>右に資料をならべて、線を引こう</h3>
+  <p>会を開く図書館が<ruby>主催者<rt>しゅさいしゃ</rt></ruby>だよ。AとBは図書館が書いたままの文（原文）。CとDはほかのサイトが文を写してのせたもの（<ruby>転載<rt>てんさい</rt></ruby>）だよ。</p>
+  <ul>
+    <li><strong>A　図書館のチラシ</strong>　6月1日（月）午前9時に配った。「6月6日（土）午前10時から、図書館の庭でお話会を開きます。」</li>
+    <li><strong>B　図書館のお知らせ</strong>　6月5日（金）午後2時に<ruby>更新<rt>こうしん</rt></ruby>。「6月6日（土）のお話会は、会場を庭から図書館の2階に変えます。午前10時に始めます。」</li>
+    <li><strong>C　町の行事サイト</strong>　6月5日（金）午後4時に「図書館の庭でお話会」とのせた。転載元は6月1日の図書館のチラシ。</li>
+    <li><strong>D　お出かけ情報サイト</strong>　6月5日（金）午後4時半に「図書館の庭でお話会」とのせた。転載元は6月1日の図書館のチラシ。</li>
+  </ul>
+  <ol>
+    <li>右にA〜Dの発表元と日時、手がかりになる言葉をメモしよう。CとDから、それぞれ写した元へ線を引こう。二つのサイトは別々に会場をたしかめたのかな？</li>
+    <li>左の3文から、関係する原文の言葉へ線を引こう。書いていないことには「？」をつけよう。予定が変わったのはいつかな？</li>
+    <li>文ごとに「<strong><ruby>裏付<rt>うらづ</rt></ruby>けあり</strong>（今の発表と合う）」「<strong><ruby>相違<rt>そうい</rt></ruby></strong>（今の発表とちがう）」「<strong><ruby>未確認<rt>みかくにん</rt></ruby></strong>（まだ分からない）」を選ぼう。根拠をそえて、友だちへの返事に書き直そう。</li>
+  </ol>
+  <details>
+    <summary>線のつなぎ方と返事の例を見る</summary>
+    <p><strong>C → A、D → A</strong>　のせた時こくはBより後でも、元は同じ月曜のチラシ1まい。Aも公式だけど、会場は古い予定だよ。</p>
+    <ul>
+      <li>① → AとBの「午前10時」。<strong>裏付けあり</strong>。土曜の始まる時こくは同じだね。</li>
+      <li>② → Aの「庭」→ Bの「図書館の2階」。<strong>相違</strong>。金曜午後2時のお知らせをもとに直そう。</li>
+      <li>③ → ？　<strong>未確認</strong>。どの資料にもしおりの話はないよ。「もらえない」とも決められないね。</li>
+    </ul>
+    <p>「図書館の金曜午後2時のお知らせを見たよ。土曜のお話会は午前10時からで、庭から2階に変わったよ。2階で会おう。しおりのことはまだ分からないよ。」</p>
+  </details>
+  <p><a href="/manabi-commons/social/grade-5/media/#記者の机の上にあるもの">小5社会で、同じお話会を取材した記者のメモを読もう</a>。金曜午後3時に記者がたしかめたことと、返事をくらべてみよう。</p>
+</section>
 
 <a class="az-cta" href="/manabi-commons/ai-zemi/">探検基地で単元マップを見る →</a>
 

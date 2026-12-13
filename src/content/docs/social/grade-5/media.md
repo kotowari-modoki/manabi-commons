@@ -1,4 +1,6 @@
 ---
+# ABOUTME: 小学5年社会「放送・新聞などの情報産業と受け手」の単元教材です。
+# ABOUTME: 架空の取材メモで、放送する人と聞く人の確かめ方を考えます。
 title: 放送・新聞などの情報産業と受け手
 description: 架空のラジオ局の取材メモを読み、どの事実を確かめて放送するか、聞く人がどう判断するかを考えます。
 learning_context:
@@ -9,18 +11,17 @@ learning_context:
 review:
   source_ref:
     - "文部科学省『小学校学習指導要領（平成29年告示）解説 社会編』第5学年（https://www.mext.go.jp/content/20230308-mxt_kyoiku02-100002607_003.pdf）"
-  ai_process: [structure, synthesize, fact_check]
+  ai_process: [structure, synthesize, fact_check, compare]
   confidence: medium
   human_review: required
   safety_review: required
   age_level_review: required
 content_status:
   claim_status: tentative
-  update_note: 初版。架空のラジオ局の取材メモを読み、どの事実を確かめて放送するか、聞く人がどう判断するかを考えます。
+  related_pages:
+    - /ai-zemi/unit-source-check/
+  update_note: 架空の取材メモと放送時の判断を生かし、同じ会場変更をAIの答えと転載元から確かめる発展課題へ接続。
 ---
-
-<!-- ABOUTME: 小学5年社会「放送・新聞などの情報産業と受け手」の単元教材。 -->
-<!-- ABOUTME: 架空のラジオ局の取材メモを読み、どの事実を確かめて放送するか、聞く人がどう判断するかを考えます。 -->
 
 町のラジオ局に「土曜日の図書館のお話会が変わるらしい」と連絡が入りました。**今、どこまで確かめれば、聞く人が出かける前に役立つニュースを届けられるでしょう。** この町、日時、資料は学習用に作った例です。
 
@@ -53,6 +54,11 @@ content_status:
 聞き手はチラシと放送の日付を比べます。土曜に出かける直前なら、図書館からその後のお知らせが出ていないかも確かめます。友だちには会場といっしょに「いつ、どこで確かめたか」も伝えられます。
 
 </details>
+
+## 「庭」と書いたサイトが二つあったら？
+
+記者が「2階」と聞いた後に、二つのサイトが「庭」と伝えました。二つとも同じチラシを写したとしたら、どう考えますか。
+[AIゼミ「お話会は庭でいい？」](/manabi-commons/ai-zemi/unit-source-check/#story-time)で、図書館のお知らせが変わった時こくと、サイトにのった時こくをくらべましょう。作り話のAIの答えを一文ずつ確かめ、友だちへの返事に書き直す練習です。
 
 ## 先生・保護者の方へ
 
