@@ -1676,11 +1676,16 @@ function initDetectiveCards(): void {
         const reason = btn.getAttribute('data-az-reason') || '';
 
         buttons.forEach((b) => {
-          b.classList.remove('az-claim--selected', 'az-claim--found', 'az-claim--ok');
+          b.classList.remove('az-claim--found', 'az-claim--retry');
+          b.querySelector('.az-claim-label')?.remove();
           b.setAttribute('aria-pressed', 'false');
         });
         btn.setAttribute('aria-pressed', 'true');
-        btn.classList.add('az-claim--selected', isBug ? 'az-claim--found' : 'az-claim--ok');
+        btn.classList.add(isBug ? 'az-claim--found' : 'az-claim--retry');
+        const label = document.createElement('span');
+        label.className = 'az-claim-label';
+        label.textContent = isBug ? '✓ 正解！ AIのまちがい' : '↻ もう一度';
+        btn.append(label);
 
         let answerRes: ReturnType<typeof recordAnswer> | null = null;
         const { ok: detSaved, profile } = updateProfile((p) => {
@@ -1713,8 +1718,8 @@ function initDetectiveCards(): void {
           feedback.textContent = '';
           const strong = document.createElement('strong');
           strong.textContent = isBug
-            ? '🔍 発見！まちがい（または注意が必要）な文です：'
-            : '✓ この文は正しい（または妥当な）説明です：';
+            ? '✓ 正解！ AIのまちがいを見つけたね。'
+            : '↻ この文はだいじょうぶ。ほかの文を調べよう。';
           const p = document.createElement('p');
           p.textContent = reason;
           feedback.append(strong, p);

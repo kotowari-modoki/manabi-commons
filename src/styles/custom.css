@@ -4600,16 +4600,24 @@ main:has(.bench-memo) h1 {
   cursor: pointer;
 }
 
-.az-claim--found {
-  border-color: #b45309;
-  border-width: 3px;
-  background: rgba(245, 158, 11, 0.14);
+.az-claim--found,
+.az-detective-feedback--found {
+  --az-verdict: #087444;
 }
 
-.az-claim--ok {
-  border-color: #0f766e;
-  border-width: 3px;
-  background: rgba(15, 118, 110, 0.12);
+.az-claim--retry,
+.az-detective-feedback--hint {
+  --az-verdict: #974506;
+}
+
+.az-claim-label {
+  display: table;
+  margin-top: 0.4rem;
+  padding: 0.15rem 0.6rem;
+  border-radius: 0.5rem;
+  background: var(--az-verdict);
+  font-weight: 700;
+  color: white;
 }
 
 .az-detective-feedback {
@@ -4619,12 +4627,12 @@ main:has(.bench-memo) h1 {
   background: var(--sl-color-bg, #ffffff);
 }
 
-.az-detective-feedback--found {
-  border-color: #b45309;
-}
-
+.az-claim--found,
+.az-claim--retry,
+.az-detective-feedback--found,
 .az-detective-feedback--hint {
-  border-color: #0f766e;
+  border-color: var(--az-verdict);
+  background: color-mix(in srgb, var(--az-verdict) 14%, var(--sl-color-bg));
 }
 
 .az-detective-feedback p {
