@@ -6296,20 +6296,67 @@ a.az-unit-card:hover {
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .az-map-node,
-  .az-map-boat,
-  .az-badge,
-  .az-grade-btn,
-  .az-progress-fill,
-  .az-manapiko-btn,
-  .az-toast {
-    transition: none;
+@keyframes az-reveal {
+  from { opacity: 0.6; transform: translateY(4px); }
+}
+
+@keyframes az-ink {
+  from { transform: scaleX(0); }
+}
+
+@keyframes az-set-stamp {
+  from { transform: scale(1.09) rotate(-3deg); }
+  65% { transform: scale(0.97); }
+}
+
+@keyframes az-sail {
+  0%, 100% { transform: translateX(6px); }
+  30% { transform: translate(1px, -3px) rotate(-8deg); }
+  70% { transform: translate(9px, -1px) rotate(6deg); }
+}
+
+[data-az-labot-msg] {
+  display: block;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .az-manapiko-bounce + .az-labot-bubble [data-az-labot-msg],
+  .az-shell .quiz-explanation:not([hidden]),
+  .az-spark-feedback:not([hidden]),
+  .az-claim-label,
+  [data-az-lab] [data-lab-result]:not(:empty) {
+    animation: az-reveal 230ms ease-out;
   }
 
-  .az-manapiko-bounce,
+  .az-sim-bar {
+    transform-origin: left;
+    animation: az-ink 360ms ease-out;
+  }
+
+  .az-stamp-btn--selected,
+  .az-badge--unlocked .az-badge-emblem {
+    animation: az-set-stamp 300ms ease-out;
+  }
+
+  .az-map-boat--sailing {
+    animation: az-sail 1.8s ease-in-out 2;
+  }
+
+  a.az-unit-card:is(:hover, :focus-visible) .az-unit-state {
+    animation: az-reveal 210ms ease-out;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .az-shell *,
+  .az-toast,
   .az-confetti-piece {
+    transition: none;
     animation: none;
+  }
+
+  .az-shell :is(button, a):is(:hover, :focus-visible) {
+    transform: none;
   }
 }
 
