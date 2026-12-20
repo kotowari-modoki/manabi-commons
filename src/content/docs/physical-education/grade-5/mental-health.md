@@ -10,6 +10,7 @@ review:
   source_ref:
     - "文部科学省『小学校学習指導要領（平成29年告示）解説 体育編』 https://www.mext.go.jp/content/20240918-mxt_kyoiku01-100002607.pdf"
     - "文部科学省『わたしの健康』（小学生用） https://www.mext.go.jp/content/20210409-mxt_kenshoku-100000610-1.pdf"
+    - "文部科学省「24時間子供SOSダイヤル」 https://www.mext.go.jp/a_menu/shotou/seitoshidou/06112210.htm"
   ai_process: [structure, synthesize, fact_check]
   confidence: medium
   human_review: required
@@ -17,7 +18,7 @@ review:
   age_level_review: required
 content_status:
   claim_status: tentative
-  update_note: 心の発達、心と体の双方向の関係、相談と対処を扱う第5学年の教材を追加。
+  update_note: 心の発達、心と体の双方向の関係、相談と対処を扱う第5学年の教材を追加。2026-12 の点検で、学校や家の外の相談先として文部科学省の「24時間子供SOSダイヤル」を追加。
 sidebar:
   order: 10
 ---
@@ -43,9 +44,12 @@ sidebar:
 
 友達が打ち明けてくれたら「どんなふうに手伝えそう？」と聞いてみよう。困り事が続くときや身の危険を感じるときは、すぐ信頼できる大人に助けを求めてよいです。
 
+身近な大人に話しにくいときは、学校の外の相談先もあります。文部科学省の**24時間子供SOSダイヤル**（0120-0-78310、「なやみ言おう」）は、いじめや家のことなど、子どもの困り事を夜や休みの日も含めていつでも受け付けていて、電話代はかかりません。ただちに命や体が危ないときは、110番や119番に電話します。
+
 **考えてみよう。** 発表を心配する人にどの作戦をすすめたい？　選んだ理由も添えよう。授業では例のお話を使えます。自分の悩みや経験をみんなに話す必要はありません。
 
 ## 参考資料
 
 - [文部科学省『小学校学習指導要領（平成29年告示）解説 体育編』](https://www.mext.go.jp/content/20240918-mxt_kyoiku01-100002607.pdf)
 - [文部科学省『わたしの健康』（小学生用）](https://www.mext.go.jp/content/20210409-mxt_kenshoku-100000610-1.pdf)
+- [文部科学省「24時間子供SOSダイヤル」](https://www.mext.go.jp/a_menu/shotou/seitoshidou/06112210.htm)

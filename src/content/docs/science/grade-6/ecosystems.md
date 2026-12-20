@@ -14,6 +14,7 @@ review:
   source_ref:
     - 文部科学省「小学校学習指導要領（平成29年告示）解説 理科編」第6学年「生物と環境」 https://www.mext.go.jp/content/20211020-mxt_kyoiku02-100002607_05.pdf
     - 文部科学省「小学校理科の観察，実験の手引き」第6学年「生物と環境」 https://www.mext.go.jp/component/a_menu/education/micro_detail/__icsFiles/afieldfile/2012/01/12/1304649_30_1.pdf
+    - 文部科学省「小学校理科の観察，実験の手引き」第5学年「植物の発芽，成長，結実」（顕微鏡の安全面） https://www.mext.go.jp/component/a_menu/education/micro_detail/__icsFiles/afieldfile/2012/01/12/1304649_20_1.pdf
   ai_process: [structure, synthesize, fact_check]
   confidence: medium
   human_review: required
@@ -23,14 +24,14 @@ content_status:
   claim_status: tentative
   related_pages:
     - /ai-zemi/unit-ecosystem-lab/
-  update_note: 小学6年の単元教材として新規作成。
+  update_note: 小学6年の単元教材として新規作成。2026-12 の点検で、顕微鏡を直射日光の当たる所で使わない注意を追加。
 ---
 
 草とウサギとキツネがいる島を想像しましょう。雨の少ない日が続いて草が減ったら、草を食べないキツネにも影響があるでしょうか。島の予想を出発点に、身近な生物で確かめられるつながりを探します。
 
 ## 食べ物の矢印をたどる
 
-**草 → バッタ → カエル**。矢印は「食べられる物から、それを食べる生物へ」と、養分が運ばれる向きを表します。水中にも、小さな藻（も）をミジンコが食べ、ミジンコをメダカが食べるつながりがあります。学校では、先生が用意した池の水を顕微鏡で見て、小さな生物の形や動きを記録できます。何を食べたかは、実際に食べる様子や資料と照らして確かめます。
+**草 → バッタ → カエル**。矢印は「食べられる物から、それを食べる生物へ」と、養分が運ばれる向きを表します。水中にも、小さな藻（も）をミジンコが食べ、ミジンコをメダカが食べるつながりがあります。学校では、先生が用意した池の水を顕微鏡で見て、小さな生物の形や動きを記録できます。顕微鏡は、日光が直接当たらない明るい所で使います。直接日光が当たる所で使うと、目をいためる危険があります。何を食べたかは、実際に食べる様子や資料と照らして確かめます。
 
 島の例で「草 → ウサギ → キツネ」をたどると、草が減ればウサギの食べ物が減り、やがてキツネもえさを得にくくなると予想できます。実際の野外ではほかのえさもあるので、数がどう変わるかは継続して観察する必要があります。
 
@@ -57,3 +58,4 @@ content_status:
 
 - [文部科学省「小学校学習指導要領（平成29年告示）解説 理科編」第6学年「生物と環境」（PDF）](https://www.mext.go.jp/content/20211020-mxt_kyoiku02-100002607_05.pdf)
 - [文部科学省「小学校理科の観察，実験の手引き」第6学年「生物と環境」（PDF）](https://www.mext.go.jp/component/a_menu/education/micro_detail/__icsFiles/afieldfile/2012/01/12/1304649_30_1.pdf)
+- [文部科学省「小学校理科の観察，実験の手引き」第5学年「植物の発芽，成長，結実」（PDF）](https://www.mext.go.jp/component/a_menu/education/micro_detail/__icsFiles/afieldfile/2012/01/12/1304649_20_1.pdf)
