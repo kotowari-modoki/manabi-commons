@@ -22,7 +22,7 @@ review:
 content_status:
   claim_status: tentative
   related_pages: [/ai-zemi/day-3-world-simulator/, /math/grade-4/area/]
-  update_note: "しくみ実験の特集。長方形の辺を1 mずつ変えて周りと面積を比べる。ふり返りの問題に2段階のヒントを追加。"
+  update_note: "しくみ実験の特集。長方形の辺を1 mずつ変えて周りと面積を比べる。ふり返りの問題に2段階のヒントを追加。2026-12-21：正解だけが長かったため、誤答を「周りも面積も、どちらも変わらない」「周りが4 m長くなり、面積は8 m²ふえる」に変えて長さをそろえた。正解の意味と位置は変えていない。"
 ---
 
 import AiZemiBoot from '../../../components/AiZemiBoot.astro';
@@ -70,7 +70,7 @@ import Quiz from '../../../components/Quiz.astro';
 
 <Quiz id="az-sim-garden-q1" area="day-3" tags={['system', 'calc']}
   question="たて2 m、横8 mの花だんを、たて4 m、横6 mにするとどうなる？"
-  choices={['周りも面積も同じ', '周りは同じで、面積は8 m²ふえる', '周りが8 m長くなる']}
+  choices={['周りも面積も、どちらも変わらない', '周りは同じで、面積は8 m²ふえる', '周りが4 m長くなり、面積は8 m²ふえる']}
   answer={1} explanation="周りはどちらも（たて＋横）×2で20 m。面積は2×8＝16 m²から4×6＝24 m²になり、24−16＝8 m²ふえるよ。" />
 
 実験をクリアして、クイズにも正解するとマスターだよ。[教科書で面積をたしかめる](/manabi-commons/math/grade-4/area/)

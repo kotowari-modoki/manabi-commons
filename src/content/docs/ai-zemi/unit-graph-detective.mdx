@@ -24,7 +24,7 @@ content_status:
   claim_status: tentative
   related_pages:
     - /ai-zemi/day-2-ai-detective/
-  update_note: "② 見ぬく力 Step 3 の新規教材。1問ずつの表示と一覧を切り替えられるようにし、2段階のヒントを追加。"
+  update_note: "② 見ぬく力 Step 3 の新規教材。1問ずつの表示と一覧を切り替えられるようにし、2段階のヒントを追加。2026-12-21：手がかり①の誤答「火曜は月曜の2倍！」を「火曜は月曜の2倍も借りられた！」にして、正解だけが長くならないようにした。"
 ---
 
 import AiZemiBoot from '../../../components/AiZemiBoot.astro';
@@ -80,7 +80,7 @@ import Quiz from '../../../components/Quiz.astro';
   area="day-2"
   tags={['calc', 'ai-check']}
   question="この図に合う見出しをつけるなら、どれ？"
-  choices={['火曜は月曜の2倍！', '火曜は月曜より10冊多い', '月曜に借りた本は10冊']}
+  choices={['火曜は月曜の2倍も借りられた！', '火曜は月曜より10冊多い', '月曜に借りた本は10冊']}
   answer={1}
   explanation="火曜は50冊、月曜は40冊だから、差は10冊。月曜の2倍なら80冊になるはずだね。"
 />
