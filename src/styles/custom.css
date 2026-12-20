@@ -7334,6 +7334,46 @@ main:has(.bench-memo) h1 {
     font: 800 .88rem/1.4 var(--mc-round);
     white-space: nowrap;
   }
+  .az-shell .quiz-feedback:has(.az-redo) {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: .25rem;
+  }
+  .az-shell .az-redo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .3rem;
+    margin: 0 0 0 auto;
+    min-height: 2.75rem;
+    padding: .3rem .75rem;
+    border-radius: .8rem;
+    border: 1px solid var(--az-border);
+    background: var(--mc-paper);
+    color: var(--az-label);
+    font: 800 .92rem/1.4 var(--mc-round);
+    cursor: pointer;
+    &:hover { border-color: currentColor; }
+  }
+  .az-shell :is(.az-fact-result, .az-detective-feedback) .az-redo {
+    margin-block-start: .6rem;
+  }
+  .az-redo-note {
+    display: flex;
+    align-items: center;
+    gap: .4rem;
+    justify-self: start;
+    border-radius: .5rem;
+    font: 800 1rem/1.5 var(--mc-round);
+    color: var(--az-label);
+    scroll-margin-block-start: .25rem;
+    &:focus-visible { outline: 2px solid currentColor; outline-offset: .2rem; }
+  }
+  .az-redo::before, .az-redo-note::before { content: '↻'; font-size: 1.3rem; }
+  .az-practice:has(.az-problem:not([hidden]) .az-redo-note) .az-practice-finish {
+    display: none;
+  }
   .az-practice-footer .is-review {
     padding-inline: .2rem;
     background: transparent;
@@ -7367,6 +7407,11 @@ main:has(.bench-memo) h1 {
     }
   }
   @container (max-width: 22rem) {
+    .az-shell .az-redo {
+      padding-inline: .55rem;
+      font-size: .88rem;
+      &::before { display: none; }
+    }
     .az-practice-nav, .az-practice-footer {
       gap: .4rem;
       padding-inline: .5rem;
@@ -7449,7 +7494,12 @@ main:has(.bench-memo) h1 {
       font: 700 1rem/1.6 var(--mc-round);
       box-shadow: none;
       min-height: 3.25rem;
-      &:hover:not(:disabled) { border-color: var(--az-label); box-shadow: none; }
+      /* タッチ操作のあとは、前に選んだ答えだけに枠が残らないようにする。 */
+      &:hover:not(:disabled) {
+        box-shadow: none;
+        transform: none;
+        @media (hover: hover) { border-color: var(--az-label); }
+      }
       &.correct {
         background: var(--mc-wash);
         color: var(--mc-green);
@@ -7477,7 +7527,7 @@ main:has(.bench-memo) h1 {
       }
     }
     .quiz-feedback { margin: 0; }
-    .quiz-retry {
+    .quiz-retry:not(.az-redo) {
       display: block;
       justify-self: start;
       min-height: 2.75rem;
@@ -7494,7 +7544,8 @@ main:has(.bench-memo) h1 {
 }
 
 @media print {
-  .az-practice-nav, .az-practice-footer, .az-practice-finish, .az-practice-points { display: none; }
+  .az-practice-nav, .az-practice-footer, .az-practice-finish, .az-practice-points,
+  .az-redo, .az-redo-note { display: none; }
   .az-shell .az-practice > .az-problem[hidden] { display: block !important; }
   .az-problem { break-inside: avoid; }
 }

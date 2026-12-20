@@ -1876,6 +1876,52 @@ function initBackupWidget(): void {
   }
 }
 
+function clearPracticePicks(buttons: NodeListOf<HTMLButtonElement>) {
+  buttons.forEach(button => {
+    button.classList.remove('az-claim--found', 'az-claim--retry', 'az-fact-btn--selected');
+    button.querySelector('.az-claim-label')?.remove();
+    button.setAttribute('aria-pressed', 'false');
+  });
+}
+
+function offerPracticeRetry(feedback: HTMLElement) {
+  const problem = feedback.closest<HTMLElement>('.az-problem') ?? feedback.closest<HTMLElement>('.quiz-container');
+  if (!problem || feedback.querySelector('.az-redo')) return;
+  problem.querySelector('.az-redo-note')?.remove();
+
+  // Quiz supplies its own reset button when restoring a saved answer.
+  const restored = feedback.querySelector<HTMLButtonElement>('.quiz-retry');
+  const retry = restored ?? document.createElement('button');
+  retry.type = 'button';
+  retry.classList.add('az-redo');
+  retry.textContent = 'もう一度とく';
+  if (!restored) feedback.append(retry);
+  retry.addEventListener('click', () => {
+    if (!restored) {
+      problem.querySelectorAll<HTMLButtonElement>('.quiz-choice').forEach(choice => {
+        choice.disabled = false;
+        choice.classList.remove('correct', 'incorrect');
+      });
+      clearPracticePicks(problem.querySelectorAll('[data-az-claim-btn], [data-az-fact-btn]'));
+    }
+    feedback.hidden = true;
+    feedback.replaceChildren();
+    const explanation = problem.querySelector<HTMLElement>('.quiz-explanation');
+    if (explanation) explanation.hidden = true;
+    // Keep reference material (e.g. a comparison graph) open while closing only hints.
+    problem.querySelectorAll<HTMLDetailsElement>('details.az-hint, .az-hint details, .az-word details')
+      .forEach(hint => { hint.open = false; });
+    const note = document.createElement('div');
+    note.className = 'az-redo-note';
+    note.textContent = 'もう一度といてみよう';
+    note.tabIndex = -1;
+    problem.prepend(note);
+    note.focus({ preventScroll: true });
+    const nav = problem.closest('.az-practice')?.querySelector('.az-practice-nav:has([aria-current])');
+    (nav ?? note).scrollIntoView?.({ block: 'start', behavior: 'instant' });
+  }, { once: true });
+}
+
 function initPracticeQuizzes(): void {
   document.querySelectorAll<HTMLElement>('.az-shell .quiz-container').forEach(quiz => {
     if (quiz.dataset.azPracticeBound) return;
@@ -1886,11 +1932,11 @@ function initPracticeQuizzes(): void {
     quiz.classList.toggle('az-short-choices', choices.every(btn => (btn.textContent?.trim().length ?? 0) <= 8));
 
     // Quiz restores the right choice on reload. Keep its explanation available until a new attempt.
-    const retry = quiz.querySelector('.quiz-feedback .quiz-retry');
-    const explanation = quiz.querySelector<HTMLElement>('.quiz-explanation');
-    if (retry && explanation) {
-      explanation.hidden = false;
-      retry.addEventListener('click', () => { explanation.hidden = true; }, { once: true });
+    const feedback = quiz.querySelector<HTMLElement>('.quiz-feedback');
+    if (feedback?.querySelector('.quiz-retry')) {
+      const explanation = quiz.querySelector<HTMLElement>('.quiz-explanation');
+      if (explanation) explanation.hidden = false;
+      offerPracticeRetry(feedback);
     }
     if (!quiz.closest('.az-problem') && quiz.dataset.quizId) {
       quiz.id ||= 'review-' + quiz.dataset.quizId;
@@ -2037,8 +2083,7 @@ function revealLinkedProblem(): void {
   if (!target) return;
   const review = id.startsWith('review-');
   if (review) {
-    // Reuse Quiz's review action to hide the previous answer before the learner tries again.
-    target.querySelector<HTMLButtonElement>('.quiz-feedback .quiz-retry')?.click();
+    target.querySelector<HTMLButtonElement>('.az-redo')?.click();
     if (target.matches('.quiz-container')) {
       target.tabIndex = -1;
       target.focus({ preventScroll: true });
@@ -2099,12 +2144,12 @@ function initQuizEventBridge(): void {
       return res.profile;
     });
     renderAll(profile);
-    if (ok && res && detail.correct) {
-      const feedback = document.getElementById('review-' + questionId)?.querySelector<HTMLElement>('.quiz-feedback:not([hidden])');
-      if (feedback?.closest('.az-practice')) {
-        appendPracticePoints(feedback, res);
-        return;
-      }
+    if (!detail.correct) return;
+    const feedback = document.getElementById('review-' + questionId)?.querySelector<HTMLElement>('.quiz-feedback:not([hidden])');
+    if (feedback) {
+      if (ok && res) appendPracticePoints(feedback, res);
+      offerPracticeRetry(feedback);
+    } else if (ok && res) {
       const answerRes = res as AnswerResult;
       const suffix = answerRes.pointsAwarded > 0 ? `（+${answerRes.pointsAwarded} XP）` : '';
       showToast(`⭐ ナイス発見！${suffix}`, { celebrate: answerRes.isFirstTry });
@@ -2413,11 +2458,7 @@ function initDetectiveCards(): void {
         const isBug = btn.getAttribute('data-az-is-bug') === 'true';
         const reason = btn.getAttribute('data-az-reason') || '';
 
-        buttons.forEach((b) => {
-          b.classList.remove('az-claim--found', 'az-claim--retry');
-          b.querySelector('.az-claim-label')?.remove();
-          b.setAttribute('aria-pressed', 'false');
-        });
+        clearPracticePicks(buttons);
         btn.setAttribute('aria-pressed', 'true');
         btn.classList.add(isBug ? 'az-claim--found' : 'az-claim--retry');
         const label = document.createElement('span');
@@ -2456,6 +2497,7 @@ function initDetectiveCards(): void {
           const p = document.createElement('p');
           p.textContent = reason;
           feedback.append(strong, p);
+          if (isBug) offerPracticeRetry(feedback);
         }
       });
     });
@@ -2790,10 +2832,7 @@ function initFactCheckers(): void {
       btn.addEventListener('click', () => {
         const picked = btn.getAttribute('data-az-fact-btn');
         const ok = picked === expected;
-        btns.forEach((b) => {
-          b.classList.remove('az-fact-btn--selected');
-          b.setAttribute('aria-pressed', 'false');
-        });
+        clearPracticePicks(btns);
         btn.classList.add('az-fact-btn--selected');
         btn.setAttribute('aria-pressed', 'true');
 
@@ -2818,6 +2857,7 @@ function initFactCheckers(): void {
             resultEl.textContent = '○ せいかい！';
             if (saved && answerRes) appendPracticePoints(resultEl, answerRes);
             resultEl.append(' ', explanation);
+            offerPracticeRetry(resultEl);
           } else {
             resultEl.textContent =
               '△ おしい！ヒント：「いつ・どこで起きたことか、今たしかめられるか？」それとも「予想や意見かな？」もういちど考えてみよう！';

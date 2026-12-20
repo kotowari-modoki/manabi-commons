@@ -229,6 +229,72 @@ describe('practice navigation', () => {
     }
   });
 
+  it('keeps a fresh solution on navigation and lets the learner retry without reloading or scoring again', () => {
+    const [one] = mount();
+    one.insertAdjacentHTML('afterbegin', `
+      <details open><summary>資料</summary></details>
+      <div class="az-word"><details open><summary>図のヒント</summary></details></div>`);
+    bootAiZemi();
+    const feedback = one.querySelector<HTMLElement>('.quiz-feedback')!;
+    const explanation = one.querySelector<HTMLElement>('.quiz-explanation')!;
+    const choice = button('.quiz-choice');
+    const hint = one.querySelector<HTMLDetailsElement>('.az-hint')!;
+    hint.innerHTML += '<details open><summary>もう一つのヒント</summary></details>';
+    hint.open = true;
+    const solve = () => {
+      choice.disabled = true;
+      choice.classList.add('correct');
+      feedback.hidden = explanation.hidden = false;
+      feedback.textContent = '正解！';
+      document.dispatchEvent(new CustomEvent('manabi:quiz-answer', { detail: { id: 'az-test', correct: true } }));
+    };
+    solve();
+    const before = localStorage.getItem(STORAGE_KEYS.storeV2);
+    button('.az-practice-next').click();
+    button('.az-practice-prev').click();
+    expect(explanation.hidden).toBe(false);
+    expect(hint.open).toBe(true);
+    expect(button('.az-redo').textContent).toContain('もう一度とく');
+    button('.az-redo').click();
+    expect(choice.disabled).toBe(false);
+    expect(choice.classList.contains('correct')).toBe(false);
+    expect(feedback.hidden && explanation.hidden).toBe(true);
+    expect(one.querySelector('.az-redo, .az-practice-points, .az-hint[open], .az-hint [open], .az-word [open]')).toBeNull();
+    expect(one.querySelector(':scope > details[open]')).toBeTruthy();
+    expect(document.activeElement).toBe(one.querySelector('.az-redo-note'));
+    expect(localStorage.getItem(STORAGE_KEYS.storeV2)).toBe(before);
+    solve();
+    expect(one.querySelector('.az-redo-note, .az-practice-points')).toBeNull();
+    expect(one.querySelectorAll('.az-redo')).toHaveLength(1);
+    expect(explanation.hidden).toBe(false);
+  });
+
+  it('clears only the selected fact or detective problem, keeping the other answer and earned progress', () => {
+    const [, fact, detective] = mount();
+    bootAiZemi();
+    button('.az-practice-toggle').click();
+    const factChoice = button('[data-az-fact-btn]');
+    const claim = button('[data-az-claim-btn]');
+    factChoice.click();
+    claim.click();
+    const before = localStorage.getItem(STORAGE_KEYS.storeV2);
+    button('[data-az-fact-item] .az-redo').click();
+    expect(factChoice.getAttribute('aria-pressed')).toBe('false');
+    expect(fact.querySelector('.az-fact-btn--selected, .az-practice-points')).toBeNull();
+    expect(fact.querySelector('[data-az-fact-result]')?.hasAttribute('hidden')).toBe(true);
+    expect(claim.getAttribute('aria-pressed')).toBe('true');
+    expect(detective.querySelector('.az-claim-label')).toBeTruthy();
+    button('[data-az-detective-case] .az-redo').click();
+    expect(claim.getAttribute('aria-pressed')).toBe('false');
+    expect(detective.querySelector('.az-claim-label, .az-claim--found, .az-practice-points')).toBeNull();
+    expect(detective.querySelector('[data-az-detective-feedback]')?.hasAttribute('hidden')).toBe(true);
+    expect(document.querySelectorAll('.is-solved')).toHaveLength(2);
+    expect(localStorage.getItem(STORAGE_KEYS.storeV2)).toBe(before);
+    factChoice.click();
+    claim.click();
+    expect(document.querySelector('.az-practice-points, .az-redo-note')).toBeNull();
+  });
+
   it('lets a learner reread a restored explanation and hides it for another try', () => {
     const store = createEmptyStore();
     store.profiles.default = recordAnswer(store.profiles.default, {
@@ -239,6 +305,7 @@ describe('practice navigation', () => {
     one.querySelector('.quiz-feedback')!.innerHTML = '<button class="quiz-retry">復習</button>';
     const explanation = one.querySelector<HTMLElement>('.quiz-explanation')!;
     bootAiZemi();
+    expect(one.querySelectorAll('.az-redo')).toHaveLength(1);
     expect(explanation.hidden).toBe(false);
     button('.quiz-retry').click();
     expect(explanation.hidden).toBe(true);
