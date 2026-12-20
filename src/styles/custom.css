@@ -8285,3 +8285,227 @@ a.az-unit-card:hover {
     animation: az-reveal 240ms ease-out;
   }
 }
+
+/* ===== AI-Zemi base lab (ひらめき研究ラボ) play window ===== */
+.az-blab-open {
+  align-self: flex-start;
+  margin-top: 0.4rem;
+}
+
+.az-blab {
+  display: grid;
+  gap: 1rem;
+  max-width: 860px;
+  margin: 0 auto;
+}
+
+.az-blab-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+}
+
+.az-blab-level {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+
+.az-blab-note {
+  margin: 0;
+  flex: 1 1 260px;
+  font-size: 0.92rem;
+}
+
+.az-blab-card {
+  position: relative;
+  display: grid;
+  gap: 0.6rem;
+  padding: 1rem 1.1rem;
+  border: 2px solid var(--sl-color-gray-5);
+  border-radius: 16px;
+  background: var(--sl-color-bg);
+}
+
+.az-blab-card h2,
+.az-blab-card h3 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.az-blab-card p {
+  margin: 0;
+}
+
+.az-blab-stage {
+  border-radius: 12px;
+  background: linear-gradient(180deg, #e0f2fe, #f0fdf4);
+  padding: 0.4rem;
+}
+
+.az-blab-svg {
+  display: block;
+  width: 100%;
+  max-height: 220px;
+}
+
+.az-blab-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.az-blab-row .az-reset-btn,
+.az-blab-try {
+  min-height: 44px;
+}
+
+.az-blab-selects label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-weight: 700;
+}
+
+.az-blab-selects select {
+  min-height: 40px;
+  font-size: 1rem;
+}
+
+.az-blab-predict {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1rem;
+  margin: 0;
+  padding: 0.5rem 0.8rem;
+  border: 1px dashed var(--sl-color-gray-4);
+  border-radius: 10px;
+}
+
+.az-blab-predict legend {
+  font-weight: 700;
+  padding: 0 0.3rem;
+}
+
+.az-blab-predict label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 36px;
+}
+
+.az-blab-try {
+  justify-self: start;
+  padding: 0.5rem 1.1rem;
+  border: none;
+  border-radius: 999px;
+  background: #0f766e;
+  color: #fff;
+  font-weight: 800;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.az-blab-try:disabled {
+  background: var(--sl-color-gray-4);
+  cursor: not-allowed;
+}
+
+.az-blab-result {
+  font-weight: 700;
+  min-height: 1.4em;
+}
+
+.az-blab-tried,
+.az-blab-safety {
+  font-size: 0.85rem;
+  opacity: 0.9;
+}
+
+.az-blab-takeaway {
+  display: grid;
+  gap: 0.3rem;
+  padding: 0.7rem 0.9rem;
+  border-radius: 12px;
+  background: #fef9c3;
+  color: #422006;
+}
+
+.az-blab-takeaway a {
+  color: #1d4ed8;
+  font-weight: 700;
+}
+
+.az-blab-mystery {
+  display: grid;
+  gap: 0.5rem;
+  padding: 0.7rem 0.9rem;
+  border-radius: 12px;
+  background: var(--sl-color-gray-6);
+}
+
+.az-blab-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.az-blab-table th,
+.az-blab-table td {
+  border: 1px solid var(--sl-color-gray-5);
+  padding: 0.3rem 0.5rem;
+  text-align: left;
+}
+
+.az-blab-locked > :not(.az-blab-lock):not(h2) {
+  opacity: 0.45;
+}
+
+.az-blab-lock {
+  font-weight: 800;
+}
+
+.az-blab-teaser ul {
+  margin: 0;
+  padding-left: 1.2rem;
+  display: grid;
+  gap: 0.4rem;
+}
+
+.az-blab-magnet {
+  transition: transform 600ms ease-out;
+}
+
+[data-az-blab-exp="magnet"] [data-az-magnet="left"] {
+  transform: translateX(var(--az-magnet-shift, 0px));
+}
+
+[data-az-blab-exp="magnet"] [data-az-magnet="right"] {
+  transform: translateX(calc(-1 * var(--az-magnet-shift, 0px)));
+}
+
+.az-blab-bob {
+  transform-origin: 160px 14px;
+  transform-box: view-box;
+}
+
+.az-blab-swinging {
+  animation: az-blab-swing var(--az-period, 1s) ease-in-out 5;
+}
+
+@keyframes az-blab-swing {
+  0%, 100% { transform: rotate(var(--az-swing, 10deg)); }
+  50% { transform: rotate(calc(-1 * var(--az-swing, 10deg))); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .az-blab-magnet {
+    transition: none;
+  }
+
+  .az-blab-swinging {
+    animation: none;
+  }
+}

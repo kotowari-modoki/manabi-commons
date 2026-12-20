@@ -1436,7 +1436,7 @@ export interface BaseStageInfo {
   progressPct: number;
 }
 
-const BASE_STAGES: readonly { level: 1 | 2 | 3 | 4 | 5; name: string; icon: string; minXp: number }[] = [
+export const BASE_STAGES: readonly { level: 1 | 2 | 3 | 4 | 5; name: string; icon: string; minXp: number }[] = [
   { level: 1, name: 'はじめてのテント基地', icon: '⛺', minXp: 0 },
   { level: 2, name: '木のひみつ小屋', icon: '🏡', minXp: 100 },
   { level: 3, name: 'ひらめき研究ラボ', icon: '🔬', minXp: 250 },

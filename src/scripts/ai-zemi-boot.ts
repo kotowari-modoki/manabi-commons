@@ -27,6 +27,8 @@ import {
   recordAnswer,
   recordMission,
   recordSimulatorRun,
+  deriveBaseLevel,
+  BASE_STAGES,
   settleWeeks,
   SHOP_ITEM_MAP,
   STORAGE_KEYS,
@@ -51,6 +53,7 @@ import { renderWebGLAdventureMap } from './ai-zemi-webgl';
 
 import { mountLabScene } from './ai-zemi-lab-scenes';
 import { initDayThreeLabs } from './ai-zemi-labs';
+import { initBaseLab, initBaseLabOpener } from './ai-zemi-base-lab';
 
 type ManapikoMood = 'normal' | 'happy' | 'spark' | 'surprised' | 'cheer';
 
@@ -3031,6 +3034,19 @@ export function bootAiZemi(): void {
     const { profile, ok } = updateProfile(p => recordSimulatorRun(p, lab, cleared).profile);
     renderAll(profile);
     return ok;
+  });
+  initBaseLabOpener();
+  initBaseLab({
+    getLevel: () => {
+      const current = getActiveProfile(loadStore());
+      const stage = deriveBaseLevel(current);
+      return { level: stage.level, name: stage.name, icon: stage.icon, xpToLab: Math.max(0, BASE_STAGES[2].minXp - current.points.totalEarned) };
+    },
+    record: (experiment) => {
+      const { profile, ok } = updateProfile(p => recordSimulatorRun(p, `base-lab-${experiment}`, true).profile);
+      renderAll(profile);
+      return ok;
+    },
   });
   initFactCheckers();
   initPhase3Widgets(() => getActiveProfile(loadStore()), updateProfile, renderAll, showToast);

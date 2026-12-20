@@ -1,0 +1,44 @@
+---
+# ABOUTME: 探検ベースの「ひらめき研究ラボ」を別ウィンドウで開き、じしゃく・光・ふりこの実験であそびます。
+# ABOUTME: 基地レベルで実験がひらき、どれも予想→ためす→わかったことの順で教科書ページにつなげます。
+title: ひらめき研究ラボ
+description: 基地のラボで、じしゃくの極・かがみの光・ふりこの1往復を予想してからためそう。
+template: splash
+sidebar:
+  hidden: true
+learning_context:
+  grade: 小学3〜5年（小6の復習にも）
+  subject: 理科
+  unit: 磁石の性質（小3）、光と音の性質（小3）、振り子の運動（小5）
+  curriculum_ref: "小学校理科 第3学年 A(3) 光と音の性質・A(4) 磁石の性質、第5学年 A(2) 振り子の運動"
+review:
+  source_ref:
+    - "文部科学省 小学校学習指導要領（平成29年告示）解説 理科編 https://www.mext.go.jp/content/20211020-mxt_kyoiku02-100002607_05.pdf"
+    - "サイト内の教材 /science/grade-3/magnets/・/science/grade-3/light/・/science/grade-5/pendulum/ の記録の例"
+  ai_process: [structure, synthesize, fact_check]
+  confidence: medium
+  human_review: required
+  safety_review: required
+  age_level_review: required
+content_status:
+  claim_status: tentative
+  related_pages: [/ai-zemi/, /science/grade-3/magnets/, /science/grade-3/light/, /science/grade-5/pendulum/]
+  update_note: "探検ベースLv.3から開く遊べる実験室を新規作成。温度の数字はかがみ1・2まいを小3教材の記録の例にそろえ、3まいは目安。ふりこは小さくふらせたときの周期の式から10往復の時間を出す。"
+---
+
+import AiZemiBoot from '../../../components/AiZemiBoot.astro';
+import AiZemiBaseLab from '../../../components/AiZemiBaseLab.astro';
+
+<div class="az-shell">
+<nav class="az-topbar" aria-label="AIゼミ ナビゲーション">
+  <a class="az-back-link" href="/manabi-commons/ai-zemi/">← 探検基地にもどる</a>
+</nav>
+
+<details class="az-review-banner">
+  <summary>保護者の方へ（レビュー前の教材）</summary>
+  <p>画面の中だけで試す実験です。かがみの温度は小3教材の記録の例（1まいで2 ℃、2まいで5 ℃上昇）にそろえ、3まいは目安の値です。ふりこは小さくふらせたときの周期（長さで決まり、重さや小さなふれはばでは変わらない）を使っています。<a href="https://www.mext.go.jp/content/20211020-mxt_kyoiku02-100002607_05.pdf">文部科学省「小学校学習指導要領解説 理科編」</a></p>
+</details>
+
+<AiZemiBaseLab />
+</div>
+<AiZemiBoot />

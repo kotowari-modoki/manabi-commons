@@ -1,0 +1,132 @@
+---
+// ABOUTME: Markup for the base-lab play window: magnet, mirror-light, and pendulum experiments plus level teasers.
+// ABOUTME: Each experiment follows 予想 → ためす → わかったこと; ai-zemi-base-lab.ts wires the behavior.
+const base = '/manabi-commons';
+---
+<div class="az-blab" data-az-base-lab>
+  <header class="az-blab-head">
+    <p class="az-blab-level" data-az-blab-level>🔬 ひらめき研究ラボ</p>
+    <p class="az-blab-note" data-az-blab-unlock-note></p>
+    <button type="button" class="az-reset-btn az-blab-close" data-az-blab-close hidden>このウィンドウをとじる</button>
+  </header>
+
+  <section class="az-blab-card" data-az-blab-exp="magnet" aria-labelledby="az-blab-magnet-h">
+    <h2 id="az-blab-magnet-h">🧲 じしゃくの極をためそう</h2>
+    <p>じしゃくの両はしには、引きつける力の強い<ruby>極<rt>きょく</rt></ruby>があるよ。向かい合わせる極を入れかえて、じしゃくがどう動くか調べよう。</p>
+    <div class="az-blab-stage">
+      <svg viewBox="0 0 320 110" class="az-blab-svg" aria-hidden="true">
+        <g class="az-blab-magnet" data-az-magnet="left">
+          <rect x="20" y="35" width="55" height="40" fill="#3b82f6" data-az-magnet-far="left" />
+          <rect x="75" y="35" width="55" height="40" fill="#ef4444" data-az-magnet-near="left" />
+          <text x="47" y="62" text-anchor="middle" fill="#fff" font-size="20" font-weight="700" data-az-magnet-far-label="left">S</text>
+          <text x="102" y="62" text-anchor="middle" fill="#fff" font-size="20" font-weight="700" data-az-magnet-near-label="left">N</text>
+        </g>
+        <g class="az-blab-magnet" data-az-magnet="right">
+          <rect x="190" y="35" width="55" height="40" fill="#ef4444" data-az-magnet-near="right" />
+          <rect x="245" y="35" width="55" height="40" fill="#3b82f6" data-az-magnet-far="right" />
+          <text x="217" y="62" text-anchor="middle" fill="#fff" font-size="20" font-weight="700" data-az-magnet-near-label="right">N</text>
+          <text x="272" y="62" text-anchor="middle" fill="#fff" font-size="20" font-weight="700" data-az-magnet-far-label="right">S</text>
+        </g>
+      </svg>
+    </div>
+    <div class="az-blab-row">
+      <button type="button" class="az-reset-btn" data-az-magnet-flip="left">左のじしゃくを入れかえる</button>
+      <button type="button" class="az-reset-btn" data-az-magnet-flip="right">右のじしゃくを入れかえる</button>
+    </div>
+    <fieldset class="az-blab-predict">
+      <legend>① <ruby>予想<rt>よそう</rt></ruby>：近づけるとどうなる？</legend>
+      <label><input type="radio" name="az-magnet-predict" value="attract" /> 引き合う</label>
+      <label><input type="radio" name="az-magnet-predict" value="repel" /> しりぞけ合う</label>
+    </fieldset>
+    <button type="button" class="az-blab-try" data-az-blab-try="magnet">② ためす：ゆっくり近づける</button>
+    <p class="az-blab-result" data-az-blab-result="magnet" aria-live="polite"></p>
+    <p class="az-blab-tried" data-az-magnet-tried></p>
+
+    <div class="az-blab-mystery" data-az-magnet-mystery hidden>
+      <h3>🕵️ ひみつのはしを見分けよう</h3>
+      <p>テープで<ruby>印<rt>しるし</rt></ruby>をかくしたはしがあるよ。N極かS極を近づけて、動き方から見分けよう。</p>
+      <div class="az-blab-row">
+        <button type="button" class="az-reset-btn" data-az-mystery-probe="N">N極を近づける</button>
+        <button type="button" class="az-reset-btn" data-az-mystery-probe="S">S極を近づける</button>
+      </div>
+      <p class="az-blab-result" data-az-mystery-probe-result aria-live="polite"></p>
+      <div class="az-blab-row">
+        <span>かくれたはしは…</span>
+        <button type="button" class="az-reset-btn" data-az-mystery-guess="N">N極</button>
+        <button type="button" class="az-reset-btn" data-az-mystery-guess="S">S極</button>
+      </div>
+      <p class="az-blab-result" data-az-mystery-result aria-live="polite"></p>
+    </div>
+    <div class="az-blab-takeaway" data-az-blab-takeaway="magnet" hidden></div>
+  </section>
+
+  <section class="az-blab-card" data-az-blab-exp="light" aria-labelledby="az-blab-light-h">
+    <h2 id="az-blab-light-h">🪞 かがみの光を重ねよう</h2>
+    <p>かがみではね返した日光を、日かげの<ruby>的<rt>まと</rt></ruby>に当てるよ。光を重ねるかがみをふやすと、明るさと温度はどうなるかな。はじめの温度は20 ℃だよ。</p>
+    <div class="az-blab-stage">
+      <svg viewBox="0 0 320 150" class="az-blab-svg" aria-hidden="true">
+        <circle cx="34" cy="30" r="18" fill="#fbbf24" />
+        <g data-az-light-mirrors></g>
+        <g data-az-light-beams></g>
+        <circle cx="252" cy="58" r="30" fill="#94a3b8" stroke="#475569" stroke-width="3" data-az-light-target />
+        <rect x="298" y="30" width="10" height="100" rx="5" fill="#e2e8f0" stroke="#64748b" />
+        <rect x="300" y="110" width="6" height="18" rx="3" fill="#ef4444" data-az-light-thermo />
+      </svg>
+    </div>
+    <label class="az-sim-field">
+      <span>光を重ねるかがみ　<strong data-az-light-count>1</strong> まい</span>
+      <input type="range" min="0" max="3" value="1" name="az-light-mirrors" />
+    </label>
+    <fieldset class="az-blab-predict">
+      <legend>① 予想：かがみを1まいから3まいにすると、3分後の温度は？</legend>
+      <label><input type="radio" name="az-light-predict" value="up" /> もっと上がる</label>
+      <label><input type="radio" name="az-light-predict" value="same" /> 同じ</label>
+      <label><input type="radio" name="az-light-predict" value="down" /> 下がる</label>
+    </fieldset>
+    <button type="button" class="az-blab-try" data-az-blab-try="light">② ためす：3分まつ</button>
+    <p class="az-blab-result" data-az-blab-result="light" aria-live="polite"></p>
+    <table class="az-blab-table" data-az-light-table hidden>
+      <thead><tr><th>かがみ</th><th>的の見え方</th><th>3分後の温度</th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <p class="az-blab-safety">本物の実験は先生といっしょに。太陽やかがみのまぶしい面はのぞかないよ。虫めがねは、とてもあつくなるので使わないよ。</p>
+    <div class="az-blab-takeaway" data-az-blab-takeaway="light" hidden></div>
+  </section>
+
+  <section class="az-blab-card" data-az-blab-exp="pendulum" aria-labelledby="az-blab-pendulum-h">
+    <h2 id="az-blab-pendulum-h">⏱️ ふりこの1往復をはかろう</h2>
+    <p>ふりこが行って帰ってくるまでが1<ruby>往復<rt>おうふく</rt></ruby>。10往復の時間をはかるよ。調べたい<ruby>条件<rt>じょうけん</rt></ruby>だけを1つ変えて、前の記録とくらべよう。</p>
+    <div class="az-blab-stage">
+      <svg viewBox="0 0 320 170" class="az-blab-svg" aria-hidden="true">
+        <rect x="90" y="6" width="140" height="8" rx="3" fill="#64748b" />
+        <g class="az-blab-bob" data-az-pendulum-arm>
+          <line x1="160" y1="14" x2="160" y2="80" stroke="#334155" stroke-width="2" data-az-pendulum-string />
+          <circle cx="160" cy="88" r="10" fill="#f59e0b" data-az-pendulum-bob />
+        </g>
+      </svg>
+    </div>
+    <div class="az-blab-row az-blab-selects">
+      <label>長さ <select name="az-pendulum-length"><option value="25">25 cm</option><option value="50">50 cm</option><option value="100">100 cm</option></select></label>
+      <label>重さ <select name="az-pendulum-weight"><option value="10">10 g</option><option value="20">20 g</option><option value="30">30 g</option></select></label>
+      <label>ふれはば <select name="az-pendulum-angle"><option value="10">10度</option><option value="15">15度</option><option value="20">20度</option></select></label>
+    </div>
+    <fieldset class="az-blab-predict">
+      <legend>① 予想：1往復の時間を変えるのはどれ？</legend>
+      <label><input type="radio" name="az-pendulum-predict" value="長さ" /> 長さ</label>
+      <label><input type="radio" name="az-pendulum-predict" value="重さ" /> 重さ</label>
+      <label><input type="radio" name="az-pendulum-predict" value="ふれはば" /> ふれはば</label>
+    </fieldset>
+    <button type="button" class="az-blab-try" data-az-blab-try="pendulum">② ためす：10往復をはかる</button>
+    <p class="az-blab-result" data-az-blab-result="pendulum" aria-live="polite"></p>
+    <p class="az-blab-tried" data-az-pendulum-checked></p>
+    <div class="az-blab-takeaway" data-az-blab-takeaway="pendulum" hidden></div>
+  </section>
+
+  <section class="az-blab-card az-blab-teaser" aria-label="これからひらく実験">
+    <h2>🔒 基地が育つとひらく実験</h2>
+    <ul>
+      <li data-az-blab-teaser="4"><strong>🔭 Lv.4 天体ドーム：月の見え方モデル</strong>　ライトとボールで、半月や満月に見えるわけを調べるよ。<a href={`${base}/science/grade-6/moon-phases/`}>教科書を先に読む</a></li>
+      <li data-az-blab-teaser="5"><strong>🚀 Lv.5 空とぶ探検ベース：電磁石の強さくらべ</strong>　コイルのまき数と電流を1つずつ変えてくらべるよ。<a href={`${base}/science/grade-5/electromagnet/`}>教科書を先に読む</a></li>
+    </ul>
+  </section>
+</div>
