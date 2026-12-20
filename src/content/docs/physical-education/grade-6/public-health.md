@@ -18,6 +18,8 @@ review:
 content_status:
   claim_status: tentative
   update_note: 健康への害、誘われたときの行動、地域の相談・予防活動を扱う第6学年の教材を追加。
+sidebar:
+  order: 20
 ---
 
 <!-- ABOUTME: 喫煙・飲酒・薬物乱用の害と地域の保健活動を扱う小学校6年生の教材です。 -->

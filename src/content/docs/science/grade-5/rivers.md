@@ -20,6 +20,8 @@ content_status:
   claim_status: tentative
   related_pages: [/science/]
   update_note: 小5理科の概説で紹介している内容を単元教材として新規追加。
+sidebar:
+  order: 50
 ---
 
 <!-- ABOUTME: 模型の観察記録から侵食・運搬・堆積を読み取ります。 -->

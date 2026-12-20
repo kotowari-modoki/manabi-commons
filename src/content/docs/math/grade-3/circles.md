@@ -18,6 +18,8 @@ review:
 content_status:
   claim_status: tentative
   update_note: 円と球 — 中心からの長さを調べようを扱う小学3年生向けの新規教材。
+sidebar:
+  order: 80
 ---
 
 ## コンパスの開きで何が決まる？

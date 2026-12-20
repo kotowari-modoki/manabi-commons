@@ -20,6 +20,8 @@ content_status:
     - /science/
     - /science/caterpillar-butterfly-observation/
   update_note: 既存の青虫飼育ガイドの観察記録を生かし、成虫の体、バッタとの育ち方の違い、すみかを補う別ページ。
+sidebar:
+  order: 20
 ---
 
 <!-- ABOUTME: チョウとバッタの体、育つ順番、見つけた場所をくらべ、昆虫の同じところとちがうところをさがします。 -->

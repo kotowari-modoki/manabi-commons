@@ -18,6 +18,8 @@ content_status:
   claim_status: tentative
   related_pages:
     - japanese
+sidebar:
+  order: 20
 ---
 
 教室のたなに **kami** と **nori** の名ふだがあります。紙をしまうなら、どちらでしょう。ローマ字は、日本語の音を a や k などの字で書いたものです。

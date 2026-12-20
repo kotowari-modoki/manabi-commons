@@ -19,6 +19,8 @@ content_status:
   related_pages:
     - /science/
   update_note: 小3理科の概説で紹介している「物と重さ」に、二つの実験と記録の読み取りを加えた新規教材。
+sidebar:
+  order: 90
 ---
 
 <!-- ABOUTME: 同じねんどの形を変え、重さをはかってくらべる小3理科の教材です。 -->

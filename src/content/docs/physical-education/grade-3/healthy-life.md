@@ -17,6 +17,8 @@ review:
 content_status:
   claim_status: tentative
   update_note: 新規教材。公開前の確認事項は「養護教諭と、小3の語彙・生活環境の例・相談先を確認」。
+sidebar:
+  order: 10
 ---
 
 <!-- ABOUTME: 小学校3年生の体育「健康な生活の一日・身体の清潔と生活環境」の教材です。 -->

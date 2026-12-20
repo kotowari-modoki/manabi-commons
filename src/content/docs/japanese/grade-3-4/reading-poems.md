@@ -17,6 +17,8 @@ content_status:
   claim_status: tentative
   related_pages:
     - japanese
+sidebar:
+  order: 90
 ---
 
 小さな雨の音と、大きな雨の音。同じ「ぽつ」という言葉でも、読む速さや間（ま）の取り方で、ちがって聞こえます。次の詩（し）を、まず自分の声で一回読んでみましょう。

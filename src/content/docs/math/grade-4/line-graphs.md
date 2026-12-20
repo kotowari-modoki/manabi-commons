@@ -17,6 +17,8 @@ review:
 content_status:
   claim_status: tentative
   update_note: 気温を点で表し、線の向きと傾きから、いつ、どれだけ変わったかを読み取ろう。
+sidebar:
+  order: 20
 ---
 
 ある日の気温を1時間ごとに記録した例です。いちばん気温が高いのは何時でしょう。いちばん大きく上がったのは、いつからいつまででしょう。

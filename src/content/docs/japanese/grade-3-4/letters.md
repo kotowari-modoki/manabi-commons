@@ -17,6 +17,8 @@ content_status:
   claim_status: tentative
   related_pages:
     - japanese
+sidebar:
+  order: 40
 ---
 
 図書室で本のつつみ方を教わりました。教えてくれた人に出す手紙と、次の会に友だちをさそう案内（あんない）では、何を書けば相手によろこんでもらえるでしょう。

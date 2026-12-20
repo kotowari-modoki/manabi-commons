@@ -17,6 +17,8 @@ review:
 content_status:
   claim_status: tentative
   update_note: □に入る数を見つけようを扱う小学3年生向けの新規教材。2026-12 に練習を3問から7問に増やし、わられる数を□にしたときのまちがいや、買い物・分け方のお話の問題を加えた（T342）。
+sidebar:
+  order: 110
 ---
 
 ## わからないところに□を置こう

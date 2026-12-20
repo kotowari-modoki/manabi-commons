@@ -19,6 +19,8 @@ review:
 content_status:
   claim_status: tentative
   update_note: 初版。京都の琵琶湖疏水で、工事を計画した人と現場で働いた人の仕事を調べます。
+sidebar:
+  order: 70
 ---
 
 <!-- ABOUTME: 京都の琵琶湖疏水で、工事を計画した人と現場で働いた人の仕事を調べます。 -->

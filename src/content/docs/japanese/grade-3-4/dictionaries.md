@@ -17,6 +17,8 @@ content_status:
   claim_status: tentative
   related_pages:
     - japanese
+sidebar:
+  order: 120
 ---
 
 「新聞に目を通す」って、どういうことでしょう。言葉の意味を知りたいときと、読み方の分からない漢字を知りたいときでは、手に取る辞典（じてん）がちがいます。学校や家の辞典を一さつずつ用意しましょう。

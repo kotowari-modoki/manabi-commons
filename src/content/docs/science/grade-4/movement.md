@@ -18,6 +18,8 @@ review:
 content_status:
   claim_status: tentative
   update_note: 小学4年理科の概説で紹介した内容を、予想と観察記録の読み取りで学ぶ新規教材。
+sidebar:
+  order: 70
 ---
 
 <!-- ABOUTME: 自分のうでで観察できることと模型で確かめることを結び付けます。 -->

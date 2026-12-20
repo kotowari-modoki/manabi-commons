@@ -19,6 +19,8 @@ review:
 content_status:
   claim_status: tentative
   update_note: 新規教材。公開前の確認事項は「題材の変化とリズムの違いを自由な動きで表せるか」。
+sidebar:
+  order: 90
 ---
 
 <!-- ABOUTME: 小学校3・4年生の体育「題材になりきる表現とリズムダンス」の教材です。 -->

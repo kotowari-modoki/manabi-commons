@@ -18,6 +18,8 @@ content_status:
   claim_status: tentative
   related_pages: [/manabi-commons/music/gakufu-no-renshuu/]
   update_note: 既存の個人練習を発展させ、二つのパートが互いに聴いて演奏を調整する補完教材を追加。
+sidebar:
+  order: 20
 ---
 
 一人ずつなら弾けるのに、いっしょに弾くと最後の音がばらばら。そんなとき、相手のどの音を聴くと、二人で終われるでしょう？

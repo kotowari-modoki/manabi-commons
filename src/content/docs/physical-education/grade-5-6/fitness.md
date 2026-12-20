@@ -22,6 +22,8 @@ content_status:
   related_pages:
     - /physical-education/nawatobi/
   update_note: 既存の短なわ教材に、体ほぐしと目的に合わせて複数の運動を選ぶ活動を加える補完教材。
+sidebar:
+  order: 10
 ---
 
 <!-- ABOUTME: 体ほぐし・体の動きを高める運動の組み合わせを扱う小学校5・6年生の教材です。 -->

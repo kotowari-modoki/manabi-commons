@@ -25,6 +25,8 @@ content_status:
     - /social/grade-4/disasters/
     - /social/grade-5/national-disasters/
   update_note: 初版。小4の地域の備えを学ぶ単元に、架空の二図と町役場のお知らせで災害の種類と地図の版を読み分ける練習を追加。
+sidebar:
+  order: 50
 ---
 
 <!-- ABOUTME: 小学4年社会で、同じ町の洪水と土砂災害の地図から題、凡例、発行日を読み取る練習。 -->

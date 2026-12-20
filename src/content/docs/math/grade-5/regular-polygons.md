@@ -28,6 +28,8 @@ content_status:
     - /math/grade-5/congruence-and-angles/
     - /math/grade-5-cosmo-quest/
   update_note: 円を使う作図と直径・円周の実測に、紙の矢印と学校の端末でくり返し命令を試し、内角と曲がる角の違いを確かめる活動を加えた。
+sidebar:
+  order: 110
 ---
 
 丸い紙に、六つの点を同じ間かくで打って結ぶには、どこに分度器を当てればよいでしょう。円の中心が手がかりです。

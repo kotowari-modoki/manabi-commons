@@ -19,6 +19,8 @@ content_status:
   related_pages:
     - /science/
   update_note: 二種類の植物の観察カードを使い、体のつくりと成長の順序を比べる新規教材。
+sidebar:
+  order: 10
 ---
 
 <!-- ABOUTME: ホウセンカとヒマワリを種から観察し、体のつくりと育つ順番の同じところをさがします。 -->

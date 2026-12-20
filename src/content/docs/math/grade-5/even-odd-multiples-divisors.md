@@ -21,6 +21,8 @@ content_status:
   related_pages:
     - /math/grade-5-cosmo-quest/
   update_note: カードの組分けと二つの予定を例に、整数の性質を学ぶ単元を追加。
+sidebar:
+  order: 30
 ---
 
 カードが18枚あります。2枚ずつ組にすると9組できて、あまりません。19枚なら、9組できて1枚だけ残ります。この分け方で、整数を二つの仲間に分けられます。

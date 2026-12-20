@@ -18,6 +18,8 @@ review:
 content_status:
   claim_status: tentative
   update_note: 新規教材。公開前の確認事項は「力試しの負荷と、動きを選び直せる声かけ」。
+sidebar:
+  order: 10
 ---
 
 <!-- ABOUTME: 小学校3・4年生の体育「体ほぐしと多様な動き（バランス・移動・用具操作・力試し）」の教材です。 -->

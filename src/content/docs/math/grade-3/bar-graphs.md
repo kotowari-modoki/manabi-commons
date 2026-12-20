@@ -17,6 +17,8 @@ review:
 content_status:
   claim_status: tentative
   update_note: 調査から作図までを小3の算数として学べる新規教材。2026-12 に練習を3問から6問に増やし、目もりの決め方・1ますの大きさの読みまちがい・何倍かの読み取りを加えた（T342）。
+sidebar:
+  order: 60
 ---
 
 ## 一人ひとつずつ調べよう

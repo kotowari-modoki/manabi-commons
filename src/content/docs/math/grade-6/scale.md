@@ -19,6 +19,8 @@ review:
 content_status:
   claim_status: tentative
   update_note: 小学6年生向けの新規単元教材。
+sidebar:
+  order: 50
 ---
 
 ## 方眼で三角形を大きくしよう
