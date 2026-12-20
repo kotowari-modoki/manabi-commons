@@ -9326,14 +9326,9 @@ a.az-unit-card:hover {
 }
 
 .az-textbook-links li {
-  margin: 0.25rem 0 0;
-}
-
-.az-textbook-links a {
-  display: inline-block;
-  min-height: 36px;
-  line-height: 1.5;
-  padding-block: 0.3rem;
+  margin: 0;
+  padding-block: 0.35rem;
+  line-height: 1.6;
 }
 
 /* AIゼミ：シミュレーターの課題えらび */
