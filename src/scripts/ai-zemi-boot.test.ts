@@ -449,7 +449,121 @@ it('refreshes the study link, including the step, as an attempt is saved and com
   expect(document.querySelector('[data-az-mission-card="day-1"]')!.textContent).toContain('単元マスター');
 });
 
+describe('lesson navigation', () => {
+  const home = '/manabi-commons/ai-zemi/';
+  afterEach(() => window.history.replaceState(null, '', '/'));
+
+  function mount(path: string) {
+    window.history.replaceState(null, '', home + path);
+    document.body.innerHTML = `
+      <div class="az-shell">
+        <nav class="az-topbar"><a class="az-back-link" href="${home}">探検基地</a></nav>
+        <a class="az-cta" href="${home}">探検基地</a>
+        <a class="az-cta az-cta--secondary" href="${home}day-2-ai-detective/">Day 2 へ →</a>
+      </div>`;
+    bootAiZemi();
+    return document.querySelector<HTMLElement>('.az-lesson-route')!;
+  }
+
+  it('offers another lesson on the island without repeating either step on the current page', () => {
+    const route = mount('day-1-foundations/#step-1');
+    bootAiZemi();
+    expect(document.querySelectorAll('.az-lesson-route')).toHaveLength(1);
+    expect(route.querySelector<HTMLAnchorElement>('.az-island-goal')?.pathname).toBe(home + 'unit-logic-puzzle/');
+    expect(route.querySelector(`a[href="${home}#island-day-1"]`)).toBeTruthy();
+    expect(route.querySelector(`a[href="${home}#az-atlas"]`)).toBeTruthy();
+    expect(route.querySelector(`a[href="${home}day-2-ai-detective/"]`)).toBeTruthy();
+    expect(route.querySelectorAll('a')).toHaveLength(4);
+    expect(route.textContent).toContain('考える力');
+    expect(route.textContent).toContain('0 / 8');
+  });
+
+  it('resumes another unfinished unit first and advances past mastered units without losing focus', () => {
+    const route = mount('unit-logic-puzzle/');
+    const goal = route.querySelector<HTMLAnchorElement>('.az-island-goal')!;
+    expect(goal.pathname).toBe(home + 'unit-prompt-design/');
+    goal.focus();
+    const solve = (id: string) => document.dispatchEvent(new CustomEvent('manabi:quiz-answer', {
+      detail: { id, area: 'day-1', correct: true },
+    }));
+    solve('az-d1-56-q1');
+    solve('az-logic-order');
+    expect(goal.hash).toBe('#step-2');
+    expect(goal.textContent).toContain('つづき');
+    solve('az-d1-56-q2');
+    solve('az-d1-56-q3');
+    expect(goal.pathname).toBe(home + 'unit-prompt-design/');
+    for (const id of ['az-prompt-condition', 'az-prompt-order', 'az-prompt-example']) solve(id);
+    expect(goal.pathname).toBe(home + 'unit-words-3/');
+    expect(route.textContent).toContain('2 / 8');
+    expect(document.activeElement).toBe(goal);
+  });
+
+  it('keeps the list available when only this lesson remains and after the final stamp', () => {
+    const store = createEmptyStore();
+    for (const n of [1, 2, 3]) {
+      store.profiles.default = recordMission(store.profiles.default, {
+        missionId: 'day-4-step-' + n, stamp: 'wakatta',
+      }).profile;
+    }
+    localStorage.setItem(STORAGE_KEYS.storeV2, JSON.stringify(store));
+    const route = mount('unit-design-solution/');
+    expect(route.textContent).toContain('3 / 4');
+    expect(route.querySelector('p:not([hidden])')?.textContent).toContain('このページ');
+    expect(route.querySelector('.az-island-goal[href]')).toBeNull();
+    expect(route.textContent).not.toContain('全単元マスター');
+    store.profiles.default = recordMission(store.profiles.default, {
+      missionId: 'day-4-step-4', stamp: 'wakatta',
+    }).profile;
+    localStorage.setItem(STORAGE_KEYS.storeV2, JSON.stringify(store));
+    window.dispatchEvent(new StorageEvent('storage', { key: STORAGE_KEYS.storeV2 }));
+    expect(route.textContent).toContain('全単元マスター');
+    expect(route.querySelector('p')?.hidden).toBe(true);
+    expect(route.querySelector('.az-island-goal[href]')).toBeNull();
+    expect(route.querySelector(`a[href="${home}#island-day-4"]`)).toBeTruthy();
+  });
+
+  it('leaves non-lesson links intact', () => {
+    expect(mount('parent-guide/')).toBeNull();
+    expect(document.querySelector('.az-shell > .az-cta')?.textContent).toBe('探検基地');
+  });
+});
+
 describe('island navigation', () => {
+  it('filters remaining units per island, keeping unfinished work and reopening the list at mastery', () => {
+    document.body.innerHTML = '<div data-az-curriculum-map></div>';
+    bootAiZemi();
+    const island = document.getElementById('island-day-2')!;
+    const toggle = () => island.querySelector<HTMLInputElement>('.az-remaining input');
+    const visible = () => island.querySelectorAll('.az-unit-card:not([hidden])');
+    const solve = (id: string) => document.dispatchEvent(new CustomEvent('manabi:quiz-answer', {
+      detail: { id, area: 'day-2', correct: true },
+    }));
+    expect(toggle()).toBeNull();
+    solve('az-detective-34-1');
+    solve('az-detective-34-2');
+    solve('az-detective-56-1');
+    expect(visible()).toHaveLength(4);
+    expect(island.querySelector('.az-remaining')?.textContent).toContain('のこり3単元');
+    const saved = localStorage.getItem(STORAGE_KEYS.storeV2);
+    toggle()!.click();
+    expect(visible()).toHaveLength(3);
+    expect(visible()[0].classList.contains('az-unit-card--in_progress')).toBe(true);
+    expect(document.querySelectorAll('#island-day-1 .az-unit-card:not([hidden])')).toHaveLength(8);
+    toggle()!.click();
+    expect(visible()).toHaveLength(4);
+    expect(localStorage.getItem(STORAGE_KEYS.storeV2)).toBe(saved);
+    toggle()!.click();
+    solve('az-detective-56-2');
+    expect(toggle()?.checked).toBe(true);
+    expect(visible()).toHaveLength(2);
+    for (const unit of MASTERY_CURRICULUM[1].units.slice(2)) {
+      unit.questionIds?.forEach(solve);
+    }
+    expect(toggle()).toBeNull();
+    expect(visible()).toHaveLength(4);
+  });
+
   it('links directly to each island’s next unit, keeping the full island list one tap away', () => {
     document.body.innerHTML = MASTERY_CURRICULUM.map(cat => `
       <a data-az-island="${cat.id}" href="#island-${cat.id}"></a>
@@ -534,17 +648,21 @@ describe('island navigation', () => {
     expect(document.querySelector('#island-day-5 a[href="#island-day-1"]')).toBeTruthy();
   });
 
-  it('keeps the selected island as the same fragment target while updating progress', () => {
-    document.body.innerHTML = '<div data-az-curriculum-map><p class="az-curriculum-fallback">…</p></div>';
-    bootAiZemi();
+  it('preserves the selected island from the static list through boot and progress updates', () => {
+    document.body.innerHTML = `<div data-az-curriculum-map>
+      <div id="island-day-1" class="az-curriculum-cat" tabindex="-1">
+        <ul><li><a href="lesson/">単元</a></li></ul>
+      </div>
+    </div>`;
     const first = document.getElementById('island-day-1')!;
     first.focus();
+    bootAiZemi();
+    expect(first.querySelector('ul')).toBeNull();
     document.dispatchEvent(new CustomEvent('manabi:quiz-answer', { detail: { id: 'az-d1-34-q1', correct: true } }));
     expect(document.getElementById('island-day-1')).toBe(first);
     expect(document.activeElement).toBe(first);
     expect(first.querySelector('.az-unit-card--in_progress')).toBeTruthy();
     expect(document.querySelectorAll('.az-curriculum-cat')).toHaveLength(5);
-    expect(document.querySelector('.az-curriculum-fallback')).toBeNull();
   });
 
   it('targets each group without WebGL and marks islands with mastered units', () => {

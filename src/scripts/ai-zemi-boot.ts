@@ -793,6 +793,86 @@ function renderIslandShortcut(category: DerivedCurriculumCategory, goal: Derived
   link.hidden = false;
 }
 
+function updateIslandGoal(link: HTMLAnchorElement, unit: DerivedCurriculumUnit | null) {
+  link.hidden = !unit?.href;
+  if (!unit?.href) {
+    link.removeAttribute('href');
+    link.replaceChildren();
+    return;
+  }
+  link.href = unit.href;
+  const action = document.createElement('strong');
+  action.textContent = unit.status === 'in_progress' ? 'つづきから' : 'つぎの単元';
+  const title = document.createElement('span');
+  title.textContent = unit.title;
+  link.replaceChildren(action, title);
+}
+
+function renderLessonRoute(profile: AiZemiProfileV2, categories: DerivedCurriculumCategory[]) {
+  let route = document.querySelector<HTMLElement>('.az-lesson-route');
+  const fallback = document.querySelector<HTMLAnchorElement>('.az-shell > .az-cta:not(.az-cta--secondary)');
+  if (!route && !fallback) return;
+
+  const path = location.pathname.endsWith('/') ? location.pathname : location.pathname + '/';
+  const here = (unit: DerivedCurriculumUnit) => unit.href?.split('#')[0] === path;
+  const island = categories.find(category => category.units.some(here));
+  if (!island) return;
+
+  if (!route && fallback) {
+    route = document.createElement('nav');
+    route.className = 'az-lesson-route';
+    route.setAttribute('aria-label', 'このあとの学習');
+    route.innerHTML = `
+      <div class="az-lesson-heading">
+        <svg viewBox="0 0 160 128" aria-hidden="true">
+          <use href="/manabi-commons/images/ai-zemi/islands.svg#land"/>
+          <use href="/manabi-commons/images/ai-zemi/islands.svg#${island.id}"/>
+        </svg>
+        <strong>${island.name}</strong>
+        <span data-az-lesson-total></span>
+      </div>
+      <a class="az-island-goal"></a>
+      <p hidden>のこりの単元は、このページにあるよ。</p>
+      <div class="az-lesson-links">
+        <a href="/manabi-commons/ai-zemi/#island-${island.id}">単元一覧</a>
+        <a href="/manabi-commons/ai-zemi/#az-atlas">島の地図</a>
+      </div>`;
+    const other = fallback.parentElement!.querySelector(':scope > .az-cta--secondary');
+    if (other) {
+      other.classList.remove('az-cta', 'az-cta--secondary');
+      route.querySelector('.az-lesson-links')!.append(other);
+    }
+    fallback.replaceWith(route);
+  }
+  if (!route) return;
+
+  // A Day page can cover two steps. Continue beyond both, then revisit earlier gaps.
+  const units = island.units;
+  const index = units.findIndex(here);
+  const others = [...units.slice(index + 1).filter(unit => !here(unit)), ...units.slice(0, index)];
+  const goal = deriveStudySuggestion(profile, { ...island, units: others });
+  updateIslandGoal(route.querySelector<HTMLAnchorElement>('.az-island-goal')!, goal);
+  const complete = island.masteredCount === island.availableCount;
+  route.querySelector('p')!.hidden = complete || Boolean(goal);
+  route.querySelector('[data-az-lesson-total]')!.textContent =
+    complete ? '★ 全単元マスター！' : `${island.masteredCount} / ${island.availableCount} 単元マスター`;
+}
+
+function remainingUnitsFilter(category: DerivedCurriculumCategory, grid: HTMLElement, checked: boolean) {
+  const label = document.createElement('label');
+  label.className = 'az-remaining';
+  const input = document.createElement('input');
+  input.type = 'checkbox';
+  input.checked = checked;
+  input.setAttribute('aria-controls', grid.id);
+  label.append(input, `のこり${category.availableCount - category.masteredCount}単元だけ見る`);
+  const hideable = grid.querySelectorAll<HTMLElement>('.az-unit-card--mastered, .az-unit-card--upcoming');
+  const apply = () => hideable.forEach(card => { card.hidden = input.checked; });
+  input.addEventListener('change', apply);
+  apply();
+  return label;
+}
+
 function renderWeekCalendar(profile: AiZemiProfileV2, week: ReturnType<typeof deriveStreakSummary>) {
   const calendar = document.querySelector<HTMLElement>('[data-az-week-calendar]');
   if (!calendar) return;
@@ -834,6 +914,7 @@ function renderAll(profile: AiZemiProfileV2): void {
 
   const curriculum = deriveCurriculumProgress(profile);
   const suggestion = deriveStudySuggestion(profile, curriculum);
+  renderLessonRoute(profile, curriculum.categories);
   renderWeekCalendar(profile, streak);
   const mastered = document.querySelector('[data-az-mastered-total]');
   if (mastered) mastered.textContent = `${curriculum.masteredCount} / ${curriculum.availableCount}単元`;
@@ -936,7 +1017,6 @@ function renderAll(profile: AiZemiProfileV2): void {
     el.textContent = `${curriculum.masteredCount} / ${curriculum.availableCount} 単元マスター`;
   });
   document.querySelectorAll<HTMLElement>('[data-az-curriculum-map]').forEach((container) => {
-    container.querySelector('.az-curriculum-fallback')?.remove();
     curriculum.categories.forEach((cat, index) => {
       // Replacing the fragment target would close the selected island on every update.
       const id = `island-${cat.id}`;
@@ -965,17 +1045,13 @@ function renderAll(profile: AiZemiProfileV2): void {
       if (goal?.href && goal.status === 'in_progress') {
         const start = document.createElement('a');
         start.className = 'az-island-goal';
-        start.href = goal.href;
-        const action = document.createElement('strong');
-        action.textContent = 'つづきから';
-        const destination = document.createElement('span');
-        destination.textContent = goal.title;
-        start.append(action, destination);
+        updateIslandGoal(start, goal);
         intro.push(start);
       }
 
       const unitGrid = document.createElement('div');
       unitGrid.className = 'az-unit-grid';
+      unitGrid.id = 'units-' + cat.id;
 
       cat.units.forEach((unit) => {
         const isAvailable = Boolean(unit.href);
@@ -1019,6 +1095,10 @@ function renderAll(profile: AiZemiProfileV2): void {
         unitGrid.appendChild(card);
       });
 
+      if (cat.masteredCount > 0 && cat.masteredCount < cat.availableCount) {
+        const checked = catEl.querySelector<HTMLInputElement>('.az-remaining input')?.checked ?? false;
+        head.append(remainingUnitsFilter(cat, unitGrid, checked));
+      }
       catEl.replaceChildren(...intro, unitGrid);
     });
   });

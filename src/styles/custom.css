@@ -7483,6 +7483,69 @@ main:has(.bench-memo) h1 {
   }
 }
 
+.az-lesson-route {
+  display: grid;
+  gap: .6rem;
+  padding: .75rem clamp(.75rem, 2.5vw, 1.25rem) .45rem;
+  border: 1px solid var(--az-border);
+  border-radius: 1rem;
+  background: var(--az-surface);
+  p { margin: 0; font-size: .95rem; }
+  .az-island-goal {
+    margin: 0;
+    line-height: 1.5;
+    word-break: auto-phrase;
+    text-wrap: balance;
+    strong { color: inherit; }
+  }
+}
+
+.az-lesson-heading {
+  display: flex;
+  align-items: center;
+  gap: .25rem .55rem;
+  svg { width: 3.6rem; color: #92dc80; }
+  strong { font: 800 1.15rem/1.4 var(--mc-round); }
+  span {
+    margin-inline-start: auto;
+    font-size: .9rem;
+    font-weight: 700;
+    color: var(--az-label);
+  }
+  @media (width < 28rem) {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    svg { grid-row: span 2; }
+    span { margin-inline-start: 0; }
+  }
+}
+
+.az-lesson-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  font-size: .9rem;
+  font-weight: 700;
+  a {
+    flex: 1 0 auto;
+    text-align: center;
+    align-content: center;
+    min-height: 2.75rem;
+    padding-inline: .25rem;
+    color: var(--az-label);
+    text-underline-offset: .25em;
+    &:is(:hover, :focus-visible) {
+      background: var(--sl-color-bg);
+      border-radius: .6rem;
+    }
+  }
+  a + a { border-inline-start: 1px solid var(--az-border); }
+}
+
+@media print {
+  .az-lesson-route { display: none; }
+}
+
 /* 全単元の一覧では、各島の移動リンクの繰り返しを省く。 */
 .az-curriculum-map:target :is(.az-island-nav, .az-island-goal) { display: none; }
 
@@ -7506,10 +7569,38 @@ main:has(.bench-memo) h1 {
   opacity: 0.8;
 }
 
+.az-remaining {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  min-height: 2.75rem;
+  padding-inline: .75rem;
+  border-radius: .65rem;
+  font-size: .9rem;
+  font-weight: 700;
+  cursor: pointer;
+  color: var(--az-label);
+  background: var(--az-surface);
+  input {
+    margin: 0;
+    width: 1.15rem;
+    height: 1.15rem;
+    accent-color: var(--az-primary);
+    cursor: pointer;
+  }
+  &:focus-within { outline: 2px solid currentColor; outline-offset: 2px; }
+}
+
 .az-unit-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 0.55rem;
+}
+
+.az-curriculum-cat:has(.az-remaining input:checked) {
+  > .az-island-goal { display: none; }
+  .az-unit-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); }
+  .az-unit-desc { text-wrap: pretty; }
 }
 
 .az-unit-card {
