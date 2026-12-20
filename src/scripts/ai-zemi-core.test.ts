@@ -681,9 +681,9 @@ describe('Phase 3: base level, point shop, avatar, pet abilities, and co-study t
     let p = createEmptyProfile();
     const initial = deriveCurriculumProgress(p);
     expect(initial.categories).toHaveLength(5);
-    expect(initial.totalCount).toBe(27);
-    expect(initial.availableCount).toBe(27);
-    expect(initial.categories.map((category) => category.availableCount)).toEqual([9, 4, 6, 4, 4]);
+    expect(initial.totalCount).toBe(28);
+    expect(initial.availableCount).toBe(28);
+    expect(initial.categories.map((category) => category.availableCount)).toEqual([10, 4, 6, 4, 4]);
     expect(initial.masteredCount).toBe(0);
     expect(initial.categories[0].units[0].isRecommended).toBe(true);
     expect(initial.categories[0].units[1].isRecommended).toBe(false);
@@ -738,9 +738,9 @@ describe('Phase 3: base level, point shop, avatar, pet abilities, and co-study t
     const units = () => deriveCurriculumProgress(profile).categories[0].units;
     expect(units().slice(0, 4).map(unit => unit.step)).toEqual([1, 2, 3, 4]);
     const sets = units().filter(unit => unit.step === 'special');
-    expect(sets.map(unit => unit.id)).toEqual(['words-3', 'words-4', 'words-5', 'words-5-speed', 'words-6']);
-    expect(sets.map(unit => unit.totalQuestions)).toEqual([3, 3, 3, 10, 3]);
-    expect(new Set(sets.flatMap(unit => unit.questionIds)).size).toBe(22);
+    expect(sets.map(unit => unit.id)).toEqual(['words-3', 'words-4', 'words-5', 'words-5-speed', 'words-6', 'words-6-fraction']);
+    expect(sets.map(unit => unit.totalQuestions)).toEqual([3, 3, 3, 10, 3, 10]);
+    expect(new Set(sets.flatMap(unit => unit.questionIds)).size).toBe(32);
     for (const [index, unit] of sets.entries()) {
       for (const [i, questionId] of unit.questionIds!.entries()) {
         profile = recordAnswer(profile, {

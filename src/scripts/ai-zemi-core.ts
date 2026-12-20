@@ -1814,6 +1814,15 @@ export const MASTERY_CURRICULUM: CurriculumCategory[] = [
         href: '/manabi-commons/ai-zemi/unit-words-6/',
         questionIds: ['az-words-6-1', 'az-words-6-2', 'az-words-6-3'],
       },
+      {
+        id: 'words-6-fraction', categoryId: 'day-1', step: 'special',
+        title: '小6 文章題・分数のかけ算わり算', shortDesc: '何をもとにするかを見きわめよう',
+        href: '/manabi-commons/ai-zemi/unit-words-6-fraction/',
+        questionIds: [
+          'az-words-6-fraction-1', 'az-words-6-fraction-2', 'az-words-6-fraction-3', 'az-words-6-fraction-4', 'az-words-6-fraction-5',
+          'az-words-6-fraction-6', 'az-words-6-fraction-7', 'az-words-6-fraction-8', 'az-words-6-fraction-9', 'az-words-6-fraction-10',
+        ],
+      },
     ],
   },
   {
