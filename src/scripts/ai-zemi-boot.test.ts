@@ -322,6 +322,7 @@ describe('learning records', () => {
       <div data-az-weekly-chart></div><div data-az-mastery-grid></div>
       <h3 id="az-review-title" data-az-review-heading tabindex="-1"></h3>
       <div data-az-review-result hidden tabindex="-1"></div>
+      <details data-az-review-recap hidden><summary><strong></strong></summary><ul></ul></details>
       <ul data-az-review-list></ul>`;
     bootAiZemi();
     return document.querySelector<HTMLElement>('[data-az-review-list]')!;
@@ -377,6 +378,79 @@ describe('learning records', () => {
     expect(document.querySelector('[data-az-mastered-total]')?.textContent).toMatch(/^1 /);
     expect(list.querySelector('a')?.hash).toBe('#step-2');
     expect(document.querySelectorAll('[data-az-week-calendar] .is-active')).toHaveLength(1);
+    expect(document.querySelector('[data-az-review-recap]')?.hasAttribute('hidden')).toBe(true);
+  });
+
+  it('groups today’s successful reviews by unit, including retries past the XP limit, without counting a question twice', () => {
+    saveQuestions('az-d1-34-q1', 'az-d1-34-q3', 'az-d1-56-q2', 'az-spark-34-1');
+    const list = mountRecords();
+    const recap = document.querySelector<HTMLDetailsElement>('[data-az-review-recap]')!;
+    const answer = (id: string, correct = true) => document.dispatchEvent(
+      new CustomEvent('manabi:quiz-answer', { detail: { id, correct } }));
+    answer('az-d1-34-q1', false);
+    expect(recap.hidden).toBe(true);
+    answer('az-d1-34-q1');
+    answer('az-d1-34-q1');
+    answer('az-d1-34-q3');
+    answer('az-d1-56-q2');
+    expect(recap.hidden).toBe(false);
+    expect(recap.querySelector('strong')?.textContent).toBe('3問');
+    expect(recap.querySelectorAll('li')).toHaveLength(2);
+    expect(recap.querySelector('li')?.textContent).toContain('計算のくふう＆文のしょうこ');
+    expect(recap.querySelector('li')?.textContent).toContain('2問');
+    expect(list.children).toHaveLength(1);
+    list.querySelector('button')!.click();
+    list.querySelectorAll<HTMLButtonElement>('.az-spark-choice')[1].click();
+    expect(recap.querySelector('strong')?.textContent).toBe('4問');
+    expect(recap.querySelector('li:last-child')?.textContent).toContain('ひらめき算数');
+    expect(document.querySelector('[data-az-review-result]')?.textContent).not.toContain('XP');
+    expect(list.textContent).toContain('1問目から');
+    const before = localStorage.getItem(STORAGE_KEYS.storeV2);
+    recap.querySelector('summary')!.click();
+    expect(recap.open).toBe(true);
+    bootAiZemi();
+    expect(recap.querySelectorAll('li')).toHaveLength(3);
+    expect(localStorage.getItem(STORAGE_KEYS.storeV2)).toBe(before);
+    localStorage.clear();
+    window.dispatchEvent(new StorageEvent('storage', { key: STORAGE_KEYS.storeV2 }));
+    expect(recap.hidden).toBe(true);
+    expect(recap.open).toBe(false);
+    expect(recap.textContent).not.toContain('ひらめき算数');
+  });
+
+  it('counts a review on its local date only and keeps the first gap as the next step', () => {
+    vi.useFakeTimers();
+    try {
+      vi.setSystemTime(new Date(2026, 11, 31, 23, 58));
+      saveQuestions('az-d1-34-q1', 'az-d1-34-q3');
+      const list = mountRecords();
+      const recap = document.querySelector<HTMLDetailsElement>('[data-az-review-recap]')!;
+      for (const id of ['az-d1-34-q1', 'az-d1-34-q3']) {
+        document.dispatchEvent(new CustomEvent('manabi:quiz-answer', { detail: { id, correct: true } }));
+      }
+      expect(recap.querySelector('strong')?.textContent).toBe('2問');
+      expect(list.textContent).toContain('2問目から');
+      expect(list.querySelector('a')?.hash).toBe('#resume-logic-1');
+      vi.setSystemTime(new Date(2027, 0, 1, 0, 1));
+      bootAiZemi();
+      expect(recap.hidden).toBe(true);
+      expect(list.textContent).toContain('2問目から');
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it.each([
+    [['az-sim-eco-q1'], '実験', '#resume-sim-3'],
+    [['az-report-claim', 'az-report-other-view'], 'ふり返り', '#resume-news-4'],
+  ] as const)('names the activity at the resume link after reviewing %s', (ids, label, hash) => {
+    saveQuestions(...ids);
+    const list = mountRecords();
+    for (const id of ids) {
+      document.dispatchEvent(new CustomEvent('manabi:quiz-answer', { detail: { id, correct: true } }));
+    }
+    expect(list.textContent).toContain(label);
+    expect(list.querySelector('a')?.hash).toBe(hash);
   });
 
   it('offers at most three reviews and opens the requested problem ahead of the first unfinished one', () => {
@@ -548,6 +622,8 @@ describe('learning records', () => {
       expect(route.querySelector('a')?.hash).toBe('#az-review-title');
       if (pending) {
         expect(route.querySelector('.az-review-next')?.getAttribute('href')).toBe('/manabi-commons/ai-zemi/#review-az-spark-34-1');
+      } else {
+        expect(route.textContent).toContain('1問');
       }
       expect(route.textContent).toContain(pending ? 'ひらめき算数' : 'つぎの一歩');
       localStorage.clear();

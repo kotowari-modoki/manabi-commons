@@ -733,6 +733,15 @@ function remainingActivity(unit: DerivedCurriculumUnit): string {
   return '';
 }
 
+function nextStepMessage(unit: DerivedCurriculumUnit | null): string {
+  if (!unit) return 'ぜんぶマスター！　好きな単元をもう一度やってみよう。';
+  if (unit.status !== 'in_progress') return '気になる問題からやってみよう。';
+  if (pendingExperiment(unit)) return 'つづきは実験だよ。';
+  if (!unit.nextQuestionId) return 'つづきはふり返りだよ。';
+  const index = unit.questionIds?.indexOf(unit.nextQuestionId) ?? -1;
+  return index >= 0 && unit.totalQuestions > 1 ? `つづきは${index + 1}問目からだよ。` : 'つづきはクイズだよ。';
+}
+
 function renderStudyStart(unit: DerivedCurriculumUnit | null): void {
   const root = document.querySelector('[data-az-study]');
   const link = root?.querySelector<HTMLAnchorElement>('[data-az-study-link]');
@@ -1046,7 +1055,7 @@ function renderWeekCalendar(profile: AiZemiProfileV2, week: ReturnType<typeof de
   calendar.replaceChildren(...days);
 }
 
-function reviewDestination(item: ReviewQueueItem, units: DerivedCurriculumUnit[]) {
+function reviewDestination(item: Pick<ReviewQueueItem, 'questionId' | 'area'>, units: DerivedCurriculumUnit[]) {
   const inlineQ = CHALLENGE_BANK.find(q => !q.unscored && q.id === item.questionId);
   const unit = units.find(entry => entry.questionIds?.includes(item.questionId));
   const number = unit?.questionIds && unit.questionIds.length > 1
@@ -1055,6 +1064,36 @@ function reviewDestination(item: ReviewQueueItem, units: DerivedCurriculumUnit[]
   const href = page ? page + '#review-' + item.questionId : undefined;
   const title = unit?.title ?? inlineQ?.tag ?? AREA_TITLES[item.area] ?? 'ウォームアップ問題';
   return { inlineQ, number, href, title };
+}
+
+function reviewedToday(profile: AiZemiProfileV2) {
+  const today = localDateKey();
+  // Count each question once, even when the daily XP limit has been reached.
+  return Object.entries(profile.questions)
+    .filter(([id, record]) => !id.startsWith('legacy:') && record.reviewCorrectDates.includes(today))
+    .map(([questionId, record]) => ({ questionId, area: record.area }));
+}
+
+function renderReviewRecap(profile: AiZemiProfileV2, units: DerivedCurriculumUnit[]) {
+  const recap = document.querySelector<HTMLDetailsElement>('[data-az-review-recap]');
+  if (!recap) return;
+  const completed = reviewedToday(profile);
+  recap.hidden = completed.length === 0;
+  if (recap.hidden) recap.open = false;
+  recap.querySelector('strong')!.textContent = recap.hidden ? '' : `${completed.length}問`;
+  const groups = new Map<string, number>();
+  for (const item of completed) {
+    const { title, inlineQ } = reviewDestination(item, units);
+    const name = inlineQ ? `ミニクイズ・${title}` : title;
+    groups.set(name, (groups.get(name) ?? 0) + 1);
+  }
+  recap.querySelector('ul')!.replaceChildren(...Array.from(groups, ([name, count]) => {
+    const row = document.createElement('li');
+    const total = document.createElement('span');
+    total.textContent = `${count}問`;
+    row.append(name, total);
+    return row;
+  }));
 }
 
 function renderReviewRoute(profile: AiZemiProfileV2, categories: DerivedCurriculumCategory[]) {
@@ -1102,7 +1141,8 @@ function renderReviewRoute(profile: AiZemiProfileV2, categories: DerivedCurricul
       status.textContent = `つぎは「${next.title}」`;
     }
   } else {
-    status.textContent = '✓ きょうの復習はここまで';
+    const count = reviewedToday(profile).length;
+    status.textContent = count ? `✓ きょうの復習　${count}問クリア` : '✓ きょうの復習はここまで';
     back.textContent = 'つぎの一歩へ';
   }
 }
@@ -1476,6 +1516,7 @@ function renderAll(profile: AiZemiProfileV2): void {
   document.querySelectorAll<HTMLElement>('[data-az-review-list]').forEach((list) => {
     const reviewQueue = deriveReviewQueue(profile).slice(0, 3);
     const units = curriculum.categories.flatMap(category => category.units);
+    renderReviewRecap(profile, units);
     const heading = document.querySelector('[data-az-review-heading]');
     if (heading) heading.textContent = reviewQueue.length ? 'きょうの復習' : 'つぎの一歩';
     const result = document.querySelector<HTMLElement>('[data-az-review-result]');
@@ -1488,9 +1529,7 @@ function renderAll(profile: AiZemiProfileV2): void {
       const resume = suggestion?.status === 'in_progress';
       link.href = studyHref(suggestion);
       link.textContent = suggestion ? `${suggestion.title}${resume ? 'のつづきへ' : 'へ'} →` : '単元をえらぶ →';
-      const message = !suggestion ? 'ぜんぶマスター！　好きな単元をもう一度やってみよう。'
-        : resume ? '前にとりくんだ単元にもどれるよ。' : '気になる問題からやってみよう。';
-      li.append(message, link);
+      li.append(nextStepMessage(suggestion), link);
       list.appendChild(li);
       return;
     }

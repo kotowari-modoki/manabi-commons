@@ -6692,8 +6692,46 @@ main:has(.bench-memo) h1 {
       grid-template-columns: minmax(0, 1fr);
       gap: .7rem;
     }
-    #az-review-title { scroll-margin-block-start: 1rem; }
+    #az-review-title { width: fit-content; scroll-margin-block-start: 1rem; }
     h3 { margin: 0; font-size: 1.15rem; }
+    .az-review-recap {
+      border: 1px solid var(--mc-rule);
+      border-radius: .95rem;
+      background: var(--mc-paper);
+      padding-inline: clamp(.7rem, 3vw, 1rem);
+      > summary {
+        min-height: 3.3rem;
+        margin: 0;
+        padding: .5rem 0;
+        border-radius: .65rem;
+        gap: .55rem;
+        font: 800 .98rem/1.5 var(--mc-round);
+        span {
+          display: grid;
+          place-items: center;
+          flex: none;
+          width: 1.6rem;
+          aspect-ratio: 1;
+          border-radius: 50%;
+          background: var(--az-primary);
+          color: white;
+        }
+        strong { margin-inline-start: auto; color: var(--az-label); white-space: nowrap; }
+        &::after { margin-inline-start: .25rem; }
+      }
+      ul { margin: 0; padding: 0; list-style: none; }
+      li {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: .7rem;
+        align-items: baseline;
+        margin: 0;
+        border-top: 1px dashed var(--mc-rule);
+        padding-block: .65rem;
+        font-size: .94rem;
+        span { color: var(--az-label); font-weight: 700; }
+      }
+    }
     .az-record-next, .az-review-item-head {
       display: flex;
       flex-wrap: wrap;
@@ -6782,7 +6820,7 @@ main:has(.bench-memo) h1 {
       p:first-child { font-weight: 700; }
       strong { color: var(--az-label); font: 800 1.1rem/1.55 var(--mc-round); }
     }
-    .az-review-result:focus-visible, .az-spark-q:focus-visible {
+    :is(#az-review-title, .az-review-recap > summary, .az-review-result, .az-spark-q):focus-visible {
       outline: 2px solid var(--az-label);
       outline-offset: .2rem;
     }
