@@ -681,9 +681,9 @@ describe('Phase 3: base level, point shop, avatar, pet abilities, and co-study t
     let p = createEmptyProfile();
     const initial = deriveCurriculumProgress(p);
     expect(initial.categories).toHaveLength(5);
-    expect(initial.totalCount).toBe(29);
-    expect(initial.availableCount).toBe(29);
-    expect(initial.categories.map((category) => category.availableCount)).toEqual([10, 4, 7, 4, 4]);
+    expect(initial.totalCount).toBe(30);
+    expect(initial.availableCount).toBe(30);
+    expect(initial.categories.map((category) => category.availableCount)).toEqual([10, 4, 8, 4, 4]);
     expect(initial.masteredCount).toBe(0);
     expect(initial.categories[0].units[0].isRecommended).toBe(true);
     expect(initial.categories[0].units[1].isRecommended).toBe(false);
@@ -875,6 +875,19 @@ describe('Day 3 lab models', () => {
     profile = recordSimulatorRun(profile, lab, true).profile;
     expect(unit()?.status).toBe('mastered');
     expect(deriveCurriculumProgress(profile).masteredCount).toBe(1);
+  });
+
+  it('requires the pattern experiment and both of its quizzes', () => {
+    const unit = (p: ReturnType<typeof createEmptyProfile>) =>
+      deriveCurriculumProgress(p).categories[2].units.find(u => u.id === 'sim-pattern');
+    let profile = recordSimulatorRun(createEmptyProfile(), 'pattern', true).profile;
+    const answer = (questionId: string) => {
+      profile = recordAnswer(profile, { questionId, area: 'day-3', band: '3-4', tags: ['system'], correct: true, choiceCount: 3 }).profile;
+    };
+    answer('az-sim-pattern-q1');
+    expect(unit(profile)?.status).toBe('in_progress');
+    answer('az-sim-pattern-q2');
+    expect(unit(profile)?.status).toBe('mastered');
   });
 });
 

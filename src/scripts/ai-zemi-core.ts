@@ -1932,6 +1932,12 @@ export const MASTERY_CURRICULUM: CurriculumCategory[] = [
         href: '/manabi-commons/ai-zemi/unit-town-systems-lab/',
         missionId: 'sim:town-systems', questionIds: ['az-sim-town-q1'],
       },
+      {
+        id: 'sim-pattern', categoryId: 'day-3', step: 'special',
+        title: 'きまり発見ラボ', shortDesc: '一方をふやすと、もう一方はどう変わる？ 表から式を見つけよう',
+        href: '/manabi-commons/ai-zemi/unit-pattern-lab/',
+        missionId: 'sim:pattern', questionIds: ['az-sim-pattern-q1', 'az-sim-pattern-q2'],
+      },
     ],
   },
   {

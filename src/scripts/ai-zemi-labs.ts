@@ -8,6 +8,8 @@ import {
 } from './ai-zemi-core';
 import { mountLabScene } from './ai-zemi-lab-scenes';
 import {
+  PATTERN_SCENES, checkPatternRule, patternValue,
+  type PatternRuleId, type PatternScene,
   TOWN_FAMILIES, TOWN_GOAL_YEARS, TOWN_LANDFILL_CAPACITY, simulateTownSystems, type TownSeason,
 } from './ai-zemi-lab-models';
 
@@ -36,6 +38,11 @@ export function initDayThreeLabs(record: (lab: string, cleared: boolean) => bool
     if (reading) reading.textContent = input.value;
     result.textContent = '';
   });
+
+  if (lab === 'pattern') {
+    initPatternLab(root, result, runButton, record);
+    return;
+  }
 
   if (lab === 'garden' || lab === 'lever' || lab === 'town-systems') {
     const history = root.querySelector<HTMLElement>('[data-trials]')!;
@@ -232,4 +239,144 @@ function townTrial(root: HTMLElement, savers: number, sorters: number, season: T
   const message = `浄水場が送れる水は${water.supply}目もり、家で使いたい水は${water.used}目もり。`
     + `燃やすごみ${waste.burned}ふくろ、資源${waste.recycled}ふくろ。うめ立て地はあと約${waste.landfillYears}年。${tip}`;
   return { cleared, summary, message };
+}
+
+const PATTERN_WORDS = {
+  matches: { x: '正方形の数', xUnit: 'こ', y: 'マッチぼうの本数', yUnit: '本', name: 'マッチぼう' },
+  water: { x: '水を入れた時間', xUnit: '分', y: '水の深さ', yUnit: 'cm', name: '水そう' },
+} as const;
+const SVG_NS = 'http://www.w3.org/2000/svg';
+
+function drawMatches(group: Element, squares: number) {
+  const side = 36;
+  const left = (340 - squares * side) / 2;
+  const top = 50;
+  const stick = (x: number, y: number, vertical: boolean) => {
+    const g = document.createElementNS(SVG_NS, 'g');
+    g.setAttribute('transform', `translate(${x} ${y}) rotate(${vertical ? 90 : 0})`);
+    g.innerHTML = '<rect x="3" y="-2.5" width="31" height="5" rx="2" fill="#d9a55b" stroke="#8a5a1c" stroke-width="0.8" />'
+      + '<circle cx="31" cy="0" r="3.6" fill="#c2362b" />';
+    group.append(g);
+  };
+  group.replaceChildren();
+  for (let i = 0; i < squares; i++) {
+    stick(left + i * side, top, false);
+    stick(left + i * side, top + side, false);
+  }
+  for (let i = 0; i <= squares; i++) stick(left + i * side, top, true);
+}
+
+function initPatternLab(
+  root: HTMLElement, result: HTMLElement, runButton: HTMLButtonElement,
+  record: (lab: string, cleared: boolean) => boolean,
+) {
+  const sceneSelect = root.querySelector<HTMLSelectElement>('[name="scene"]')!;
+  const amount = root.querySelector<HTMLInputElement>('[name="n"]')!;
+  const ruleSelect = root.querySelector<HTMLSelectElement>('[name="rule"]')!;
+  const proportional = root.querySelector<HTMLSelectElement>('[name="proportional"]')!;
+  const answer = root.querySelector<HTMLElement>('[data-pattern-result]')!;
+  const progress = root.querySelector<HTMLElement>('[data-pattern-progress]')!;
+  const picture = root.querySelector<SVGElement>('[data-pattern-picture]')!;
+  const [top, bottom] = Array.from(root.querySelectorAll<HTMLTableRowElement>('[data-pattern-table] tr'));
+  const measured: Record<PatternScene, Set<number>> = { matches: new Set(), water: new Set() };
+  const solved = new Set<PatternScene>();
+  const scene = () => sceneSelect.value as PatternScene;
+
+  const showProgress = () => {
+    progress.textContent = '2つのきまりを見つけたらクリア：'
+      + (Object.keys(PATTERN_WORDS) as PatternScene[])
+        .map(key => `${PATTERN_WORDS[key].name} ${solved.has(key) ? '✓' : '…'}`).join('　');
+  };
+
+  const showTable = () => {
+    const words = PATTERN_WORDS[scene()];
+    const rows = [...measured[scene()]].sort((a, b) => a - b);
+    top.replaceChildren(top.cells[0]);
+    bottom.replaceChildren(bottom.cells[0]);
+    top.cells[0].textContent = `${words.x}\n□（${words.xUnit}）`;
+    bottom.cells[0].textContent = `${words.y}\n○（${words.yUnit}）`;
+    for (const n of rows) {
+      top.insertCell().textContent = String(n);
+      bottom.insertCell().textContent = String(patternValue(scene(), n));
+    }
+    if (!rows.length) {
+      top.insertCell().textContent = '？';
+      bottom.insertCell().textContent = '？';
+    }
+  };
+
+  const preview = () => {
+    const key = scene();
+    const n = amount.valueAsNumber;
+    const words = PATTERN_WORDS[key];
+    root.querySelector('[data-pattern-x]')!.textContent = words.x;
+    root.querySelector('[data-pattern-unit]')!.textContent = words.xUnit;
+    root.querySelector('[data-reading="n"]')!.textContent = String(n);
+    root.querySelectorAll<SVGGElement>('[data-scene]').forEach(g => {
+      g.style.display = g.dataset.scene === key ? '' : 'none';
+    });
+    if (key === 'matches') {
+      drawMatches(root.querySelector('[data-scene="matches"]')!, n);
+      picture.setAttribute('aria-label', `正方形を${n}こ、横にならべたマッチぼう`);
+    } else {
+      const depth = patternValue('water', n);
+      const water = root.querySelector('[data-water]')!;
+      water.setAttribute('height', String(depth * 6));
+      water.setAttribute('y', String(126 - depth * 6));
+      root.querySelector('[data-stream]')!.setAttribute('height', String(104 - depth * 6));
+      picture.setAttribute('aria-label', `水を${n}分入れた水そう`);
+    }
+    root.querySelector('[data-pattern-caption]')!.textContent = key === 'matches'
+      ? 'となりの正方形とは、間の1本を同じマッチぼうで使うよ。'
+      : 'じゃ口からは、いつも同じいきおいで水が出るよ。目もりで深さを読もう。';
+  };
+
+  const setScene = () => {
+    ruleSelect.replaceChildren(new Option('えらんでね', ''),
+      ...PATTERN_SCENES[scene()].rules.map(rule => new Option(`○＝${rule.label}`, rule.id)));
+    proportional.value = '';
+    answer.textContent = '';
+    preview();
+    showTable();
+  };
+
+  sceneSelect.addEventListener('change', setScene);
+  amount.addEventListener('input', preview);
+  runButton.addEventListener('click', () => {
+    const key = scene();
+    const n = amount.valueAsNumber;
+    const words = PATTERN_WORDS[key];
+    measured[key].add(n);
+    showTable();
+    const left = Math.max(0, 3 - measured[key].size);
+    result.textContent = `${words.x}が${n}${words.xUnit}のとき、${words.y}は${patternValue(key, n)}${words.yUnit}。`
+      + (left ? `ちがう数で、あと${left}回しらべよう。` : '表からきまりを見つけて、下でえらぼう。');
+  });
+
+  root.querySelector('[data-pattern-check]')!.addEventListener('click', () => {
+    const key = scene();
+    const words = PATTERN_WORDS[key];
+    if (!ruleSelect.value || !proportional.value) {
+      answer.textContent = '式と、2倍・3倍になるかどうかの両方をえらんでね。';
+      return;
+    }
+    const check = checkPatternRule(key, [...measured[key]], ruleSelect.value as PatternRuleId, proportional.value === 'yes');
+    if (check.status === 'correct') solved.add(key);
+    const saved = record('pattern', solved.size === 2);
+    const other = key === 'matches' ? 'water' : 'matches';
+    answer.textContent = check.status === 'need-more'
+      ? '表の数が少ないと、きまりを決められないよ。ちがう数で3回以上しらべよう。'
+      : check.status === 'rule-wrong'
+      ? `表の□が${check.row.n}のところを見て。式だと${check.row.predicted}${words.yUnit}だけど、本当は${check.row.actual}${words.yUnit}だよ。`
+      : check.status === 'proportion-wrong'
+      ? '式は合っているよ。□が2倍になる2つの数（たとえば2と4）をしらべて、○も2倍になっているかくらべよう。'
+      : solved.size === 2
+      ? 'クリア！ 2つのきまりを見つけたね。この2つのうち、比例しているのは水そうだよ。'
+      : `正解！ 次は「${PATTERN_WORDS[other].name}」もしらべよう。`;
+    if (!saved) answer.textContent += ' この端末に記録を保存できませんでした。';
+    showProgress();
+  });
+
+  setScene();
+  showProgress();
 }

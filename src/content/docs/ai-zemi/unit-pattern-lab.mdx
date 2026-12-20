@@ -1,0 +1,92 @@
+---
+# ABOUTME: 小4〜6算数の伴って変わる二つの量を、マッチぼうと水そうの実験で表にして調べます。
+# ABOUTME: 表から式を見つけ、比例しているかどうかを見分ける実験と確認問題です。
+title: きまり発見ラボ
+description: 正方形の数とマッチぼうの本数、水を入れた時間と深さを表にして、きまりを見つけよう。比例しているのはどっち？
+template: splash
+sidebar:
+  label: "特集：きまり発見ラボ"
+learning_context:
+  grade: 小学4〜6年
+  subject: 算数
+  unit: 伴って変わる二つの数量／比例
+  curriculum_ref: "小学校算数 第4学年 C(1) 伴って変わる二つの数量、第5学年 C(1) 簡単な場合についての比例の関係、第6学年 C(1) 比例（反比例を含む）"
+review:
+  source_ref:
+    - "文部科学省『小学校学習指導要領（平成29年告示）解説 算数編』第4学年 C(1) https://www.mext.go.jp/content/20211102-mxt_kyoiku02-100002607_04.pdf#page=220"
+    - "文部科学省『小学校学習指導要領（平成29年告示）解説 算数編』第6学年 C(1) https://www.mext.go.jp/content/20211102-mxt_kyoiku02-100002607_04.pdf#page=306"
+  ai_process: [structure, synthesize, fact_check]
+  confidence: medium
+  human_review: required
+  age_level_review: required
+content_status:
+  claim_status: tentative
+  related_pages: [/ai-zemi/day-3-world-simulator/, /math/grade-4/changing-quantities/, /math/grade-6/proportion/]
+  update_note: "初版（2026-12-21）。マッチぼう（□×3＋1、比例しない）と水そう（□×2、比例する）の2つを、3回以上しらべてから式を選ぶ形にした。"
+---
+
+import AiZemiBoot from '../../../components/AiZemiBoot.astro';
+import AiZemiLab from '../../../components/AiZemiLab.astro';
+import Quiz from '../../../components/Quiz.astro';
+
+<div class="az-shell">
+<nav class="az-topbar" aria-label="AIゼミ ナビゲーション">
+  <a class="az-back-link" href="/manabi-commons/ai-zemi/">← 探検基地にもどる</a>
+  <a class="az-step-pill" href="/manabi-commons/ai-zemi/day-3-world-simulator/">しくみ実験へ</a>
+</nav>
+
+<details class="az-review-banner">
+  <summary>保護者の方へ（レビュー前の教材）</summary>
+  <p>小4「伴って変わる二つの数量」で表から式を見つけ、小5・小6の比例の見分け方につなげます。4年生は「比例」という言葉を知らなくても、「2倍、3倍になると、もう一方も2倍、3倍になるか」で考えられます。<a href="https://www.mext.go.jp/content/20211102-mxt_kyoiku02-100002607_04.pdf#page=220">文部科学省「小学校学習指導要領解説 算数編」第4学年 C(1)</a>／<a href="https://www.mext.go.jp/content/20211102-mxt_kyoiku02-100002607_04.pdf#page=306">第6学年 C(1)</a></p>
+</details>
+
+<section class="az-hero">
+  <span class="az-hero-kicker">しくみ実験 ・ 小4〜6 算数</span>
+  <p>まなピコは、正方形1こでマッチぼうが4本だったのを見て「じゃあ正方形の数×4本だね！」と言ったよ。1つの数だけで、きまりを決めていいのかな？</p>
+</section>
+
+## 表にして、きまりを見つけよう
+
+マッチぼうの実験では、正方形を横一列にならべるよ。となりの正方形とは、間の1本を同じマッチぼうで使うんだ。水そうの実験では、じゃ口からいつも同じいきおいで水が出るよ。
+
+1. **よそう**　正方形が5こになると、マッチぼうは何本かな？ 先にノートに書こう。
+2. **しらべる**　つまみで数を決めて「数えて表に書く」をおす。ちがう数で**3回以上**しらべよう。
+3. **見つける**　表をよく見て、○をもとめる式と、□が2倍、3倍になると○も2倍、3倍になるかをえらぼう。
+4. **クリア条件**　マッチぼうと水そうの**2つのきまりを、どちらも正しく見つけたら**クリア！
+
+<AiZemiLab lab="pattern" />
+
+**考えるヒント**　表を横に見ると、□が1ふえるごとに○はいくつふえているかな？ たてに見ると、□と○にはどんな関係があるかな？
+
+## わかったことをまとめよう
+
+- 1つの組だけでは、きまりは決められない。いくつかの組を表にすると、ふえ方が見えてくる。
+- 水そうのように、一方が2倍、3倍になると、もう一方も2倍、3倍になる関係を<ruby>比例<rt>ひれい</rt></ruby>というよ（5年で出会い、6年でくわしく学ぶよ）。
+- マッチぼうは、□が1ふえると○は3ずつふえるけれど、はじめの1本があるので、2倍、3倍にはならない。比例ではないよ。
+
+## まなピコに教えよう
+
+<details class="az-hint">
+  <summary>ヒントを見る</summary>
+  <p>マッチぼうは、正方形が1こふえるごとに3本ずつふえるよ。いちばん左の1本をわすれずに。</p>
+  <details>
+    <summary>もう一つのヒント</summary>
+    <p>比例かどうかは、□を2倍にしたとき○も2倍になるかでたしかめよう。</p>
+  </details>
+</details>
+
+<Quiz id="az-sim-pattern-q1" area="day-3" tags={['system', 'calc']}
+  question="マッチぼうで正方形を横一列に10こならべると、マッチぼうは何本いる？"
+  choices={['31本', '40本', '13本']}
+  answer={0} explanation="式は □×3＋1。10×3＋1＝31本だよ。10×4＝40本にすると、となりと使う1本を2回数えてしまうよ。" />
+
+<Quiz id="az-sim-pattern-q2" area="day-3" tags={['system', 'calc']}
+  question="次のうち、比例しているのはどれ？"
+  choices={['600 mLのジュースの、飲んだ量と残りの量', '1こ50円のガムの、買う数とはらう代金', 'マッチぼうの正方形の数と、ぼうの本数']}
+  answer={1} explanation="ガムは2こで100円、4こで200円。買う数が2倍になると代金も2倍になるので比例だよ。ジュースは飲むほど残りがへり、マッチぼうははじめの1本があるので、どちらも2倍にはならないよ。" />
+
+実験をクリアして、クイズにも正解するとマスターだよ。教科書で[いっしょに変わる二つの量](/manabi-commons/math/grade-4/changing-quantities/)と[比例・反比例](/manabi-commons/math/grade-6/proportion/)をたしかめよう。
+
+<a class="az-cta" href="/manabi-commons/ai-zemi/unit-garden-lab/">花だんの広さくらべも試そう →</a>
+</div>
+<AiZemiBoot />

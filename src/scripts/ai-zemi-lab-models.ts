@@ -42,3 +42,51 @@ export function simulateTownSystems(plan: TownSystemsPlan) {
     cleared: plan.season === 'dry' && short === 0 && waste.landfillYears >= TOWN_GOAL_YEARS,
   };
 }
+
+const RULES = {
+  times3plus1: { label: '□×3＋1', value: (n: number) => n * 3 + 1 },
+  times4: { label: '□×4', value: (n: number) => n * 4 },
+  plus3: { label: '□＋3', value: (n: number) => n + 3 },
+  times2: { label: '□×2', value: (n: number) => n * 2 },
+  plus2: { label: '□＋2', value: (n: number) => n + 2 },
+  times2plus1: { label: '□×2＋1', value: (n: number) => n * 2 + 1 },
+};
+
+export type PatternRuleId = keyof typeof RULES;
+const rules = (...ids: PatternRuleId[]) => ids.map(id => ({ id, label: RULES[id].label }));
+
+// Matchsticks: squares in one row share a side, so each new square adds 3 sticks.
+// Water: the tank deepens 2 cm every minute.
+export const PATTERN_SCENES = {
+  matches: { answer: 'times3plus1', proportional: false, rules: rules('times3plus1', 'times4', 'plus3') },
+  water: { answer: 'times2', proportional: true, rules: rules('times2', 'plus2', 'times2plus1') },
+} as const;
+
+export type PatternScene = keyof typeof PATTERN_SCENES;
+export const PATTERN_MAX = 8;
+export const PATTERN_MIN_ROWS = 3;
+
+export function ruleValue(rule: PatternRuleId, n: number) {
+  return RULES[rule].value(n);
+}
+
+export function patternValue(scene: PatternScene, n: number) {
+  return ruleValue(PATTERN_SCENES[scene].answer, n);
+}
+
+export type PatternCheck =
+  | { status: 'need-more' | 'proportion-wrong' | 'correct' }
+  | { status: 'rule-wrong'; row: { n: number; actual: number; predicted: number } };
+
+export function checkPatternRule(
+  scene: PatternScene, measured: number[], rule: PatternRuleId, proportional: boolean,
+): PatternCheck {
+  const rows = [...new Set(measured)].sort((a, b) => a - b);
+  if (rows.length < PATTERN_MIN_ROWS) return { status: 'need-more' };
+  // Two different straight-line rules agree on at most one row, so three rows always expose a wrong rule.
+  const broken = rows.find(n => ruleValue(rule, n) !== patternValue(scene, n));
+  if (broken !== undefined) {
+    return { status: 'rule-wrong', row: { n: broken, actual: patternValue(scene, broken), predicted: ruleValue(rule, broken) } };
+  }
+  return proportional === PATTERN_SCENES[scene].proportional ? { status: 'correct' } : { status: 'proportion-wrong' };
+}

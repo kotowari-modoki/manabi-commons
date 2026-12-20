@@ -2,7 +2,9 @@
 // ABOUTME: Keeps the numbers children see small, whole and consistent with the clear rules.
 
 import { describe, expect, it } from 'vitest';
-import { simulateTownSystems } from './ai-zemi-lab-models';
+import {
+  PATTERN_SCENES, checkPatternRule, patternValue, ruleValue, simulateTownSystems,
+} from './ai-zemi-lab-models';
 
 describe('town systems lab', () => {
   it('sends enough water on a usual day even when no family saves water', () => {
@@ -36,5 +38,43 @@ describe('town systems lab', () => {
   it('keeps family counts inside 0 to 10', () => {
     expect(simulateTownSystems({ savers: 15, sorters: -3, season: 'usual' }))
       .toEqual(simulateTownSystems({ savers: 10, sorters: 0, season: 'usual' }));
+  });
+});
+
+describe('pattern discovery lab', () => {
+  it('counts matchsticks for squares in a row and water depth over time', () => {
+    expect([1, 2, 3, 4].map(n => patternValue('matches', n))).toEqual([4, 7, 10, 13]);
+    expect([1, 2, 3, 4].map(n => patternValue('water', n))).toEqual([2, 4, 6, 8]);
+  });
+
+  it('offers rules that agree on one row so a single row cannot decide', () => {
+    expect(PATTERN_SCENES.matches.rules.map(r => ruleValue(r.id, 1))).toEqual([4, 4, 4]);
+    expect(PATTERN_SCENES.water.rules.map(r => ruleValue(r.id, 2)).filter(v => v === 4)).toHaveLength(2);
+  });
+
+  it('asks for at least three different rows before judging', () => {
+    expect(checkPatternRule('matches', [1, 1, 2], 'times3plus1', false).status).toBe('need-more');
+    expect(checkPatternRule('matches', [1, 2, 3], 'times3plus1', false).status).toBe('correct');
+  });
+
+  it('shows a row from the table that breaks a wrong rule', () => {
+    expect(checkPatternRule('matches', [1, 3, 2], 'times4', false))
+      .toEqual({ status: 'rule-wrong', row: { n: 2, actual: 7, predicted: 8 } });
+    expect(checkPatternRule('water', [2, 3, 5], 'plus2', true))
+      .toEqual({ status: 'rule-wrong', row: { n: 3, actual: 6, predicted: 5 } });
+  });
+
+  it('separates proportional water depth from the matchstick pattern', () => {
+    expect(PATTERN_SCENES.water.proportional).toBe(true);
+    expect(PATTERN_SCENES.matches.proportional).toBe(false);
+    expect(patternValue('water', 4)).toBe(2 * patternValue('water', 2));
+    expect(patternValue('matches', 4)).not.toBe(2 * patternValue('matches', 2));
+    expect(checkPatternRule('water', [1, 2, 3], 'times2', false).status).toBe('proportion-wrong');
+    expect(checkPatternRule('matches', [1, 2, 3], 'times3plus1', true).status).toBe('proportion-wrong');
+    expect(checkPatternRule('water', [1, 2, 3], 'times2', true).status).toBe('correct');
+  });
+
+  it('rejects a rule from the other scene', () => {
+    expect(checkPatternRule('water', [1, 2, 3], 'times3plus1', true).status).toBe('rule-wrong');
   });
 });

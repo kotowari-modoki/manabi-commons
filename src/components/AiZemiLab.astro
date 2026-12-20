@@ -1,7 +1,7 @@
 ---
 // ABOUTME: Accessible controls and visual models for Day 3 experiments.
 // ABOUTME: Time series use a timeline, single trials show recent results for comparison.
-interface Props { lab: 'eco-power' | 'ecosystem' | 'garden' | 'lever' | 'town-systems' }
+interface Props { lab: 'eco-power' | 'ecosystem' | 'garden' | 'lever' | 'town-systems' | 'pattern' }
 const { lab } = Astro.props;
 const town = lab === 'eco-power';
 const timeline = town || lab === 'ecosystem';
@@ -11,9 +11,11 @@ const headings = {
   garden: '花だんの形を変えてみよう',
   lever: '右のおもりを動かそう',
   'town-systems': 'まちの10けんの家を決めよう',
+  pattern: '一方をふやして、もう一方を数えよう',
 };
+const pattern = lab === 'pattern';
 const townSystems = lab === 'town-systems';
-const fields = townSystems ? [
+const fields = pattern ? [] : townSystems ? [
   { key: 'savers', name: '水を大切に使う家', unit: 'けん', max: 10, value: 3, min: 0 },
   { key: 'sorters', name: 'ごみを分別する家', unit: 'けん', max: 10, value: 3, min: 0 },
 ] : lab === 'garden' ? [
@@ -46,6 +48,15 @@ const stageName = town ? '発電するまち' : '草・ウサギ・キツネの�
       </select> : <select name="rain">
         <option value="regular">ほどよい雨</option><option value="dry">雨が少ない</option>
       </select>}
+    </label>}
+    {pattern && <label class="az-sim-field">しらべるもの
+      <select name="scene">
+        <option value="matches">マッチぼうで正方形を横にならべる</option><option value="water">水そうに水を入れる</option>
+      </select>
+    </label>}
+    {pattern && <label class="az-sim-field">
+      <span><span data-pattern-x>正方形の数</span>　<strong data-reading="n">1</strong> <span data-pattern-unit>こ</span></span>
+      <input type="range" name="n" min="1" max="8" value="1" />
     </label>}
     {townSystems && <label class="az-sim-field">この日の天気
       <select name="season">
@@ -100,6 +111,24 @@ const stageName = town ? '発電するまち' : '草・ウサギ・キツネの�
     </svg>
     <span>数は、しくみを考えるための「目もり」と「ふくろ」だよ。本当のまちの量ではないよ。</span>
   </div>}
+  {pattern && <div class="az-sim-stage">
+    <svg class="az-trial" viewBox="0 0 340 136" role="img" data-pattern-picture aria-label="正方形を横にならべたマッチぼう">
+      <g data-scene="matches"></g>
+      <g data-scene="water" style="display:none">
+        <path d="M136 6H180V14H172V20" fill="none" stroke="#6b7280" stroke-width="6" stroke-linejoin="round" />
+        <rect x="130" y="26" width="110" height="102" fill="#f1f7fc" stroke="#476a85" stroke-width="3" />
+        <rect x="169.5" y="22" width="5" height="104" fill="#5aa9e6" opacity="0.8" data-stream />
+        <rect x="131.5" y="126" width="107" height="0" fill="#5aa9e6" data-water />
+        <g font-size="13" font-weight="700" fill="currentColor">
+          {Array.from({ length: 9 }, (_, i) => <g>
+            <path d={`M240 ${126 - i * 12}H${i % 2 ? 247 : 252}`} stroke="currentColor" />
+            {i % 2 === 0 && <text x="256" y={131 - i * 12}>{i * 2}cm</text>}
+          </g>)}
+        </g>
+      </g>
+    </svg>
+    <span data-pattern-caption></span>
+  </div>}
   {lab === 'garden' && <div class="az-sim-stage">
     <svg class="az-trial" viewBox="0 0 300 244" aria-hidden="true">
       <defs>
@@ -141,9 +170,31 @@ const stageName = town ? '発電するまち' : '草・ウサギ・キツネの�
     </svg>
     <span>左は3こ、まん中から2目もり。ボタンをおすと、ぼうから手をはなすよ。</span>
   </div>}
-  <button type="button" class="az-sim-btn" data-lab-run>{timeline ? (town ? '1日分を実験する' : '10ターン実験する') : townSystems ? 'この計画で1日ためす' : 'この形で実験する'}</button>
+  <button type="button" class="az-sim-btn" data-lab-run>{timeline ? (town ? '1日分を実験する' : '10ターン実験する') : townSystems ? 'この計画で1日ためす' : pattern ? '数えて表に書く' : 'この形で実験する'}</button>
   <p data-lab-result aria-live="polite"></p>
-  {!timeline && <div hidden data-trials>
+  {pattern && <div class="az-pattern-find">
+    <div class="az-pattern-scroll">
+      <table class="az-pattern-table" data-pattern-table>
+        <tbody><tr><th scope="row"></th></tr><tr><th scope="row"></th></tr></tbody>
+      </table>
+    </div>
+    <div class="az-sim-controls">
+      <label class="az-sim-field">きまり（○をもとめる式）
+        <select name="rule"></select>
+      </label>
+      <label class="az-sim-field">□が2倍、3倍になると、○も2倍、3倍になる？
+        <select name="proportional">
+          <option value="">えらんでね</option>
+          <option value="yes">なる（比例している）</option>
+          <option value="no">ならない（比例していない）</option>
+        </select>
+      </label>
+    </div>
+    <button type="button" class="az-sim-btn az-sim-btn--alt" data-pattern-check>このきまりでたしかめる</button>
+    <p data-pattern-result aria-live="polite"></p>
+    <p data-pattern-progress></p>
+  </div>}
+  {!timeline && !pattern && <div hidden data-trials>
     <strong>くらべてみよう（新しいものから3回分）</strong>
     <ol></ol>
   </div>}

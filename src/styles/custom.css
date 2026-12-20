@@ -8209,6 +8209,40 @@ a.az-unit-card:hover {
   .az-beam, .az-hanger { transition: transform 450ms ease-in-out; }
 }
 
+.az-pattern-find {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.az-pattern-find > * {
+  margin-block: 0;
+}
+
+.az-pattern-scroll {
+  overflow-x: auto;
+}
+
+.az-pattern-table {
+  display: table;
+  width: auto;
+  margin: 0;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.az-pattern-table :is(th, td) {
+  min-width: 2.4rem;
+  padding: 0.4rem 0.5rem;
+  border: 1px solid var(--sl-color-gray-4, #94a3b8);
+  text-align: center;
+}
+
+.az-pattern-table th {
+  background: var(--sl-color-bg-sidebar, #f8fafc);
+  white-space: pre-line;
+  font-size: 0.9rem;
+}
+
 .az-word > :is(p, details, .quiz-container) {
   margin-block: 0;
 }

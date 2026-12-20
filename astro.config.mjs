@@ -165,6 +165,7 @@ export default defineConfig({
             "ai-zemi/unit-garden-lab",
             "ai-zemi/unit-lever-lab",
             "ai-zemi/unit-town-systems-lab",
+            "ai-zemi/unit-pattern-lab",
             "ai-zemi/day-4-real-world",
             "ai-zemi/unit-hypothesis-lab",
             "ai-zemi/unit-design-solution",
