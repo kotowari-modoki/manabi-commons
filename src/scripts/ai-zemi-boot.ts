@@ -622,7 +622,7 @@ function getManapikoReply(
     };
   }
   const resume = unit.status === 'in_progress';
-  const link = { href: unit.href ?? '#az-all', label: resume ? `${unit.title}のつづきへ` : `${unit.title}へ` };
+  const link = { href: studyHref(unit), label: resume ? `${unit.title}のつづきへ` : `${unit.title}へ` };
   if (topic === 'tip') return { mood: 'spark', text: ISLAND_TIPS[unit.categoryId], link };
   if (resume) {
     if (unit.missionId && unit.totalQuestions > 0 && unit.solvedCount === unit.totalQuestions) {
@@ -714,9 +714,21 @@ function applyGradeBand(band: GradeBand): void {
   });
 }
 
+function studyHref(unit: DerivedCurriculumUnit | null): string {
+  if (!unit?.href) return '#az-all';
+  if (unit.status !== 'in_progress') return unit.href;
+  // Resolve progress on the destination device. The fragment identifies only the unit.
+  return unit.href.split('#')[0] + '#resume-' + unit.id;
+}
+
+function pendingExperiment(unit: DerivedCurriculumUnit): boolean {
+  return Boolean(unit.missionId?.startsWith('sim:') && !unit.missionDone);
+}
+
 function remainingActivity(unit: DerivedCurriculumUnit): string {
-  if (unit.nextQuestionId || !unit.missionId || unit.missionDone) return '';
-  return unit.missionId.startsWith('sim:') ? '実験に挑戦' : 'ふり返りスタンプ';
+  if (pendingExperiment(unit)) return '実験に挑戦';
+  if (unit.missionId && !unit.missionDone && !unit.nextQuestionId) return 'ふり返りスタンプ';
+  return '';
 }
 
 function renderStudyStart(unit: DerivedCurriculumUnit | null): void {
@@ -730,7 +742,7 @@ function renderStudyStart(unit: DerivedCurriculumUnit | null): void {
     resume ? `とちゅうの単元　${progress}` : unit ? 'きょうのおすすめ' : '全単元マスター！';
   root.querySelector('h2')!.textContent = unit?.title ?? 'もう一度、どの島に行く？';
   root.querySelector('p')!.textContent = unit?.shortDesc ?? '気になる単元をえらんで、もう一度やってみよう。';
-  link.href = unit?.href ?? '#az-all';
+  link.href = studyHref(unit);
   link.querySelector('span')!.textContent = resume ? 'つづきから' : unit ? 'はじめる' : '単元をえらぶ';
 }
 
@@ -793,7 +805,7 @@ function renderIslandShortcut(category: DerivedCurriculumCategory, goal: Derived
     return;
   }
   const action = goal.status === 'in_progress' ? 'つづきから始める' : 'はじめる';
-  link.href = goal.href;
+  link.href = studyHref(goal);
   link.textContent = goal.title;
   link.setAttribute('aria-label', `${category.name}　${goal.title}を${action}`);
   link.hidden = false;
@@ -806,7 +818,7 @@ function updateIslandGoal(link: HTMLAnchorElement, unit: DerivedCurriculumUnit |
     link.replaceChildren();
     return;
   }
-  link.href = unit.href;
+  link.href = studyHref(unit);
   const action = document.createElement('strong');
   action.textContent = unit.status === 'in_progress' ? 'つづきから' : 'つぎの単元';
   const title = document.createElement('span');
@@ -836,6 +848,21 @@ function lessonJump(label: string, target: HTMLElement) {
   return button;
 }
 
+function lessonQuestion(id: string) {
+  return document.querySelector<HTMLElement>(`.az-practice-number[data-az-question-id="${id}"]`)
+    ?? document.querySelector<HTMLElement>(`[data-quiz-id="${id}"]`);
+}
+
+function lessonMission(unit: DerivedCurriculumUnit) {
+  const mission = unit.missionId;
+  if (!mission) return null;
+  if (!mission.startsWith('sim:')) {
+    return document.querySelector<HTMLElement>(`[data-az-complete-box="${mission}"]`);
+  }
+  return document.querySelector<HTMLElement>(`[data-az-lab="${mission.slice(4)}"]`)
+    ?? document.getElementById(`step-${unit.step}`);
+}
+
 function lessonChecks(unit: DerivedCurriculumUnit, multiple: boolean) {
   const row = document.createElement('div');
   row.setAttribute('role', 'group');
@@ -850,10 +877,12 @@ function lessonChecks(unit: DerivedCurriculumUnit, multiple: boolean) {
 
   const question = unit.nextQuestionId;
   if (question) {
-    const number = document.querySelector<HTMLElement>(`.az-practice-number[data-az-question-id="${question}"]`);
-    const target = number ?? document.querySelector<HTMLElement>(`[data-quiz-id="${question}"]`);
+    const target = lessonQuestion(question);
     if (!unit.missionId) row.append(`${unit.solvedCount} / ${unit.totalQuestions}問 正解`);
-    if (target) row.append(lessonJump(number ? `${number.textContent}問目へ` : 'クイズへ', target));
+    if (target) {
+      const label = target.matches('.az-practice-number') ? `${target.textContent}問目へ` : 'クイズへ';
+      row.append(lessonJump(label, target));
+    }
   } else if (unit.totalQuestions) {
     row.append('✓ 全問正解');
   }
@@ -861,15 +890,63 @@ function lessonChecks(unit: DerivedCurriculumUnit, multiple: boolean) {
   const mission = unit.missionId;
   if (mission) {
     const lab = mission.startsWith('sim:');
-    const selector = lab
-      ? `[data-az-lab="${mission.slice(4)}"]`
-      : `[data-az-complete-box="${mission}"]`;
-    const target = document.querySelector<HTMLElement>(selector)
-      ?? (lab && document.getElementById(`step-${unit.step}`));
+    const target = lessonMission(unit);
     if (unit.missionDone) row.append(lab ? '✓ 実験クリア' : '✓ スタンプ');
     else if (target) row.append(lessonJump(lab ? '実験へ' : 'ふり返りへ', target));
   }
   return row;
+}
+
+function onCurrentPage(unit: DerivedCurriculumUnit) {
+  const path = location.pathname.endsWith('/') ? location.pathname : location.pathname + '/';
+  return unit.href?.split('#')[0] === path;
+}
+
+function revealStudyLink(profile: AiZemiProfileV2) {
+  const id = location.hash.slice(1);
+  if (!id.startsWith('resume-') || document.getElementById(id)) return;
+  const unit = deriveCurriculumProgress(profile).categories.flatMap(cat => cat.units)
+    .find(entry => onCurrentPage(entry) && id === 'resume-' + entry.id);
+  if (!unit?.href) return;
+
+  const start = unit.href.split('#')[1] ?? '_top';
+  if (unit.status !== 'in_progress') {
+    document.getElementById(start)?.scrollIntoView?.({ block: 'start', behavior: 'instant' });
+    return;
+  }
+
+  let target: HTMLElement | null;
+  if (pendingExperiment(unit)) {
+    target = lessonMission(unit);
+    // The lab's numbered instructions give the goal before the controls.
+    const steps = target?.previousElementSibling;
+    if (target?.hasAttribute('data-az-lab') && steps instanceof HTMLOListElement) target = steps;
+  } else if (unit.nextQuestionId) {
+    const question = lessonQuestion(unit.nextQuestionId);
+    const practice = question?.closest<HTMLElement>('.az-practice');
+    if (question?.matches('.az-practice-number:not([aria-current])')) question.click();
+    target = practice ?? question;
+  } else {
+    // Some lessons have a paper activity between the quiz and the stamp.
+    target = document.querySelector<HTMLElement>('[data-az-reflection]') ?? lessonMission(unit);
+  }
+  if (!target) return;
+  document.querySelector('.az-resume')?.remove();
+  const banner = document.createElement('div');
+  banner.className = 'az-resume';
+  banner.id = id;
+  banner.tabIndex = -1;
+  const label = document.createElement('span');
+  label.textContent = 'つづき';
+  const title = document.createElement('strong');
+  title.textContent = unit.title;
+  const intro = document.createElement('a');
+  intro.href = '#' + (target.id === start ? '_top' : start);
+  intro.textContent = 'はじめから読む ↑';
+  banner.append(label, title, intro);
+  target.before(banner);
+  banner.focus({ preventScroll: true });
+  banner.scrollIntoView?.({ block: 'start', behavior: 'instant' });
 }
 
 function renderLessonRoute(profile: AiZemiProfileV2, categories: DerivedCurriculumCategory[]) {
@@ -877,9 +954,7 @@ function renderLessonRoute(profile: AiZemiProfileV2, categories: DerivedCurricul
   const fallback = document.querySelector<HTMLAnchorElement>('.az-shell > .az-cta:not(.az-cta--secondary)');
   if (!route && !fallback) return;
 
-  const path = location.pathname.endsWith('/') ? location.pathname : location.pathname + '/';
-  const here = (unit: DerivedCurriculumUnit) => unit.href?.split('#')[0] === path;
-  const island = categories.find(category => category.units.some(here));
+  const island = categories.find(category => category.units.some(onCurrentPage));
   if (!island) return;
 
   if (!route && fallback) {
@@ -915,10 +990,10 @@ function renderLessonRoute(profile: AiZemiProfileV2, categories: DerivedCurricul
 
   // A Day page can cover two steps. Continue beyond both, then revisit earlier gaps.
   const units = island.units;
-  const current = units.filter(here);
+  const current = units.filter(onCurrentPage);
   route.querySelector('.az-lesson-checks')!.replaceChildren(...current.map(unit => lessonChecks(unit, current.length > 1)));
-  const index = units.findIndex(here);
-  const others = [...units.slice(index + 1).filter(unit => !here(unit)), ...units.slice(0, index)];
+  const index = units.findIndex(onCurrentPage);
+  const others = [...units.slice(index + 1).filter(unit => !onCurrentPage(unit)), ...units.slice(0, index)];
   const goal = deriveStudySuggestion(profile, { ...island, units: others });
   updateIslandGoal(route.querySelector<HTMLAnchorElement>('.az-island-goal')!, goal);
   const complete = island.masteredCount === island.availableCount;
@@ -1128,7 +1203,7 @@ function renderAll(profile: AiZemiProfileV2): void {
         card.className = `az-unit-card az-unit-card--${isAvailable ? unit.status : 'upcoming'}`;
         if (unit === goal) card.classList.add('az-unit-card--recommended');
         if (isAvailable && unit.href) {
-          (card as HTMLAnchorElement).href = unit.href;
+          (card as HTMLAnchorElement).href = studyHref(unit);
         }
 
         const top = document.createElement('div');
@@ -1298,7 +1373,7 @@ function renderAll(profile: AiZemiProfileV2): void {
       li.className = 'az-record-next';
       const link = document.createElement('a');
       const resume = suggestion?.status === 'in_progress';
-      link.href = suggestion?.href ?? '#az-all';
+      link.href = studyHref(suggestion);
       link.textContent = suggestion ? `${suggestion.title}${resume ? 'のつづきへ' : 'へ'} →` : '単元をえらぶ →';
       const message = !suggestion ? 'ぜんぶマスター！　好きな単元をもう一度やってみよう。'
         : resume ? '前にとりくんだ単元にもどれるよ。' : '気になる問題からやってみよう。';
@@ -1494,6 +1569,7 @@ function renderAll(profile: AiZemiProfileV2): void {
     const badgeArea = parentId ?? (id?.match(/^(day-[1-5])/)?.[1] ?? id);
     const b = badgeArea ? badgeMap.get(badgeArea) : undefined;
     if (statusEl) {
+      statusEl.dataset.azPrompt ??= statusEl.textContent?.trim() || 'スタンプを1つえらんで、きろくに残そう！';
       if (entry) {
         const stampLabel = entry.stamp ? STAMP_LABELS[entry.stamp] : '✅ クリア';
         const dateText =
@@ -1505,7 +1581,7 @@ function renderAll(profile: AiZemiProfileV2): void {
         statusEl.textContent = `✓ きろく済み（${lvPrefix}${stampLabel}${dateText ? `・${dateText}` : ''}）`;
         statusEl.classList.add('az-complete-status--done');
       } else {
-        statusEl.textContent = 'スタンプを1つえらんで、きろくに残そう！';
+        statusEl.textContent = statusEl.dataset.azPrompt;
         statusEl.classList.remove('az-complete-status--done');
       }
     }
@@ -2737,12 +2813,17 @@ export function bootAiZemi(): void {
   });
   initFactCheckers();
   initPhase3Widgets(() => getActiveProfile(loadStore()), updateProfile, renderAll, showToast);
-  renderAll(getActiveProfile(loadStore()));
+  const profile = getActiveProfile(loadStore());
+  renderAll(profile);
+  revealStudyLink(profile);
 
   const win = window as unknown as { __azGlobalListenersBound?: boolean };
   if (!win.__azGlobalListenersBound) {
     win.__azGlobalListenersBound = true;
-    window.addEventListener('hashchange', revealLinkedProblem);
+    window.addEventListener('hashchange', () => {
+      if (location.hash.startsWith('#resume-')) revealStudyLink(getActiveProfile(loadStore()));
+      else revealLinkedProblem();
+    });
     window.addEventListener('storage', (event) => {
       if (event.key === STORAGE_KEYS.storeV2) {
         renderAll(getActiveProfile(loadStore()));

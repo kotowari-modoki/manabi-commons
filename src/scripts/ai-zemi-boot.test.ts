@@ -3,7 +3,7 @@
 
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
-  createEmptyStore, MANAPIKO_STAGES, MASTERY_CURRICULUM, recordAnswer, recordMission, STORAGE_KEYS,
+  createEmptyStore, MANAPIKO_STAGES, MASTERY_CURRICULUM, recordAnswer, recordMission, recordSimulatorRun, STORAGE_KEYS,
 } from './ai-zemi-core';
 import { bindMapControls } from './ai-zemi-map-controls';
 import { bootAiZemi } from './ai-zemi-boot';
@@ -205,6 +205,7 @@ describe('learning records', () => {
     expect(list.querySelector('a')?.hash).toBe('#step-1');
     for (const id of ['az-d1-34-q1', 'az-d1-34-q2', 'az-d1-34-q3']) {
       document.dispatchEvent(new CustomEvent('manabi:quiz-answer', { detail: { id, correct: true } }));
+      if (id === 'az-d1-34-q1') expect(list.querySelector('a')?.hash).toBe('#resume-logic-1');
     }
     expect(document.querySelector('[data-az-mastered-total]')?.textContent).toMatch(/^1 /);
     expect(list.querySelector('a')?.hash).toBe('#step-2');
@@ -347,7 +348,7 @@ describe('Manapiko conversations', () => {
     answer('az-detective-56-1', false);
     expect(message.textContent).toContain('文');
     expect(link.pathname).toContain('day-2-ai-detective');
-    expect(link.hash).toBe('#step-2');
+    expect(link.hash).toBe('#resume-detective-2');
     next.click();
     expect(link.textContent).toContain('つづき');
     answer('az-detective-56-1', true);
@@ -373,7 +374,7 @@ describe('Manapiko conversations', () => {
     expect(steps[0].hasAttribute('aria-current')).toBe(false);
     expect(steps[1].getAttribute('aria-current')).toBe('step');
     const resumed = mount();
-    expect(resumed.link.hash).toBe('#step-2');
+    expect(resumed.link.hash).toBe('#resume-logic-2');
     expect(resumed.link.hidden).toBe(false);
     expect(resumed.steps[1].getAttribute('aria-current')).toBe('step');
   });
@@ -463,7 +464,8 @@ it('refreshes the study link, including the step, as an attempt is saved and com
     document.dispatchEvent(new CustomEvent('manabi:quiz-answer', { detail: { id, correct: true } }));
   }
   solve('az-d1-56-q1');
-  expect(link.hash).toBe('#step-2');
+  expect(link.hash).toBe('#resume-logic-2');
+  expect(link.search).toBe('');
   expect(link.textContent).toBe('つづきから');
   expect(document.querySelector('[data-az-mission-card="day-1"]')!.textContent).toContain('とちゅう');
   expect(document.querySelector('[data-az-mission-card="day-2"]')!.textContent).not.toContain('とちゅう');
@@ -492,6 +494,95 @@ describe('lesson navigation', () => {
     bootAiZemi();
     return document.querySelector<HTMLElement>('.az-lesson-route')!;
   }
+
+  function saveAnswers(...questions: string[]) {
+    const store = createEmptyStore();
+    for (const questionId of questions) {
+      store.profiles.default = recordAnswer(store.profiles.default, {
+        questionId, area: 'day-1', correct: true, band: '3-4', choiceCount: 3, tags: [],
+      }).profile;
+    }
+    localStorage.setItem(STORAGE_KEYS.storeV2, JSON.stringify(store));
+  }
+
+  it('resumes the first gap on this device, keeping the introduction and manual navigation available', () => {
+    saveAnswers('az-d1-56-q1', 'az-d1-56-q3');
+    const html = MASTERY_CURRICULUM[0].units.slice(0, 2).map(unit => `
+      <section id="step-${unit.step}"><div class="az-practice">
+        ${unit.questionIds!.map(id => `<div class="az-problem"><div data-quiz-id="${id}"></div></div>`).join('')}
+      </div></section>`).join('');
+    mount('day-1-foundations/#resume-logic-2', html);
+    const banner = document.querySelector<HTMLElement>('#step-2 .az-resume')!;
+    expect(document.activeElement).toBe(banner);
+    expect(banner.nextElementSibling?.classList.contains('az-practice')).toBe(true);
+    expect(banner.querySelector('a')?.hash).toBe('#step-2');
+    expect(document.querySelector('#step-2 [aria-current]')?.textContent).toBe('2');
+    const selected = document.querySelector<HTMLButtonElement>('[data-az-question-id="az-d1-56-q3"]')!;
+    selected.click();
+    bootAiZemi();
+    expect(document.activeElement).toBe(selected);
+    expect(selected.hasAttribute('aria-current')).toBe(true);
+    expect(document.querySelectorAll('.az-resume')).toHaveLength(1);
+  });
+
+  it('opens the experiment before its quiz and returns to the quiz once the lab is clear', () => {
+    const store = createEmptyStore();
+    const html = `<ol><li>実験の手順とクリアの条件</li></ol>
+      <section data-az-lab="eco-power" data-az-bound="true"></section>
+      <div class="quiz-container" data-quiz-id="az-sim-eco-q1"></div>`;
+    for (const cleared of [false, true]) {
+      store.profiles.default = recordSimulatorRun(store.profiles.default, 'eco-power', cleared).profile;
+      localStorage.setItem(STORAGE_KEYS.storeV2, JSON.stringify(store));
+      mount('unit-eco-power-lab/#resume-sim-3', html);
+      const banner = document.querySelector('.az-resume')!;
+      expect(banner.nextElementSibling?.matches(cleared ? '.quiz-container' : 'ol')).toBe(true);
+      expect(banner.querySelector('a')?.hash).toBe('#_top');
+      expect(JSON.parse(localStorage.getItem(STORAGE_KEYS.storeV2)!).profiles.default.points.totalEarned)
+        .toBe(store.profiles.default.points.totalEarned);
+    }
+  });
+
+  it('opens the activity before a reflection stamp, without stamping it or retrying the quiz', () => {
+    saveAnswers('az-report-claim', 'az-report-other-view');
+    mount('unit-future-report/#resume-news-4', `
+      <div class="quiz-container" data-quiz-id="az-report-claim">
+        <div class="quiz-feedback"><button class="quiz-retry">復習</button></div>
+        <p class="quiz-explanation" hidden>解説</p>
+      </div>
+      <section data-az-reflection>紙で考える</section>
+      <section data-az-complete-box="day-5-step-4"><button data-az-stamp-btn="wakatta">わかった</button></section>`);
+    expect(document.querySelector('.az-resume + [data-az-reflection]')).toBeTruthy();
+    expect(document.querySelector('.quiz-explanation[hidden]')).toBeNull();
+    expect(document.querySelector('[data-az-stamp-btn]')?.getAttribute('aria-pressed')).toBe('false');
+  });
+
+  it('preserves each original reflection prompt, including when a saved stamp is cleared', () => {
+    saveAnswers('az-d5-news1-fact-1', 'az-d5-news1-fact-2', 'az-news1-source');
+    mount('unit-real-news-1/#resume-news-2', `
+      <section data-az-complete-box="day-5-step-2">
+        <p data-az-complete-status>たしかめ方を思い出そう。</p>
+        <button data-az-stamp-btn="wakatta">わかった</button>
+      </section>`);
+    const status = document.querySelector('.az-resume + section [data-az-complete-status]')!;
+    expect(status.textContent).toBe('たしかめ方を思い出そう。');
+    document.querySelector<HTMLButtonElement>('[data-az-stamp-btn]')!.click();
+    expect(status.textContent).toContain('きろく済み');
+    localStorage.setItem(STORAGE_KEYS.storeV2, JSON.stringify(createEmptyStore()));
+    window.dispatchEvent(new StorageEvent('storage', { key: STORAGE_KEYS.storeV2 }));
+    expect(status.textContent).toBe('たしかめ方を思い出そう。');
+  });
+
+  it('does not jump to the wrong lesson or skip a fresh or completed unit on a stale link', () => {
+    const lesson = '<section id="step-2"><div class="quiz-container" data-quiz-id="az-d1-56-q1"></div></section>';
+    mount('day-1-foundations/#resume-logic-2', lesson);
+    expect(document.querySelector('.az-resume')).toBeNull();
+    saveAnswers('az-d1-56-q2');
+    mount('unit-logic-puzzle/#resume-logic-2', lesson);
+    expect(document.querySelector('.az-resume')).toBeNull();
+    saveAnswers('az-d1-56-q1', 'az-d1-56-q2', 'az-d1-56-q3');
+    mount('day-1-foundations/#resume-logic-2', lesson);
+    expect(document.querySelector('.az-resume')).toBeNull();
+  });
 
   it('returns to the first unfinished question in each step without submitting or resetting an answer', () => {
     const route = mount('day-1-foundations/#step-2', MASTERY_CURRICULUM[0].units.slice(0, 2).map(unit => `
@@ -586,7 +677,7 @@ describe('lesson navigation', () => {
     }));
     solve('az-d1-56-q1');
     solve('az-logic-order');
-    expect(goal.hash).toBe('#step-2');
+    expect(goal.hash).toBe('#resume-logic-2');
     expect(goal.textContent).toContain('つづき');
     solve('az-d1-56-q2');
     solve('az-d1-56-q3');
@@ -686,7 +777,7 @@ describe('island navigation', () => {
     solve('az-detective-56-1', 'day-2');
     solve('az-d1-34-q1', 'day-1');
     checkRoutes();
-    expect(shortcuts[1].hash).toBe('#step-2');
+    expect(shortcuts[1].hash).toBe('#resume-detective-2');
     expect(shortcuts[1].getAttribute('aria-label')).toContain('つづき');
     solve('az-detective-56-2', 'day-2');
     checkRoutes();
@@ -714,7 +805,7 @@ describe('island navigation', () => {
     expect(document.querySelector('[data-az-pin][data-suggested]')?.getAttribute('data-az-pin')).toBe('day-2');
     const island = document.getElementById('island-day-2')!;
     const next = () => island.querySelector<HTMLAnchorElement>('.az-unit-card--recommended');
-    expect(next()?.hash).toBe('#step-2');
+    expect(next()?.hash).toBe('#resume-detective-2');
     expect(island.querySelector<HTMLAnchorElement>('.az-island-goal')?.href).toBe(next()?.href);
     expect(next()?.textContent).toContain('1/2');
     solve('az-detective-56-2');

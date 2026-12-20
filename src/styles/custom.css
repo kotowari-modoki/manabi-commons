@@ -7501,6 +7501,42 @@ main:has(.bench-memo) h1 {
   }
 }
 
+.az-resume {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: .1rem .75rem;
+  align-items: center;
+  margin-block-start: .8rem;
+  padding: .4rem 1rem;
+  border-radius: .85rem;
+  background: var(--az-surface);
+  font: 800 1rem/1.5 var(--mc-round);
+  scroll-margin-block-start: -.8rem;
+  &:focus-visible { outline: 2px solid var(--az-label); outline-offset: .2rem; }
+  span {
+    justify-self: start;
+    padding: .18rem .6rem;
+    border-radius: 2rem;
+    background: #ffdb70;
+    color: #472f02;
+    font-size: .85rem;
+  }
+  strong { word-break: auto-phrase; text-wrap: balance; }
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    color: var(--az-label);
+    text-underline-offset: .25em;
+    font-size: .9rem;
+  }
+  @media (width < 40rem) {
+    grid-template-columns: 1fr auto;
+    padding: .1rem .8rem .75rem;
+    strong { grid-row: 2; grid-column: 1 / -1; }
+  }
+}
+
 .az-lesson-route {
   display: grid;
   gap: .6rem;
@@ -7605,7 +7641,7 @@ main:has(.bench-memo) h1 {
 }
 
 @media print {
-  .az-lesson-route, .az-lesson-notice { display: none; }
+  .az-lesson-route, .az-lesson-notice, .az-resume { display: none; }
 }
 
 /* 全単元の一覧では、各島の移動リンクの繰り返しを省く。 */

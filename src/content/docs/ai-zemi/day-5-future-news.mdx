@@ -34,7 +34,7 @@ content_status:
     - /ai-zemi/day-2-ai-detective/
     - /ai-zemi/unit-prompt-design/
     - /school-guide/self-study-notebook-guide/
-  update_note: "AIの仕組みと事実・意見の区別に続き、架空の答えを図書室の記録と計算で検証し、自分の言葉とヒントの利用箇所を分ける紙の練習を追加。1問ずつの表示と一覧を切り替えられるようにし、2段階のヒントを追加。ふり返りのあとに、同じ島の単元と島の地図を選べるようにした。"
+  update_note: "AIの仕組みと事実・意見の区別に続き、架空の答えを図書室の記録と計算で検証し、自分の言葉とヒントの利用箇所を分ける紙の練習を追加。1問ずつの表示と一覧を切り替えられるようにし、2段階のヒントを追加。ふり返りのあとに、同じ島の単元と島の地図を選べるようにした。クイズ全問正解後の再開先を、AIの答えをたしかめる紙の活動に設定。"
 ---
 
 import Quiz from '../../../components/Quiz.astro';
@@ -166,7 +166,7 @@ import AiZemiBoot from '../../../components/AiZemiBoot.astro';
 
 </div>
 
-<section class="az-news-article" id="before-using">
+<section class="az-news-article" id="before-using" data-az-reflection>
   <span class="az-news-badge">紙で練習 ②　答えを使う前</span>
   <h2>雨の日は、本をかりる人が多いのかな？</h2>
   <p>ここでは本物のAIは使いません。使う前には、先生やおうちの人と、学校の決まり、使える年れい、<ruby>利用規約<rt>りようきやく</rt></ruby>（使うときの約束）をたしかめます。<ruby>条件<rt>じょうけん</rt></ruby>に合うときだけ、大人といっしょに使います。</p>
