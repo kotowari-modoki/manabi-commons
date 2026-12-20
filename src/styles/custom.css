@@ -9,6 +9,8 @@
     --mc-green: #08685f;
     --mc-wash: #e6f1eb;
     --mc-rule: #c9d6ce;
+    /* 区切り線だけで形を見せる一覧用。背景 --mc-paper に対して 3:1 以上（WCAG 1.4.11） */
+    --mc-rule-strong: #7a8f87;
     --mc-round: 'Hiragino Maru Gothic ProN', 'Yu Gothic', 'Hiragino Kaku Gothic ProN', Meiryo, sans-serif;
     --sl-color-bg: var(--mc-paper);
     --sl-color-bg-nav: var(--mc-paper);
@@ -31,6 +33,7 @@
     --mc-green: #8de0c9;
     --mc-wash: #203d40;
     --mc-rule: #426063;
+    --mc-rule-strong: #587a7c;
   }
 
   .site-title {
@@ -5812,7 +5815,8 @@ main:has(.bench-memo) h1 {
       grid-template-columns: 7.5rem minmax(0, 1fr) auto;
       gap: .15rem 1rem;
       padding-block: 1rem;
-      border-top: 1px solid var(--mc-rule);
+      border-top: 1px solid var(--mc-rule-strong);
+      &:last-of-type { border-bottom: 1px solid var(--mc-rule-strong); }
       img { border-radius: .65rem; width: 100%; height: auto; }
       .az-mission-day { font-size: .82rem; font-weight: 700; color: var(--az-label); }
       h3 { margin: .15rem 0; font-size: 1.1rem; }
