@@ -20,7 +20,7 @@ content_status:
   claim_status: tentative
   related_pages:
     - /math/grade-5-cosmo-quest/
-  update_note: 整数の商を分数で表す説明と、小数との行き来を補う。
+  update_note: "整数の商を分数で表す説明と、小数との行き来を補う。コスモクエストへのリンクを「MISSION 07〜09」から「MISSION 07の問6」に直した。MISSION 08・09は異分母の分数のたし算・ひき算で、このページの内容とは対応していなかったため。"
 ---
 
 3 mのリボンを4人で同じ長さに分けます。リボンを1 mずつに切ったと考えると、1人分の長さが見えてきます。
@@ -56,4 +56,4 @@ content_status:
 
 </details>
 
-[コスモクエストの練習問題（MISSION 07〜09）](/manabi-commons/math/grade-5-cosmo-quest/#ブンレツラの正体)
+[コスモクエストの練習問題（MISSION 07の問6）](/manabi-commons/math/grade-5-cosmo-quest/#ブンレツラの正体)
