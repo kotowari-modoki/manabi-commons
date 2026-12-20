@@ -54,6 +54,7 @@ import { renderWebGLAdventureMap } from './ai-zemi-webgl';
 
 import { mountLabScene } from './ai-zemi-lab-scenes';
 import { initDayThreeLabs } from './ai-zemi-labs';
+import { dailyRotationStart } from './ai-zemi-rotation';
 import { initBaseLab } from './ai-zemi-base-lab';
 import { initIslandMapPopout, initIslandMapWindow, renderIslandMapWindow } from './ai-zemi-map-skills-ui';
 
@@ -109,7 +110,7 @@ const THEME_FLAVOR: Record<ThemeId, { kicker: string; greeting: string; worldNam
 
 type ChallengeMode = 'spark' | 'marubatsu' | 'riddle';
 
-interface SparkQuestion {
+export interface SparkQuestion {
   id: string;
   mode: ChallengeMode;
   band?: GradeBand;
@@ -123,7 +124,7 @@ interface SparkQuestion {
   unscored?: boolean;
 }
 
-const CHALLENGE_BANK: SparkQuestion[] = [
+export const CHALLENGE_BANK: SparkQuestion[] = [
   // 1分ひらめき（3〜4年向け：少し歯ごたえアップ）
   {
     id: 'az-spark-34-1',
@@ -171,6 +172,160 @@ const CHALLENGE_BANK: SparkQuestion[] = [
     hint: 'たくさん売れても、材料費やお店代より売上が少ないとどうなるかな？',
     explain: '安いとお客さんはふえるけれど、材料費とお店代をこえる売上があるか計算するのが大切だよ！',
   },
+  {
+    id: 'az-spark-34-4',
+    mode: 'spark',
+    band: '3-4',
+    tag: 'ひらめき算数',
+    tags: ['calc'],
+    q: 'えんぴつが12本ずつ入った箱が4箱あります。えんぴつは全部で何本？',
+    choices: ['16本', '36本', '48本', '52本'],
+    answer: 2,
+    hint: '12本が4つ分だから、12×4。「10×4」と「2×4」に分けてもいいよ。',
+    explain: '12 × 4 ＝ 48本。40と8をあわせて48だね。12＋4＝16 のように、たし算にしないよう気をつけよう。',
+  },
+  {
+    id: 'az-spark-34-5',
+    mode: 'spark',
+    band: '3-4',
+    tag: 'ひらめき算数',
+    tags: ['calc'],
+    q: '250 mLのジュースを4本あわせると、全部でどれだけ？',
+    choices: ['1 L', '1 L 250 mL', '10 L', '100 mL'],
+    answer: 0,
+    hint: '250 mLが4本で何mLかな？ 1 Lは1000 mLだよ。',
+    explain: '250 × 4 ＝ 1000 mL。1000 mL ＝ 1 L だね。',
+  },
+  {
+    id: 'az-spark-34-6',
+    mode: 'spark',
+    band: '3-4',
+    tag: 'ひらめき算数',
+    tags: ['calc'],
+    q: '午前9時40分に家を出て、35分歩いて図書館に着きました。着いた時こくは？',
+    choices: ['午前9時75分', '午前10時5分', '午前10時15分', '午前10時35分'],
+    answer: 2,
+    hint: 'まず20分歩くと10時ちょうど。のこりは何分かな？',
+    explain: '9時40分から20分で10時。のこり15分で10時15分！ 1時間は60分なので、「9時75分」とは言わないよ。',
+  },
+  {
+    id: 'az-spark-34-7',
+    mode: 'spark',
+    band: '3-4',
+    tag: 'ひらめき算数',
+    tags: ['calc'],
+    q: '23人が、1そうに4人ずつボートに乗ります。全員が乗るには、ボートは何そういる？',
+    choices: ['5そう', '7そう', '3そう', '6そう'],
+    answer: 3,
+    hint: '23÷4 は 5あまり3。あまった3人はどうする？',
+    explain: '23 ÷ 4 ＝ 5 あまり 3。のこりの3人が乗るボートも1そういるので、5＋1＝6そう！',
+  },
+  {
+    id: 'az-spark-34-8',
+    mode: 'spark',
+    band: '3-4',
+    tag: 'ことばと根拠',
+    tags: ['reading'],
+    q: '「わたしは、ねこがいちばんかわいい動物だと思う。」この文はどれ？',
+    choices: ['だれが調べても同じになる事実', '書いた人の意見や感想', '本で調べてわかった数字', '自分で数えた記録'],
+    answer: 1,
+    hint: '「〜と思う」と書いてあるね。ほかの人もかならず同じかな？',
+    explain: '「かわいい」と感じるかは人によってちがうので、書いた人の意見や感想だよ。',
+  },
+  {
+    id: 'az-spark-34-9',
+    mode: 'spark',
+    band: '3-4',
+    tag: 'AIリテラシー',
+    tags: ['ai-check'],
+    q: 'AIに「カブトムシのよう虫は何を食べる？」と聞いて答えが出たよ。いちばんよいたしかめ方は？',
+    choices: [
+      '図かんや、こん虫館のページにも同じことがあるか見る',
+      'AIに「本当？」と聞いて、「本当です」と言えば正しいとする',
+      'いちばん長く、くわしく書いてある答えを正しいとする',
+      '友だち1人に聞いて、「そうだよ」と言えば正しいとする',
+    ],
+    answer: 0,
+    hint: 'AIの答えとはべつの、たしかな本やページを見るといいね。',
+    explain: 'AIの答えは、図かんや、こん虫館などがのせている情報とくらべてたしかめよう。同じAIに聞き直すだけでは、たしかめたことにならないよ。',
+  },
+  {
+    id: 'az-spark-34-10',
+    mode: 'spark',
+    band: '3-4',
+    tag: 'システム思考',
+    tags: ['system'],
+    q: '雨の日は、ジュース屋さんに来るお客さんが晴れの日より少ないよ。雨の日の仕入れはどうするとよい？',
+    choices: ['晴れの日より少なめに仕入れる', '晴れの日と同じ数だけ仕入れる', '売れ残りを考えて多めに仕入れる', '雨の日こそ多めにして安く売る'],
+    answer: 0,
+    hint: '売れる数より多く仕入れると、のこったジュースはどうなるかな？',
+    explain: '来る人が少ない日に多く仕入れると、売れ残りがふえて材料費がむだになるよ。天気に合わせて数を決めよう。',
+  },
+  {
+    id: 'az-spark-34-11',
+    mode: 'spark',
+    band: '3-4',
+    tag: 'ひらめき算数',
+    tags: ['calc'],
+    q: '□×6＝42 の□にあてはまる数は？',
+    choices: ['6', '8', '36', '7'],
+    answer: 3,
+    hint: '6のだんの九九で、答えが42になるのはどれかな？',
+    explain: '7 × 6 ＝ 42。だから□は7。42−6＝36 のように引き算にしないよう気をつけよう。',
+  },
+  {
+    id: 'az-spark-34-12',
+    mode: 'spark',
+    band: '3-4',
+    tag: 'ひらめき算数',
+    tags: ['calc'],
+    q: '1000円さつで、380円のおかしと450円のジュースを買いました。おつりはいくら？',
+    choices: ['170円', '270円', '230円', '70円'],
+    answer: 0,
+    hint: 'まず、380＋450 で代金を出してから、1000から引こう。',
+    explain: '380 ＋ 450 ＝ 830円。1000 − 830 ＝ 170円！ 1000からの引き算は、くり下がりに気をつけよう。',
+  },
+  {
+    id: 'az-spark-34-13',
+    mode: 'spark',
+    band: '3-4',
+    tag: 'データ読解',
+    tags: ['reading'],
+    q: '3年1組で好きなきゅう食を聞いたら「カレー12人、ラーメン9人、あげパン8人」。ここから言えることは？',
+    choices: ['日本中の小学生は、カレーがいちばん好き', '3年1組では、カレーと答えた人がいちばん多い', '3年1組の全員が、カレーを好きだと答えた', 'ラーメンがきらいな人が、クラスに多くいる'],
+    answer: 1,
+    hint: 'だれに聞いた結果かな？ 聞いていないことまで言っていないかな？',
+    explain: 'わかるのは「3年1組で聞いたらカレーがいちばん多い」ことだけ。ほかの学校のことや、きらいな食べ物のことはこの記録からはわからないよ。',
+  },
+  {
+    id: 'az-spark-34-14',
+    mode: 'spark',
+    band: '3-4',
+    tag: 'ひらめき算数',
+    tags: ['calc'],
+    q: '1 mのテープを、同じ長さに4つに分けました。1つ分の長さは何m？',
+    choices: ['4 m', '0.4 m', '1/4 m', '1/3 m'],
+    answer: 2,
+    hint: '1 mを4つに同じように分けた1つ分は、分数でどう書くかな？',
+    explain: '1 mを4等分した1つ分は 1/4 m（4分の1メートル）。0.4 mだと、4つあわせて1.6 mになってしまうね。',
+  },
+  {
+    id: 'az-spark-34-15',
+    mode: 'spark',
+    band: '3-4',
+    tag: 'AIリテラシー',
+    tags: ['ai-check'],
+    q: 'AIに作文を手伝ってもらったよ。先生に出すとき、大切なのはどれ？',
+    choices: [
+      'AIの文を、そのまま自分の作文として出す',
+      'AIの文の言葉を、少しだけ入れかえて出す',
+      'AIを使ったことは、だれにも言わないでおく',
+      'AIを使ったことと、手伝ってもらった所を伝える',
+    ],
+    answer: 3,
+    hint: '読む人が「どこが自分の考えか」をわかるようにするには？',
+    explain: 'AIを使ったことと、どこを手伝ってもらったかを伝えると、先生も自分の考えをわかってくれるよ。使ってよいかは、学校のきまりもたしかめよう。',
+  },
   // 1分ひらめき（5〜6年向け：応用）
   {
     id: 'az-spark-56-1',
@@ -207,6 +362,170 @@ const CHALLENGE_BANK: SparkQuestion[] = [
     answer: 0,
     hint: '売上は 150×20、費用は 80×30＋400 だよ。売上 − 費用 を計算してみよう！',
     explain: '売上3000円 − 費用（2400＋400＝2800円）＝ ＋200円！売れ残り10杯分の材料費もかかるのがポイント。',
+  },
+  {
+    id: 'az-spark-56-4',
+    mode: 'spark',
+    band: '5-6',
+    tag: '割合チャレンジ',
+    tags: ['ratio', 'calc'],
+    q: '定員40人のバスに30人乗っています。乗っている人は、定員の何%？',
+    choices: ['30%', '70%', '75%', '133%'],
+    answer: 2,
+    hint: '定員（もとにする量）は40人。30÷40 を計算してみよう。',
+    explain: '30 ÷ 40 ＝ 0.75 → 75%！ もとにする量を40人にするのがポイント。40÷30 にすると約133%になってしまうよ。',
+  },
+  {
+    id: 'az-spark-56-5',
+    mode: 'spark',
+    band: '5-6',
+    tag: '速さチャレンジ',
+    tags: ['calc'],
+    q: '時速48 kmで走る電車は、15分で何km進む？',
+    choices: ['3.2 km', '12 km', '32 km', '720 km'],
+    answer: 1,
+    hint: '15分は1時間の何分の一かな？ 60分のうちの15分だよ。',
+    explain: '15分 ＝ 1/4時間。48 × 1/4 ＝ 12 km！ 48×15 のように、分のままかけると720になってしまうよ。',
+  },
+  {
+    id: 'az-spark-56-6',
+    mode: 'spark',
+    band: '5-6',
+    tag: '分数チャレンジ',
+    tags: ['calc'],
+    q: '2/3 mのリボンを、1人に1/6 mずつ配ります。何人に配れる？',
+    choices: ['2人', '3人', '6人', '4人'],
+    answer: 3,
+    hint: '2/3 の中に 1/6 がいくつあるか考えよう。2/3 を 6分のいくつにすると？',
+    explain: '2/3 ＝ 4/6 なので、1/6 が4つ分。2/3 ÷ 1/6 ＝ 4人！',
+  },
+  {
+    id: 'az-spark-56-7',
+    mode: 'spark',
+    band: '5-6',
+    tag: '比チャレンジ',
+    tags: ['ratio', 'calc'],
+    q: 'お茶と牛にゅうを 3：2 でまぜて、ミルクティーを500 mL作ります。お茶は何mL？',
+    choices: ['200 mL', '250 mL', '300 mL', '375 mL'],
+    answer: 2,
+    hint: '3＋2＝5 で、全体を5つに分けた3つ分がお茶だよ。',
+    explain: '500 ÷ 5 ＝ 100 mL が1つ分。お茶は3つ分で300 mL、牛にゅうは2つ分で200 mL！',
+  },
+  {
+    id: 'az-spark-56-8',
+    mode: 'spark',
+    band: '5-6',
+    tag: 'データ読解',
+    tags: ['ratio'],
+    q: '4回の計算テストが 70点、80点、90点、60点でした。平均は何点？',
+    choices: ['70点', '75点', '80点', '300点'],
+    answer: 1,
+    hint: '平均 ＝ 合計 ÷ 回数。まず4回分をたそう。',
+    explain: '70＋80＋90＋60 ＝ 300点。300 ÷ 4 ＝ 75点！ 合計の300で止めないよう気をつけよう。',
+  },
+  {
+    id: 'az-spark-56-9',
+    mode: 'spark',
+    band: '5-6',
+    tag: 'AIリテラシー',
+    tags: ['ai-check'],
+    q: 'AIに「この町の人口は？」と聞いたら数字が返ってきた。発表に使う前にすることは？',
+    choices: [
+      '市や町の公式ページで、いつの数字かをたしかめる',
+      'きりのよい数字なら、正しそうなのでそのまま使う',
+      'もう一度AIに聞いて、同じ数字ならそのまま使う',
+      '見やすくするために、まずその数字をグラフにする',
+    ],
+    answer: 0,
+    hint: '人口は年によって変わるね。だれが、いつ調べた数字かな？',
+    explain: '人口などの数字は、市や町の公式ページで「いつの数字か」とあわせてたしかめよう。AIの答えは古かったり、まちがっていたりすることがあるよ。',
+  },
+  {
+    id: 'az-spark-56-10',
+    mode: 'spark',
+    band: '5-6',
+    tag: 'データ読解',
+    tags: ['reading', 'ratio'],
+    q: '広告に「使った人の90%が満足！」と書いてあった。まずたしかめたいことは？',
+    choices: [
+      '90%という数字が、十分に大きいかどうか',
+      '有名な人が、広告に出ているかどうか',
+      '広告の文字が、大きく目立っているかどうか',
+      '何人に、どうやって聞いた結果なのか',
+    ],
+    answer: 3,
+    hint: '10人に聞いた90%と、1000人に聞いた90%は同じ重みかな？',
+    explain: '割合だけでは、何人に聞いたか、だれに聞いたかがわからないよ。調べ方をたしかめてから信じよう。',
+  },
+  {
+    id: 'az-spark-56-11',
+    mode: 'spark',
+    band: '5-6',
+    tag: 'システム思考',
+    tags: ['system'],
+    q: '町の人口がへり、バスに乗る人が少なくなった。バス会社が本数をへらすと、どうなりやすい？',
+    choices: [
+      '本数がへると、バスに乗る人はかならずふえる',
+      'バスが不便になり、さらに乗る人がへることがある',
+      'バスの本数と乗る人の数は、まったく関係がない',
+      '本数がへっても、バスを待つ時間は変わらない',
+    ],
+    answer: 1,
+    hint: 'バスが1時間に1本になったら、きみは乗りたくなる？',
+    explain: '本数がへる → 不便になる → 乗る人がへる → また本数がへる…と、くり返しやすいよ。つながりを輪のように考えるのがシステム思考！',
+  },
+  {
+    id: 'az-spark-56-12',
+    mode: 'spark',
+    band: '5-6',
+    tag: 'ひらめき算数',
+    tags: ['calc'],
+    q: '1.2 × 0.5 はいくつ？',
+    choices: ['6', '0.06', '0.6', '1.7'],
+    answer: 2,
+    hint: '0.5 は半分のこと。1.2 の半分はいくつかな？',
+    explain: '12 × 5 ＝ 60。小数点の右のけた数は合わせて2つなので 0.60 ＝ 0.6！ 1.2の半分と考えてもいいね。',
+  },
+  {
+    id: 'az-spark-56-13',
+    mode: 'spark',
+    band: '5-6',
+    tag: '図形チャレンジ',
+    tags: ['calc'],
+    q: '底辺8 cm、高さ5 cmの三角形の面積は？',
+    choices: ['40 cm²', '13 cm²', '80 cm²', '20 cm²'],
+    answer: 3,
+    hint: '三角形の面積 ＝ 底辺 × 高さ ÷ 2 だよ。',
+    explain: '8 × 5 ÷ 2 ＝ 20 cm²。÷2 をわすれると、平行四辺形と同じ40 cm²になってしまうよ。',
+  },
+  {
+    id: 'az-spark-56-14',
+    mode: 'spark',
+    band: '5-6',
+    tag: '割合チャレンジ',
+    tags: ['ratio', 'calc'],
+    q: '1000円の同じ品物が、Aの店では「2割引き」、Bの店では「250円引き」。安いのは？',
+    choices: ['Aの店', 'どちらも同じ', 'Bの店', 'くらべられない'],
+    answer: 2,
+    hint: '2割引きは、1000円の何円引きかな？',
+    explain: '1000円の2割は200円なので、Aは800円。Bは750円。Bの店のほうが50円安いね。',
+  },
+  {
+    id: 'az-spark-56-15',
+    mode: 'spark',
+    band: '5-6',
+    tag: 'ことばと根拠',
+    tags: ['reading'],
+    q: '「クラスでは、AよりBの本が人気だ」と書くとき、根拠としていちばん合うのは？',
+    choices: [
+      'クラスで聞いたら、Bが20人、Aが8人だった',
+      'わたしは、Aの本よりBの本のほうが好きだ',
+      'Bの本のほうが、表紙の絵がきれいだった',
+      '本屋さんで、Bの本を多く見かけた気がする',
+    ],
+    answer: 0,
+    hint: '「クラスで人気」と言うには、クラスのみんなのことがわかる記録がいるね。',
+    explain: 'クラスで調べた人数は、「クラスで人気」を支える根拠になるよ。自分の好みや見かけた気がすることだけでは、クラス全体のことは言えないね。',
   },
   // ○×（マルバツ）・2択問題（2択配点：1発+15pt / やり直し+3pt）
   {
@@ -252,6 +571,127 @@ const CHALLENGE_BANK: SparkQuestion[] = [
     answer: 1,
     hint: '150円のジュースが急に300円になったら、同じ人数が買うかな？',
     explain: 'ばつ！ねだんが上がると買いたい人（需要）は減りやすいよ。バランスを見るのがシステム思考！',
+  },
+  {
+    id: 'az-ox-5',
+    mode: 'marubatsu',
+    tag: '○× 算数センス',
+    tags: ['calc'],
+    q: '○か×か：0.1を10こ集めた数は、10である。',
+    choices: ['⭕ まる（正しい）', '❌ ばつ（ちがう）'],
+    answer: 1,
+    hint: '0.1、0.2、0.3…と10こ分数えてみよう。いくつになるかな？',
+    explain: 'ばつ！0.1を10こ集めると1になるよ。10になるのは、1を10こ集めたときだね。',
+  },
+  {
+    id: 'az-ox-6',
+    mode: 'marubatsu',
+    tag: '○× ことばと根拠',
+    tags: ['reading'],
+    q: '○か×か：「あしたは雨がふるそうです」という文は、だれかから聞いたことを伝えている。',
+    choices: ['⭕ まる（正しい）', '❌ ばつ（ちがう）'],
+    answer: 0,
+    hint: '「〜そうです」は、天気よほうなどで聞いたことを話すときに使うね。',
+    explain: 'まる！「〜そうです」「〜ということです」は、ほかから聞いたことを伝える言い方だよ。だれから聞いたかもたしかめよう。',
+  },
+  {
+    id: 'az-ox-7',
+    mode: 'marubatsu',
+    tag: '○× AIチェック',
+    tags: ['ai-check'],
+    q: '○か×か：インターネットにのっている情報は、たくさんの人が見ているので、すべて正しい。',
+    choices: ['⭕ まる（正しい）', '❌ ばつ（ちがう）'],
+    answer: 1,
+    hint: 'だれでも書きこめるページもあるね。古い情報がのこっていることもあるよ。',
+    explain: 'ばつ！見ている人が多くても、まちがいや古い情報がのこっていることがあるよ。だれが、いつ書いたかをたしかめよう。',
+  },
+  {
+    id: 'az-ox-8',
+    mode: 'marubatsu',
+    tag: '○× 算数センス',
+    tags: ['calc'],
+    q: '○か×か：三角形の3つの角の大きさをたすと、どんな三角形でも180°になる。',
+    choices: ['⭕ まる（正しい）', '❌ ばつ（ちがう）'],
+    answer: 0,
+    hint: '三角形の3つの角を切って、ならべるとどうなるかな？',
+    explain: 'まる！3つの角をならべると一直線（180°）になるよ。小5で学ぶ三角形のきまりだね。',
+  },
+  {
+    id: 'az-ox-9',
+    mode: 'marubatsu',
+    tag: '○× お店のしくみ',
+    tags: ['system'],
+    q: '○か×か：売れのこったパンは次の日にかならず全部売れるので、多く仕入れても損はしない。',
+    choices: ['⭕ まる（正しい）', '❌ ばつ（ちがう）'],
+    answer: 1,
+    hint: 'パンは日がたつとどうなるかな？ 次の日のお客さんの数も決まっているかな？',
+    explain: 'ばつ！売れのこりは、次の日に売れるとはかぎらないし、古くなって売れないこともあるよ。食品ロスにもつながるね。',
+  },
+  {
+    id: 'az-ox-10',
+    mode: 'marubatsu',
+    tag: '○× 割合と人数',
+    tags: ['ratio'],
+    q: '○か×か：A組は「賛成60%」、B組は「賛成40%」。賛成した人数は、かならずA組のほうが多い。',
+    choices: ['⭕ まる（正しい）', '❌ ばつ（ちがう）'],
+    answer: 1,
+    hint: 'A組が10人、B組が40人だったら、賛成は何人ずつかな？',
+    explain: 'ばつ！A組10人なら賛成6人、B組40人なら賛成16人。%が大きくても、もとの人数がちがうと人数は逆になることがあるよ。',
+  },
+  {
+    id: 'az-ox-11',
+    mode: 'marubatsu',
+    tag: '○× 安全チェック',
+    tags: ['ai-check'],
+    q: '○か×か：自分や友だちの名前・住所・学校名は、AIやインターネットの入力らんに書かないほうがよい。',
+    choices: ['⭕ まる（正しい）', '❌ ばつ（ちがう）'],
+    answer: 0,
+    hint: '書いたことが、知らない人にとどいたり、のこったりすることはないかな？',
+    explain: 'まる！名前や住所などは、自分や友だちを守るために書かないでおこう。こまったときは、おうちの人や先生に相談してね。',
+  },
+  {
+    id: 'az-ox-12',
+    mode: 'marubatsu',
+    tag: '○× 算数センス',
+    tags: ['calc'],
+    q: '○か×か：かけ算をすると、答えはかならずもとの数より大きくなる。',
+    choices: ['⭕ まる（正しい）', '❌ ばつ（ちがう）'],
+    answer: 1,
+    hint: '6 × 1 や、6 × 0.5 はいくつかな？',
+    explain: 'ばつ！6 × 1 ＝ 6 で変わらないし、6 × 0.5 ＝ 3 で小さくなるよ。1より小さい数をかけると、もとの数より小さくなるんだ。',
+  },
+  {
+    id: 'az-ox-13',
+    mode: 'marubatsu',
+    tag: '○× ことばと根拠',
+    tags: ['reading'],
+    q: '○か×か：アンケートの結果を発表するときは、何人に聞いたかもいっしょに伝えるとよい。',
+    choices: ['⭕ まる（正しい）', '❌ ばつ（ちがう）'],
+    answer: 0,
+    hint: '「半分の人が賛成」と聞いたら、何人中の半分か知りたくならない？',
+    explain: 'まる！聞いた人数がわかると、聞く人が結果をどのくらい信じてよいか考えやすくなるよ。',
+  },
+  {
+    id: 'az-ox-14',
+    mode: 'marubatsu',
+    tag: '○× まちのしくみ',
+    tags: ['system'],
+    q: '○か×か：水を大切に使う家がふえると、雨が少ない夏でも、まちの水が足りなくなりにくい。',
+    choices: ['⭕ まる（正しい）', '❌ ばつ（ちがう）'],
+    answer: 0,
+    hint: 'ダムや浄水場から送れる水の量が少ない日、使う量がへるとどうなるかな？',
+    explain: 'まる！送れる水がへっても、みんなが使う量をへらせば足りやすくなるよ。一人ひとりのくふうが、まち全体につながるね。',
+  },
+  {
+    id: 'az-ox-15',
+    mode: 'marubatsu',
+    tag: '○× 算数センス',
+    tags: ['calc'],
+    q: '○か×か：1 kmは、100 mと同じ長さである。',
+    choices: ['⭕ まる（正しい）', '❌ ばつ（ちがう）'],
+    answer: 1,
+    hint: '「キロ」は1000こ分という意味だよ。1 kgは何gだったかな？',
+    explain: 'ばつ！1 km ＝ 1000 m だよ。1 kg ＝ 1000 g と同じで、「キロ」は1000倍を表すんだ。',
   },
   // 息抜き枠：なぞなぞ（無得点・リラックス）
   {
@@ -2406,6 +2846,7 @@ function initSparkWidget(): void {
 
   let mode: ChallengeMode = 'spark';
   let level: 'all' | '3-4' | '5-6' = 'all';
+  // Steps from today's first question; the first question moves by one each day.
   let index = 0;
 
   const tagEl = root.querySelector<HTMLElement>('[data-spark-tag]');
@@ -2462,7 +2903,8 @@ function initSparkWidget(): void {
     const renderedBand = getActiveProfile(loadStore()).settings.gradeBand;
     const list = currentList();
     if (list.length === 0) return;
-    const item = list[index % list.length];
+    const position = (dailyRotationStart(localDateKey(), list.length) + index) % list.length;
+    const item = list[position];
     renderedItem = item;
     const existingAssist = petAssistByQuestion.get(item.id);
     updatePetButton(item);
@@ -2471,7 +2913,7 @@ function initSparkWidget(): void {
       btn.setAttribute('aria-pressed', active ? 'true' : 'false');
       btn.classList.toggle('az-spark-tab--active', active);
     });
-    if (tagEl) tagEl.textContent = `${item.tag}（${(index % list.length) + 1} / ${list.length}）`;
+    if (tagEl) tagEl.textContent = `${item.tag}（${position + 1} / ${list.length}）`;
     if (qEl) qEl.textContent = item.q;
     if (feedbackEl) {
       if (existingAssist?.message) {

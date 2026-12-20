@@ -6,6 +6,7 @@ import {
   equipAvatarPart,
   getPetRemainingUses,
   isShopItemOwned,
+  localDateKey,
   purchaseShopItem,
   recordStudyTimerComplete,
   selectActivePet,
@@ -17,6 +18,7 @@ import {
   type ThemeId,
 } from './ai-zemi-core';
 import { renderWebGLBaseScene } from './ai-zemi-webgl';
+import { battleQuestionIndexes } from './ai-zemi-rotation';
 import { buildAvatarSvg } from './ai-zemi-avatar';
 
 type UpdateProfileFn = (
@@ -264,12 +266,22 @@ export function renderPhase3Shop(
 // Manapiko Co-Study Room: Quiz Battle / Teach Manapiko / Co-Study Timer
 // ============================================================================
 
-const BATTLE_QUESTIONS = [
+export const BATTLE_QUESTIONS = [
   { q: '25 × 4 はいくつ？', choices: ['80', '100', '120'], answer: 1 },
   { q: 'AIが作った文章は、そのまま信じてよい？', choices: ['かならず正しい', '事実か確かめる', '長いほど正しい'], answer: 1 },
   { q: '500円の20%引きはいくら？', choices: ['400円', '420円', '350円'], answer: 0 },
   { q: '雨の日にジュース屋さんの仕入れを多くしすぎると？', choices: ['売れ残りがふえる', 'かならず黒字になる', 'お客さんが2倍になる'], answer: 0 },
   { q: '1時間は何秒？', choices: ['600秒', '3600秒', '1200秒'], answer: 1 },
+  { q: '36 ÷ 4 はいくつ？', choices: ['8', '32', '9'], answer: 2 },
+  { q: '1 mは何cm？', choices: ['10 cm', '1000 cm', '100 cm'], answer: 2 },
+  { q: '正方形で、同じ長さの辺はいくつ？', choices: ['4つ', '2つ', '3つ'], answer: 0 },
+  { q: '「〜と思う」で終わる文は、ふつう何を表す？', choices: ['だれでも同じ事実', '書いた人の考え', 'だれかから聞いた話'], answer: 1 },
+  { q: '3/5 と 4/5 では、どちらが大きい？', choices: ['3/5', 'どちらも同じ', '4/5'], answer: 2 },
+  { q: '0.3 ＋ 0.5 はいくつ？', choices: ['0.8', '0.08', '8'], answer: 0 },
+  { q: '直角は何度？', choices: ['180度', '90度', '60度'], answer: 1 },
+  { q: '知らない人からのメッセージに、リンクがついていたら？', choices: ['すぐに開いてみる', '友だちにも送ってあげる', 'おうちの人に相談する'], answer: 2 },
+  { q: '1日は何時間？', choices: ['24時間', '12時間', '60時間'], answer: 0 },
+  { q: '7 × 8 はいくつ？', choices: ['54', '63', '56'], answer: 2 },
 ] as const;
 
 const TEACH_PROMPTS = [
@@ -346,11 +358,13 @@ export function initPhase3Widgets(
   const battleStartBtn = costudyRoot.querySelector<HTMLButtonElement>('[data-az-battle-start]');
   const battleDiffSel = costudyRoot.querySelector<HTMLSelectElement>('[data-az-battle-diff]');
   const battleBox = costudyRoot.querySelector<HTMLElement>('[data-az-battle-box]');
+  let battleGamesToday = 0;
   if (battleStartBtn && battleBox) {
     battleStartBtn.addEventListener('click', () => {
       const diff = battleDiffSel?.value ?? 'normal';
       const botAccuracy = diff === 'easy' ? 0.45 : diff === 'hard' ? 0.85 : 0.65;
-      const picked = [...BATTLE_QUESTIONS].sort(() => Math.random() - 0.5).slice(0, 3);
+      const picked = battleQuestionIndexes(localDateKey(), battleGamesToday++, BATTLE_QUESTIONS.length)
+        .map(i => BATTLE_QUESTIONS[i]);
       let round = 0;
       let playerScore = 0;
       let botScore = 0;
