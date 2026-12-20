@@ -30,7 +30,7 @@ content_status:
     - /japanese/grade-3-kanji-aquarium/
     - /math/grade-5-cosmo-quest/
     - /parent-guide/habit-tracking-sheet/
-  update_note: "AIゼミ Phase 1 基盤更新：案内ロボを「まなピコ」へ改称し、v2 学習きろく（週間リズム・お休みチケット・XP・バッジLv.1〜2・手動バックアップ）とお祝い演出を追加。まなピコの効果音と、学習で育つ5段階の姿を追加。3Dの島からも単元を選べるようにし、島のリンクにクリアと復習を表示。島の地図、ミニチャレンジ、5日分のミッションへの近道を表紙に追加。端末の記録から取り組み中の単元へ戻れるようにし、地図とミッションから単元を選びやすくした。島ごとの習得数と再開先を表示し、島の間を直接行き来できるようにした。まなピコに話題を選んで質問できるようにし、星の数と5段階の成長を図で示した。未レビュー教材のため保護者確認を必須としている。"
+  update_note: "AIゼミ Phase 1 基盤更新：案内ロボを「まなピコ」へ改称し、v2 学習きろく（週間リズム・お休みチケット・XP・バッジLv.1〜2・手動バックアップ）とお祝い演出を追加。まなピコの効果音と、学習で育つ5段階の姿を追加。3Dの島からも単元を選べるようにし、島のリンクにクリアと復習を表示。島の地図、ミニチャレンジ、5日分のミッションへの近道を表紙に追加。端末の記録から取り組み中の単元へ戻れるようにし、地図とミッションから単元を選びやすくした。島ごとの習得数と再開先を表示し、島の間を直接行き来できるようにした。まなピコに話題を選んで質問できるようにし、星の数と5段階の成長を図で示した。学習した曜日と習得した単元数を示し、きろくから復習する問題を直接開けるようにした。未レビュー教材のため保護者確認を必須としている。"
 ---
 
 import { Icon } from '@astrojs/starlight/components';
@@ -401,47 +401,56 @@ import AiZemiBoot from '../../../components/AiZemiBoot.astro';
 
 <section id="az-records" aria-label="学習のきろく">
   <h2>冒険のきろく</h2>
-  <div class="az-status-strip" aria-label="今週のきろく">
-    <div class="az-status-pill">
-      <span>📅 今週のペース</span>
-      <strong data-az-week-days>0 / 3日</strong>
+  <div class="az-record-summary">
+    <div class="az-week-card">
+      <div class="az-week-title">
+        <strong data-az-week-total>今週のきろく</strong>
+        <span data-az-week-goal></span>
+      </div>
+      <ol class="az-week-calendar" data-az-week-calendar aria-label="今週のとりくみ"></ol>
+      <p>✓ は学んだ日。お休みしても大丈夫だよ。</p>
     </div>
-    <div class="az-status-pill">
-      <span>🔥 連続達成</span>
-      <strong data-az-week-streak>0週</strong>
-    </div>
-    <div class="az-status-pill">
-      <span>🎫 お休みチケット</span>
-      <strong data-az-rest-tickets>1枚</strong>
-    </div>
-    <div class="az-status-pill">
-      <span>⭐ たんけんXP</span>
-      <strong data-az-xp-total>0 XP</strong>
+    <div class="az-status-strip" role="group" aria-label="これまでのきろく">
+      <div class="az-status-pill">
+        <span>マスターした単元</span>
+        <strong data-az-mastered-total>―</strong>
+      </div>
+      <div class="az-status-pill">
+        <span>たんけんXP</span>
+        <strong data-az-xp-total>0 XP</strong>
+      </div>
+      <div class="az-status-pill">
+        <span>目標の連続達成</span>
+        <strong data-az-week-streak>0週</strong>
+      </div>
+      <div class="az-status-pill">
+        <span>お休みチケット</span>
+        <strong data-az-rest-tickets>1枚</strong>
+      </div>
     </div>
   </div>
+  <section class="az-record-review" aria-labelledby="az-review-title">
+    <h3 id="az-review-title" data-az-review-heading>つぎの一歩</h3>
+    <p class="az-review-result" data-az-review-result tabindex="-1" hidden></p>
+    <ul class="az-log-list" data-az-review-list>
+      <li><a href="#az-atlas">島の地図からえらぶ →</a></li>
+    </ul>
+  </section>
   <details class="az-drawer">
-    <summary><Icon name="analytics" />4週間のきろくとふっかつ問題</summary>
+    <summary><Icon name="analytics" />4週間のきろくと5つのちから</summary>
     <div class="az-drawer-content">
       <div class="az-analytics-grid">
-        <section class="az-section-box" aria-label="直近4週間のとりくみグラフ">
-          <h3 style="margin:0;">📅 直近4週間のペース</h3>
+        <section class="az-section-box" aria-label="4週間のとりくみグラフ">
+          <h3>とりくんだ日数</h3>
           <div class="az-chart-bars" data-az-weekly-chart></div>
-          <p style="margin:0; font-size:0.82rem;">★＝週目標クリア / 🎫＝お休みチケットで継続</p>
+          <p>★ 目標クリア　🎫 チケットでお休み</p>
         </section>
-
-        <section class="az-section-box" aria-label="ふっかつ問題（復習おすすめ）">
-          <h3 style="margin:0;">🔄 ふっかつ問題</h3>
-          <ul class="az-log-list" data-az-review-list>
-            <li class="az-log-empty">✨ いま復習が必要な問題はないよ！</li>
-          </ul>
+        <section class="az-section-box" aria-label="分野別のきろく">
+          <h3>5つのちから</h3>
+          <div class="az-mastery-grid" data-az-mastery-grid></div>
+          <p class="az-mastery-recommend" data-az-mastery-recommend>気になるミッションから1つ挑戦してみよう！</p>
         </section>
       </div>
-
-      <section class="az-section-box" aria-label="分野別マスタリー">
-        <h3 style="margin:0;">🧭 5つのちから（苦手分野のチェック）</h3>
-        <div class="az-mastery-grid" data-az-mastery-grid></div>
-        <p class="az-mastery-recommend" data-az-mastery-recommend>💡 気になるミッションから1つ挑戦してみよう！</p>
-      </section>
     </div>
   </details>
   <details class="az-drawer">

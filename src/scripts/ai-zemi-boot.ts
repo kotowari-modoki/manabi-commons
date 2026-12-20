@@ -2,6 +2,7 @@
 // ABOUTME: Uses pure logic from ai-zemi-core.ts; strictly localStorage-only with zero external network calls.
 
 import {
+  addDaysToKey,
   collectResetQuizKeys,
   createEmptyStore,
   createResetStorePreservingSettings,
@@ -19,6 +20,7 @@ import {
   getActiveProfile,
   getPetRemainingUses,
   hasSolvedQuestion,
+  localDateKey,
   migrateV1ToV2,
   MISSION_AREAS,
   normalizeStore,
@@ -774,6 +776,33 @@ function renderIslandLink(
   }
 }
 
+function renderWeekCalendar(profile: AiZemiProfileV2, week: ReturnType<typeof deriveStreakSummary>) {
+  const calendar = document.querySelector<HTMLElement>('[data-az-week-calendar]');
+  if (!calendar) return;
+  const total = document.querySelector('[data-az-week-total]');
+  const goal = document.querySelector('[data-az-week-goal]');
+  if (total) total.textContent = `今週は${week.activeDaysThisWeek}日`;
+  if (goal) goal.textContent = week.achievedThisWeek ? '★ 目標クリア！' : `目標は週${week.goalDays}日`;
+  const today = localDateKey();
+  const days = Array.from('月火水木金土日', (weekday, index) => {
+    const key = addDaysToKey(week.currentWeekKey, index);
+    const [, month, day] = key.split('-').map(Number);
+    const active = Boolean(profile.streak.activityLog[key]?.length);
+    const item = document.createElement('li');
+    item.classList.toggle('is-active', active);
+    if (key === today) item.setAttribute('aria-current', 'date');
+    item.setAttribute('aria-label', `${month}月${day}日 ${weekday}曜日${active ? '、とりくんだ日' : ''}`);
+    const date = document.createElement('time');
+    date.dateTime = key;
+    date.textContent = `${month}/${day}`;
+    const mark = document.createElement('strong');
+    mark.textContent = active ? '✓' : '·';
+    item.append(weekday, mark, date);
+    return item;
+  });
+  calendar.replaceChildren(...days);
+}
+
 function renderAll(profile: AiZemiProfileV2): void {
   applyTheme(profile.settings.theme);
   applyGradeBand(profile.settings.gradeBand);
@@ -788,6 +817,9 @@ function renderAll(profile: AiZemiProfileV2): void {
 
   const curriculum = deriveCurriculumProgress(profile);
   const suggestion = deriveStudySuggestion(profile, curriculum);
+  renderWeekCalendar(profile, streak);
+  const mastered = document.querySelector('[data-az-mastered-total]');
+  if (mastered) mastered.textContent = `${curriculum.masteredCount} / ${curriculum.availableCount}単元`;
   renderStudyStart(suggestion);
   const growth = deriveManapikoGrowth(profile, curriculum);
   document.querySelectorAll<HTMLElement>('[data-az-manapiko-btn]').forEach(btn => {
@@ -1026,14 +1058,13 @@ function renderAll(profile: AiZemiProfileV2): void {
       col.className = `az-chart-col az-chart-col--${bar.status}`;
       const count = document.createElement('span');
       count.className = 'az-chart-val';
-      const mark = bar.status === 'achieved' ? '★' : bar.status === 'protected' ? '🎫' : '';
+      const mark = bar.activeDays >= bar.goalDays ? '★' : bar.status === 'protected' ? '🎫' : '';
       count.textContent = `${bar.activeDays}日${mark}`;
       const track = document.createElement('div');
       track.className = 'az-chart-track';
       const fill = document.createElement('div');
       fill.className = 'az-chart-fill';
-      const pct = Math.min(100, Math.round((bar.activeDays / Math.max(bar.goalDays, 5)) * 100));
-      fill.style.height = `${Math.max(bar.activeDays > 0 ? 18 : 6, pct)}%`;
+      fill.style.height = `${Math.round((bar.activeDays / 7) * 100)}%`;
       track.appendChild(fill);
       const lbl = document.createElement('span');
       lbl.className = 'az-chart-label';
@@ -1047,7 +1078,7 @@ function renderAll(profile: AiZemiProfileV2): void {
   const mastery = deriveTagMastery(profile, 'all');
   const masteryLabelMap: Record<string, string> = {
     new: '🌱 これから',
-    growing: '🔥 もういちどためそう',
+    growing: '🌿 のびているよ',
     strong: '⭐ とくい！',
     master: '🏆 マスター',
   };
@@ -1060,12 +1091,12 @@ function renderAll(profile: AiZemiProfileV2): void {
       title.textContent = item.label;
       const lvl = document.createElement('span');
       lvl.className = 'az-mastery-lvl';
-      lvl.textContent = masteryLabelMap[item.level] ?? '🌱 これから';
+      lvl.textContent = item.attempted && item.level === 'new' ? '🌱 挑戦中' : masteryLabelMap[item.level];
       const stats = document.createElement('small');
       stats.textContent =
         item.attempted > 0
-          ? `1回めで正解 ${item.firstTryCorrect} / ${item.attempted}`
-          : 'まだ挑戦前だよ';
+          ? `${item.attempted}問中${item.solved}問に正解（1回めで${item.firstTryCorrect}問）`
+          : 'まだ問題をといていないよ';
       card.append(title, lvl, stats);
       grid.appendChild(card);
     });
@@ -1079,54 +1110,73 @@ function renderAll(profile: AiZemiProfileV2): void {
     const areaId = TAG_TO_AREA[mastery.recommendedTag] ?? 'day-1';
     el.textContent = '';
     const span = document.createElement('span');
-    span.textContent = `💡 おすすめの強化分野：「${found?.label ?? mastery.recommendedTag}」を伸ばしてみよう → `;
+    span.textContent = `「${found?.label ?? mastery.recommendedTag}」をためしてみよう。 `;
     const link = document.createElement('a');
     link.href = AREA_URLS[areaId] ?? '/manabi-commons/ai-zemi/day-1-foundations/';
     link.textContent = `${AREA_TITLES[areaId] ?? areaId} へ`;
     el.append(span, link);
   });
 
-  // Review queue ("ふっかつ問題" — solvable inline on Home for up to 3 items)
-  const reviewQueue = deriveReviewQueue(profile);
-  const challengeById = new Map<string, SparkQuestion>(
-    CHALLENGE_BANK.filter((q) => !q.unscored).map((q) => [q.id, q]),
-  );
-
+  // The calendar and review links use existing records, including questions from the mini challenge.
   document.querySelectorAll<HTMLElement>('[data-az-review-list]').forEach((list) => {
+    const reviewQueue = deriveReviewQueue(profile).slice(0, 3);
+    const units = curriculum.categories.flatMap(category => category.units);
+    const heading = document.querySelector('[data-az-review-heading]');
+    if (heading) heading.textContent = reviewQueue.length ? 'きょうの復習' : 'つぎの一歩';
+    const result = document.querySelector<HTMLElement>('[data-az-review-result]');
+    if (result) result.hidden = true;
     list.textContent = '';
     if (reviewQueue.length === 0) {
       const li = document.createElement('li');
-      li.className = 'az-log-empty';
-      li.textContent = '✨ いま復習が必要な問題はないよ！新しいミッションや1分ひらめきに挑戦してみよう。';
+      li.className = 'az-record-next';
+      const link = document.createElement('a');
+      const resume = suggestion?.status === 'in_progress';
+      link.href = suggestion?.href ?? '#az-all';
+      link.textContent = suggestion ? `${suggestion.title}${resume ? 'のつづきへ' : 'へ'} →` : '単元をえらぶ →';
+      const message = !suggestion ? 'ぜんぶマスター！　好きな単元をもう一度やってみよう。'
+        : resume ? '前にとりくんだ単元にもどれるよ。' : '気になる問題からやってみよう。';
+      li.append(message, link);
       list.appendChild(li);
       return;
     }
-    reviewQueue.slice(0, 3).forEach((item) => {
+    reviewQueue.forEach((item, index) => {
       const li = document.createElement('li');
       li.className = 'az-log-item az-review-item';
       const head = document.createElement('div');
       head.className = 'az-review-item-head';
       const title = document.createElement('span');
       title.className = 'az-log-title';
-      const badgeText = item.reason === 'resurrect' ? '🔄 ふっかつ（もう一度！）' : '📅 おさらい';
-      const unit = curriculum.categories.find((category) => category.id === item.area)
-        ?.units.find((entry) => entry.questionIds?.includes(item.questionId));
-      const reviewHref = unit?.href ?? AREA_URLS[item.area];
-      title.textContent = `${badgeText}：${unit?.title ?? AREA_TITLES[item.area] ?? 'ウォームアップ問題'}`;
+      title.id = 'az-review-label-' + index;
+      const inlineQ = CHALLENGE_BANK.find(q => !q.unscored && q.id === item.questionId);
+      const unit = units.find(entry => entry.questionIds?.includes(item.questionId));
+      const reviewHref = unit?.href
+        ? unit.href.split('#')[0] + '#review-' + item.questionId
+        : AREA_URLS[item.area];
+      const label = document.createElement('small');
+      label.textContent = item.reason === 'resurrect' ? 'ふっかつ問題' : 'おさらい';
+      if (unit?.questionIds && unit.questionIds.length > 1) {
+        label.textContent += ` ・ ${unit.questionIds.indexOf(item.questionId) + 1}問目`;
+      }
+      title.append(label, unit?.title ?? inlineQ?.tag ?? AREA_TITLES[item.area] ?? 'ウォームアップ問題');
 
-      const inlineQ = challengeById.get(item.questionId);
       if (inlineQ) {
         const openBtn = document.createElement('button');
         openBtn.type = 'button';
         openBtn.className = 'az-reset-btn';
         openBtn.textContent = 'いま解く ▶';
+        openBtn.setAttribute('aria-expanded', 'false');
+        openBtn.setAttribute('aria-describedby', title.id);
         const panel = document.createElement('div');
+        panel.id = 'az-review-panel-' + index;
+        openBtn.setAttribute('aria-controls', panel.id);
         panel.className = 'az-review-inline';
         panel.hidden = true;
 
         openBtn.addEventListener('click', () => {
           panel.hidden = !panel.hidden;
+          openBtn.setAttribute('aria-expanded', String(!panel.hidden));
           openBtn.textContent = panel.hidden ? 'いま解く ▶' : 'とじる';
+          if (result) result.hidden = true;
         });
 
         const qText = document.createElement('p');
@@ -1164,10 +1214,16 @@ function renderAll(profile: AiZemiProfileV2): void {
             if (isCorrect) {
               const pts = saved ? ((ansRes as ReturnType<typeof recordAnswer> | null)?.pointsAwarded ?? 0) : 0;
               const xpNote = pts > 0 ? `（+${pts} XP）` : '';
-              fb.textContent = `★ ふっかつクリア！ ${inlineQ.explain} ${xpNote}`.trim();
+              fb.textContent = `★ 正解！ ${inlineQ.explain} ${xpNote}`.trim();
               if (saved) {
-                showToast(`🔄 ふっかつ問題クリア！${xpNote}`, { celebrate: true });
                 renderAll(nextP);
+                launchConfetti();
+                // The solved question leaves the queue. Keep its explanation outside the replaced list.
+                if (result) {
+                  result.textContent = fb.textContent;
+                  result.hidden = false;
+                  result.focus();
+                }
               }
             } else {
               fb.textContent = `△ おしい！ヒント：${inlineQ.hint}`;
@@ -1182,9 +1238,9 @@ function renderAll(profile: AiZemiProfileV2): void {
       } else if (reviewHref) {
         const a = document.createElement('a');
         a.className = 'az-reset-btn';
-        a.style.textDecoration = 'none';
         a.href = reviewHref;
-        a.textContent = 'ページで復習する →';
+        a.setAttribute('aria-describedby', title.id);
+        a.textContent = '問題をひらく →';
         head.append(title, a);
         li.append(head);
       } else {
@@ -1237,7 +1293,7 @@ function renderAll(profile: AiZemiProfileV2): void {
     if (completedAreas.length === 0) {
       const li = document.createElement('li');
       li.className = 'az-log-empty';
-      li.textContent = 'まだ記録はありません。気になったミッションから1つひらいてみよう！';
+      li.textContent = 'ミッションのスタンプを集めると、ここにならぶよ。';
       list.appendChild(li);
       return;
     }
@@ -1592,6 +1648,10 @@ function initPracticeQuizzes(): void {
       explanation.hidden = false;
       retry.addEventListener('click', () => { explanation.hidden = true; }, { once: true });
     }
+    if (!quiz.closest('.az-problem') && quiz.dataset.quizId) {
+      quiz.id ||= 'review-' + quiz.dataset.quizId;
+      if (location.hash === '#' + quiz.id) revealLinkedProblem();
+    }
   });
 }
 
@@ -1605,6 +1665,9 @@ function mountPractice(group: HTMLElement, profile: AiZemiProfileV2): void {
   const problems = Array.from(group.querySelectorAll<HTMLElement>(':scope > .az-problem'));
   if (problems.length < 2) return;
   const ids = problems.map(practiceQuestionId);
+  problems.forEach((problem, index) => {
+    if (ids[index]) problem.id ||= 'review-' + ids[index];
+  });
   let current = Math.max(0, ids.findIndex(id => !hasSolvedQuestion(profile, id)));
   let showAll = false;
 
@@ -1674,9 +1737,21 @@ function revealLinkedProblem(): void {
     return;
   }
   const target = document.getElementById(id);
-  const problem = target?.closest<HTMLElement>('.az-problem');
+  if (!target) return;
+  const review = id.startsWith('review-');
+  if (review) {
+    // Reuse Quiz's review action to hide the previous answer before the learner tries again.
+    target.querySelector<HTMLButtonElement>('.quiz-feedback .quiz-retry')?.click();
+    if (target.matches('.quiz-container')) {
+      target.tabIndex = -1;
+      target.focus({ preventScroll: true });
+      target.scrollIntoView?.({ block: 'start', behavior: 'instant' });
+      return;
+    }
+  }
+  const problem = target.closest<HTMLElement>('.az-problem');
   const group = problem?.closest('.az-practice');
-  if (!group || !problem?.hidden) return;
+  if (!group || !problem || (!problem.hidden && !review)) return;
   const index = Array.from(group.querySelectorAll(':scope > .az-problem')).indexOf(problem);
   group.querySelectorAll<HTMLButtonElement>('.az-practice-number')[index]?.click();
 }

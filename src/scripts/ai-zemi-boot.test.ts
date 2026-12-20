@@ -120,6 +120,132 @@ describe('practice navigation', () => {
   });
 });
 
+describe('learning records', () => {
+  function mountRecords() {
+    document.body.innerHTML = `
+      <strong data-az-week-total></strong><span data-az-week-goal></span>
+      <ol data-az-week-calendar></ol><strong data-az-mastered-total></strong>
+      <div data-az-weekly-chart></div><div data-az-mastery-grid></div>
+      <h3 data-az-review-heading></h3>
+      <p data-az-review-result hidden tabindex="-1"></p>
+      <ul data-az-review-list></ul>`;
+    bootAiZemi();
+    return document.querySelector<HTMLElement>('[data-az-review-list]')!;
+  }
+
+  function saveQuestions(...ids: string[]) {
+    const store = createEmptyStore();
+    const yesterday = new Date();
+    yesterday.setDate(yesterday.getDate() - 1);
+    for (const questionId of ids) {
+      store.profiles.default = recordAnswer(store.profiles.default, {
+        questionId, area: 'day-1', band: '3-4', tags: ['calc'], correct: false,
+        choiceCount: 4, now: yesterday,
+      }).profile;
+    }
+    localStorage.setItem(STORAGE_KEYS.storeV2, JSON.stringify(store));
+  }
+
+  it('places each active day once on a Monday to Sunday calendar across the new year', () => {
+    vi.useFakeTimers();
+    try {
+      vi.setSystemTime(new Date(2027, 0, 1, 12));
+      const store = createEmptyStore();
+      store.profiles.default.streak.activityLog = {
+        '2026-12-27': ['before'], '2026-12-28': ['a', 'b'], '2026-12-31': ['c'], '2027-01-01': ['d'],
+      };
+      localStorage.setItem(STORAGE_KEYS.storeV2, JSON.stringify(store));
+      mountRecords();
+      const days = document.querySelectorAll('[data-az-week-calendar] li');
+      expect(days).toHaveLength(7);
+      expect(days[0].textContent).toContain('月');
+      expect(days[6].textContent).toContain('日');
+      expect(days[4].getAttribute('aria-current')).toBe('date');
+      expect(days[4].getAttribute('aria-label')).toContain('1月1日');
+      expect(Array.from(days).filter(d => d.classList.contains('is-active'))).toHaveLength(3);
+      expect(document.querySelector('[data-az-week-total]')?.textContent).toContain('3日');
+      expect(document.querySelector('[data-az-week-goal]')?.textContent).toContain('クリア');
+      const fills = document.querySelectorAll<HTMLElement>('.az-chart-fill');
+      expect(fills[0].style.height).toBe('0%');
+      expect(fills[3].style.height).toBe('43%');
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('links to the next unit when no review is due and counts mastered units separately from stamps', () => {
+    const list = mountRecords();
+    expect(list.querySelector('a')?.hash).toBe('#step-1');
+    for (const id of ['az-d1-34-q1', 'az-d1-34-q2', 'az-d1-34-q3']) {
+      document.dispatchEvent(new CustomEvent('manabi:quiz-answer', { detail: { id, correct: true } }));
+    }
+    expect(document.querySelector('[data-az-mastered-total]')?.textContent).toMatch(/^1 /);
+    expect(list.querySelector('a')?.hash).toBe('#step-2');
+    expect(document.querySelectorAll('[data-az-week-calendar] .is-active')).toHaveLength(1);
+  });
+
+  it('offers at most three reviews and opens the requested problem ahead of the first unfinished one', () => {
+    saveQuestions('az-d1-34-q2', 'az-d1-34-q3', 'az-d1-56-q1', 'az-d1-56-q2');
+    const list = mountRecords();
+    expect(list.children).toHaveLength(3);
+    const link = list.querySelector('a')!;
+    expect(link.hash).toBe('#review-az-d1-34-q2');
+    expect(list.children[0].textContent).toContain('2問目');
+    const before = localStorage.getItem(STORAGE_KEYS.storeV2);
+    window.history.replaceState(null, '', link.hash);
+    try {
+      document.body.innerHTML = `<div class="az-shell"><div class="az-practice">
+        <div class="az-problem"><div class="quiz-container" data-quiz-id="az-d1-34-q1"></div></div>
+        <div class="az-problem"><div class="quiz-container" data-quiz-id="az-d1-34-q2"></div></div>
+      </div></div>`;
+      bootAiZemi();
+      expect(document.querySelector('[aria-current="step"]')?.textContent).toBe('2');
+      expect(localStorage.getItem(STORAGE_KEYS.storeV2)).toBe(before);
+    } finally {
+      window.history.replaceState(null, '', location.pathname);
+    }
+  });
+
+  it('keeps a solved inline review explanation available when the queue refreshes', () => {
+    saveQuestions('az-spark-34-1');
+    const list = mountRecords();
+    const open = list.querySelector('button')!;
+    open.click();
+    expect(open.getAttribute('aria-expanded')).toBe('true');
+    const choices = list.querySelectorAll<HTMLButtonElement>('.az-spark-choice');
+    choices[0].click();
+    expect(list.textContent).toContain('ヒント');
+    choices[1].click();
+    const result = document.querySelector<HTMLElement>('[data-az-review-result]')!;
+    expect(result.hidden).toBe(false);
+    expect(result.textContent).toContain('140円');
+    expect(document.activeElement).toBe(result);
+    expect(list.querySelector('.az-review-inline')).toBeNull();
+    expect(document.querySelector('.az-mastery-card')?.textContent).toContain('1問');
+  });
+
+  it('starts a new attempt only on the linked standalone quiz without revealing its solution', () => {
+    document.body.innerHTML = `<div class="az-shell">
+      <div class="quiz-container" data-quiz-id="az-test">
+        <div class="quiz-explanation" hidden>解説</div>
+        <div class="quiz-feedback"><button class="quiz-retry">復習</button></div>
+      </div>
+    </div>`;
+    const retry = vi.fn();
+    document.querySelector('.quiz-retry')!.addEventListener('click', retry);
+    window.history.replaceState(null, '', '#review-az-test');
+    try {
+      bootAiZemi();
+      bootAiZemi();
+      expect(retry).toHaveBeenCalledTimes(1);
+      expect(document.querySelector<HTMLElement>('.quiz-explanation')?.hidden).toBe(true);
+      expect(document.activeElement).toBe(document.querySelector('.quiz-container'));
+    } finally {
+      window.history.replaceState(null, '', location.pathname);
+    }
+  });
+});
+
 describe('detective choices', () => {
   it('distinguishes a successful find from a retry and clears the previous label', () => {
     document.body.innerHTML = `

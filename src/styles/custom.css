@@ -5862,11 +5862,11 @@ main:has(.bench-memo) h1 {
     }
 
     .az-status-strip {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: .6rem;
-      margin-bottom: 1rem;
     }
     .az-status-pill {
+      align-content: center;
       border: 0;
       background: var(--mc-wash);
       padding: .6rem .9rem;
@@ -5909,7 +5909,6 @@ main:has(.bench-memo) h1 {
       .az-hero { gap: .9rem; }
       .az-cover-art { max-width: 26rem; margin-inline: auto; }
       .az-shortcuts a { flex-direction: column; font-size: clamp(.75rem, 3.4vw, .92rem); gap: .25rem; }
-      .az-status-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .az-mission {
         grid-template-columns: 23% minmax(0, 1fr);
         gap: .2rem .75rem;
@@ -6110,8 +6109,10 @@ main:has(.bench-memo) h1 {
 /* 学習の可視化：週間グラフ & 分野マスタリー */
 .az-analytics-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
   gap: 1rem;
+  align-items: start;
+  @media (max-width: 48rem) { grid-template-columns: minmax(0, 1fr); }
 }
 
 .az-chart-bars {
@@ -6554,6 +6555,160 @@ main:has(.bench-memo) h1 {
   gap: 0.65rem;
 }
 
+/* 冒険のきろく。週のとりくみと、これまでの成果を分けて見せる。 */
+@media screen {
+  #az-records {
+    .az-record-summary {
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+      gap: 1rem;
+    }
+    .az-week-card {
+      display: grid;
+      gap: .9rem;
+      padding: clamp(.8rem, 2vw, 1.35rem);
+      border: 1px solid var(--mc-rule);
+      border-radius: 1rem;
+      background: linear-gradient(145deg, var(--mc-wash), transparent 65%);
+      p { margin: 0; font-size: .85rem; color: var(--mc-muted); }
+    }
+    .az-week-title {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: .3rem;
+      font: 800 .92rem/1.5 var(--mc-round);
+      color: var(--az-label);
+      strong { color: var(--mc-ink); font-size: 1.35rem; }
+    }
+    .az-week-calendar {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      li {
+        display: grid;
+        justify-items: center;
+        gap: .4rem;
+        color: var(--mc-muted);
+        font: 700 .9rem/1.4 var(--mc-round);
+      }
+      strong {
+        display: grid;
+        place-items: center;
+        border: 1px dashed var(--mc-rule);
+        border-radius: 50%;
+        background: var(--mc-paper);
+        font-size: 1.2rem;
+        width: clamp(1.8rem, 8.6vw, 2.7rem);
+        aspect-ratio: 1;
+      }
+      time { margin: 0; font-size: clamp(.68rem, 3.1vw, .85rem); }
+      .is-active strong {
+        border: 0;
+        background: var(--az-primary);
+        color: #fff;
+      }
+      [aria-current="date"] {
+        color: var(--az-label);
+        strong { box-shadow: 0 0 0 2px var(--mc-paper), 0 0 0 4px var(--az-label); }
+        time { text-decoration: underline; text-underline-offset: .15em; }
+      }
+    }
+    .az-status-pill {
+      padding-inline: clamp(.65rem, 2.5vw, 1.25rem);
+      strong { font: 800 clamp(1.05rem, 2.3vw, 1.35rem)/1.5 var(--mc-round); }
+    }
+    .az-record-review {
+      padding-block: 1.25rem;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: .7rem;
+    }
+    h3 { margin: 0; font-size: 1.15rem; }
+    .az-record-next, .az-review-item-head {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .5rem 1rem;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .az-review-item-head {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      margin: 0;
+    }
+    .az-record-next, .az-review-item, .az-review-result {
+      margin: 0;
+      border: 1px solid var(--mc-rule);
+      border-radius: .95rem;
+      padding: .85rem 1rem;
+    }
+    .az-review-item-head .az-log-title {
+      small { display: block; margin: 0; color: var(--az-label); font-size: .82rem; }
+    }
+    .az-record-next a, .az-review-item-head .az-reset-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 2.8rem;
+      padding: .55rem 1rem;
+      border: 0;
+      border-radius: .75rem;
+      background: var(--az-primary);
+      color: #fff;
+      font: 700 .96rem/1.5 var(--mc-round);
+      text-wrap: balance;
+      text-decoration: none;
+      &:hover { text-decoration: underline; }
+    }
+    .az-review-inline {
+      padding: .85rem 0 0;
+      border: 0;
+      border-top: 1px dashed var(--mc-rule);
+      border-radius: 0;
+      .az-spark-choices { grid-template-columns: minmax(0, 1fr); }
+      .az-spark-choice { min-height: 2.8rem; }
+    }
+    .az-review-result {
+      background: var(--mc-wash);
+      font-weight: 700;
+      scroll-margin-block: 1rem;
+    }
+    .az-analytics-grid {
+      .az-section-box { padding: 1rem; grid-template-columns: minmax(0, 1fr); }
+      p { margin: 0; color: var(--mc-muted); font-size: .86rem; }
+      .az-chart-track { background: var(--mc-wash); }
+      .az-chart-label { color: var(--mc-muted); }
+      .az-mastery-grid { grid-template-columns: minmax(0, 1fr); }
+      .az-mastery-card {
+        grid-template-columns: 1fr auto;
+        align-items: center;
+        padding: .6rem 0;
+        border: 0;
+        border-bottom: 1px solid var(--mc-rule);
+        border-radius: 0;
+        small { grid-column: 1 / -1; margin: 0; color: var(--mc-muted); }
+      }
+      .az-mastery-recommend { background: var(--mc-wash); }
+    }
+    @media (width < 48rem) {
+      .az-record-summary { grid-template-columns: minmax(0, 1fr); gap: .65rem; }
+      .az-review-item-head { grid-template-columns: minmax(0, 1fr); }
+      .az-record-next a, .az-review-item-head .az-reset-btn { width: 100%; padding-inline: .5rem; font-size: .92rem; }
+      .az-week-calendar strong { max-width: 75%; }
+    }
+  }
+}
+
+@media print {
+  .az-week-calendar { display: flex; list-style: none; padding: 0; justify-content: space-between; }
+  .az-week-calendar li { display: grid; text-align: center; }
+  .az-record-review { display: none; }
+}
+
 /* ============================================================================
  * Phase 3: Base Stage, Avatar, Point Shop, Co-Study Room, WebGL & Cover Art
  * ========================================================================== */
@@ -6991,6 +7146,7 @@ main:has(.bench-memo) h1 {
     }
   }
   .az-practice .az-problem {
+    scroll-margin-block-start: 5.25rem;
     padding: var(--az-gutter);
     display: grid;
     grid-template-columns: minmax(0, 1fr);
