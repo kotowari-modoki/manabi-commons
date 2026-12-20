@@ -2616,7 +2616,7 @@ function initDetectiveCards(): void {
         btn.classList.add(isBug ? 'az-claim--found' : 'az-claim--retry');
         const label = document.createElement('span');
         label.className = 'az-claim-label';
-        label.textContent = isBug ? '✓ 正解！ AIのまちがい' : '↻ もう一度';
+        label.textContent = isBug ? '✓ 正解！ AIのまちがい' : '○ これは正しい文';
         btn.append(label);
 
         let answerRes: ReturnType<typeof recordAnswer> | null = null;
@@ -2645,7 +2645,7 @@ function initDetectiveCards(): void {
           const strong = document.createElement('strong');
           strong.textContent = isBug
             ? '✓ 正解！ AIのまちがいを見つけたね。'
-            : '↻ この文はだいじょうぶ。ほかの文を調べよう。';
+            : '○ これは正しい文だよ。まちがいはほかにあるよ。';
           if (isBug && detSaved && answerRes) appendPracticePoints(strong, answerRes);
           const p = document.createElement('p');
           p.textContent = reason;

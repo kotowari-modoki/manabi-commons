@@ -707,6 +707,8 @@ describe('Phase 3: base level, point shop, avatar, pet abilities, and co-study t
   it.each([
     ['day-1', 'logic-3', ['az-logic-table', 'az-logic-order', 'az-logic-venn'], null],
     ['day-1', 'logic-4', ['az-prompt-condition', 'az-prompt-order', 'az-prompt-example'], null],
+    ['day-2', 'detective-1', ['az-detective-34-1', 'az-detective-34-2', 'az-detective-34-3', 'az-detective-34-4', 'az-detective-34-5', 'az-detective-34-6'], null],
+    ['day-2', 'detective-2', ['az-detective-56-1', 'az-detective-56-2', 'az-detective-56-3', 'az-detective-56-4', 'az-detective-56-5', 'az-detective-56-6'], null],
     ['day-2', 'detective-3', ['az-graph-axis', 'az-graph-median', 'az-graph-ratio'], null],
     ['day-2', 'detective-4', ['az-source-primary', 'az-source-cross', 'az-source-ai-limit'], null],
     ['day-5', 'news-2', ['az-d5-news1-fact-1', 'az-d5-news1-fact-2', 'az-news1-source'], 'day-5-step-2'],

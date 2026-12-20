@@ -668,8 +668,10 @@ describe('detective choices', () => {
     const [retry, found] = document.querySelectorAll('button');
     const feedback = document.querySelector('[data-az-detective-feedback]')!;
     retry.click();
-    expect(retry.textContent).toContain('もう一度');
-    expect(feedback.textContent).toContain('ほかの文');
+    expect(retry.textContent).toContain('正しい文');
+    expect(retry.textContent).not.toContain('まちがい');
+    expect(feedback.textContent).toContain('これは正しい文だよ');
+    expect(feedback.textContent).toContain('まちがいはほかにある');
     found.click();
     expect(retry.textContent).toBe('文A');
     expect(retry.getAttribute('aria-pressed')).toBe('false');
@@ -734,7 +736,7 @@ describe('Manapiko conversations', () => {
     next.click();
     expect(link.textContent).toContain('つづき');
     answer('az-detective-56-1', true);
-    answer('az-detective-56-2', true);
+    MASTERY_CURRICULUM[1].units[1].questionIds!.slice(1).forEach(id => answer(id, true));
     expect(link.pathname).toContain('day-1-foundations');
     expect(link.hash).toBe('#step-1');
     expect(link.textContent).not.toContain('つづき');
@@ -1111,8 +1113,7 @@ describe('island navigation', () => {
       detail: { id, area: 'day-2', correct: true },
     }));
     expect(toggle()).toBeNull();
-    solve('az-detective-34-1');
-    solve('az-detective-34-2');
+    MASTERY_CURRICULUM[1].units[0].questionIds!.forEach(id => solve(id));
     solve('az-detective-56-1');
     expect(visible()).toHaveLength(4);
     expect(island.querySelector('.az-remaining')?.textContent).toContain('のこり3単元');
@@ -1125,7 +1126,7 @@ describe('island navigation', () => {
     expect(visible()).toHaveLength(4);
     expect(localStorage.getItem(STORAGE_KEYS.storeV2)).toBe(saved);
     toggle()!.click();
-    solve('az-detective-56-2');
+    MASTERY_CURRICULUM[1].units[1].questionIds!.slice(1).forEach(id => solve(id));
     expect(toggle()?.checked).toBe(true);
     expect(visible()).toHaveLength(2);
     for (const unit of MASTERY_CURRICULUM[1].units.slice(2)) {
@@ -1161,7 +1162,7 @@ describe('island navigation', () => {
     checkRoutes();
     expect(shortcuts[1].hash).toBe('#resume-detective-2');
     expect(shortcuts[1].getAttribute('aria-label')).toContain('つづき');
-    solve('az-detective-56-2', 'day-2');
+    MASTERY_CURRICULUM[1].units[1].questionIds!.slice(1).forEach(id => solve(id, 'day-2'));
     checkRoutes();
     expect(shortcuts[1].hash).toBe('#step-1');
     expect(shortcuts[1].getAttribute('aria-label')).not.toContain('つづき');
@@ -1189,8 +1190,8 @@ describe('island navigation', () => {
     const next = () => island.querySelector<HTMLAnchorElement>('.az-unit-card--recommended');
     expect(next()?.hash).toBe('#resume-detective-2');
     expect(island.querySelector<HTMLAnchorElement>('.az-island-goal')?.href).toBe(next()?.href);
-    expect(next()?.textContent).toContain('1/2');
-    solve('az-detective-56-2');
+    expect(next()?.textContent).toContain('1/6');
+    MASTERY_CURRICULUM[1].units[1].questionIds!.slice(1).forEach(id => solve(id));
     expect(second.textContent).toContain('1 / 4');
     expect(next()?.hash).toBe('#step-1');
     expect(first.textContent).toContain('おすすめ');

@@ -1,17 +1,17 @@
 ---
 # ABOUTME: AIゼミ Day 2 の「AI探偵団」ミッションです。
-# ABOUTME: 事前に検証されたAI風レポートから、計算ミス・事実と意見の混同・根拠のない断定を見つける体験を提供します。
+# ABOUTME: 事前に検証されたAI風レポート12件から、計算ミス・決めつけ・写真や広告・アンケート・平均・グラフのわなを見つける体験を提供します。
 title: "Day 2：AI探偵団・まちがいをさがせ！"
-description: AIが書いたもっともらしいレポートの中から、計算ミスや「事実と意見のまざり」を根拠つきで見抜くミッションです。
+description: AIが書いたもっともらしいレポートの中から、計算ミス、事実と意見のまざり、写真の切り取り、アンケートのかたより、広告の数字、平均やグラフのわなを、根拠つきで見抜くミッションです。
 template: splash
 sidebar:
   order: 3
   label: "Day 2：AI探偵団"
 learning_context:
   grade: 小学3〜6年
-  subject: 総合・国語・算数（情報リテラシー）
-  unit: 情報の確かめ方・事実と意見・計算による検算
-  curriculum_ref: "小学校学習指導要領 国語（事実と感想・意見の区別）・算数（見積もりと検算）・情報活用能力"
+  subject: 総合・国語・算数・社会（情報リテラシー）
+  unit: 情報の確かめ方・事実と意見・計算による検算・データの読み取り（平均・グラフ・調べた相手）
+  curriculum_ref: "小学校学習指導要領 国語（事実と感想・意見の区別）・算数（見積もりと検算、データの活用：平均・棒グラフ）・社会5年（情報化した社会）・情報活用能力"
 review:
   source_ref:
     - "文部科学省 小学校学習指導要領（平成29年告示）"
@@ -30,7 +30,10 @@ content_status:
   related_pages:
     - /about/ai-agent/
     - /school-guide/machigai-no-uketorikata/
-  update_note: "AIゼミ PoC Day 2 教材として新規作成。外部AI APIは使わず、事前に検証した例題で批判的思考を学ぶ。1問ずつの表示と一覧を切り替えられるようにし、2段階のヒントを追加。ふり返りのあとに、同じ島の単元と島の地図を選べるようにした。"
+    - /math/grade-5/survey-graphs/
+    - /math/grade-5/measurement-average/
+    - /social/grade-5/media/
+  update_note: "AIゼミ PoC Day 2 教材として新規作成。外部AI APIは使わず、事前に検証した例題で批判的思考を学ぶ。1問ずつの表示と一覧を切り替えられるようにし、2段階のヒントを追加。ふり返りのあとに、同じ島の単元と島の地図を選べるようにした。2026-12-21：事件を4件から12件にふやした（Step 1に写真の切り取り・アンケートのかたより・古いお知らせ・出どころのない数字、Step 2に広告の数字・相関と因果・平均・グラフの目もり）。4件ともまちがいがBだったため、12件でまちがいの位置がA〜Dに3件ずつ入るよう、もとの3件（Step 1じけん②、Step 2じけん①②）の選択肢の順番を入れかえた（文の中身は変えていない）。Step 1じけん①の説明から説明のない語「前提」を外し、Step 2じけん②の見出しの「根拠」を本文のルビつきに移した。正しい文を選んだときの表示を「もう一度」から「これは正しい文だよ。まちがいはほかにあるよ。」に変え、色をまちがいを思わせない青にした。進み具合は Step 1・Step 2 とも6件そろって「全問正解」になるため、以前2件で全問正解だった人も、新しい事件をとくまで「とちゅう」に戻る。"
 ---
 
 import AiZemiBoot from '../../../components/AiZemiBoot.astro';
@@ -50,7 +53,8 @@ import AiZemiBoot from '../../../components/AiZemiBoot.astro';
   <summary>⚠️ 保護者確認用（未レビュー PoC 教材）</summary>
   <ul>
     <li>対象：小学3〜6年 / 外部AIとのリアルタイム対話は行いません（事前検証済みの教材のみ）。</li>
-    <li>ねらい：AIの回答をうのみにせず、「計算でたしかめる」「事実と意見をわける」「根拠をみる」習慣を育てる。</li>
+    <li>ねらい：AIの回答をうのみにせず、「計算でたしかめる」「事実と意見をわける」「根拠をみる」「だれに聞いたか・いつの情報か・どこを切り取ったかを見る」習慣を育てる。</li>
+    <li>事件は Step 1（小3〜4向け）と Step 2（小5〜6向け）に6件ずつ。どの事件も、まちがい（または言いすぎ）の文は1つです。</li>
     <li>レビュー状態：<code>human_review: required</code> / <code>safety_review: required</code> / <code>age_level_review: required</code></li>
   </ul>
 </details>
@@ -66,12 +70,12 @@ import AiZemiBoot from '../../../components/AiZemiBoot.astro';
 
 <div class="az-detective-hud" aria-live="polite">
   <span>📋 捜査ステータス</span>
-  <span data-az-detective-score>🔎 まちがい発見：0 / 4</span>
+  <span data-az-detective-score>🔎 まちがい発見：0 / 12</span>
 </div>
 
 <div id="step-1" class="az-step-section">
 
-## Step 1（入門）：計算と事実のチェック
+## Step 1（入門）：計算・事実・写真や日付のチェック
 
 <div class="az-practice">
 
@@ -92,7 +96,7 @@ import AiZemiBoot from '../../../components/AiZemiBoot.astro';
       class="az-claim-btn"
       data-az-claim-btn
       data-az-is-bug="false"
-      data-az-reason="これは案内のもとになっている条件（前提）だよ。この時間を使って計算してみよう！"
+      data-az-reason="これは案内のもとになっている条件だよ。この時間を使って計算してみよう！"
       aria-pressed="false"
     >
       A. イルカショーは午前10時30分に始まり、25分間あります。
@@ -137,21 +141,21 @@ import AiZemiBoot from '../../../components/AiZemiBoot.astro';
       type="button"
       class="az-claim-btn"
       data-az-claim-btn
-      data-az-is-bug="false"
-      data-az-reason="学習指導要領の学年別漢字配当表で、小学3年生は200字と決まっているよ（確かめられる事実）。"
+      data-az-is-bug="true"
+      data-az-reason="「だれにとっても朝が一番たのしいはず」は、人によってちがう『意見・決めつけ』だよ！『だれでも』『ぜったい』という言葉が出てきたら要注意。"
       aria-pressed="false"
     >
-      A. 日本の小学校では、3年生で習う漢字が200字あります。
+      A. 漢字の練習は、だれにとっても朝が一番たのしいはずです。
     </button>
     <button
       type="button"
       class="az-claim-btn"
       data-az-claim-btn
-      data-az-is-bug="true"
-      data-az-reason="「だれにとっても朝が一番たのしいはず」は、人によってちがう『意見・決めつけ』だよ！『だれでも』『ぜったい』という言葉が出てきたら要注意。"
+      data-az-is-bug="false"
+      data-az-reason="学習指導要領の学年別漢字配当表で、小学3年生は200字と決まっているよ（確かめられる事実）。"
       aria-pressed="false"
     >
-      B. 漢字の練習は、だれにとっても朝が一番たのしいはずです。
+      B. 日本の小学校では、3年生で習う漢字が200字あります。
     </button>
     <button
       type="button"
@@ -167,13 +171,237 @@ import AiZemiBoot from '../../../components/AiZemiBoot.astro';
   <div class="az-detective-feedback" data-az-detective-feedback hidden aria-live="polite"></div>
 </section>
 
+<section class="az-detective-case az-problem" data-az-detective-case data-az-case-id="34-3">
+  <h3>じけん③：公園の写真（写っていない所はどうかな？）</h3>
+  <p>AIが、1まいの写真を見て、公園のしょうかい文を書きました。写真は、花だんのまわりを写したものです。写真からは言えないことを言っている文はどれ？</p>
+  <details class="az-hint">
+    <summary>ヒントを見る</summary>
+    <p>写真に写っているのは、公園のどの部分かな？</p>
+    <details>
+      <summary>もう一つのヒント</summary>
+      <p>写真のわくの外に何があるか、この1まいの写真でわかるかな？</p>
+    </details>
+  </details>
+  <div class="az-claim-list">
+    <button
+      type="button"
+      class="az-claim-btn"
+      data-az-claim-btn
+      data-az-is-bug="false"
+      data-az-reason="写真に写っていることを、そのまま書いているね。"
+      aria-pressed="false"
+    >
+      A. 写真には、赤と黄色の花がさいた花だんが写っています。
+    </button>
+    <button
+      type="button"
+      class="az-claim-btn"
+      data-az-claim-btn
+      data-az-is-bug="false"
+      data-az-reason="これも写真に写っていることだよ。写真を見て数えればたしかめられるね。"
+      aria-pressed="false"
+    >
+      B. 花だんの前には、ベンチが2つならんでいます。
+    </button>
+    <button
+      type="button"
+      class="az-claim-btn"
+      data-az-claim-btn
+      data-az-is-bug="false"
+      data-az-reason="写真のはしまでよく見ているね。写っている物だけを書いているよ。"
+      aria-pressed="false"
+    >
+      C. 写真の左はしに、すべり台の一部が見えています。
+    </button>
+    <button
+      type="button"
+      class="az-claim-btn"
+      data-az-claim-btn
+      data-az-is-bug="true"
+      data-az-reason="写真に写っているのは、花だんのまわりだけ。わくの外がどうなっているかは、この写真からはわからないよ。「どこを見ても」と言いたいなら、ほかの場所の写真や地図を見たり、行ってたしかめたりしよう。写真は「どこを切り取ったか」で、見え方が大きく変わるんだ。"
+      aria-pressed="false"
+    >
+      D. この公園は、どこを見ても花でいっぱいです。
+    </button>
+  </div>
+  <div class="az-detective-feedback" data-az-detective-feedback hidden aria-live="polite"></div>
+</section>
+
+<section class="az-detective-case az-problem" data-az-detective-case data-az-case-id="34-4">
+  <h3>じけん④：休み時間の遊び（だれに聞いたのかな？）</h3>
+  <p>AIが、「休み時間にしたい遊び」のアンケートをまとめました。言いすぎている文はどれ？</p>
+  <details class="az-hint">
+    <summary>ヒントを見る</summary>
+    <p>アンケートに答えたのは、だれかな？</p>
+    <details>
+      <summary>もう一つのヒント</summary>
+      <p>ボール遊びクラブの人は、どんな遊びが好きな人が多そうかな？　クラスのほかの人も同じかな？</p>
+    </details>
+  </details>
+  <div class="az-claim-list">
+    <button
+      type="button"
+      class="az-claim-btn"
+      data-az-claim-btn
+      data-az-is-bug="false"
+      data-az-reason="だれに聞いたかを書いているね。アンケートを読むときに、とても大事な手がかりだよ。"
+      aria-pressed="false"
+    >
+      A. アンケートに答えたのは、ボール遊びクラブの8人です。
+    </button>
+    <button
+      type="button"
+      class="az-claim-btn"
+      data-az-claim-btn
+      data-az-is-bug="false"
+      data-az-reason="アンケートの結果をそのまま書いているね。"
+      aria-pressed="false"
+    >
+      B. 8人のうち6人が「ドッジボールがしたい」と答えました。
+    </button>
+    <button
+      type="button"
+      class="az-claim-btn"
+      data-az-claim-btn
+      data-az-is-bug="true"
+      data-az-reason="聞いたのは、ボール遊びが好きな人が多いクラブの8人だけ。クラスのほかの人に聞いたら、ちがう答えになるかもしれないよ。アンケートは「だれに聞いたか」で結果が変わるんだ。クラスのみんなの考えが知りたいなら、みんなに聞いてみよう。"
+      aria-pressed="false"
+    >
+      C. だから、クラスで一番人気の遊びはドッジボールです。
+    </button>
+    <button
+      type="button"
+      class="az-claim-btn"
+      data-az-claim-btn
+      data-az-is-bug="false"
+      data-az-reason="これも結果をそのまま書いた文だよ。6人と2人で、答えた8人になるね。"
+      aria-pressed="false"
+    >
+      D. 2番目に多かったのは「おにごっこ」で、2人でした。
+    </button>
+  </div>
+  <div class="az-detective-feedback" data-az-detective-feedback hidden aria-live="polite"></div>
+</section>
+
+<section class="az-detective-case az-problem" data-az-detective-case data-az-case-id="34-5">
+  <h3>じけん⑤：図書館のおはなし会（いつのお知らせかな？）</h3>
+  <p>AIが、図書館の「おはなし会」について調べてまとめました。注意が必要な文はどれ？</p>
+  <details class="az-hint">
+    <summary>ヒントを見る</summary>
+    <p>AIがもとにしたお知らせは、いつのものかな？</p>
+    <details>
+      <summary>もう一つのヒント</summary>
+      <p>2年たつあいだに、時間や曜日がかわることはないかな？</p>
+    </details>
+  </details>
+  <div class="az-claim-list">
+    <button
+      type="button"
+      class="az-claim-btn"
+      data-az-claim-btn
+      data-az-is-bug="false"
+      data-az-reason="どのお知らせを読んだかを書いているね。いつのじょうほうかがわかる、大事な文だよ。"
+      aria-pressed="false"
+    >
+      A. もとにしたのは、図書館の「2年前の4月号」のお知らせです。
+    </button>
+    <button
+      type="button"
+      class="az-claim-btn"
+      data-az-claim-btn
+      data-az-is-bug="true"
+      data-az-reason="もとにしたお知らせは2年前のもの。時間や曜日は、そのあとかわっているかもしれないね。今のことを言うときは「いつのじょうほうか」を見て、新しいお知らせや図書館の人にたしかめよう。"
+      aria-pressed="false"
+    >
+      B. だから、今週の土曜日も、おはなし会は午前10時から開かれます。
+    </button>
+    <button
+      type="button"
+      class="az-claim-btn"
+      data-az-claim-btn
+      data-az-is-bug="false"
+      data-az-reason="2年前のお知らせに書いてあったことを、「2年前は」とはっきり書いているね。"
+      aria-pressed="false"
+    >
+      C. 2年前の4月は、おはなし会が毎週土曜日の午前10時からありました。
+    </button>
+    <button
+      type="button"
+      class="az-claim-btn"
+      data-az-claim-btn
+      data-az-is-bug="false"
+      data-az-reason="「開かれていました」と、お知らせが出たころのようすとして書いているね。"
+      aria-pressed="false"
+    >
+      D. おはなし会は、図書館のこどもコーナーで開かれていました。
+    </button>
+  </div>
+  <div class="az-detective-feedback" data-az-detective-feedback hidden aria-live="polite"></div>
+</section>
+
+<section class="az-detective-case az-problem" data-az-detective-case data-az-case-id="34-6">
+  <h3>じけん⑥：本を読むとよいこと（その数字はどこから？）</h3>
+  <p>AIが「本を読むとよいこと」を書きました。どこで調べたのかわからない数字が出てくる文はどれ？</p>
+  <details class="az-hint">
+    <summary>ヒントを見る</summary>
+    <p>数字が出てくる文をさがそう。</p>
+    <details>
+      <summary>もう一つのヒント</summary>
+      <p>その数字は、だれが、どうやって調べたのか書いてあるかな？</p>
+    </details>
+  </details>
+  <div class="az-claim-list">
+    <button
+      type="button"
+      class="az-claim-btn"
+      data-az-claim-btn
+      data-az-is-bug="false"
+      data-az-reason="本で新しい言葉に出会うことはよくあるね。「ことがあります」と、言いすぎないように書いているよ。"
+      aria-pressed="false"
+    >
+      A. 本を読むと、知らなかった言葉に出会うことがあります。
+    </button>
+    <button
+      type="button"
+      class="az-claim-btn"
+      data-az-claim-btn
+      data-az-is-bug="false"
+      data-az-reason="学校の図書室で、すぐにたしかめられることだね。"
+      aria-pressed="false"
+    >
+      B. 学校の図書室では、本をかりることができます。
+    </button>
+    <button
+      type="button"
+      class="az-claim-btn"
+      data-az-claim-btn
+      data-az-is-bug="false"
+      data-az-reason="物語を読みながら人物の気持ちを考えることは、国語の時間にもしているね。"
+      aria-pressed="false"
+    >
+      C. 物語を読むと、登場人物の気持ちを考える、よい練習になります。
+    </button>
+    <button
+      type="button"
+      class="az-claim-btn"
+      data-az-claim-btn
+      data-az-is-bug="true"
+      data-az-reason="「30点」という数字があるのに、だれが、いつ、何人を調べたのかが書いていないね。「〜と言われています」だけでは、たしかめることができないよ。数字を見たら「どこで調べたの？」と聞いて、もとの記録をさがそう。"
+      aria-pressed="false"
+    >
+      D. 本を毎日読む子は、テストが30点上がると言われています。
+    </button>
+  </div>
+  <div class="az-detective-feedback" data-az-detective-feedback hidden aria-live="polite"></div>
+</section>
+
 </div>
 
 </div>
 
 <div id="step-2" class="az-step-section">
 
-## Step 2（基礎）：割合の検算と根拠のない断定
+## Step 2（基礎）：割合・広告・グラフの言いすぎ
 
 <div class="az-practice">
 
@@ -203,29 +431,29 @@ import AiZemiBoot from '../../../components/AiZemiBoot.astro';
       type="button"
       class="az-claim-btn"
       data-az-claim-btn
-      data-az-is-bug="true"
-      data-az-reason="12 ÷ 30 ＝ 0.4 までは合っているけれど、0.4 は 40%（0.4 × 100）です！4% は 0.04 なので、10倍ちがう大きなミス。半分の15人に近いのに4%はおかしい、と見積もる力も役立つよ。"
+      data-az-is-bug="false"
+      data-az-reason="人数がちがう集団を比べるときに割合を使うのは正しい考え方だよ。"
       aria-pressed="false"
     >
-      B. 12 ÷ 30 ＝ 0.4 なので、読書が好きな人は全体の4%です。
+      B. 別のクラスと比べるときは、人数だけでなく割合も見るとわかりやすいです。
     </button>
     <button
       type="button"
       class="az-claim-btn"
       data-az-claim-btn
-      data-az-is-bug="false"
-      data-az-reason="人数がちがう集団を比べるときに割合を使うのは正しい考え方だよ。"
+      data-az-is-bug="true"
+      data-az-reason="12 ÷ 30 ＝ 0.4 までは合っているけれど、0.4 は 40%（0.4 × 100）です！4% は 0.04 なので、10倍ちがう大きなミス。半分の15人に近いのに4%はおかしい、と見積もる力も役立つよ。"
       aria-pressed="false"
     >
-      C. 別のクラスと比べるときは、人数だけでなく割合も見るとわかりやすいです。
+      C. 12 ÷ 30 ＝ 0.4 なので、読書が好きな人は全体の4%です。
     </button>
   </div>
   <div class="az-detective-feedback" data-az-detective-feedback hidden aria-live="polite"></div>
 </section>
 
 <section class="az-detective-case az-problem" data-az-detective-case data-az-case-id="56-2">
-  <h3>じけん②：根拠のない断定を見ぬこう</h3>
-  <p>AIが天気について説明しています。科学的な根拠がなく、言いすぎている文はどれ？</p>
+  <h3>じけん②：天気の言いすぎ（「必ず」に注意）</h3>
+  <p>AIが天気について説明しています。科学的な<ruby>根拠<rt>こんきょ</rt></ruby>がなく、言いすぎている（<ruby>断定<rt>だんてい</rt></ruby>している）文はどれ？</p>
   <details class="az-hint">
     <summary>ヒントを見る</summary>
     <p>今わかっていることと、これから起きることを分けよう。</p>
@@ -239,21 +467,21 @@ import AiZemiBoot from '../../../components/AiZemiBoot.astro';
       type="button"
       class="az-claim-btn"
       data-az-claim-btn
-      data-az-is-bug="false"
-      data-az-reason="天気予報が観測データをもとに作られているのは確かめられる事実だよ。"
+      data-az-is-bug="true"
+      data-az-reason="来年の毎日の気温を「全国で必ず毎日40度以上」と100%断定する根拠はありません。未来の予想を事実のように言い切る文は、必ず元の情報源を確認しよう。"
       aria-pressed="false"
     >
-      A. 天気予報は、気温・気圧・風などの観測データをもとに作られます。
+      A. 来年の夏は、全国で必ず毎日40度以上になります。
     </button>
     <button
       type="button"
       class="az-claim-btn"
       data-az-claim-btn
-      data-az-is-bug="true"
-      data-az-reason="来年の毎日の気温を「全国で必ず毎日40度以上」と100%断定する根拠はありません。未来の予想を事実のように言い切る文は、必ず元の情報源を確認しよう。"
+      data-az-is-bug="false"
+      data-az-reason="天気予報が観測データをもとに作られているのは確かめられる事実だよ。"
       aria-pressed="false"
     >
-      B. 来年の夏は、全国で必ず毎日40度以上になります。
+      B. 天気予報は、気温・気圧・風などの観測データをもとに作られます。
     </button>
     <button
       type="button"
@@ -269,16 +497,242 @@ import AiZemiBoot from '../../../components/AiZemiBoot.astro';
   <div class="az-detective-feedback" data-az-detective-feedback hidden aria-live="polite"></div>
 </section>
 
+<section class="az-detective-case az-problem" data-az-detective-case data-az-case-id="56-3">
+  <h3>じけん③：新しいペンの広告（何人に聞いたのかな？）</h3>
+  <p>AIが、文ぼう具店のチラシを読んで、新しいペンのしょうかい文を書きました。言いすぎている文はどれ？</p>
+  <details class="az-hint">
+    <summary>ヒントを見る</summary>
+    <p>「95%」は、何人のうちの何人のことかな？</p>
+    <details>
+      <summary>もう一つのヒント</summary>
+      <p>20人の95%を計算してみよう。その人数で、日本中の人のことが言えるかな？</p>
+    </details>
+  </details>
+  <div class="az-claim-list">
+    <button
+      type="button"
+      class="az-claim-btn"
+      data-az-claim-btn
+      data-az-is-bug="false"
+      data-az-reason="チラシに書いてあるペンの特ちょうを、そのまま伝えているね。"
+      aria-pressed="false"
+    >
+      A. このペンは、1本で3色のインクを使い分けられます。
+    </button>
+    <button
+      type="button"
+      class="az-claim-btn"
+      data-az-claim-btn
+      data-az-is-bug="false"
+      data-az-reason="「チラシには〜と書いてあります」と、チラシの言葉をそのまま伝えているね。その数字が何を表しているかは、ほかの文も読んで考えよう。"
+      aria-pressed="false"
+    >
+      B. チラシには「お客さまの満足度95%・人気No.1」と書いてあります。
+    </button>
+    <button
+      type="button"
+      class="az-claim-btn"
+      data-az-claim-btn
+      data-az-is-bug="false"
+      data-az-reason="これも書いてあることをそのまま伝えているね。広告では、こういう小さな文字に大事な条件が書かれていることがあるよ。"
+      aria-pressed="false"
+    >
+      C. チラシのすみには、小さく「先週お店に来た20人に聞きました」とあります。
+    </button>
+    <button
+      type="button"
+      class="az-claim-btn"
+      data-az-claim-btn
+      data-az-is-bug="true"
+      data-az-reason="95%は、お店に来た20人のうちの19人のこと。お店に来た20人に聞いた結果を、日本中の人に当てはめることはできないよ。「No.1」も、何と比べて一番なのかが書いていないね。広告の数字を見たら「何人に聞いたの？」「何と比べたの？」をさがそう。"
+      aria-pressed="false"
+    >
+      D. つまり、日本中のほとんどの人が、このペンに満足しています。
+    </button>
+  </div>
+  <div class="az-detective-feedback" data-az-detective-feedback hidden aria-live="polite"></div>
+</section>
+
+<section class="az-detective-case az-problem" data-az-detective-case data-az-case-id="56-4">
+  <h3>じけん④：アイスとうちわ（いっしょにふえたら原因？）</h3>
+  <p>AIが、ある店の夏の1か月の売り上げの記録を調べて、レポートを書きました。記録からは言えないことを言っている文はどれ？</p>
+  <details class="az-hint">
+    <summary>ヒントを見る</summary>
+    <p>いっしょによく売れた2つの物には、同じ理由がかくれていないかな？</p>
+    <details>
+      <summary>もう一つのヒント</summary>
+      <p>気温が高い日に、アイスとうちわはそれぞれどうなっていたかな？</p>
+    </details>
+  </details>
+  <div class="az-claim-list">
+    <button
+      type="button"
+      class="az-claim-btn"
+      data-az-claim-btn
+      data-az-is-bug="false"
+      data-az-reason="記録からわかることを、そのまま書いているね。"
+      aria-pressed="false"
+    >
+      A. 記録を見ると、アイスがよく売れた日は、うちわもよく売れていました。
+    </button>
+    <button
+      type="button"
+      class="az-claim-btn"
+      data-az-claim-btn
+      data-az-is-bug="true"
+      data-az-reason="いっしょにふえているからといって、片方がもう片方の原因とはかぎらないよ。記録では、気温が高い日にはどちらもよく売れているね。「暑さ」という別の理由で、両方がふえたとも考えられる。原因だと言うには、ほかの理由がないかを調べる必要があるよ。"
+      aria-pressed="false"
+    >
+      B. つまり、アイスを食べた人がうちわをほしくなったのです。
+    </button>
+    <button
+      type="button"
+      class="az-claim-btn"
+      data-az-claim-btn
+      data-az-is-bug="false"
+      data-az-reason="これも記録からたしかめられることだよ。気温と売れた数を見くらべているね。"
+      aria-pressed="false"
+    >
+      C. また、気温が高い日ほど、アイスもうちわもよく売れていました。
+    </button>
+    <button
+      type="button"
+      class="az-claim-btn"
+      data-az-claim-btn
+      data-az-is-bug="false"
+      data-az-reason="記録をふやすと、くらべられることもふえるね。これは調べ方のアドバイスだよ。"
+      aria-pressed="false"
+    >
+      D. 来年の夏も記録をつけると、もっとくわしく調べられます。
+    </button>
+  </div>
+  <div class="az-detective-feedback" data-az-detective-feedback hidden aria-live="polite"></div>
+</section>
+
+<section class="az-detective-case az-problem" data-az-detective-case data-az-case-id="56-5">
+  <h3>じけん⑤：2つのチームの読書（平均だけで決めていい？）</h3>
+  <p>AIが、赤チームと青チームの4人ずつが先月読んだ本の数を調べました。赤チームは5さつ・5さつ・5さつ・5さつ、青チームは1さつ・2さつ・2さつ・15さつです。まちがっている文はどれ？</p>
+  <details class="az-hint">
+    <summary>ヒントを見る</summary>
+    <p>赤チームと青チームの、1人1人の数をくらべよう。</p>
+    <details>
+      <summary>もう一つのヒント</summary>
+      <p>青チームで、5さつくらい読んだ人は何人いるかな？</p>
+    </details>
+  </details>
+  <div class="az-claim-list">
+    <button
+      type="button"
+      class="az-claim-btn"
+      data-az-claim-btn
+      data-az-is-bug="false"
+      data-az-reason="5＋5＋5＋5＝20、20÷4＝5。計算は合っているね。"
+      aria-pressed="false"
+    >
+      A. 赤チームの4人が読んだ本は合わせて20さつで、平均は5さつです。
+    </button>
+    <button
+      type="button"
+      class="az-claim-btn"
+      data-az-claim-btn
+      data-az-is-bug="false"
+      data-az-reason="1＋2＋2＋15＝20、20÷4＝5。青チームの平均も5さつで合っているよ。"
+      aria-pressed="false"
+    >
+      B. 青チームの4人が読んだ本も合わせて20さつで、平均は5さつです。
+    </button>
+    <button
+      type="button"
+      class="az-claim-btn"
+      data-az-claim-btn
+      data-az-is-bug="true"
+      data-az-reason="青チームは1さつ・2さつ・2さつ・15さつ。4人のうち3人は2さつ以下だね。平均は、1人だけとても多い人がいると大きくなることがあるよ。平均だけで決めずに、1人1人の数（ちらばり）も見よう。"
+      aria-pressed="false"
+    >
+      C. 平均が同じなので、青チームの人もみんな5さつくらい読んでいます。
+    </button>
+    <button
+      type="button"
+      class="az-claim-btn"
+      data-az-claim-btn
+      data-az-is-bug="false"
+      data-az-reason="赤チームの数をそのまま見ると、4人とも5さつだね。"
+      aria-pressed="false"
+    >
+      D. 赤チームは、4人とも同じ5さつずつ読んでいました。
+    </button>
+  </div>
+  <div class="az-detective-feedback" data-az-detective-feedback hidden aria-live="polite"></div>
+</section>
+
+<section class="az-detective-case az-problem" data-az-detective-case data-az-case-id="56-6">
+  <h3>じけん⑥：本をかりた数のグラフ（目もりはどこから？）</h3>
+  <p>AIが、北町と南町の図書館で1日にかりられた本の数を、ぼうグラフにして説明しました。まちがっている文はどれ？</p>
+  <details class="az-hint">
+    <summary>ヒントを見る</summary>
+    <p>たてのじくの目もりは、いくつから始まっているかな？</p>
+    <details>
+      <summary>もう一つのヒント</summary>
+      <p>100さつと95さつ。100さつは95さつの2倍になっているかな？</p>
+    </details>
+  </details>
+  <div class="az-claim-list">
+    <button
+      type="button"
+      class="az-claim-btn"
+      data-az-claim-btn
+      data-az-is-bug="true"
+      data-az-reason="目もりが90さつから始まっているので、ぼうの長さは「90さつより上の部分」だけを表しているよ。本当は100さつと95さつで、ちがいは5さつ。2倍ではないね。ぼうグラフを見たら、まず目もりが0から始まっているかをたしかめよう。"
+      aria-pressed="false"
+    >
+      A. 北町のぼうは南町の2倍の長さなので、かりられた数も2倍です。
+    </button>
+    <button
+      type="button"
+      class="az-claim-btn"
+      data-az-claim-btn
+      data-az-is-bug="false"
+      data-az-reason="グラフの数を読み取っているね。"
+      aria-pressed="false"
+    >
+      B. 北町は100さつ、南町は95さつかりられました。
+    </button>
+    <button
+      type="button"
+      class="az-claim-btn"
+      data-az-claim-btn
+      data-az-is-bug="false"
+      data-az-reason="100−95＝5。計算は合っているよ。"
+      aria-pressed="false"
+    >
+      C. 北町と南町のちがいは、5さつです。
+    </button>
+    <button
+      type="button"
+      class="az-claim-btn"
+      data-az-claim-btn
+      data-az-is-bug="false"
+      data-az-reason="目もりの始まりをちゃんと読んでいるね。これがこの事件の大事な手がかりだよ。"
+      aria-pressed="false"
+    >
+      D. このグラフのたてのじくは、0ではなく90さつから始まっています。
+    </button>
+  </div>
+  <div class="az-detective-feedback" data-az-detective-feedback hidden aria-live="polite"></div>
+</section>
+
 </div>
 
 </div>
 
 <section class="az-section-box">
-  <h2>🔎 AI探偵団の3つのワザ（まとめ）</h2>
+  <h2>🔎 AI探偵団の5つのワザ（まとめ）</h2>
   <ol>
     <li><strong>計算は自分の手と目で検算する</strong>（だいたいの大きさ＝見積もりも使う）</li>
-    <li><strong>「事実」と「意見・予想」をわけて読む</strong>（「ぜったい」「みんな」に注意）</li>
-    <li><strong>もとの情報源（教科書・公式発表・辞書など）をたしかめる</strong></li>
+    <li><strong>「事実」と「意見・予想」をわけて読む</strong>（「ぜったい」「みんな」「必ず」に注意）</li>
+    <li><strong>もとの<ruby>情報<rt>じょうほう</rt></ruby>をたしかめる</strong>（だれが調べた？　いつのお知らせ？　教科書・公式発表・辞書など）</li>
+    <li><strong>「だれに聞いた？」「どこを切り取った？」を見る</strong>（アンケート・写真・広告の数字・グラフの目もり）</li>
+    <li><strong>平均や「いっしょにふえた」だけで決めつけない</strong>（1人1人の数や、ほかの理由も調べる）</li>
   </ol>
 </section>
 
