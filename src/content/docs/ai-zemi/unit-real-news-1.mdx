@@ -26,7 +26,7 @@ content_status:
   claim_status: tentative
   related_pages:
     - /ai-zemi/day-5-future-news/
-  update_note: "⑤ 世界と未来 Step 2 の新規教材。"
+  update_note: "⑤ 世界と未来 Step 2 の新規教材。1問ずつの表示と一覧を切り替えられるようにし、2段階のヒントを追加。"
 ---
 
 import AiZemiBoot from '../../../components/AiZemiBoot.astro';
@@ -65,8 +65,18 @@ import Quiz from '../../../components/Quiz.astro';
 
 ## 編集会議　事実かな、意見かな？
 
-<div class="az-fact-item" data-az-fact-item data-az-fact-id="news1-fact-1" data-az-fact-answer="fact" data-az-fact-explain="飛んだ日と場所はNASAの発表に書かれているよ。飛行記録や写真とも照らし合わせられるね。">
+<div class="az-practice">
+
+<div class="az-fact-item az-problem" data-az-fact-item data-az-fact-id="news1-fact-1" data-az-fact-answer="fact" data-az-fact-explain="飛んだ日と場所はNASAの発表に書かれているよ。飛行記録や写真とも照らし合わせられるね。">
   <p>「2021年4月19日、インジェニュイティが火星で飛んだ。」</p>
+  <details class="az-hint">
+    <summary>ヒントを見る</summary>
+    <p>「いつ」「どこで」「何があった」の三つをさがそう。</p>
+    <details>
+      <summary>もう一つのヒント</summary>
+      <p>飛行の記録と見くらべたら、文の内容をたしかめられるかな？</p>
+    </details>
+  </details>
   <div class="az-fact-buttons">
     <button type="button" class="az-fact-btn" data-az-fact-btn="fact" aria-pressed="false">📌 事実</button>
     <button type="button" class="az-fact-btn" data-az-fact-btn="opinion" aria-pressed="false">💭 意見</button>
@@ -74,14 +84,33 @@ import Quiz from '../../../components/Quiz.astro';
   <div class="az-fact-result" data-az-fact-result hidden aria-live="polite"></div>
 </div>
 
-<div class="az-fact-item" data-az-fact-item data-az-fact-id="news1-fact-2" data-az-fact-answer="opinion" data-az-fact-explain="「いちばんわくわくした」は記者の感じ方だね。同じ映像を見ても、着陸にわくわくする人もいるよ。">
+<div class="az-fact-item az-problem" data-az-fact-item data-az-fact-id="news1-fact-2" data-az-fact-answer="opinion" data-az-fact-explain="「いちばんわくわくした」は記者の感じ方だね。同じ映像を見ても、着陸にわくわくする人もいるよ。">
   <p>「地面をはなれた場面がいちばんわくわくした。」</p>
+  <details class="az-hint">
+    <summary>ヒントを見る</summary>
+    <p>「わくわくした」のはだれかな？</p>
+    <details>
+      <summary>もう一つのヒント</summary>
+      <p>同じ映像を見た人が、ちがう場面を選ぶこともあるかな？</p>
+    </details>
+  </details>
   <div class="az-fact-buttons">
     <button type="button" class="az-fact-btn" data-az-fact-btn="fact" aria-pressed="false">📌 事実</button>
     <button type="button" class="az-fact-btn" data-az-fact-btn="opinion" aria-pressed="false">💭 意見</button>
   </div>
   <div class="az-fact-result" data-az-fact-result hidden aria-live="polite"></div>
 </div>
+
+<div class="az-problem">
+
+<details class="az-hint">
+  <summary>ヒントを見る</summary>
+  <p>飛んだことを何でたしかめられるか、記事を読み返そう。</p>
+  <details>
+    <summary>もう一つのヒント</summary>
+    <p>飛行を調べた人たちが残した記録はどれかな？</p>
+  </details>
+</details>
 
 <Quiz
   id="az-news1-source"
@@ -92,6 +121,10 @@ import Quiz from '../../../components/Quiz.astro';
   answer={2}
   explanation="飛行を調べたチームが出した記録と映像には、いつ何が起きたかをたしかめる手がかりがあるよ。"
 />
+
+</div>
+
+</div>
 
 <section class="az-complete-box" data-az-complete-box="day-5-step-2">
   <h2 style="margin:0;">🏁 科学新聞のふり返りスタンプ</h2>

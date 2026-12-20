@@ -22,7 +22,7 @@ review:
 content_status:
   claim_status: tentative
   related_pages: [/ai-zemi/day-1-foundations/, /math/grade-6/ratio/]
-  update_note: "考える力の特集。各問に線分図と検算を含む解説を追加。"
+  update_note: "考える力の特集。各問に線分図と検算を含む解説を追加。線分図とヒントを問題ごとにまとめ、1問ずつの表示と一覧を切り替えられるようにした。"
 ---
 
 import AiZemiBoot from '../../../components/AiZemiBoot.astro';
@@ -45,6 +45,10 @@ import Word from '../../../components/AiZemiWordProblem.astro';
   <p>こまったら、ヒントを上から一つずつ開こう。3問に正解するとマスターだよ。</p>
 </section>
 
+<div class="az-practice">
+
+<div class="az-problem">
+
 ## 1　2色のビーズ
 
 <Word id="az-words-6-1"
@@ -56,6 +60,10 @@ import Word from '../../../components/AiZemiWordProblem.astro';
   explanation="45÷5＝9、9×2＝18。白は45−18＝27こ。18：27は両方を9でわると2：3になるよ。">
   赤と白のビーズを合わせて45こ使います。赤と白の数の比を2：3にすると、赤は何こ使いますか。
 </Word>
+
+</div>
+
+<div class="az-problem">
 
 ## 2　かざりのひも
 
@@ -69,6 +77,10 @@ import Word from '../../../components/AiZemiWordProblem.astro';
   青と黄のひもの長さの比は3：2です。青いひもが24 cmのとき、黄色いひもは何 cmですか。
 </Word>
 
+</div>
+
+<div class="az-problem">
+
 ## 3　星のシールの差
 
 <Word id="az-words-6-3"
@@ -80,6 +92,10 @@ import Word from '../../../components/AiZemiWordProblem.astro';
   explanation="16÷2＝8、8×3＝24。金は8まい。24−8＝16で差が合い、8：24＝1：3で比も合うよ。">
   金と銀の星のシールがあります。金と銀のまい数の比は1：3で、銀は金より16まい多くあります。銀は何まいですか。
 </Word>
+
+</div>
+
+</div>
 
 ## まなピコに教えよう
 

@@ -22,7 +22,7 @@ review:
 content_status:
   claim_status: tentative
   related_pages: [/ai-zemi/day-1-foundations/, /math/grade-5/ratio-and-percent/]
-  update_note: "考える力の特集。各問に線分図と検算を含む解説を追加。"
+  update_note: "考える力の特集。各問に線分図と検算を含む解説を追加。線分図とヒントを問題ごとにまとめ、1問ずつの表示と一覧を切り替えられるようにした。"
 ---
 
 import AiZemiBoot from '../../../components/AiZemiBoot.astro';
@@ -45,6 +45,10 @@ import Word from '../../../components/AiZemiWordProblem.astro';
   <p>こまったら、ヒントを上から一つずつ開こう。3問に正解するとマスターだよ。</p>
 </section>
 
+<div class="az-practice">
+
+<div class="az-problem">
+
 ## 1　畑のトマト
 
 <Word id="az-words-5-1"
@@ -56,6 +60,10 @@ import Word from '../../../components/AiZemiWordProblem.astro';
   explanation="80×0.25＝20。20÷80＝0.25で25％。20 m²を4つ合わせても80 m²になるね。">
   学校の畑の面積は80 m²です。その25％にトマトを植えました。トマトを植えた面積は何 m²ですか。
 </Word>
+
+</div>
+
+<div class="az-problem">
 
 ## 2　芽が出たたね
 
@@ -69,6 +77,10 @@ import Word from '../../../components/AiZemiWordProblem.astro';
   たねを40こまき、今日までに24こから<ruby>芽<rt>め</rt></ruby>が出ました。芽が出たのは、まいたたねの何％ですか。
 </Word>
 
+</div>
+
+<div class="az-problem">
+
 ## 3　全部で何本？
 
 <Word id="az-words-5-3"
@@ -80,6 +92,10 @@ import Word from '../../../components/AiZemiWordProblem.astro';
   explanation="18÷2＝9、9×5＝45。45×0.4＝18だから、全部で45本だよ。">
   花のなえを用意しました。朝に植えた18本は、用意したなえ全体の40％です。用意したなえは全部で何本ですか。
 </Word>
+
+</div>
+
+</div>
 
 ## まなピコに教えよう
 

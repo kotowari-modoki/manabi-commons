@@ -34,7 +34,7 @@ content_status:
     - /ai-zemi/day-2-ai-detective/
     - /ai-zemi/unit-prompt-design/
     - /school-guide/self-study-notebook-guide/
-  update_note: "AIの仕組みと事実・意見の区別に続き、架空の答えを図書室の記録と計算で検証し、自分の言葉とヒントの利用箇所を分ける紙の練習を追加。"
+  update_note: "AIの仕組みと事実・意見の区別に続き、架空の答えを図書室の記録と計算で検証し、自分の言葉とヒントの利用箇所を分ける紙の練習を追加。1問ずつの表示と一覧を切り替えられるようにし、2段階のヒントを追加。"
 ---
 
 import Quiz from '../../../components/Quiz.astro';
@@ -101,8 +101,18 @@ import AiZemiBoot from '../../../components/AiZemiBoot.astro';
 
 ## ③ チャレンジ：「事実」か「予想・意見」か見分けよう
 
-<div class="az-fact-item" data-az-fact-item data-az-fact-id="fact-1" data-az-fact-answer="fact" data-az-fact-explain="生成AIがもっともらしい誤りを出すことがあるのは、仕組み上たしかめられている事実です。">
+<div class="az-practice">
+
+<div class="az-fact-item az-problem" data-az-fact-item data-az-fact-id="fact-1" data-az-fact-answer="fact" data-az-fact-explain="生成AIがもっともらしい誤りを出すことがあるのは、仕組み上たしかめられている事実です。">
   <p style="margin:0;"><strong>文1：</strong>「文章を作るAIは、もっともらしいけれど事実とちがう答えを書くことがある。」</p>
+  <details class="az-hint">
+    <summary>ヒントを見る</summary>
+    <p>文章を作るAIが、今どんな答えを出すかについての文だね。</p>
+    <details>
+      <summary>もう一つのヒント</summary>
+      <p>AIの答えと、もとの資料を見くらべてたしかめられるかな？</p>
+    </details>
+  </details>
   <div class="az-fact-buttons">
     <button type="button" class="az-fact-btn" data-az-fact-btn="fact" aria-pressed="false">📌 事実（たしかめられる）</button>
     <button type="button" class="az-fact-btn" data-az-fact-btn="opinion" aria-pressed="false">💭 予想・意見</button>
@@ -110,14 +120,33 @@ import AiZemiBoot from '../../../components/AiZemiBoot.astro';
   <div class="az-fact-result" data-az-fact-result hidden aria-live="polite"></div>
 </div>
 
-<div class="az-fact-item" data-az-fact-item data-az-fact-id="fact-2" data-az-fact-answer="opinion" data-az-fact-explain="10年後にすべての宿題をAIが代わりにやるようになるかどうかは、まだだれにも断言できない未来の予想です。">
+<div class="az-fact-item az-problem" data-az-fact-item data-az-fact-id="fact-2" data-az-fact-answer="opinion" data-az-fact-explain="10年後にすべての宿題をAIが代わりにやるようになるかどうかは、まだだれにも断言できない未来の予想です。">
   <p style="margin:0;"><strong>文2：</strong>「10年後には、小学校の宿題はすべてAIが代わりにやるようになるにちがいない。」</p>
+  <details class="az-hint">
+    <summary>ヒントを見る</summary>
+    <p>文の中で、いつの話をしているかをさがそう。</p>
+    <details>
+      <summary>もう一つのヒント</summary>
+      <p>10年後の宿題を、今ある記録で全部たしかめられるかな？</p>
+    </details>
+  </details>
   <div class="az-fact-buttons">
     <button type="button" class="az-fact-btn" data-az-fact-btn="fact" aria-pressed="false">📌 事実（たしかめられる）</button>
     <button type="button" class="az-fact-btn" data-az-fact-btn="opinion" aria-pressed="false">💭 予想・意見</button>
   </div>
   <div class="az-fact-result" data-az-fact-result hidden aria-live="polite"></div>
 </div>
+
+<div class="az-problem">
+
+<details class="az-hint">
+  <summary>ヒントを見る</summary>
+  <p>AIが答えをまちがえていたら、どうやって気づけるかな？</p>
+  <details>
+    <summary>もう一つのヒント</summary>
+    <p>同じ答えを読み返すほかに、くらべるものを用意できるかな？</p>
+  </details>
+</details>
 
 <Quiz
   id="az-d5-q1"
@@ -132,6 +161,10 @@ import AiZemiBoot from '../../../components/AiZemiBoot.astro';
   answer={1}
   explanation="AIは便利な道具ですが、まちがえることもあります。自分の頭と信頼できる情報源でたしかめることが大切です。"
 />
+
+</div>
+
+</div>
 
 <section class="az-news-article" id="before-using">
   <span class="az-news-badge">紙で練習 ②　答えを使う前</span>

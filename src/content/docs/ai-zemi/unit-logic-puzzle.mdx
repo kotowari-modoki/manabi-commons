@@ -24,7 +24,7 @@ content_status:
   claim_status: tentative
   related_pages:
     - /ai-zemi/day-1-foundations/
-  update_note: "① 考える力 Step 3 の新規教材。"
+  update_note: "① 考える力 Step 3 の新規教材。1問ずつの表示と一覧を切り替えられるようにし、2段階のヒントを追加。"
 ---
 
 import AiZemiBoot from '../../../components/AiZemiBoot.astro';
@@ -50,6 +50,10 @@ import Quiz from '../../../components/Quiz.astro';
   </figure>
 </section>
 
+<div class="az-practice">
+
+<div class="az-problem">
+
 ## 手がかり①　表の空きをうめよう
 
 あお、りん、そらの3人が、詩・図かん・物語を1冊ずつ借りたよ。同じ本を借りた人はいないよ。あおは図かんを借りたよ。りんが借りたのは、詩以外の本だよ。
@@ -62,6 +66,15 @@ import Quiz from '../../../components/Quiz.astro';
 
 ○は「借りた」、×は「借りていない」、？は「これから考える」だよ。りんの図かんに×をつけられた理由を、あおの行から説明できるかな？
 
+<details class="az-hint">
+  <summary>ヒントを見る</summary>
+  <p>表の「りん」の行で、×がついていないのはどこかな？</p>
+  <details>
+    <summary>もう一つのヒント</summary>
+    <p>あおとりんの本が決まったら、まだ○がない列をさがそう。</p>
+  </details>
+</details>
+
 <Quiz
   id="az-logic-table"
   area="day-1"
@@ -72,9 +85,22 @@ import Quiz from '../../../components/Quiz.astro';
   explanation="図かんはあおが借りたね。りんは詩も図かんも借りていないから物語。残った詩を借りたのがそらだよ。"
 />
 
+</div>
+
+<div class="az-problem">
+
 ## 手がかり②　早いほうから矢印でつなごう
 
 本のしょうかいをするのは3人。順番のメモは「りんはあおより後」「そらはあおより前」の2まいだけ。**先 → 後**の向きに書き直すと、1まい目は「あお → りん」、2まい目は「そら → あお」になるよ。同じ名前を重ねて、1本の矢印の列にしよう。
+
+<details class="az-hint">
+  <summary>ヒントを見る</summary>
+  <p>2まいのメモのどちらにも出てくる名前があるね。</p>
+  <details>
+    <summary>もう一つのヒント</summary>
+    <p>あおを真ん中に書いて、前と後に一人ずつ名前を入れてみよう。</p>
+  </details>
+</details>
 
 <Quiz
   id="az-logic-order"
@@ -86,9 +112,22 @@ import Quiz from '../../../components/Quiz.astro';
   explanation="そらの後にあお、あおの後にりんが来ると、2まいのメモにどちらも合うよ。"
 />
 
+</div>
+
+<div class="az-problem">
+
 ## 手がかり③　二つの輪の重なりを使おう
 
 いちばん上の図のように、なかまを輪で分けた図を**ベン図**というよ。図書係は「海が出てくる」「動物が出てくる」の二つの条件で分けることにしたよ。どちらにも当てはまらない本は、二つの輪の外に置こう。
+
+<details class="az-hint">
+  <summary>ヒントを見る</summary>
+  <p>一つ目の輪には、どんなお話が入るかな？</p>
+  <details>
+    <summary>もう一つのヒント</summary>
+    <p>海が出てくるお話だけを残して、その中から動物も出てくるものをさがそう。</p>
+  </details>
+</details>
 
 <Quiz
   id="az-logic-venn"
@@ -99,6 +138,10 @@ import Quiz from '../../../components/Quiz.astro';
   answer={0}
   explanation="海が出てきて、ウミガメという動物も出てくるね。森のリスは動物の輪だけ、波のお話は海の輪だけに入るよ。"
 />
+
+</div>
+
+</div>
 
 <a class="az-cta" href="/manabi-commons/ai-zemi/unit-prompt-design/">つぎの Step 4：プロンプト思考・つたえる設計図へ →</a>
 

@@ -25,7 +25,7 @@ content_status:
   related_pages:
     - /ai-zemi/unit-real-news-2/
     - /ai-zemi/day-5-future-news/
-  update_note: "⑤ 世界と未来 Step 4 の新規教材。"
+  update_note: "⑤ 世界と未来 Step 4 の新規教材。1問ずつの表示と一覧を切り替えられるようにし、2段階のヒントを追加。"
 ---
 
 import AiZemiBoot from '../../../components/AiZemiBoot.astro';
@@ -51,9 +51,22 @@ import Quiz from '../../../components/Quiz.astro';
   </figure>
 </section>
 
+<div class="az-practice">
+
+<div class="az-problem">
+
 ## 柱①②　「事実」と「意見＋理由」をつなげる
 
 「ぼくはこう思う！」だけだと、聞いている人は「どうしてかな？」と思うよね。たしかめられる**事実**を土台にして、**意見と理由**をつなげよう。
+
+<details class="az-hint">
+  <summary>ヒントを見る</summary>
+  <p>給食の記録でたしかめられることばをさがそう。</p>
+  <details>
+    <summary>もう一つのヒント</summary>
+    <p>記録でわかったことと、これからやってみたいことを「だから」でつないでみよう。</p>
+  </details>
+</details>
 
 <Quiz
   id="az-report-claim"
@@ -69,9 +82,22 @@ import Quiz from '../../../components/Quiz.astro';
   explanation="「今週の記録で野菜の残りが多かった」という事実から、「量をえらべるようにする」という意見へ理由がつながっているね。"
 />
 
+</div>
+
+<div class="az-problem">
+
 ## 柱③　「ちがう視点・気をつけたいこと」も書く
 
 よいアイデアにも、**困る人や気をつけたいこと**がかくれていないか考えてみよう。ちがう立場からの問いを先に入れておくと、話し合いがぐっと深まるよ。
+
+<details class="az-hint">
+  <summary>ヒントを見る</summary>
+  <p>アプリを使うとき、便利なことのほかに、困りそうなこともあるかな？</p>
+  <details>
+    <summary>もう一つのヒント</summary>
+    <p>困ることが先にわかると、使い方をどう工夫できるかな？</p>
+  </details>
+</details>
 
 <Quiz
   id="az-report-other-view"
@@ -86,6 +112,10 @@ import Quiz from '../../../components/Quiz.astro';
   answer={1}
   explanation="よいところだけでなく注意点も考えることで、「じゃあどう使えば安心かな？」と前向きに工夫できるようになるよ。"
 />
+
+</div>
+
+</div>
 
 ## おうちワーク　わたしの未来レポート（3マスシート）
 

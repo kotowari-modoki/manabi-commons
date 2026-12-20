@@ -22,7 +22,7 @@ review:
 content_status:
   claim_status: tentative
   related_pages: [/ai-zemi/day-1-foundations/, /math/grade-4/expressions/]
-  update_note: "考える力の特集。各問に線分図と検算を含む解説を追加。"
+  update_note: "考える力の特集。各問に線分図と検算を含む解説を追加。線分図とヒントを問題ごとにまとめ、1問ずつの表示と一覧を切り替えられるようにした。"
 ---
 
 import AiZemiBoot from '../../../components/AiZemiBoot.astro';
@@ -45,6 +45,10 @@ import Word from '../../../components/AiZemiWordProblem.astro';
   <p>こまったら、ヒントを上から一つずつ開こう。3問に正解するとマスターだよ。</p>
 </section>
 
+<div class="az-practice">
+
+<div class="az-problem">
+
 ## 1　二つの箱の本
 
 <Word id="az-words-4-1"
@@ -56,6 +60,10 @@ import Word from '../../../components/AiZemiWordProblem.astro';
   explanation="68＋84＝152、152÷4＝38。38×4＝152で、2箱の合計にもどるね。">
   1箱目には68さつ、2箱目には84さつの本があります。全部の本を本だなの4だんに同じ数ずつ入れると、1だんに何さつ入りますか。
 </Word>
+
+</div>
+
+<div class="az-problem">
 
 ## 2　しおりをくばろう
 
@@ -69,6 +77,10 @@ import Word from '../../../components/AiZemiWordProblem.astro';
   しおりが180まいあります。図書室に24まいのこし、あとは3クラスに同じ数ずつくばります。1クラスに何まいくばれますか。
 </Word>
 
+</div>
+
+<div class="az-problem">
+
 ## 3　おすすめの本のカード
 
 <Word id="az-words-4-3"
@@ -80,6 +92,10 @@ import Word from '../../../components/AiZemiWordProblem.astro';
   explanation="136÷4＝34、34＋8＝42。あとでもらった分を引くと、（42−8）×4＝136で、はじめの合計にもどるね。">
   4グループが同じ数ずつカードを書き、合計136まいになりました。そのあと、先生がどのグループにも8まいずつカードをくれました。今、1グループのカードは何まいですか。
 </Word>
+
+</div>
+
+</div>
 
 ## まなピコに教えよう
 

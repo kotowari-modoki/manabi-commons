@@ -22,7 +22,7 @@ review:
 content_status:
   claim_status: tentative
   related_pages: [/ai-zemi/day-3-world-simulator/, /ai-zemi/unit-ecosystem-lab/]
-  update_note: "③ しくみ実験 Step 3 の新規教材。電気・費用・CO₂は比較用の架空の目もりで表す。"
+  update_note: "③ しくみ実験 Step 3 の新規教材。電気・費用・CO₂は比較用の架空の目もりで表す。ふり返りの問題に2段階のヒントを追加。"
 ---
 
 import AiZemiBoot from '../../../components/AiZemiBoot.astro';
@@ -64,6 +64,15 @@ import Quiz from '../../../components/Quiz.astro';
 電気は朝に4、昼に5、夕方に6、夜に5目もり必要だよ。このまちでは、燃料を燃やしてつくる電気を太陽や風の電気で1目もりおきかえると、二酸化炭素（CO₂）を1ポイント減らせたと数えるよ。余って使わなかった分はポイントに入らないよ。
 
 ## わかったことをたしかめよう
+
+<details class="az-hint">
+  <summary>ヒントを見る</summary>
+  <p>電気が余る時間と、電気を使いたい時間はちがうね。</p>
+  <details>
+    <summary>もう一つのヒント</summary>
+    <p>実験で「見たい時間」を昼と夜にして、電池の残りを見くらべよう。</p>
+  </details>
+</details>
 
 <Quiz id="az-sim-eco-q1" area="day-3" tags={['system']}
   question="昼に余った電気を、太陽がしずんだあとに使うには？"

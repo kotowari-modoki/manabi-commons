@@ -18,6 +18,7 @@ import {
   encodeBackup,
   getActiveProfile,
   getPetRemainingUses,
+  hasSolvedQuestion,
   migrateV1ToV2,
   MISSION_AREAS,
   normalizeStore,
@@ -713,6 +714,7 @@ function renderAll(profile: AiZemiProfileV2): void {
   applyTheme(profile.settings.theme);
   applyGradeBand(profile.settings.gradeBand);
   renderSound(profile);
+  renderPractice(profile);
 
   const badges = deriveBadges(profile);
   const badgeMap = new Map(badges.map((b) => [b.area, b]));
@@ -1494,6 +1496,123 @@ function initBackupWidget(): void {
   }
 }
 
+function initPracticeQuizzes(): void {
+  document.querySelectorAll<HTMLElement>('.az-shell .quiz-container').forEach(quiz => {
+    if (quiz.dataset.azPracticeBound) return;
+    quiz.dataset.azPracticeBound = 'true';
+    const hint = quiz.previousElementSibling;
+    if (hint?.matches('.az-hint')) quiz.querySelector('.quiz-question')?.after(hint);
+    const choices = Array.from(quiz.querySelectorAll('.quiz-choice'));
+    quiz.classList.toggle('az-short-choices', choices.every(btn => (btn.textContent?.trim().length ?? 0) <= 8));
+
+    // Quiz restores the right choice on reload. Keep its explanation available until a new attempt.
+    const retry = quiz.querySelector('.quiz-feedback .quiz-retry');
+    const explanation = quiz.querySelector<HTMLElement>('.quiz-explanation');
+    if (retry && explanation) {
+      explanation.hidden = false;
+      retry.addEventListener('click', () => { explanation.hidden = true; }, { once: true });
+    }
+  });
+}
+
+function practiceQuestionId(problem: HTMLElement): string {
+  if (problem.dataset.azCaseId) return `az-detective-${problem.dataset.azCaseId}`;
+  if (problem.dataset.azFactId) return `az-d5-${problem.dataset.azFactId}`;
+  return problem.querySelector<HTMLElement>('[data-quiz-id]')?.dataset.quizId ?? '';
+}
+
+function mountPractice(group: HTMLElement, profile: AiZemiProfileV2): void {
+  const problems = Array.from(group.querySelectorAll<HTMLElement>(':scope > .az-problem'));
+  if (problems.length < 2) return;
+  const ids = problems.map(practiceQuestionId);
+  let current = Math.max(0, ids.findIndex(id => !hasSolvedQuestion(profile, id)));
+  let showAll = false;
+
+  function button(name: string, label: string, action: () => void) {
+    const el = document.createElement('button');
+    el.type = 'button';
+    el.className = 'az-practice-' + name;
+    el.textContent = label;
+    el.addEventListener('click', action);
+    return el;
+  }
+
+  const nav = document.createElement('div');
+  nav.className = 'az-practice-nav';
+  nav.setAttribute('role', 'group');
+  const step = group.closest('.az-step-section')?.id;
+  nav.setAttribute('aria-label', step ? step.replace('step-', 'ステップ') + 'の問題' : '問題をえらぶ');
+  const numbers = ids.map((id, i) => {
+    const number = button('number', String(i + 1), () => select(i));
+    number.dataset.azQuestionId = id;
+    return number;
+  });
+  const toggle = button('toggle', '', () => {
+    showAll = !showAll;
+    display();
+  });
+  nav.append('問題', ...numbers, toggle);
+  const footer = document.createElement('div');
+  footer.className = 'az-practice-footer';
+  const prev = button('prev', '← 前の問題', () => select(current - 1));
+  const next = button('next', '次の問題 →', () => select(current + 1));
+  footer.append(prev, next);
+  group.prepend(nav);
+  group.append(footer);
+
+  function display() {
+    problems.forEach((problem, i) => {
+      problem.hidden = !showAll && current !== i;
+      if (!showAll && current === i) numbers[i].setAttribute('aria-current', 'step');
+      else numbers[i].removeAttribute('aria-current');
+    });
+    toggle.textContent = showAll ? '1問ずつ見る' : 'まとめて見る';
+    prev.hidden = showAll || current === 0;
+    next.hidden = showAll || current === problems.length - 1;
+    footer.hidden = showAll;
+  }
+
+  function select(index: number) {
+    document.querySelector('.az-toast--visible')?.classList.remove('az-toast--visible');
+    current = index;
+    showAll = false;
+    display();
+    numbers[index].focus({ preventScroll: true });
+    nav.scrollIntoView?.({ block: 'start', behavior: 'instant' });
+  }
+
+  display();
+  revealLinkedProblem();
+}
+
+function revealLinkedProblem(): void {
+  if (!location.hash) return;
+  let id: string;
+  try {
+    id = decodeURIComponent(location.hash.slice(1));
+  } catch {
+    return;
+  }
+  const target = document.getElementById(id);
+  const problem = target?.closest<HTMLElement>('.az-problem');
+  const group = problem?.closest('.az-practice');
+  if (!group || !problem?.hidden) return;
+  const index = Array.from(group.querySelectorAll(':scope > .az-problem')).indexOf(problem);
+  group.querySelectorAll<HTMLButtonElement>('.az-practice-number')[index]?.click();
+}
+
+function renderPractice(profile: AiZemiProfileV2): void {
+  document.querySelectorAll<HTMLElement>('.az-practice').forEach(group => {
+    if (!group.querySelector('.az-practice-nav')) mountPractice(group, profile);
+    const numbers = group.querySelectorAll<HTMLButtonElement>('.az-practice-number');
+    numbers.forEach((number, i) => {
+      const solved = hasSolvedQuestion(profile, number.dataset.azQuestionId!);
+      number.classList.toggle('is-solved', solved);
+      number.setAttribute('aria-label', `${numbers.length}問中の${i + 1}問目${solved ? '、クリア済み' : ''}`);
+    });
+  });
+}
+
 function initQuizEventBridge(): void {
   const win = window as unknown as { __azQuizBridgeBound?: boolean };
   if (win.__azQuizBridgeBound) return;
@@ -2268,6 +2387,7 @@ export function bootAiZemi(): void {
   initControls();
   initCompletionAndReset();
   initBackupWidget();
+  initPracticeQuizzes();
   initQuizEventBridge();
   initSparkWidget();
   initDetectiveCards();
@@ -2284,6 +2404,7 @@ export function bootAiZemi(): void {
   const win = window as unknown as { __azGlobalListenersBound?: boolean };
   if (!win.__azGlobalListenersBound) {
     win.__azGlobalListenersBound = true;
+    window.addEventListener('hashchange', revealLinkedProblem);
     window.addEventListener('storage', (event) => {
       if (event.key === STORAGE_KEYS.storeV2) {
         renderAll(getActiveProfile(loadStore()));

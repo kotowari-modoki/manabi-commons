@@ -2,7 +2,7 @@
 // ABOUTME: Checks visible feedback, keyboard-compatible buttons and local settings across boots.
 
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { createEmptyStore, recordMission, STORAGE_KEYS } from './ai-zemi-core';
+import { createEmptyStore, recordAnswer, recordMission, STORAGE_KEYS } from './ai-zemi-core';
 import { bindMapControls } from './ai-zemi-map-controls';
 import { bootAiZemi } from './ai-zemi-boot';
 
@@ -10,6 +10,112 @@ afterEach(() => {
   document.body.replaceChildren();
   localStorage.clear();
   vi.unstubAllGlobals();
+});
+
+describe('practice navigation', () => {
+  function mount() {
+    document.body.innerHTML = `
+      <div class="az-shell"><div class="az-practice">
+        <div class="az-problem">
+          <details class="az-hint"><summary>ヒント</summary><p>手がかり</p></details>
+          <div class="quiz-container" data-quiz-id="az-test">
+            <p class="quiz-question">問題文</p>
+            <div class="quiz-choices"><button class="quiz-choice">答え</button></div>
+            <div class="quiz-explanation" hidden>解説</div>
+            <div class="quiz-feedback" hidden></div>
+          </div>
+        </div>
+        <div class="az-problem" data-az-fact-item data-az-fact-id="test" data-az-fact-answer="fact">
+          <h2 id="メモ">資料</h2><p>問題文</p>
+          <button data-az-fact-btn="fact">事実</button>
+        </div>
+        <div class="az-problem" data-az-detective-case data-az-case-id="test">
+          <button data-az-claim-btn data-az-is-bug="true">文</button>
+        </div>
+      </div></div>`;
+    return Array.from(document.querySelectorAll<HTMLElement>('.az-problem'));
+  }
+
+  function button(selector: string) {
+    return document.querySelector<HTMLButtonElement>(selector)!;
+  }
+
+  it('keeps hints and attempts in place, allows skipping and shows all without recording answers', () => {
+    const [one, two, three] = mount();
+    bootAiZemi();
+    const initial = localStorage.getItem(STORAGE_KEYS.storeV2);
+    expect([one.hidden, two.hidden, three.hidden]).toEqual([false, true, true]);
+    const hint = one.querySelector<HTMLDetailsElement>('.quiz-question + .az-hint')!;
+    hint.open = true;
+    button('.az-practice-next').click();
+    bootAiZemi();
+    expect(document.querySelectorAll('.az-practice-nav')).toHaveLength(1);
+    expect(two.hidden).toBe(false);
+    expect(document.activeElement).toBe(button('[aria-current="step"]'));
+    button('.az-practice-prev').click();
+    expect(one.hidden).toBe(false);
+    expect(one.querySelector('details')?.open).toBe(true);
+    button('.az-practice-toggle').click();
+    expect([one.hidden, two.hidden, three.hidden]).toEqual([false, false, false]);
+    expect(button('.az-practice-next').hidden).toBe(true);
+    button('.az-practice-toggle').click();
+    expect(three.hidden).toBe(true);
+    expect(localStorage.getItem(STORAGE_KEYS.storeV2)).toBe(initial);
+  });
+
+  it('marks solved questions without advancing and resumes at the first unsolved item across formats', () => {
+    const [one] = mount();
+    bootAiZemi();
+    document.dispatchEvent(new CustomEvent('manabi:quiz-answer', { detail: { id: 'az-test', correct: true } }));
+    expect(one.hidden).toBe(false);
+    expect(document.querySelector('.az-toast--visible')).toBeTruthy();
+    button('.az-practice-next').click();
+    expect(document.querySelector('.az-toast--visible')).toBeNull();
+    button('[data-az-fact-btn]').click();
+    expect(document.querySelectorAll('.az-practice-number.is-solved')).toHaveLength(2);
+    const problems = mount();
+    bootAiZemi();
+    expect(problems.map(p => p.hidden)).toEqual([true, true, false]);
+    button('[data-az-claim-btn]').click();
+    expect(document.querySelectorAll('.az-practice-number.is-solved')).toHaveLength(3);
+    const review = mount();
+    bootAiZemi();
+    expect(review.map(p => p.hidden)).toEqual([false, true, true]);
+  });
+
+  it('honors links to headings on entry and on hash change', () => {
+    const [one, two] = mount();
+    window.history.replaceState(null, '', '#メモ');
+    try {
+      bootAiZemi();
+      expect(one.hidden).toBe(true);
+      expect(two.hidden).toBe(false);
+      button('.az-practice-prev').click();
+      bootAiZemi();
+      expect(two.hidden).toBe(true);
+      window.dispatchEvent(new HashChangeEvent('hashchange'));
+      expect(two.hidden).toBe(false);
+    } finally {
+      window.history.replaceState(null, '', location.pathname);
+    }
+  });
+
+  it('lets a learner reread a restored explanation and hides it for another try', () => {
+    const store = createEmptyStore();
+    store.profiles.default = recordAnswer(store.profiles.default, {
+      questionId: 'az-test', band: '3-4', area: 'day-1', tags: [], correct: true, choiceCount: 2,
+    }).profile;
+    localStorage.setItem(STORAGE_KEYS.storeV2, JSON.stringify(store));
+    const [one] = mount();
+    one.querySelector('.quiz-feedback')!.innerHTML = '<button class="quiz-retry">復習</button>';
+    const explanation = one.querySelector<HTMLElement>('.quiz-explanation')!;
+    bootAiZemi();
+    expect(explanation.hidden).toBe(false);
+    button('.quiz-retry').click();
+    expect(explanation.hidden).toBe(true);
+    bootAiZemi();
+    expect(explanation.hidden).toBe(true);
+  });
 });
 
 describe('detective choices', () => {

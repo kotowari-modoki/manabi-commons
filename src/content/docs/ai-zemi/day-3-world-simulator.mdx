@@ -28,7 +28,7 @@ content_status:
   related_pages:
     - /math/grade-5-cosmo-quest/
     - /social/field-trip-notebook/
-  update_note: "天気・容器を比べるプリセットと3D表示に続き、花だんとてこの実験へのリンクを追加。"
+  update_note: "天気・容器を比べるプリセットと3D表示に続き、花だんとてこの実験へのリンクを追加。ふり返りの問題に2段階のヒントを追加。"
 ---
 
 import Quiz from '../../../components/Quiz.astro';
@@ -166,6 +166,15 @@ import AiZemiBoot from '../../../components/AiZemiBoot.astro';
 </section>
 
 ## 実験のふり返りクイズ
+
+<details class="az-hint">
+  <summary>ヒントを見る</summary>
+  <p>仕入れた数と売れた数がちがうときに注目しよう。</p>
+  <details>
+    <summary>もう一つのヒント</summary>
+    <p>売れなかったジュースの分も、材料を買うお金は必要かな？</p>
+  </details>
+</details>
 
 <Quiz
   id="az-d3-q1"

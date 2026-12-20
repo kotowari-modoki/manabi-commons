@@ -23,7 +23,7 @@ review:
 content_status:
   claim_status: tentative
   related_pages: [/ai-zemi/unit-eco-power-lab/]
-  update_note: "③ しくみ実験 Step 4 の新規教材。食べ物のつながりを調べるため、生き物と雨を単純なルールで表現。"
+  update_note: "③ しくみ実験 Step 4 の新規教材。食べ物のつながりを調べるため、生き物と雨を単純なルールで表現。ふり返りの問題に2段階のヒントを追加。"
 ---
 
 import AiZemiBoot from '../../../components/AiZemiBoot.astro';
@@ -65,6 +65,15 @@ import Quiz from '../../../components/Quiz.astro';
 </details>
 
 ## わかったことをたしかめよう
+
+<details class="az-hint">
+  <summary>ヒントを見る</summary>
+  <p>草を食べるのはどの動物かな？</p>
+  <details>
+    <summary>もう一つのヒント</summary>
+    <p>その動物がへると、キツネが食べられるものはどうなるかな？</p>
+  </details>
+</details>
 
 <Quiz id="az-sim-eco-balance-q1" area="day-3" tags={['system']}
   question="草がへったあと、キツネもへることがあるのはなぜ？"

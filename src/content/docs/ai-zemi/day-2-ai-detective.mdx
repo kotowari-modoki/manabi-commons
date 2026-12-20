@@ -30,7 +30,7 @@ content_status:
   related_pages:
     - /about/ai-agent/
     - /school-guide/machigai-no-uketorikata/
-  update_note: "AIゼミ PoC Day 2 教材として新規作成。外部AI APIは使わず、事前に検証した例題で批判的思考を学ぶ。"
+  update_note: "AIゼミ PoC Day 2 教材として新規作成。外部AI APIは使わず、事前に検証した例題で批判的思考を学ぶ。1問ずつの表示と一覧を切り替えられるようにし、2段階のヒントを追加。"
 ---
 
 import AiZemiBoot from '../../../components/AiZemiBoot.astro';
@@ -75,9 +75,19 @@ import AiZemiBoot from '../../../components/AiZemiBoot.astro';
 
 ## Step 1（入門）：計算と事実のチェック
 
-<section class="az-detective-case" data-az-detective-case data-az-case-id="34-1">
+<div class="az-practice">
+
+<section class="az-detective-case az-problem" data-az-detective-case data-az-case-id="34-1">
   <h3>じけん①：イルカショーのじかん（計算でたしかめよう）</h3>
   <p>AIが水族館の案内メモを書いてくれました。まちがいが1つあるよ。どれかな？</p>
+  <details class="az-hint">
+    <summary>ヒントを見る</summary>
+    <p>時計の長いはりが30分のところにあるよ。そこから25分進めてみよう。</p>
+    <details>
+      <summary>もう一つのヒント</summary>
+      <p>次の11時まではあと30分。ショーが終わるのは、11時より前かな、後かな？</p>
+    </details>
+  </details>
   <div class="az-claim-list">
     <button
       type="button"
@@ -113,9 +123,17 @@ import AiZemiBoot from '../../../components/AiZemiBoot.astro';
   <div class="az-detective-feedback" data-az-detective-feedback hidden aria-live="polite"></div>
 </section>
 
-<section class="az-detective-case" data-az-detective-case data-az-case-id="34-2">
+<section class="az-detective-case az-problem" data-az-detective-case data-az-case-id="34-2">
   <h3>じけん②：事実と意見がまざってる？（ことばに気をつけよう）</h3>
   <p>AIが漢字の勉強について書きました。「事実」ではなく「決めつけ・意見」になっている文はどれ？</p>
+  <details class="az-hint">
+    <summary>ヒントを見る</summary>
+    <p>数を調べてたしかめられる文と、人の気持ちを表す文をさがそう。</p>
+    <details>
+      <summary>もう一つのヒント</summary>
+      <p>朝のほうが楽しい人も、夕方のほうが楽しい人もいたら、どの文が合わなくなるかな？</p>
+    </details>
+  </details>
   <div class="az-claim-list">
     <button
       type="button"
@@ -153,13 +171,25 @@ import AiZemiBoot from '../../../components/AiZemiBoot.astro';
 
 </div>
 
+</div>
+
 <div id="step-2" class="az-step-section">
 
 ## Step 2（基礎）：割合の検算と根拠のない断定
 
-<section class="az-detective-case" data-az-detective-case data-az-case-id="56-1">
+<div class="az-practice">
+
+<section class="az-detective-case az-problem" data-az-detective-case data-az-case-id="56-1">
   <h3>じけん①：アンケートの割合レポート（検算で見ぬこう）</h3>
   <p>AIがクラスアンケートのまとめを書きました。計算のまちがいが1つあります。</p>
+  <details class="az-hint">
+    <summary>ヒントを見る</summary>
+    <p>12人は30人の半分より少し少ないね。50％に近いかな、0％に近いかな？</p>
+    <details>
+      <summary>もう一つのヒント</summary>
+      <p>小数の1が100％なら、0.1は何％？　0.4はその4倍だよ。</p>
+    </details>
+  </details>
   <div class="az-claim-list">
     <button
       type="button"
@@ -195,9 +225,17 @@ import AiZemiBoot from '../../../components/AiZemiBoot.astro';
   <div class="az-detective-feedback" data-az-detective-feedback hidden aria-live="polite"></div>
 </section>
 
-<section class="az-detective-case" data-az-detective-case data-az-case-id="56-2">
+<section class="az-detective-case az-problem" data-az-detective-case data-az-case-id="56-2">
   <h3>じけん②：根拠のない断定を見ぬこう</h3>
   <p>AIが天気について説明しています。科学的な根拠がなく、言いすぎている文はどれ？</p>
+  <details class="az-hint">
+    <summary>ヒントを見る</summary>
+    <p>今わかっていることと、これから起きることを分けよう。</p>
+    <details>
+      <summary>もう一つのヒント</summary>
+      <p>「必ず」と言えるだけの記録や理由が書いてあるかな？</p>
+    </details>
+  </details>
   <div class="az-claim-list">
     <button
       type="button"
@@ -232,6 +270,8 @@ import AiZemiBoot from '../../../components/AiZemiBoot.astro';
   </div>
   <div class="az-detective-feedback" data-az-detective-feedback hidden aria-live="polite"></div>
 </section>
+
+</div>
 
 </div>
 

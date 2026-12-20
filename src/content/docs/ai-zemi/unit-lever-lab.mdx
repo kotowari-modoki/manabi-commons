@@ -22,7 +22,7 @@ review:
 content_status:
   claim_status: tentative
   related_pages: [/ai-zemi/day-3-world-simulator/, /science/grade-6/levers/]
-  update_note: "しくみ実験の特集。傾きの角度や速さは再現せず、水平な状態から動き出す向きを示す。"
+  update_note: "しくみ実験の特集。傾きの角度や速さは再現せず、水平な状態から動き出す向きを示す。ふり返りの問題に2段階のヒントを追加。"
 ---
 
 import AiZemiBoot from '../../../components/AiZemiBoot.astro';
@@ -58,6 +58,15 @@ import Quiz from '../../../components/Quiz.astro';
 **考えるヒント**　この実験では、ぼうをかたむけるはたらきを「おもりの数 × 支点からの目もりの数」でくらべられるよ。つり合ったときの左右のかけ算を見てみよう。
 
 ## ちがう場所でも予想できるかな
+
+<details class="az-hint">
+  <summary>ヒントを見る</summary>
+  <p>左右それぞれで「おもりの数 × 支点からの目もり」をくらべよう。</p>
+  <details>
+    <summary>もう一つのヒント</summary>
+    <p>左の2 × 4と、右の4 × □が同じになるようにしよう。</p>
+  </details>
+</details>
 
 <Quiz id="az-sim-lever-q1" area="day-3" tags={['system', 'calc']}
   question="今度は左に2こを支点から4目もりのところにかけたよ。右に4こをかけるなら、何目もりでつり合う？"

@@ -24,7 +24,7 @@ content_status:
   claim_status: tentative
   related_pages:
     - /ai-zemi/day-2-ai-detective/
-  update_note: "② 見ぬく力 Step 3 の新規教材。"
+  update_note: "② 見ぬく力 Step 3 の新規教材。1問ずつの表示と一覧を切り替えられるようにし、2段階のヒントを追加。"
 ---
 
 import AiZemiBoot from '../../../components/AiZemiBoot.astro';
@@ -50,6 +50,10 @@ import Quiz from '../../../components/Quiz.astro';
   </figure>
 </section>
 
+<div class="az-practice">
+
+<div class="az-problem">
+
 ## 手がかり①　縦の目もりはどこから？
 
 上の棒は、月曜も火曜も30冊のところからのびているよ。月曜の棒に見えているのは40 − 30 ＝ 10冊分。火曜は50 − 30 ＝ 20冊分だよ。かくれている30冊分も見えるようにしてみよう。
@@ -62,6 +66,15 @@ import Quiz from '../../../components/Quiz.astro';
   <p>棒の見え方は変わったね。上に書いてある冊数はどちらの図でも同じだよ。</p>
 </details>
 
+<details class="az-hint">
+  <summary>ヒントを見る</summary>
+  <p>棒の長さをくらべる前に、いちばん下の目もりを読もう。</p>
+  <details>
+    <summary>もう一つのヒント</summary>
+    <p>棒の上の数を見て、火曜の冊数から月曜の冊数を引いてみよう。</p>
+  </details>
+</details>
+
 <Quiz
   id="az-graph-axis"
   area="day-2"
@@ -72,6 +85,10 @@ import Quiz from '../../../components/Quiz.astro';
   explanation="火曜は50冊、月曜は40冊だから、差は10冊。月曜の2倍なら80冊になるはずだね。"
 />
 
+</div>
+
+<div class="az-problem">
+
 ## 手がかり②　「平均」と「真ん中」はどうちがう？
 
 5人が先月読んだ本は、少ない順に1、2、2、3、12冊。全部の冊数を同じ数ずつ分けたと考えると、1人あたり4冊。これが**平均（へいきん）**だよ。小さい順に並べたときの真ん中の値を**中央値（ちゅうおうち）**と呼ぶよ。
@@ -79,6 +96,15 @@ import Quiz from '../../../components/Quiz.astro';
 <figure class="az-cover-art">
   <img src="/manabi-commons/images/ai-zemi/graph-median.svg" alt="1、2、2、3、12冊のうち、真ん中の3人目は2冊。全部で20冊なので平均は4冊。" width="480" height="214" />
 </figure>
+
+<details class="az-hint">
+  <summary>ヒントを見る</summary>
+  <p>5人を少ない順に並べると、真ん中は何人目かな？</p>
+  <details>
+    <summary>もう一つのヒント</summary>
+    <p>12を17に書きかえて、もう一度並べよう。真ん中の人は入れかわるかな？</p>
+  </details>
+</details>
 
 <Quiz
   id="az-graph-median"
@@ -90,6 +116,10 @@ import Quiz from '../../../components/Quiz.astro';
   explanation="並べ直すと1、2、2、3、17。真ん中の3人目はやっぱり2冊だよ。合計は25冊になるから、平均のほうは5冊に変わるね。"
 />
 
+</div>
+
+<div class="az-problem">
+
 ## 手がかり③　「何人中」の賛成？
 
 図書委員が「本をしょうかいする会を開く？」と聞いたよ。青組では答えた5人のうち4人、白組では答えた10人のうち6人が賛成。**もとの人数（母数）**がちがうときは、同じ人数あたりに直すとくらべられるよ。
@@ -97,6 +127,15 @@ import Quiz from '../../../components/Quiz.astro';
 <figure class="az-cover-art">
   <img src="/manabi-commons/images/ai-zemi/graph-groups.svg" alt="青組は丸5個のうち4個、白組は丸10個のうち6個がぬられている。丸1個は答えた1人。" width="480" height="210" />
 </figure>
+
+<details class="az-hint">
+  <summary>ヒントを見る</summary>
+  <p>答えた人数がちがうね。両方とも10人あたりでくらべてみよう。</p>
+  <details>
+    <summary>もう一つのヒント</summary>
+    <p>青組の5人を2倍して10人にするとき、賛成した4人のほうも同じように2倍しよう。</p>
+  </details>
+</details>
 
 <Quiz
   id="az-graph-ratio"
@@ -107,6 +146,10 @@ import Quiz from '../../../components/Quiz.astro';
   answer={0}
   explanation="青組の「5人中4人」は、10人あたりに直すと8人。白組は10人中6人。賛成の人数は白組のほうが多くても、割合は青組のほうが大きいね。"
 />
+
+</div>
+
+</div>
 
 <a class="az-cta" href="/manabi-commons/ai-zemi/unit-source-check/">つぎの Step 4：情報源くらべとAIの限界へ →</a>
 

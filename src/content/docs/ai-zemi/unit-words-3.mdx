@@ -22,7 +22,7 @@ review:
 content_status:
   claim_status: tentative
   related_pages: [/ai-zemi/day-1-foundations/, /math/grade-3/division/]
-  update_note: "考える力の特集。各問に線分図と検算を含む解説を追加。"
+  update_note: "考える力の特集。各問に線分図と検算を含む解説を追加。線分図とヒントを問題ごとにまとめ、1問ずつの表示と一覧を切り替えられるようにした。"
 ---
 
 import AiZemiBoot from '../../../components/AiZemiBoot.astro';
@@ -45,6 +45,10 @@ import Word from '../../../components/AiZemiWordProblem.astro';
   <p>こまったら、ヒントを上から一つずつ開こう。3問に正解するとマスターだよ。</p>
 </section>
 
+<div class="az-practice">
+
+<div class="az-problem">
+
 ## 1　クッキーをならべよう
 
 <Word id="az-words-3-1"
@@ -56,6 +60,10 @@ import Word from '../../../components/AiZemiWordProblem.astro';
   explanation="6×4＝24。24こを4ふくろに同じ数ずつ分けると、24÷4＝6。1ふくろ6こにもどったよ。">
   1ふくろにクッキーが6こずつ入っています。4ふくろでは、全部で何こありますか。
 </Word>
+
+</div>
+
+<div class="az-problem">
 
 ## 2　シールを分けよう
 
@@ -69,6 +77,10 @@ import Word from '../../../components/AiZemiWordProblem.astro';
   おまけのシールが21まいあります。3人に同じ数ずつ分けると、1人分は何まいですか。
 </Word>
 
+</div>
+
+<div class="az-problem">
+
 ## 3　リボンを切ろう
 
 <Word id="az-words-3-3"
@@ -80,6 +92,10 @@ import Word from '../../../components/AiZemiWordProblem.astro';
   explanation="8×3＝24で、赤は24 cm。24÷8＝3だから、たしかに青の3倍だね。">
   青いリボンは8 cmです。赤いリボンを青いリボンの3<ruby>倍<rt>ばい</rt></ruby>の長さに切ります。赤いリボンは何 cmになりますか。
 </Word>
+
+</div>
+
+</div>
 
 ## まなピコに教えよう
 

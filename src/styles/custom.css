@@ -6762,6 +6762,202 @@ main:has(.bench-memo) h1 {
   margin-top: 1.5rem;
 }
 
+/* 問題文と資料を一緒にめくる。JS が動かないときは、すべて順に読める。 */
+@media screen {
+  .az-practice {
+    --az-gutter: clamp(.75rem, 3vw, 1.5rem);
+    margin-block: 1rem;
+    border: 1px solid var(--az-border);
+    border-radius: 1.15rem;
+    background: color-mix(in srgb, var(--mc-paper) 45%, var(--sl-color-black));
+    color: var(--mc-ink);
+    container-type: inline-size;
+  }
+
+  .az-practice-nav,
+  .az-practice-footer {
+    display: flex;
+    gap: .6rem;
+    align-items: center;
+    flex-wrap: wrap;
+    padding: .7rem var(--az-gutter);
+    font: 800 1rem/1.4 var(--mc-round);
+    button {
+      font: inherit;
+      min-height: 2.75rem;
+      padding: .4rem 1rem;
+      border: 1px solid var(--az-border);
+      border-radius: .8rem;
+      background: var(--mc-paper);
+      color: var(--az-label);
+      cursor: pointer;
+      &:hover { border-color: var(--az-label); }
+    }
+    .az-practice-number {
+      position: relative;
+      width: 2.75rem;
+      padding: 0;
+      border-radius: 50%;
+    }
+    .az-practice-number.is-solved::after {
+      content: "✓";
+      position: absolute;
+      inset: -.2rem -.22rem auto auto;
+      width: 1.12rem;
+      border-radius: 50%;
+      background: #ffda76;
+      color: #173843;
+      font: 900 .83rem/1.12rem sans-serif;
+    }
+    .az-practice-toggle {
+      margin-inline-start: auto;
+      padding-inline: .35rem;
+      font-size: .91rem;
+      background: transparent;
+      border-color: transparent;
+      text-decoration: underline;
+      text-underline-offset: .25em;
+    }
+    .az-practice-next { margin-inline-start: auto; }
+    .az-practice-next, [aria-current="step"] {
+      background: var(--az-primary);
+      border-color: transparent;
+      color: #fff;
+    }
+    [aria-current="step"] { box-shadow: 0 0 0 2px var(--mc-paper), 0 0 0 3px var(--az-label); }
+  }
+  .az-practice-nav {
+    background: var(--mc-wash);
+    border-radius: inherit;
+    border-end-start-radius: 0;
+    border-end-end-radius: 0;
+    border-bottom: 1px solid var(--az-border);
+    scroll-margin-block-start: 1rem;
+  }
+  .az-practice-footer { border-top: 1px solid var(--az-border); }
+  @container (max-width: 22rem) {
+    .az-practice-nav, .az-practice-footer {
+      gap: .4rem;
+      padding-inline: .5rem;
+      font-size: .9rem;
+      .az-practice-toggle { font-size: .82rem; padding: 0; }
+    }
+  }
+  .az-practice .az-problem {
+    padding: var(--az-gutter);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+    &, .az-word, .quiz-container {
+      border: none;
+      border-radius: 0;
+      background: transparent;
+      margin: 0;
+    }
+    .az-word, .quiz-container { padding: 0; }
+    .quiz-label { display: none; }
+    :is(h2, h3) { margin: 0; }
+    &:not([hidden]) + .az-problem { border-top: 1px dashed var(--az-border); }
+  }
+  .az-shell .az-hint {
+    background: color-mix(in srgb, #ffba47 13%, var(--mc-paper));
+    border-inline-start: .25rem solid #de9422;
+    border-radius: .55rem;
+    summary {
+      font-weight: 750;
+      min-height: 2.75rem;
+      padding: .55rem .9rem;
+      cursor: pointer;
+    }
+    p { margin: 0 .9rem .75rem; }
+    details {
+      margin: 0;
+      border-top: 1px dashed color-mix(in srgb, #de9422 65%, transparent);
+    }
+  }
+  .az-shell .quiz-container {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: .85rem;
+    color: var(--mc-ink);
+    .quiz-question {
+      margin: 0;
+      font: 800 clamp(1.06rem, 2.1vw, 1.22rem)/1.7 var(--mc-round);
+    }
+    .quiz-choices { grid-template-columns: minmax(0, 1fr); }
+    &.az-short-choices .quiz-choices {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      &:has(> :last-child:nth-child(3)) {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      @container (min-width: 40rem) {
+        &:has(> :last-child:nth-child(4)) {
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+        }
+      }
+      @container (max-width: 21rem) {
+        &:has(> :last-child:nth-child(3)) { grid-template-columns: minmax(0, 1fr); }
+      }
+      .quiz-choice { padding-inline: .45rem; }
+    }
+    .quiz-choice {
+      border: 2px solid var(--mc-rule);
+      background: var(--mc-paper);
+      color: var(--mc-ink);
+      padding: .8rem 1rem;
+      font: 700 1rem/1.6 var(--mc-round);
+      box-shadow: none;
+      min-height: 3.25rem;
+      &:hover:not(:disabled) { border-color: var(--az-label); box-shadow: none; }
+      &.correct {
+        background: var(--mc-wash);
+        color: var(--mc-green);
+        border-color: currentColor;
+        &::before { content: "○ "; }
+      }
+      &.incorrect {
+        background: color-mix(in srgb, #f86848 12%, var(--mc-paper));
+        border-color: #cf6047;
+        &::before { content: "× "; }
+      }
+    }
+    &:not(.az-short-choices) .quiz-choice { text-align: start; }
+    .quiz-explanation {
+      margin: 0;
+      padding: .85rem 1rem;
+      background: var(--mc-wash);
+      color: var(--mc-ink);
+      font-size: 1rem;
+      &::before {
+        display: block;
+        color: var(--mc-green);
+        font-weight: 800;
+        content: "考え方";
+      }
+    }
+    .quiz-feedback { margin: 0; }
+    .quiz-retry {
+      display: block;
+      justify-self: start;
+      min-height: 2.75rem;
+      margin-top: .35rem;
+      padding: .6rem 1rem;
+      border: none;
+      border-radius: .8rem;
+      background: var(--az-primary);
+      color: #fff;
+      font: 700 .98rem/1.5 var(--mc-round);
+      cursor: pointer;
+    }
+  }
+}
+
+@media print {
+  .az-practice-nav, .az-practice-footer { display: none; }
+  .az-shell .az-practice > .az-problem[hidden] { display: block !important; }
+  .az-problem { break-inside: avoid; }
+}
+
 /* ===== 5-Category x Step 1-4 Mastery Curriculum Map ===== */
 .az-curriculum-map {
   display: grid;

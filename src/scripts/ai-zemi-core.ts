@@ -2021,7 +2021,8 @@ function findQuestionRecord(profile: AiZemiProfileV2, qid: string) {
   return profile.questions[`legacy:${legacyKey}`] ?? profile.questions[legacyKey];
 }
 
-function isQuestionSolved(rec: AiZemiProfileV2['questions'][string] | undefined): boolean {
+export function hasSolvedQuestion(profile: AiZemiProfileV2, id: string): boolean {
+  const rec = findQuestionRecord(profile, id);
   if (!rec) return false;
   return Boolean(rec.lastCorrectAt || (rec.firstResult === 'unknown' && rec.lifetimeRewardClaimed));
 }
@@ -2044,7 +2045,7 @@ export function deriveCurriculumProgress(profile: AiZemiProfileV2): CurriculumPr
 
       const qIds = unit.questionIds ?? [];
       const totalQuestions = qIds.length;
-      const solvedCount = qIds.filter((qid) => isQuestionSolved(findQuestionRecord(profile, qid))).length;
+      const solvedCount = qIds.filter((qid) => hasSolvedQuestion(profile, qid)).length;
       const attemptedCount = qIds.filter((qid) => Boolean(findQuestionRecord(profile, qid))).length;
       const missionDone = unit.missionId
         ? Boolean(profile.missions[unit.missionId]?.completedAt || profile.missions[unit.missionId]?.legacyRecordedAt)

@@ -31,7 +31,7 @@ content_status:
     - /ai-zemi/day-1-foundations/
     - /ai-zemi/day-5-future-news/
     - /school-guide/self-study-notebook-guide/
-  update_note: "条件や見本を加える前に、AIを使わない選択と、個人情報や他人の作品を外す練習を追加。図書室の架空例をDay 5と自学ガイドにつないだ。"
+  update_note: "条件や見本を加える前に、AIを使わない選択と、個人情報や他人の作品を外す練習を追加。図書室の架空例をDay 5と自学ガイドにつないだ。1問ずつの表示と一覧を切り替えられるようにし、2段階のヒントを追加。"
 ---
 
 import AiZemiBoot from '../../../components/AiZemiBoot.astro';
@@ -82,12 +82,25 @@ import Quiz from '../../../components/Quiz.astro';
   <p>送らずに、<a href="/manabi-commons/ai-zemi/day-5-future-news/#before-using">② 作り話のAIの答えをたしかめよう</a>。<a href="/manabi-commons/school-guide/self-study-notebook-guide/#7生成aiは考える相棒に限定する">自学ノートでAIを使うときの約束も読めるよ</a>。</p>
 </section>
 
+<div class="az-practice">
+
+<div class="az-problem">
+
 ## カギ①　「だれに・条件」をハッキリ書く
 
 「遠足の持ち物をおしえて」だけだと、夏の海なのか、秋の山なのか、相手にはわからないよ。相手がまよわないように**条件**をそえよう。
 
 - あいまい：「遠足の持ち物をおしえて」
 - 設計図あり：「小学4年生の秋の山への遠足で、リュックに入る持ち物を5つ以内で、雨対策も1つ入れておしえて」
+
+<details class="az-hint">
+  <summary>ヒントを見る</summary>
+  <p>本をえらぶ人は、読む人について何がわかると助かるかな？</p>
+  <details>
+    <summary>もう一つのヒント</summary>
+    <p>「何年生」「何について」「何さつ」の三つがわかる聞き方をさがそう。</p>
+  </details>
+</details>
 
 <Quiz
   id="az-prompt-condition"
@@ -103,9 +116,22 @@ import Quiz from '../../../components/Quiz.astro';
   explanation="対象（小学4年生）・テーマ（海の生きもの）・数（3さつ）の条件がそろっていると、相手もぴったりな本をえらびやすいよ。"
 />
 
+</div>
+
+<div class="az-problem">
+
 ## カギ②　「順番・形」をステップで伝える
 
 ロボットや人にやり方を伝えるときは、**1つずつ順番に**書くとまちがいが減るよ。また「表にして」「番号つきリストで」と**答えの形**を伝えると、読みやすくなるよ。
+
+<details class="az-hint">
+  <summary>ヒントを見る</summary>
+  <p>紙を持ったつもりで、最初にどこを折るか考えよう。</p>
+  <details>
+    <summary>もう一つのヒント</summary>
+    <p>一つ折ったあと、次に動かす場所までわかるメモはどれかな？</p>
+  </details>
+</details>
 
 <Quiz
   id="az-prompt-order"
@@ -121,11 +147,24 @@ import Quiz from '../../../components/Quiz.astro';
   explanation="①②③と手順を分けると、どこで何をすればよいか一目でわかるね。「うまいこと」「ていねいに」のようなあいまいな言葉を減らすのがコツだよ。"
 />
 
+</div>
+
+<div class="az-problem">
+
 ## カギ③　「見本（例）」を1つそえる
 
 言葉だけで説明しにくいときは、**「たとえば、こんな形にしてね」**と、自分で作った短い見本を一つそえよう。人の名前や写真は入れないよ。
 
 > 例：「日本の都道府県のクイズを3問作って。見本：『Q. りんごの生産が多い東北の県は？ A. 青森県』」
+
+<details class="az-hint">
+  <summary>ヒントを見る</summary>
+  <p>見本の中で、質問と答えがどんな順番に並んでいるか見よう。</p>
+  <details>
+    <summary>もう一つのヒント</summary>
+    <p>自分が同じ形で書くとき、見本があると何をまねできるかな？</p>
+  </details>
+</details>
 
 <Quiz
   id="az-prompt-example"
@@ -140,6 +179,10 @@ import Quiz from '../../../components/Quiz.astro';
   answer={0}
   explanation="見本を1つ見せると、文の長さや「QとAの並べ方」などのルールがひと目で伝わるよ。条件と組み合わせるとさらに強いね！"
 />
+
+</div>
+
+</div>
 
 ## おうちワーク　わたしの「つたえる設計図」
 

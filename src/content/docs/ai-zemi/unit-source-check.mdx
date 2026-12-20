@@ -29,7 +29,7 @@ content_status:
     - /ai-zemi/unit-graph-detective/
     - /ai-zemi/day-2-ai-detective/
     - /social/grade-5/media/
-  update_note: "AIの答えを照合対象と明示。公式発表にも変更があるため、既存の三択の後に、小5社会のお話会を原文・更新日時・転載元までたどって訂正する紙の練習を追加。"
+  update_note: "AIの答えを照合対象と明示。公式発表にも変更があるため、既存の三択の後に、小5社会のお話会を原文・更新日時・転載元までたどって訂正する紙の練習を追加。1問ずつの表示と一覧を切り替えられるようにし、2段階のヒントを追加。"
 ---
 
 import AiZemiBoot from '../../../components/AiZemiBoot.astro';
@@ -56,9 +56,22 @@ import Quiz from '../../../components/Quiz.astro';
   </figure>
 </section>
 
+<div class="az-practice">
+
+<div class="az-problem">
+
 ## ワザ①　「一次情報（おおもと）」をさがす
 
 だれかが自分で調べたり発表したりした**おおもとの<ruby>記録<rt>きろく</rt></ruby>**を「<ruby>一次情報<rt>いちじじょうほう</rt></ruby>」というよ。予定を知りたいときは、決めた人のお知らせを見つけて、その後にかわっていないかも見よう。
+
+<details class="az-hint">
+  <summary>ヒントを見る</summary>
+  <p>運動会を開くかどうか、だれが決めるのかな？</p>
+  <details>
+    <summary>もう一つのヒント</summary>
+    <p>決めた人から、今年の運動会について届いたお知らせをさがそう。</p>
+  </details>
+</details>
 
 <Quiz
   id="az-source-primary"
@@ -74,9 +87,22 @@ import Quiz from '../../../components/Quiz.astro';
   explanation="延期を決める学校じしんが出す公式れんらくが「一次情報」だよ。予想や去年の記録だけでは今年の判断はできないね。"
 />
 
+</div>
+
+<div class="az-problem">
+
 ## ワザ②　1つだけで決めず「複数くらべる」
 
 たった1人の感想や、1つの動画だけを見ると、**かたより（バイアス）**に気づきにくいことがあるよ。たとえば、商品を売る会社はよいところを中心に紹介するよね。ちがう立場の情報もくらべよう。
+
+<details class="az-hint">
+  <summary>ヒントを見る</summary>
+  <p>「一番」と言っている人のほかにも、使った人はいるかな？</p>
+  <details>
+    <summary>もう一つのヒント</summary>
+    <p>同じ動画を何度も見るときと、別の人の話や実物とくらべるとき。新しくわかるのはどんなことかな？</p>
+  </details>
+</details>
 
 <Quiz
   id="az-source-cross"
@@ -92,9 +118,22 @@ import Quiz from '../../../components/Quiz.astro';
   explanation="1つの情報源をくり返し見ても新しい視点は増えないよ。ちがう人の意見や実物とくらべる「複数照合」が大切だね。"
 />
 
+</div>
+
+<div class="az-problem">
+
 ## ワザ③　AIの得意なこと・苦手なこと（限界）を知る
 
 <ruby>生成<rt>せいせい</rt></ruby>AIは、文章をわかりやすく言いかえたり、アイデアを広げたりするのが得意だよ。でも、**新しいできごと・その町だけのルール・細かい数字**は、本当らしい言葉でまちがえることがあるよ。
+
+<details class="az-hint">
+  <summary>ヒントを見る</summary>
+  <p>「今日」がいつもと同じ時間だとはかぎらないね。</p>
+  <details>
+    <summary>もう一つのヒント</summary>
+    <p>時間が変わったとき、だれが最新のお知らせを出すかな？</p>
+  </details>
+</details>
 
 <Quiz
   id="az-source-ai-limit"
@@ -109,6 +148,10 @@ import Quiz from '../../../components/Quiz.astro';
   answer={1}
   explanation="地域の最新スケジュールや臨時休館は変わることがあるよ。AIの答えはきっかけにして、最後は公式情報（一次情報）で確かめよう。"
 />
+
+</div>
+
+</div>
 
 <section class="az-section-box" id="story-time">
   <span class="az-card-tag">小5・6の発展　紙とえんぴつで調べよう</span>

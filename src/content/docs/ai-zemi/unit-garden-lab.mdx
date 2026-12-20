@@ -22,7 +22,7 @@ review:
 content_status:
   claim_status: tentative
   related_pages: [/ai-zemi/day-3-world-simulator/, /math/grade-4/area/]
-  update_note: "しくみ実験の特集。長方形の辺を1 mずつ変えて周りと面積を比べる。"
+  update_note: "しくみ実験の特集。長方形の辺を1 mずつ変えて周りと面積を比べる。ふり返りの問題に2段階のヒントを追加。"
 ---
 
 import AiZemiBoot from '../../../components/AiZemiBoot.astro';
@@ -58,6 +58,15 @@ import Quiz from '../../../components/Quiz.astro';
 **考えるヒント**　周りは、たてと横が2本ずつ。面積は、1 m²（1平方メートル）のマスが何こ入るかだよ。たてと横を入れかえても、同じマスの数になるかな？
 
 ## まなピコに教えよう
+
+<details class="az-hint">
+  <summary>ヒントを見る</summary>
+  <p>花だんを二つかいて、周りの長さと中の広さを分けてくらべよう。</p>
+  <details>
+    <summary>もう一つのヒント</summary>
+    <p>周りは（たて ＋ 横）× 2、面積はたて × 横。両方の花だんで計算しよう。</p>
+  </details>
+</details>
 
 <Quiz id="az-sim-garden-q1" area="day-3" tags={['system', 'calc']}
   question="たて2 m、横8 mの花だんを、たて4 m、横6 mにするとどうなる？"

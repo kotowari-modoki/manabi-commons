@@ -32,7 +32,7 @@ content_status:
     - /japanese/grade-3-kanji-aquarium/
     - /math/grade-5-cosmo-quest/
     - /math/sho4-hissan-practice/
-  update_note: "小3〜6の文章題特集を案内し、学年コースの切り替えを廃止した現在の構成に説明を合わせた。"
+  update_note: "小3〜6の文章題特集を案内し、学年コースの切り替えを廃止した現在の構成に説明を合わせた。1問ずつの表示と一覧を切り替えられるようにし、2段階のヒントを追加。"
 ---
 
 import AnimatedStep from '../../../components/AnimatedStep.astro';
@@ -96,7 +96,20 @@ import AiZemiBoot from '../../../components/AiZemiBoot.astro';
   ]}
 />
 
+<div class="az-practice">
+
+<div class="az-problem">
+
 ### ステップ2：計算の暗号にチャレンジ
+
+<details class="az-hint">
+  <summary>ヒントを見る</summary>
+  <p>24を、計算しやすい二つの数に分けてみよう。</p>
+  <details>
+    <summary>もう一つのヒント</summary>
+    <p>20 × 5 と 4 × 5 を計算して、あわせてみよう。</p>
+  </details>
+</details>
 
 <Quiz
   id="az-d1-34-q1"
@@ -108,6 +121,19 @@ import AiZemiBoot from '../../../components/AiZemiBoot.astro';
   explanation="20×5＝100、4×5＝20。あわせて120です！24の半分12に10をかけて120とする方法もあります。"
 />
 
+</div>
+
+<div class="az-problem">
+
+<details class="az-hint">
+  <summary>ヒントを見る</summary>
+  <p>1日分の15分を、何日分集めるのかな？</p>
+  <details>
+    <summary>もう一つのヒント</summary>
+    <p>15 ＋ 15 ＋ 15 ＋ 15 を、かけ算で書いてみよう。</p>
+  </details>
+</details>
+
 <Quiz
   id="az-d1-34-q2"
   area="day-1"
@@ -118,11 +144,24 @@ import AiZemiBoot from '../../../components/AiZemiBoot.astro';
   explanation="15 × 4 ＝ 60分です。60分はちょうど1時間ですね。"
 />
 
+</div>
+
+<div class="az-problem">
+
 ### ステップ3：ことばの暗号（文章から根拠をさがそう）
 
 > **研究所メモ**
 > 図書館のしずかなコーナーは、月曜から金曜の午後3時〜5時に開いています。
 > 土曜と日曜は午前10時〜午後4時まで使えます。飲みものは、ふたのしまる水とうだけ持ちこめます。
+
+<details class="az-hint">
+  <summary>ヒントを見る</summary>
+  <p>メモの「月曜から金曜」と「土曜と日曜」に分けて、開いている時間を見よう。</p>
+  <details>
+    <summary>もう一つのヒント</summary>
+    <p>曜日と時こくを一つずつくらべよう。飲みものは、入れものにも注目だよ。</p>
+  </details>
+</details>
 
 <Quiz
   id="az-d1-34-q3"
@@ -138,6 +177,10 @@ import AiZemiBoot from '../../../components/AiZemiBoot.astro';
   answer={0}
   explanation="月曜〜金曜は午後3時〜5時に開いているので、金曜の午後4時は開いています。土曜は午後4時まで、持ちこめるのは「ふたのしまる水とうだけ」です。"
 />
+
+</div>
+
+</div>
 
 <section class="az-section-box">
   <h3>📚 もっと紙でやってみたいときは</h3>
@@ -167,7 +210,20 @@ import AiZemiBoot from '../../../components/AiZemiBoot.astro';
   ]}
 />
 
+<div class="az-practice">
+
+<div class="az-problem">
+
 ### ステップ2：計算の暗号にチャレンジ
+
+<details class="az-hint">
+  <summary>ヒントを見る</summary>
+  <p>20％は、もとのねだんから引いてもらえる分だよ。</p>
+  <details>
+    <summary>もう一つのヒント</summary>
+    <p>もとのねだんを100％とすると、はらうのは何％かな？　その割合を小数にして400にかけよう。</p>
+  </details>
+</details>
 
 <Quiz
   id="az-d1-56-q1"
@@ -179,6 +235,19 @@ import AiZemiBoot from '../../../components/AiZemiBoot.astro';
   explanation="20%引きは定価の80%（0.8倍）です。400 × 0.8 ＝ 320円になります。"
 />
 
+</div>
+
+<div class="az-problem">
+
+<details class="az-hint">
+  <summary>ヒントを見る</summary>
+  <p>わる数の0.4を整数にするには、何倍すればいいかな？</p>
+  <details>
+    <summary>もう一つのヒント</summary>
+    <p>わられる数の3.6も同じように10倍して、整数どうしのわり算にしよう。</p>
+  </details>
+</details>
+
 <Quiz
   id="az-d1-56-q2"
   area="day-1"
@@ -189,11 +258,24 @@ import AiZemiBoot from '../../../components/AiZemiBoot.astro';
   explanation="わる数とわられる数をどちらも10倍すると 36 ÷ 4 ＝ 9。答えの大きさの見当（3.6の中に0.4はいくつ？）も大切です。"
 />
 
+</div>
+
+<div class="az-problem">
+
 ### ステップ3：ことばの暗号（根拠と主張を読み分けよう）
 
 > **研究所メモ**
 > クラスのアンケートでは、回答した28人のうち21人が「図書室に科学マンガを増やしてほしい」と答えました。
 > ただし、まだ回答していない人が4人います。委員会では、残りの4人の意見も聞いたうえで希望リストを出す予定です。
+
+<details class="az-hint">
+  <summary>ヒントを見る</summary>
+  <p>「回答した人」と「まだ回答していない人」を分けてみよう。</p>
+  <details>
+    <summary>もう一つのヒント</summary>
+    <p>回答した人のうちの割合は21 ÷ 28で調べよう。「予定」と「もうやったこと」のちがいにも注目だよ。</p>
+  </details>
+</details>
 
 <Quiz
   id="az-d1-56-q3"
@@ -209,6 +291,10 @@ import AiZemiBoot from '../../../components/AiZemiBoot.astro';
   answer={1}
   explanation="21 ÷ 28 ＝ 0.75（75%）です。未回答が4人いるため「全員」ではなく、提出も「予定」段階です。"
 />
+
+</div>
+
+</div>
 
 <section class="az-section-box">
   <h3>🚀 もっと算数に挑戦したいときは</h3>
