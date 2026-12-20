@@ -30,7 +30,7 @@ content_status:
     - /japanese/grade-3-kanji-aquarium/
     - /math/grade-5-cosmo-quest/
     - /parent-guide/habit-tracking-sheet/
-  update_note: "AIゼミ Phase 1 基盤更新：案内ロボを「まなピコ」へ改称し、v2 学習きろく（週間リズム・お休みチケット・XP・バッジLv.1〜2・手動バックアップ）とお祝い演出を追加。まなピコの効果音と、学習で育つ5段階の姿を追加。3Dの島からも単元を選べるようにし、島のリンクにクリアと復習を表示。島の地図、ミニチャレンジ、5日分のミッションへの近道を表紙に追加。端末の記録から取り組み中の単元へ戻れるようにし、地図とミッションから単元を選びやすくした。未レビュー教材のため保護者確認を必須としている。"
+  update_note: "AIゼミ Phase 1 基盤更新：案内ロボを「まなピコ」へ改称し、v2 学習きろく（週間リズム・お休みチケット・XP・バッジLv.1〜2・手動バックアップ）とお祝い演出を追加。まなピコの効果音と、学習で育つ5段階の姿を追加。3Dの島からも単元を選べるようにし、島のリンクにクリアと復習を表示。島の地図、ミニチャレンジ、5日分のミッションへの近道を表紙に追加。端末の記録から取り組み中の単元へ戻れるようにし、地図とミッションから単元を選びやすくした。島ごとの習得数と再開先を表示し、島の間を直接行き来できるようにした。未レビュー教材のため保護者確認を必須としている。"
 ---
 
 import { Icon } from '@astrojs/starlight/components';
@@ -117,15 +117,23 @@ import AiZemiBoot from '../../../components/AiZemiBoot.astro';
             <use href={'/manabi-commons/images/ai-zemi/islands.svg#' + cat.id} />
             <use class="az-island-flag" href="/manabi-commons/images/ai-zemi/islands.svg#flag" />
           </svg>
-          <small>Day {i + 1}</small>
-          <span>{cat.name}</span>
-          <small data-az-map-status></small>
+          <span class="az-island-info">
+            <span class="az-island-day">Day {i + 1}<small data-az-island-guide></small></span>
+            <span class="az-island-name">{cat.name}</span>
+            <small data-az-map-status></small>
+            <span class="az-island-progress">
+              <span class="az-island-track" aria-hidden="true">
+                {cat.units.filter(unit => unit.href).map(unit => <i data-az-segment={unit.id} />)}
+              </span>
+              <span data-az-island-count>0 / {cat.units.filter(unit => unit.href).length}</span>
+            </span>
+          </span>
         </a>
       ))}
     </nav>
   </div>
   <div class="az-map-actions">
-    <span>島をえらぶと単元が開くよ。旗はクリアのしるし。</span>
+    <span>島をえらぶと単元が開くよ。数字はマスターした数、旗は島をクリアしたしるし。</span>
     <a href="#az-all">全単元を見る <Icon name="down-arrow" /></a>
   </div>
   <div id="az-all" class="az-curriculum-map" data-az-curriculum-map tabindex="-1">

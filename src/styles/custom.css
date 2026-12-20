@@ -5824,22 +5824,35 @@ main:has(.bench-memo) h1 {
           gap: 0;
           background: none;
           padding: 0;
+          --island-track: var(--mc-rule);
+          --island-fill: var(--az-label);
         }
         .az-island {
-          grid-template-columns: 4.8rem auto 1fr;
+          grid-template-columns: 4.8rem minmax(0, 1fr);
           align-items: center;
-          justify-items: start;
+          justify-items: stretch;
           width: 100%;
-          gap: 0 .6rem;
-          padding: .45rem;
+          gap: .8rem;
+          padding: .55rem .65rem;
           color: var(--mc-ink);
           font-size: 1rem;
           border-bottom: 1px solid var(--mc-rule);
           border-radius: 0;
-          svg { grid-row: span 2; }
-          small:first-of-type { color: var(--az-label); }
-          span { grid-row: 2; grid-column: 2 / -1; }
-          small:last-child { justify-self: end; }
+          &[data-suggested] {
+            border-color: transparent;
+            border-radius: .8rem;
+            background: var(--mc-wash);
+          }
+          &:is(:hover, :focus-visible) { background: var(--mc-wash); }
+        }
+        .az-island-info {
+          grid-template-columns: 1fr auto;
+          align-items: center;
+          justify-items: start;
+          column-gap: .25rem;
+          small[data-az-map-status] { grid-column: 2; grid-row: 1; color: var(--az-label); order: 0; }
+          .az-island-name, .az-island-progress { grid-column: 1 / -1; }
+          .az-island-day { display: flex; color: var(--az-label); gap: .35rem; align-items: center; flex-wrap: wrap; }
         }
       }
     }
@@ -5962,6 +5975,8 @@ main:has(.bench-memo) h1 {
 }
 
 .az-map-route {
+  --island-track: #12577c42;
+  --island-fill: #075b55;
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
@@ -5998,9 +6013,73 @@ main:has(.bench-memo) h1 {
 .az-island:nth-child(5) svg { color: #c3b1fa; }
 .az-island:not([data-mastered]) .az-island-flag { display: none; }
 
-.az-island:is(:focus-visible, :hover) span {
+.az-island:is(:focus-visible, :hover) .az-island-name {
   text-decoration: underline;
   text-underline-offset: 0.22em;
+}
+
+.az-island-info {
+  width: 100%;
+  display: grid;
+  justify-items: center;
+  line-height: 1.45;
+  gap: .15rem;
+  small { font-size: .75rem; }
+  small:empty { display: none; }
+  [data-az-map-status], [data-az-island-guide] { order: 1; }
+}
+
+.az-island-day, .az-island-progress {
+  font-size: .8rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.az-island-day { display: contents; }
+
+.az-island-day [data-az-island-guide],
+.az-map-pin[data-suggested] {
+  color: #472f02;
+  background: #ffdb70;
+}
+
+.az-island-day [data-az-island-guide] {
+  padding: .08rem .35rem;
+  border-radius: .4rem;
+  font-size: .73rem;
+}
+
+.az-island-progress {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding-inline: .1rem;
+  gap: .5rem;
+}
+
+.az-island-track {
+  display: flex;
+  flex: 1;
+  gap: 2px;
+  i {
+    height: .43rem;
+    flex: 1;
+    border-radius: .15rem;
+    background: var(--island-track);
+  }
+  [data-state="mastered"] { background: var(--island-fill); }
+  [data-state="in_progress"] {
+    background: repeating-linear-gradient(120deg, var(--island-fill) 0 2px, transparent 2px 4px);
+    box-shadow: inset 0 0 0 1px var(--island-fill);
+  }
+}
+
+@media (width < 48rem) {
+  .az-map-route .az-island { width: clamp(5rem, 31%, 8rem); }
+  .az-island-progress {
+    flex-direction: column;
+    gap: .15rem;
+  }
+  .az-island-track { width: 85%; flex: none; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -6015,7 +6094,8 @@ main:has(.bench-memo) h1 {
 }
 
 .az-curriculum-cat:target {
-  outline: 3px solid var(--az-primary);
+  border-color: var(--az-label);
+  &:focus-visible { outline: 3px solid var(--az-label); outline-offset: .15rem; }
 }
 
 .az-map-boat {
@@ -6696,6 +6776,48 @@ main:has(.bench-memo) h1 {
   background: var(--sl-color-bg, #ffffff);
 }
 
+.az-island-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: -.45rem 0 .8rem;
+  padding-bottom: .35rem;
+  border-bottom: 1px solid var(--az-border);
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    font-weight: 700;
+    font-size: .9rem;
+    color: var(--az-label);
+  }
+}
+
+.az-island-goal {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: .25rem .9rem;
+  min-height: 3rem;
+  margin-bottom: 1rem;
+  padding: .75rem 1rem;
+  font-weight: 700;
+  border-radius: .75rem;
+  background: var(--az-primary);
+  color: white;
+  text-decoration: none;
+  strong { font-size: .85rem; }
+  &::after { content: '→'; grid-column: -2; }
+  &:is(:hover, :focus-visible) { text-decoration: underline; }
+  @media (width < 40rem) {
+    grid-template-columns: minmax(0, 1fr) auto;
+    &::after { grid-row: 1 / 3; }
+  }
+}
+
+/* 全単元の一覧では、各島の移動リンクの繰り返しを省く。 */
+.az-curriculum-map:target :is(.az-island-nav, .az-island-goal) { display: none; }
+
 .az-curriculum-cat-head {
   display: flex;
   flex-wrap: wrap;
@@ -6706,7 +6828,8 @@ main:has(.bench-memo) h1 {
 }
 
 .az-curriculum-cat-title {
-  font-size: 0.98rem;
+  margin: 0;
+  font-size: 1.2rem;
   font-weight: 800;
 }
 

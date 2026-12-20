@@ -114,6 +114,54 @@ it('refreshes the study link, including the step, as an attempt is saved and com
 });
 
 describe('island navigation', () => {
+  it('shows progress and points to the same unfinished unit on the island and the map', () => {
+    document.body.innerHTML = `
+      <a data-az-island="day-1"><span data-az-island-count></span><span data-az-island-guide></span></a>
+      <a data-az-island="day-2"><span data-az-island-count></span><span data-az-island-guide></span></a>
+      <span data-az-pin="day-1"></span><span data-az-pin="day-2"></span>
+      <div data-az-curriculum-map></div>`;
+    bootAiZemi();
+    const [first, second] = document.querySelectorAll('[data-az-island]');
+    expect(first.textContent).toContain('0 / 8');
+    expect(second.textContent).toContain('0 / 4');
+    expect(first.textContent).toContain('おすすめ');
+    function solve(id: string) {
+      document.dispatchEvent(new CustomEvent('manabi:quiz-answer', { detail: { id, area: 'day-2', correct: true } }));
+    }
+    solve('az-detective-56-1');
+    expect(first.textContent).not.toContain('おすすめ');
+    expect(second.textContent).toContain('つづき');
+    expect(document.querySelector('[data-az-pin][data-suggested]')?.getAttribute('data-az-pin')).toBe('day-2');
+    const island = document.getElementById('island-day-2')!;
+    const next = () => island.querySelector<HTMLAnchorElement>('.az-unit-card--recommended');
+    expect(next()?.hash).toBe('#step-2');
+    expect(island.querySelector<HTMLAnchorElement>('.az-island-goal')?.href).toBe(next()?.href);
+    expect(next()?.textContent).toContain('1/2');
+    solve('az-detective-56-2');
+    expect(second.textContent).toContain('1 / 4');
+    expect(next()?.hash).toBe('#step-1');
+    expect(first.textContent).toContain('おすすめ');
+    expect(island.querySelectorAll('a.az-unit-card')).toHaveLength(4);
+  });
+
+  it('keeps completed islands open for review and links both ends of the route', () => {
+    document.body.innerHTML = `
+      <a data-az-island="day-4"><span data-az-island-count></span><span data-az-map-status></span></a>
+      <div data-az-curriculum-map></div>`;
+    const store = createEmptyStore();
+    for (const n of [1, 2, 3, 4]) {
+      store.profiles.default = recordMission(store.profiles.default, { missionId: 'day-4-step-' + n, stamp: 'wakatta' }).profile;
+    }
+    localStorage.setItem(STORAGE_KEYS.storeV2, JSON.stringify(store));
+    bootAiZemi();
+    expect(document.querySelector('[data-az-island]')?.textContent).toContain('4 / 4');
+    expect(document.querySelector('[data-az-map-status]')?.textContent).toContain('全単元マスター');
+    expect(document.querySelector('#island-day-4 .az-island-goal')).toBeNull();
+    expect(document.querySelectorAll('#island-day-4 a.az-unit-card--mastered')).toHaveLength(4);
+    expect(document.querySelector('#island-day-1 a[href="#island-day-5"]')).toBeTruthy();
+    expect(document.querySelector('#island-day-5 a[href="#island-day-1"]')).toBeTruthy();
+  });
+
   it('keeps the selected island as the same fragment target while updating progress', () => {
     document.body.innerHTML = '<div data-az-curriculum-map><p class="az-curriculum-fallback">…</p></div>';
     bootAiZemi();

@@ -82,6 +82,21 @@ describe('study suggestion', () => {
     }).profile;
     expect(suggest(next)?.id).toBe('news-2');
   });
+
+  it('keeps each island’s own latest attempt and skips unavailable or finished units', () => {
+    let profile = answer(createEmptyProfile(), 'az-logic-table', 7);
+    profile = answer(profile, 'az-words-3-1', 8);
+    profile = recordSimulatorRun(profile, 'juice-5day', false, new Date(2026, 11, 9)).profile;
+    const curriculum = deriveCurriculumProgress(profile);
+    const [logic, detective, lab] = curriculum.categories;
+    expect(deriveStudySuggestion(profile, logic)?.id).toBe('words-3');
+    expect(deriveStudySuggestion(profile, detective)?.id).toBe('detective-1');
+    expect(deriveStudySuggestion(profile, lab)).toBe(deriveStudySuggestion(profile, curriculum));
+    for (const unit of logic.units) unit.status = 'mastered';
+    logic.units[0].href = null;
+    logic.units[0].status = 'not_started';
+    expect(deriveStudySuggestion(profile, logic)).toBeNull();
+  });
 });
 
 describe('localDateKey & weekKeyForDate', () => {

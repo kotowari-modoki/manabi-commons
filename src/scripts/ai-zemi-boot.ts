@@ -31,6 +31,8 @@ import {
   withActiveProfile,
   type AiZemiProfileV2,
   type AiZemiStoreV2,
+  type DerivedCurriculumCategory,
+  type DerivedCurriculumUnit,
   type GradeBand,
   type StampId,
   type ThemeId,
@@ -644,12 +646,11 @@ function applyGradeBand(band: GradeBand): void {
   });
 }
 
-function renderStudyStart(profile: AiZemiProfileV2, curriculum: ReturnType<typeof deriveCurriculumProgress>): void {
+function renderStudyStart(unit: DerivedCurriculumUnit | null): void {
   const root = document.querySelector('[data-az-study]');
   const link = root?.querySelector<HTMLAnchorElement>('[data-az-study-link]');
   if (!root || !link) return;
 
-  const unit = deriveStudySuggestion(profile, curriculum);
   const resume = unit?.status === 'in_progress';
   const progress = resume && unit.totalQuestions ? `　${unit.solvedCount} / ${unit.totalQuestions}問 正解` : '';
   root.querySelector('[data-az-study-label]')!.textContent =
@@ -658,6 +659,54 @@ function renderStudyStart(profile: AiZemiProfileV2, curriculum: ReturnType<typeo
   root.querySelector('p')!.textContent = unit?.shortDesc ?? '気になる単元をえらんで、もう一度やってみよう。';
   link.href = unit?.href ?? '#az-all';
   link.querySelector('span')!.textContent = resume ? 'つづきから' : unit ? 'はじめる' : '単元をえらぶ';
+}
+
+function islandNavigation(categories: DerivedCurriculumCategory[], index: number) {
+  const nav = document.createElement('nav');
+  nav.className = 'az-island-nav';
+  nav.setAttribute('aria-label', `${categories[index].name}から移動`);
+  const previous = categories.at(index - 1)!;
+  const next = categories[(index + 1) % categories.length];
+  for (const [href, label, name] of [
+    [`#island-${previous.id}`, '← 前の島', previous.name],
+    ['#az-atlas', '島の地図', ''],
+    [`#island-${next.id}`, '次の島 →', next.name],
+  ]) {
+    const link = document.createElement('a');
+    link.href = href;
+    link.textContent = label;
+    if (name) link.setAttribute('aria-label', `${label}　${name}`);
+    nav.append(link);
+  }
+  return nav;
+}
+
+function renderIslandLink(
+  category: DerivedCurriculumCategory,
+  suggestion: DerivedCurriculumUnit | null,
+  cleared: boolean,
+  review: boolean,
+) {
+  const selected = suggestion?.categoryId === category.id;
+  document.querySelector(`[data-az-pin="${category.id}"]`)?.toggleAttribute('data-suggested', selected);
+  const link = document.querySelector(`[data-az-island="${category.id}"]`);
+  if (!link) return;
+  link.toggleAttribute('data-mastered', cleared);
+  link.toggleAttribute('data-suggested', selected);
+  const guide = link.querySelector('[data-az-island-guide]');
+  if (guide) guide.textContent = selected ? (suggestion?.status === 'in_progress' ? 'つづき' : 'おすすめ') : '';
+  const count = link.querySelector('[data-az-island-count]');
+  if (count) count.textContent = `${category.masteredCount} / ${category.availableCount}`;
+  for (const unit of category.units) {
+    link.querySelector(`[data-az-segment="${unit.id}"]`)?.setAttribute('data-state', unit.status);
+  }
+  const status = link.querySelector('[data-az-map-status]');
+  if (status) {
+    const complete = category.availableCount > 0 && category.masteredCount === category.availableCount;
+    const label = complete ? '全単元マスター' : cleared ? 'クリア' : '';
+    const partial = !selected && category.units.some(unit => unit.status === 'in_progress');
+    status.textContent = [label, partial && 'とちゅう', review && '復習'].filter(Boolean).join('・');
+  }
 }
 
 function renderAll(profile: AiZemiProfileV2): void {
@@ -672,7 +721,8 @@ function renderAll(profile: AiZemiProfileV2): void {
   const isLower = profile.settings.gradeBand === '3-4';
 
   const curriculum = deriveCurriculumProgress(profile);
-  renderStudyStart(profile, curriculum);
+  const suggestion = deriveStudySuggestion(profile, curriculum);
+  renderStudyStart(suggestion);
   const growth = deriveManapikoGrowth(profile, curriculum);
   document.querySelectorAll<HTMLElement>('[data-az-manapiko-btn]').forEach(btn => {
     btn.dataset.stage = String(growth.stage);
@@ -729,14 +779,7 @@ function renderAll(profile: AiZemiProfileV2): void {
   const completedAreaSet = new Set<string>(badges.filter((b) => b.level >= 1).map((b) => b.area));
   curriculum.categories.forEach((cat) => {
     if (cat.masteredCount >= 1) completedAreaSet.add(cat.id);
-    const link = document.querySelector(`[data-az-island="${cat.id}"]`);
-    const done = completedAreaSet.has(cat.id);
-    link?.toggleAttribute('data-mastered', done);
-    const status = link?.querySelector('[data-az-map-status]');
-    if (status) {
-      const review = mapProgress.reviewAreas.includes(cat.id);
-      status.textContent = [done && 'クリア', review && '復習'].filter(Boolean).join('・');
-    }
+    renderIslandLink(cat, suggestion, completedAreaSet.has(cat.id), mapProgress.reviewAreas.includes(cat.id));
   });
   const completedAreaIds = [...completedAreaSet];
   document.querySelectorAll<HTMLElement>('[data-az-map-webgl]').forEach((el) => {
@@ -772,7 +815,7 @@ function renderAll(profile: AiZemiProfileV2): void {
   });
   document.querySelectorAll<HTMLElement>('[data-az-curriculum-map]').forEach((container) => {
     container.querySelector('.az-curriculum-fallback')?.remove();
-    curriculum.categories.forEach((cat) => {
+    curriculum.categories.forEach((cat, index) => {
       // Replacing the fragment target would close the selected island on every update.
       const id = `island-${cat.id}`;
       let catEl = container.querySelector<HTMLElement>(`#${id}`);
@@ -786,13 +829,27 @@ function renderAll(profile: AiZemiProfileV2): void {
 
       const head = document.createElement('div');
       head.className = 'az-curriculum-cat-head';
-      const title = document.createElement('div');
+      const title = document.createElement('h3');
       title.className = 'az-curriculum-cat-title';
-      title.textContent = `${cat.icon} ${cat.name}`;
+      title.textContent = `Day ${index + 1}　${cat.name}`;
       const sub = document.createElement('span');
       sub.className = 'az-curriculum-cat-sub';
       sub.textContent = `${cat.subtitle}（${cat.masteredCount}/${cat.availableCount} マスター）`;
       head.append(title, sub);
+
+      const goal = deriveStudySuggestion(profile, cat);
+      const intro = [islandNavigation(curriculum.categories, index), head];
+      if (goal?.href && goal.status === 'in_progress') {
+        const start = document.createElement('a');
+        start.className = 'az-island-goal';
+        start.href = goal.href;
+        const action = document.createElement('strong');
+        action.textContent = 'つづきから';
+        const destination = document.createElement('span');
+        destination.textContent = goal.title;
+        start.append(action, destination);
+        intro.push(start);
+      }
 
       const unitGrid = document.createElement('div');
       unitGrid.className = 'az-unit-grid';
@@ -801,7 +858,7 @@ function renderAll(profile: AiZemiProfileV2): void {
         const isAvailable = Boolean(unit.href);
         const card = document.createElement(isAvailable ? 'a' : 'div');
         card.className = `az-unit-card az-unit-card--${isAvailable ? unit.status : 'upcoming'}`;
-        if (unit.isRecommended) card.classList.add('az-unit-card--recommended');
+        if (unit === goal) card.classList.add('az-unit-card--recommended');
         if (isAvailable && unit.href) {
           (card as HTMLAnchorElement).href = unit.href;
         }
@@ -814,19 +871,16 @@ function renderAll(profile: AiZemiProfileV2): void {
 
         const stateBadge = document.createElement('span');
         stateBadge.className = 'az-unit-state';
-        const progressLabel =
-          unit.totalQuestions > 0 ? `${unit.solvedCount}/${unit.totalQuestions}` : '挑戦中';
         if (!isAvailable) {
           stateBadge.textContent = '🔒 じゅんび中';
         } else if (unit.status === 'mastered') {
           stateBadge.textContent = '★ マスター';
-        } else if (unit.isRecommended) {
-          stateBadge.textContent =
-            unit.status === 'in_progress' ? `✨ 挑戦中 ${progressLabel}` : '✨ つぎはここ！';
         } else if (unit.status === 'in_progress') {
-          stateBadge.textContent = `▶ ${progressLabel}`;
+          stateBadge.textContent = unit.totalQuestions ? `▶ ${unit.solvedCount}/${unit.totalQuestions}問 正解` : '▶ とちゅう';
+        } else if (unit === goal) {
+          stateBadge.textContent = 'つぎはここ！';
         } else {
-          stateBadge.textContent = 'GO →';
+          stateBadge.textContent = 'ひらく →';
         }
         top.append(stepBadge, stateBadge);
 
@@ -842,7 +896,7 @@ function renderAll(profile: AiZemiProfileV2): void {
         unitGrid.appendChild(card);
       });
 
-      catEl.replaceChildren(head, unitGrid);
+      catEl.replaceChildren(...intro, unitGrid);
     });
   });
 

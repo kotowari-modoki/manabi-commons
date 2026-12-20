@@ -2114,10 +2114,17 @@ export function deriveCurriculumProgress(profile: AiZemiProfileV2): CurriculumPr
 
 // The daily log orders distinct activities within each day. Older answers
 // can outlive that log, so use their dates to find an unfinished unit too.
-export function deriveStudySuggestion(profile: AiZemiProfileV2, curriculum: CurriculumProgressSummary) {
-  const unfinished = curriculum.categories.flatMap(category => category.units)
-    .filter(unit => unit.href && unit.status === 'in_progress');
-  if (!unfinished.length) return curriculum.recommendedUnit;
+export function deriveStudySuggestion(
+  profile: AiZemiProfileV2,
+  scope: CurriculumProgressSummary | DerivedCurriculumCategory,
+) {
+  const units = 'units' in scope ? scope.units : scope.categories.flatMap(category => category.units);
+  const unfinished = units.filter(unit => unit.href && unit.status === 'in_progress');
+  if (!unfinished.length) {
+    return 'units' in scope
+      ? units.find(unit => unit.href && unit.status === 'not_started') ?? null
+      : scope.recommendedUnit;
+  }
 
   const byActivity = new Map<string, DerivedCurriculumUnit>();
   let latest = unfinished[0];
