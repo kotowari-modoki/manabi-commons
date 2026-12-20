@@ -30,9 +30,11 @@ describe('practice navigation', () => {
         <div class="az-problem" data-az-fact-item data-az-fact-id="test" data-az-fact-answer="fact">
           <h2 id="メモ">資料</h2><p>問題文</p>
           <button data-az-fact-btn="fact">事実</button>
+          <div data-az-fact-result hidden></div>
         </div>
         <div class="az-problem" data-az-detective-case data-az-case-id="test">
           <button data-az-claim-btn data-az-is-bug="true">文</button>
+          <div data-az-detective-feedback hidden></div>
         </div>
       </div></div>`;
     return Array.from(document.querySelectorAll<HTMLElement>('.az-problem'));
@@ -85,7 +87,27 @@ describe('practice navigation', () => {
     expect(review.map(p => p.hidden)).toEqual([false, true, true]);
   });
 
-  it('offers the earliest skipped problem only after the last answer, without duplicating the previous button', () => {
+  it('keeps points with each answer instead of covering the next controls, including in expanded mode', () => {
+    const [one, two, three] = mount();
+    bootAiZemi();
+    button('.az-practice-toggle').click();
+    const feedback = one.querySelector<HTMLElement>('.quiz-feedback')!;
+    feedback.hidden = false;
+    feedback.textContent = '正解！';
+    document.dispatchEvent(new CustomEvent('manabi:quiz-answer', { detail: { id: 'az-test', correct: true } }));
+    button('[data-az-fact-btn]').click();
+    button('[data-az-claim-btn]').click();
+    expect(feedback.textContent).toMatch(/正解！.*\+\d+ XP/);
+    expect(two.querySelector('[data-az-fact-result]')?.textContent).toMatch(/せいかい！.*\+\d+ XP/);
+    expect(three.querySelector('[data-az-detective-feedback]')?.textContent).toMatch(/正解！.*\+\d+ XP/);
+    expect(document.querySelector('.az-toast--visible')).toBeNull();
+    button('[data-az-fact-btn]').click();
+    button('[data-az-claim-btn]').click();
+    expect(two.textContent).not.toContain('XP');
+    expect(three.textContent).not.toContain('XP');
+  });
+
+  it('offers the earliest skipped problem after the last answer, without duplicating the previous button', () => {
     const [one, two, three] = mount();
     bootAiZemi();
     const next = button('.az-practice-next');
@@ -110,6 +132,84 @@ describe('practice navigation', () => {
     next.click();
     expect(next.hidden).toBe(true);
     expect(prev.hidden).toBe(false);
+  });
+
+  it('goes past solved questions and returns to earlier gaps without advancing on an answer', () => {
+    const [one, two, three] = mount();
+    bootAiZemi();
+    const next = button('.az-practice-next');
+    button('[data-az-question-id="az-d5-test"]').click();
+    button('[data-az-fact-btn]').click();
+    expect(two.hidden).toBe(false);
+    button('.az-practice-prev').click();
+    expect(next.textContent).toContain('3問目へ');
+    next.click();
+    expect(three.hidden).toBe(false);
+    button('[data-az-claim-btn]').click();
+    button('.az-practice-prev').click();
+    expect(two.hidden).toBe(false);
+    expect(next.textContent).toContain('1問目にもどる');
+    expect(button('.az-practice-prev').hidden).toBe(true);
+    next.click();
+    expect(one.hidden).toBe(false);
+    expect(document.activeElement).toBe(button('[data-az-question-id="az-test"]'));
+  });
+
+  it('shows the record and the paper activity after filling a middle gap, with review still available', () => {
+    const [, two] = mount();
+    const paper = document.createElement('section');
+    paper.setAttribute('data-az-reflection', '');
+    document.querySelector('.az-shell')!.append(paper);
+    bootAiZemi();
+    document.dispatchEvent(new CustomEvent('manabi:quiz-answer', { detail: { id: 'az-test', correct: true } }));
+    button('[data-az-question-id="az-detective-test"]').click();
+    button('[data-az-claim-btn]').click();
+    button('.az-practice-next').click();
+    const finish = document.querySelector<HTMLElement>('.az-practice-finish')!;
+    expect(finish.hidden).toBe(true);
+    button('[data-az-fact-btn]').click();
+    expect(two.hidden).toBe(false);
+    expect(finish.hidden).toBe(false);
+    expect(finish.textContent).toContain('全3問正解');
+    expect(button('.az-practice-next').textContent).toContain('見直す');
+    const saved = localStorage.getItem(STORAGE_KEYS.storeV2);
+    const jump = button('.az-practice-finish button');
+    expect(jump.textContent).toContain('紙');
+    jump.click();
+    expect(document.activeElement).toBe(paper);
+    button('.az-practice-next').click();
+    expect(button('[aria-current="step"]').textContent).toBe('3');
+    button('.az-practice-toggle').click();
+    bootAiZemi();
+    expect(document.querySelectorAll('.az-practice-finish')).toHaveLength(1);
+    expect(finish.hidden).toBe(false);
+    expect(localStorage.getItem(STORAGE_KEYS.storeV2)).toBe(saved);
+    localStorage.clear();
+    bootAiZemi();
+    expect(finish.hidden).toBe(true);
+    expect(button('.az-practice-next').textContent).toContain('次の問題');
+  });
+
+  it.each([
+    ['Step 2', '<div class="az-step-section" id="step-2"><h2>つぎのステップ</h2></div>'],
+    ['ふり返り', '<section data-az-complete-box="day-1"></section>'],
+  ])('offers %s after a completed step without skipping ahead automatically', (label, content) => {
+    mount();
+    const group = document.querySelector<HTMLElement>('.az-practice')!;
+    const step = document.createElement('div');
+    step.className = 'az-step-section';
+    group.before(step);
+    step.append(group);
+    step.insertAdjacentHTML('afterend', content);
+    bootAiZemi();
+    document.dispatchEvent(new CustomEvent('manabi:quiz-answer', { detail: { id: 'az-test', correct: true } }));
+    button('[data-az-fact-btn]').click();
+    button('[data-az-claim-btn]').click();
+    const jump = button('.az-practice-finish button');
+    expect(jump.textContent).toContain(label);
+    expect(document.activeElement).not.toBe(step.nextElementSibling);
+    jump.click();
+    expect(document.activeElement).toBe(step.nextElementSibling);
   });
 
   it('honors links to headings on entry and on hash change', () => {

@@ -7264,7 +7264,8 @@ main:has(.bench-memo) h1 {
   }
 
   .az-practice-nav,
-  .az-practice-footer {
+  .az-practice-footer,
+  .az-practice-finish {
     display: flex;
     gap: .6rem;
     align-items: center;
@@ -7308,7 +7309,7 @@ main:has(.bench-memo) h1 {
       text-underline-offset: .25em;
     }
     .az-practice-next { margin-inline-start: auto; }
-    .az-practice-next, [aria-current="step"] {
+    .az-practice-next:not(.is-review), [aria-current="step"] {
       background: var(--az-primary);
       border-color: transparent;
       color: #fff;
@@ -7324,12 +7325,62 @@ main:has(.bench-memo) h1 {
     scroll-margin-block-start: 1rem;
   }
   .az-practice-footer { border-top: 1px solid var(--az-border); }
+  .az-practice-points {
+    display: inline-block;
+    padding: .14rem .55rem;
+    border-radius: 1rem;
+    background: #ffdf85;
+    color: #472f02;
+    font: 800 .88rem/1.4 var(--mc-round);
+    white-space: nowrap;
+  }
+  .az-practice-footer .is-review {
+    padding-inline: .2rem;
+    background: transparent;
+    border-color: transparent;
+    font-size: .91rem;
+    text-decoration: underline;
+    text-underline-offset: .25em;
+  }
+  .az-practice-finish {
+    background: var(--mc-wash);
+    border-radius: 0 0 1.1rem 1.1rem;
+    font-size: .84rem;
+    img {
+      width: 3rem;
+      border: 2px solid var(--mc-paper);
+      border-radius: 50%;
+      box-shadow: 0 0 0 1px var(--az-border);
+    }
+    strong {
+      display: block;
+      font-size: 1.13rem;
+      color: var(--az-label);
+    }
+    button {
+      margin-inline-start: auto;
+      font-size: 1rem;
+      color: #fff;
+      background: var(--az-primary);
+      &::after { content: ' ↓'; }
+      &:hover { text-decoration: underline; text-underline-offset: .25em; }
+    }
+  }
   @container (max-width: 22rem) {
     .az-practice-nav, .az-practice-footer {
       gap: .4rem;
       padding-inline: .5rem;
       font-size: .9rem;
       .az-practice-toggle { font-size: .82rem; padding: 0; }
+    }
+    .az-practice-footer .is-review { padding-inline: 0; font-size: .84rem; }
+    .az-practice-finish {
+      padding-inline: .5rem;
+      gap: .45rem;
+      font-size: .76rem;
+      img { width: 2.3rem; height: auto; }
+      strong { font-size: 1rem; }
+      button { padding-inline: .55rem; font-size: .9rem; }
     }
   }
   .az-practice .az-problem {
@@ -7443,7 +7494,7 @@ main:has(.bench-memo) h1 {
 }
 
 @media print {
-  .az-practice-nav, .az-practice-footer { display: none; }
+  .az-practice-nav, .az-practice-footer, .az-practice-finish, .az-practice-points { display: none; }
   .az-shell .az-practice > .az-problem[hidden] { display: block !important; }
   .az-problem { break-inside: avoid; }
 }
@@ -7613,7 +7664,7 @@ main:has(.bench-memo) h1 {
   }
 }
 
-.az-shell :is(.quiz-container, [data-az-complete-box], [data-az-lab], .az-section-box)[tabindex="-1"] {
+.az-shell :is(.quiz-container, [data-az-complete-box], [data-az-lab], .az-section-box, .az-step-section, .az-practice + *)[tabindex="-1"] {
   scroll-margin-block-start: 1rem;
   &:focus-visible { outline: 3px solid var(--az-label); outline-offset: .2rem; }
 }

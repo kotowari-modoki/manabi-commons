@@ -32,6 +32,7 @@ import {
   STORAGE_KEYS,
   usePetAbility,
   withActiveProfile,
+  type AnswerResult,
   type AiZemiProfileV2,
   type AiZemiStoreV2,
   type DerivedCurriculumCategory,
@@ -1904,19 +1905,57 @@ function practiceQuestionId(problem: HTMLElement): string {
   return problem.querySelector<HTMLElement>('[data-quiz-id]')?.dataset.quizId ?? '';
 }
 
+function appendPracticePoints(feedback: HTMLElement, result: AnswerResult) {
+  if (result.pointsAwarded <= 0) return;
+  const points = document.createElement('span');
+  points.className = 'az-practice-points';
+  points.textContent = `+${result.pointsAwarded} XP`;
+  feedback.append(' ', points);
+  if (result.isFirstTry) launchConfetti();
+}
+
+function practiceFinish(group: HTMLElement, count: number) {
+  const finish = document.createElement('div');
+  finish.className = 'az-practice-finish';
+  finish.hidden = true;
+  finish.innerHTML = `
+    <img alt="" width="48" height="48" src="/manabi-commons/images/ai-zemi/manapiko-icon.webp">
+    <div>ここまでのきろく<strong>全${count}問正解！</strong></div>`;
+
+  // A step can end with optional reading. Keep the next step's introduction and paper tasks intact.
+  const target = (group.closest('.az-step-section') ?? group).nextElementSibling;
+  if (!(target instanceof HTMLElement)) return finish;
+  const step = target.id.match(/^step-(\d+)$/);
+  if (step) finish.append(lessonJump(`Step ${step[1]} へ`, target));
+  else if (target.hasAttribute('data-az-reflection')) finish.append(lessonJump('紙で考える', target));
+  else if (target.hasAttribute('data-az-complete-box')) finish.append(lessonJump('ふり返りへ', target));
+  else if (target.matches('h2') || target.querySelector('h2')) finish.append(lessonJump('先を読む', target));
+  return finish;
+}
+
 function renderPracticeButtons(group: HTMLElement, numbers: HTMLButtonElement[]) {
   const prev = group.querySelector<HTMLButtonElement>('.az-practice-prev');
   const next = group.querySelector<HTMLButtonElement>('.az-practice-next');
-  if (!prev || !next) return;
+  const finish = group.querySelector<HTMLElement>('.az-practice-finish');
+  if (!prev || !next || !finish) return;
   const current = numbers.findIndex(number => number.hasAttribute('aria-current'));
-  const last = current === numbers.length - 1;
-  const skipped = last && numbers[current]?.classList.contains('is-solved')
-    ? numbers.findIndex(number => !number.classList.contains('is-solved'))
-    : -1;
-  prev.hidden = current <= 0 || skipped === current - 1;
-  next.hidden = current < 0 || (last && skipped < 0);
-  next.value = String(skipped < 0 ? current + 1 : skipped);
-  next.textContent = skipped < 0 ? '次の問題 →' : `← ${skipped + 1}問目にもどる`;
+  const solved = numbers.map(number => number.classList.contains('is-solved'));
+  const first = solved.indexOf(false);
+  finish.hidden = first !== -1;
+
+  // Keep the current explanation open. Offer an earlier gap only after solving this question.
+  let destination = solved.indexOf(false, current + 1);
+  if (destination === -1) destination = solved[current] && first !== -1 ? first : current + 1;
+  prev.hidden = current <= 0 || destination === current - 1;
+  prev.classList.toggle('is-review', Boolean(solved[current - 1]));
+  prev.textContent = solved[current - 1] ? `← ${current}問目を見直す` : '← 前の問題';
+  next.hidden = current < 0 || destination >= numbers.length;
+  next.value = String(destination);
+  next.classList.toggle('is-review', Boolean(solved[destination]));
+  if (destination < current) next.textContent = `← ${destination + 1}問目にもどる`;
+  else if (solved[destination]) next.textContent = `${destination + 1}問目を見直す →`;
+  else if (destination > current + 1) next.textContent = `${destination + 1}問目へ →`;
+  else next.textContent = '次の問題 →';
 }
 
 function mountPractice(group: HTMLElement, profile: AiZemiProfileV2): void {
@@ -1960,7 +1999,7 @@ function mountPractice(group: HTMLElement, profile: AiZemiProfileV2): void {
   const next = button('next', '', () => select(Number(next.value)));
   footer.append(prev, next);
   group.prepend(nav);
-  group.append(footer);
+  group.append(footer, practiceFinish(group, problems.length));
 
   function display() {
     problems.forEach((problem, i) => {
@@ -2061,7 +2100,12 @@ function initQuizEventBridge(): void {
     });
     renderAll(profile);
     if (ok && res && detail.correct) {
-      const answerRes = res as ReturnType<typeof recordAnswer>;
+      const feedback = document.getElementById('review-' + questionId)?.querySelector<HTMLElement>('.quiz-feedback:not([hidden])');
+      if (feedback?.closest('.az-practice')) {
+        appendPracticePoints(feedback, res);
+        return;
+      }
+      const answerRes = res as AnswerResult;
       const suffix = answerRes.pointsAwarded > 0 ? `（+${answerRes.pointsAwarded} XP）` : '';
       showToast(`⭐ ナイス発見！${suffix}`, { celebrate: answerRes.isFirstTry });
     }
@@ -2398,12 +2442,6 @@ function initDetectiveCards(): void {
         if (isBug) {
           caseEl.classList.add('az-detective-case--solved');
           updateDetectiveCounter();
-          const pts = detSaved ? ((answerRes as ReturnType<typeof recordAnswer> | null)?.pointsAwarded ?? 0) : 0;
-          if (pts > 0) {
-            showToast(`🔎 まちがい発見！（+${pts} XP）`, {
-              celebrate: Boolean((answerRes as ReturnType<typeof recordAnswer> | null)?.isFirstTry),
-            });
-          }
         }
 
         if (feedback) {
@@ -2414,6 +2452,7 @@ function initDetectiveCards(): void {
           strong.textContent = isBug
             ? '✓ 正解！ AIのまちがいを見つけたね。'
             : '↻ この文はだいじょうぶ。ほかの文を調べよう。';
+          if (isBug && detSaved && answerRes) appendPracticePoints(strong, answerRes);
           const p = document.createElement('p');
           p.textContent = reason;
           feedback.append(strong, p);
@@ -2776,14 +2815,9 @@ function initFactCheckers(): void {
           resultEl.hidden = false;
           resultEl.className = `az-fact-result ${ok ? 'az-fact-result--ok' : 'az-fact-result--retry'}`;
           if (ok) {
-            const pts = saved ? ((answerRes as ReturnType<typeof recordAnswer> | null)?.pointsAwarded ?? 0) : 0;
-            const xpNote = pts > 0 ? `（+${pts} XP）` : '';
-            resultEl.textContent = `○ せいかい！ ${explanation} ${xpNote}`.trim();
-            if (saved && pts > 0) {
-              showToast(`📰 ファクトチェック成功！${xpNote}`, {
-                celebrate: Boolean((answerRes as ReturnType<typeof recordAnswer> | null)?.isFirstTry),
-              });
-            }
+            resultEl.textContent = '○ せいかい！';
+            if (saved && answerRes) appendPracticePoints(resultEl, answerRes);
+            resultEl.append(' ', explanation);
           } else {
             resultEl.textContent =
               '△ おしい！ヒント：「いつ・どこで起きたことか、今たしかめられるか？」それとも「予想や意見かな？」もういちど考えてみよう！';
