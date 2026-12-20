@@ -320,8 +320,8 @@ describe('learning records', () => {
       <strong data-az-week-total></strong><span data-az-week-goal></span>
       <ol data-az-week-calendar></ol><strong data-az-mastered-total></strong>
       <div data-az-weekly-chart></div><div data-az-mastery-grid></div>
-      <h3 data-az-review-heading></h3>
-      <p data-az-review-result hidden tabindex="-1"></p>
+      <h3 id="az-review-title" data-az-review-heading tabindex="-1"></h3>
+      <div data-az-review-result hidden tabindex="-1"></div>
       <ul data-az-review-list></ul>`;
     bootAiZemi();
     return document.querySelector<HTMLElement>('[data-az-review-list]')!;
@@ -410,13 +410,91 @@ describe('learning records', () => {
     const choices = list.querySelectorAll<HTMLButtonElement>('.az-spark-choice');
     choices[0].click();
     expect(list.textContent).toContain('ヒント');
+    expect(choices[0].getAttribute('aria-pressed')).toBe('true');
+    choices[2].click();
+    expect(choices[0].getAttribute('aria-pressed')).toBe('false');
+    expect(choices[2].getAttribute('aria-pressed')).toBe('true');
     choices[1].click();
     const result = document.querySelector<HTMLElement>('[data-az-review-result]')!;
     expect(result.hidden).toBe(false);
-    expect(result.textContent).toContain('140円');
+    expect(result.textContent).toContain('おつりはいくら？');
+    expect(result.querySelector('strong')?.textContent).toContain('140円');
+    expect(result.textContent).toContain('500 − 360');
     expect(document.activeElement).toBe(result);
     expect(list.querySelector('.az-review-inline')).toBeNull();
     expect(document.querySelector('.az-mastery-card')?.textContent).toContain('1問');
+  });
+
+  it('opens the linked mini quiz by ID even when two topics have the same name, without submitting an answer', () => {
+    saveQuestions('az-spark-34-3', 'az-spark-56-3', 'az-ox-1', 'az-d1-34-q1');
+    const before = localStorage.getItem(STORAGE_KEYS.storeV2);
+    window.history.replaceState(null, '', '#review-az-spark-56-3');
+    try {
+      const list = mountRecords();
+      const opened = () => list.querySelectorAll('.az-review-inline:not([hidden])');
+      expect(list.children).toHaveLength(3);
+      expect(opened()).toHaveLength(1);
+      expect(opened()[0].textContent).toContain('材料費80円');
+      expect(document.activeElement).toBe(opened()[0].querySelector('.az-spark-q'));
+      expect(document.activeElement?.id).toBe(location.hash.slice(1));
+      expect(list.querySelectorAll('[aria-expanded="true"]')).toHaveLength(1);
+      window.history.replaceState(null, '', '#review-az-ox-1');
+      window.dispatchEvent(new HashChangeEvent('hashchange'));
+      expect(opened()).toHaveLength(1);
+      expect(opened()[0].textContent).toContain('○か×か');
+      expect(list.querySelectorAll('[aria-expanded="true"]')).toHaveLength(1);
+      expect(localStorage.getItem(STORAGE_KEYS.storeV2)).toBe(before);
+      const selected = list.querySelector<HTMLButtonElement>('[aria-expanded="true"]')!;
+      selected.click();
+      expect(opened()).toHaveLength(0);
+      expect(localStorage.getItem(STORAGE_KEYS.storeV2)).toBe(before);
+    } finally {
+      window.history.replaceState(null, '', location.pathname);
+    }
+  });
+
+  it('keeps the question in focus when switching between mini quizzes from the list', () => {
+    saveQuestions('az-spark-34-2', 'az-spark-34-3');
+    const list = mountRecords();
+    const toggles = list.querySelectorAll<HTMLButtonElement>('[aria-expanded]');
+    toggles[0].click();
+    toggles[1].click();
+    expect(toggles[0].getAttribute('aria-expanded')).toBe('false');
+    expect(document.activeElement?.id).toBe('review-az-spark-34-3');
+  });
+
+  it('explains a correct answer without promising saved progress if storage is unavailable', () => {
+    saveQuestions('az-spark-34-1');
+    const list = mountRecords();
+    list.querySelector('button')!.click();
+    const before = localStorage.getItem(STORAGE_KEYS.storeV2);
+    const write = vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
+      throw new DOMException('Storage full', 'QuotaExceededError');
+    });
+    try {
+      list.querySelectorAll<HTMLButtonElement>('.az-spark-choice')[1].click();
+      const feedback = list.querySelector('.az-spark-feedback--ok')!;
+      expect(feedback.textContent).toContain('140円');
+      expect(feedback.textContent).toContain('保存できなかった');
+      expect(feedback.textContent).not.toContain('XP');
+      expect(localStorage.getItem(STORAGE_KEYS.storeV2)).toBe(before);
+    } finally {
+      write.mockRestore();
+    }
+  });
+
+  it('returns a stale mini quiz link to the list without opening an unrelated question at its old position', () => {
+    saveQuestions('az-ox-1');
+    const before = localStorage.getItem(STORAGE_KEYS.storeV2);
+    window.history.replaceState(null, '', '#review-az-spark-34-1');
+    try {
+      const list = mountRecords();
+      expect(document.activeElement).toBe(document.querySelector('[data-az-review-heading]'));
+      expect(list.querySelector('[aria-expanded="true"]')).toBeNull();
+      expect(localStorage.getItem(STORAGE_KEYS.storeV2)).toBe(before);
+    } finally {
+      window.history.replaceState(null, '', location.pathname);
+    }
   });
 
   it('keeps a way back to the list and follows the review queue only after the linked problem is solved', () => {
@@ -466,8 +544,11 @@ describe('learning records', () => {
       bootAiZemi();
       document.dispatchEvent(new CustomEvent('manabi:quiz-answer', { detail: { id: 'az-sim-eco-q1', correct: true } }));
       const route = document.querySelector<HTMLElement>('.quiz-container .az-review-route')!;
-      expect(route.querySelectorAll('a')).toHaveLength(1);
+      expect(route.querySelectorAll('a')).toHaveLength(pending ? 2 : 1);
       expect(route.querySelector('a')?.hash).toBe('#az-review-title');
+      if (pending) {
+        expect(route.querySelector('.az-review-next')?.getAttribute('href')).toBe('/manabi-commons/ai-zemi/#review-az-spark-34-1');
+      }
       expect(route.textContent).toContain(pending ? 'ひらめき算数' : 'つぎの一歩');
       localStorage.clear();
       bootAiZemi();

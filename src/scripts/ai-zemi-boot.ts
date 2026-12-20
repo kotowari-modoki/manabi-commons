@@ -1051,7 +1051,8 @@ function reviewDestination(item: ReviewQueueItem, units: DerivedCurriculumUnit[]
   const unit = units.find(entry => entry.questionIds?.includes(item.questionId));
   const number = unit?.questionIds && unit.questionIds.length > 1
     ? `${unit.questionIds.indexOf(item.questionId) + 1}問目` : '';
-  const href = unit?.href ? unit.href.split('#')[0] + '#review-' + item.questionId : undefined;
+  const page = inlineQ ? '/manabi-commons/ai-zemi/' : unit?.href?.split('#')[0];
+  const href = page ? page + '#review-' + item.questionId : undefined;
   const title = unit?.title ?? inlineQ?.tag ?? AREA_TITLES[item.area] ?? 'ウォームアップ問題';
   return { inlineQ, number, href, title };
 }
@@ -1094,17 +1095,65 @@ function renderReviewRoute(profile: AiZemiProfileV2, categories: DerivedCurricul
       link.className = 'az-review-next';
       link.href = next.href;
       const label = document.createElement('small');
-      label.textContent = ['つぎの復習', next.number].filter(Boolean).join(' ・ ');
+      label.textContent = ['つぎの復習', next.inlineQ ? 'ミニクイズ' : next.number].filter(Boolean).join(' ・ ');
       link.append(label, next.title);
       route.append(link);
     } else {
-      // Mini challenges are solved inside the review list on the home page.
       status.textContent = `つぎは「${next.title}」`;
     }
   } else {
     status.textContent = '✓ きょうの復習はここまで';
     back.textContent = 'つぎの一歩へ';
   }
+}
+
+function selectInlineReview(list: Element, selected: HTMLElement | null) {
+  list.querySelectorAll('.az-review-item').forEach(item => {
+    const panel = item.querySelector<HTMLElement>('.az-review-inline');
+    const button = item.querySelector<HTMLButtonElement>('[aria-expanded]');
+    if (!panel || !button) return;
+    const open = item === selected;
+    panel.hidden = !open;
+    button.setAttribute('aria-expanded', String(open));
+    button.textContent = open ? 'とじる' : 'いま解く ▶';
+  });
+  if (!selected) return;
+  const result = document.querySelector<HTMLElement>('[data-az-review-result]');
+  if (result) result.hidden = true;
+  // Closing a taller question above this one can move it out of view.
+  selected.querySelector<HTMLElement>('.az-spark-q')?.focus({ preventScroll: true });
+  selected.scrollIntoView?.({ block: 'start', behavior: 'instant' });
+}
+
+function revealInlineReview() {
+  if (!location.hash.startsWith('#review-')) return;
+  const list = document.querySelector('[data-az-review-list]');
+  if (!list) return;
+  // A bookmark may refer to a question that has already left the review list.
+  const question = document.getElementById(location.hash.slice(1));
+  const item = question?.closest<HTMLElement>('.az-review-item');
+  if (item && list.contains(item)) {
+    selectInlineReview(list, item);
+  } else {
+    selectInlineReview(list, null);
+    const heading = document.querySelector<HTMLElement>('[data-az-review-heading]');
+    heading?.focus({ preventScroll: true });
+    heading?.scrollIntoView?.({ block: 'start', behavior: 'instant' });
+  }
+}
+
+function showInlineReviewResult(result: HTMLElement, question: SparkQuestion, points: number) {
+  const prompt = document.createElement('p');
+  prompt.textContent = question.q;
+  const answer = document.createElement('strong');
+  answer.textContent = `★ 正解！ ${question.choices[question.answer]}`;
+  appendPointsBadge(answer, points);
+  const explanation = document.createElement('p');
+  explanation.textContent = question.explain;
+  result.replaceChildren(prompt, answer, explanation);
+  result.hidden = false;
+  result.focus({ preventScroll: true });
+  result.scrollIntoView?.({ block: 'start', behavior: 'instant' });
 }
 
 function renderAll(profile: AiZemiProfileV2): void {
@@ -1473,18 +1522,16 @@ function renderAll(profile: AiZemiProfileV2): void {
         panel.className = 'az-review-inline';
         panel.hidden = true;
 
-        openBtn.addEventListener('click', () => {
-          panel.hidden = !panel.hidden;
-          openBtn.setAttribute('aria-expanded', String(!panel.hidden));
-          openBtn.textContent = panel.hidden ? 'いま解く ▶' : 'とじる';
-          if (result) result.hidden = true;
-        });
+        openBtn.addEventListener('click', () => selectInlineReview(list, panel.hidden ? li : null));
 
         const qText = document.createElement('p');
+        qText.id = 'review-' + inlineQ.id;
         qText.className = 'az-spark-q';
+        qText.tabIndex = -1;
         qText.textContent = inlineQ.q;
         const choicesWrap = document.createElement('div');
         choicesWrap.className = 'az-spark-choices';
+        choicesWrap.classList.toggle('az-short-choices', inlineQ.choices.every(choice => choice.length <= 8));
         const fb = document.createElement('p');
         fb.className = 'az-spark-feedback';
         fb.hidden = true;
@@ -1494,12 +1541,15 @@ function renderAll(profile: AiZemiProfileV2): void {
           const cBtn = document.createElement('button');
           cBtn.type = 'button';
           cBtn.className = 'az-spark-choice';
+          cBtn.setAttribute('aria-pressed', 'false');
           cBtn.textContent = choice;
           cBtn.addEventListener('click', () => {
             const isCorrect = idx === inlineQ.answer;
-            let ansRes: ReturnType<typeof recordAnswer> | null = null;
+            choicesWrap.querySelector('[aria-pressed="true"]')?.setAttribute('aria-pressed', 'false');
+            cBtn.setAttribute('aria-pressed', 'true');
+            let points = 0;
             const { ok: saved, profile: nextP } = updateProfile((p) => {
-              ansRes = recordAnswer(p, {
+              const answer = recordAnswer(p, {
                 questionId: inlineQ.id,
                 band: p.questions[inlineQ.id]?.band ?? p.settings.gradeBand,
                 area: item.area,
@@ -1508,27 +1558,22 @@ function renderAll(profile: AiZemiProfileV2): void {
                 choiceCount: inlineQ.choices.length,
                 mode: item.reason === 'resurrect' ? 'revival' : 'review',
               });
-              return ansRes.profile;
+              points = answer.pointsAwarded;
+              return answer.profile;
             });
+            if (isCorrect && saved) {
+              renderAll(nextP);
+              launchConfetti();
+              // The solved question leaves the queue. Keep its explanation outside the replaced list.
+              if (result) showInlineReviewResult(result, inlineQ, points);
+              return;
+            }
             fb.hidden = false;
             fb.className = `az-spark-feedback ${isCorrect ? 'az-spark-feedback--ok' : 'az-spark-feedback--ng'}`;
-            if (isCorrect) {
-              const pts = saved ? ((ansRes as ReturnType<typeof recordAnswer> | null)?.pointsAwarded ?? 0) : 0;
-              const xpNote = pts > 0 ? `（+${pts} XP）` : '';
-              fb.textContent = `★ 正解！ ${inlineQ.explain} ${xpNote}`.trim();
-              if (saved) {
-                renderAll(nextP);
-                launchConfetti();
-                // The solved question leaves the queue. Keep its explanation outside the replaced list.
-                if (result) {
-                  result.textContent = fb.textContent;
-                  result.hidden = false;
-                  result.focus();
-                }
-              }
-            } else {
-              fb.textContent = `△ おしい！ヒント：${inlineQ.hint}`;
-            }
+            fb.textContent = isCorrect
+              ? `★ 正解！ ${inlineQ.explain} 今回のきろくは保存できなかったよ。`
+              : `△ おしい！ヒント：${inlineQ.hint}`;
+            fb.scrollIntoView?.({ block: 'nearest', behavior: 'instant' });
           });
           choicesWrap.appendChild(cBtn);
         });
@@ -2009,12 +2054,17 @@ function practiceQuestionId(problem: HTMLElement): string {
   return problem.querySelector<HTMLElement>('[data-quiz-id]')?.dataset.quizId ?? '';
 }
 
-function appendPracticePoints(feedback: HTMLElement, result: AnswerResult) {
-  if (result.pointsAwarded <= 0) return;
+function appendPointsBadge(feedback: HTMLElement, amount: number) {
+  if (amount <= 0) return;
   const points = document.createElement('span');
   points.className = 'az-practice-points';
-  points.textContent = `+${result.pointsAwarded} XP`;
+  points.textContent = `+${amount} XP`;
   feedback.append(' ', points);
+}
+
+function appendPracticePoints(feedback: HTMLElement, result: AnswerResult) {
+  if (result.pointsAwarded <= 0) return;
+  appendPointsBadge(feedback, result.pointsAwarded);
   if (result.isFirstTry) launchConfetti();
 }
 
@@ -2948,6 +2998,7 @@ export function bootAiZemi(): void {
   const profile = getActiveProfile(loadStore());
   renderAll(profile);
   revealStudyLink(profile);
+  revealInlineReview();
 
   const win = window as unknown as { __azGlobalListenersBound?: boolean };
   if (!win.__azGlobalListenersBound) {
@@ -2955,6 +3006,7 @@ export function bootAiZemi(): void {
     window.addEventListener('hashchange', () => {
       if (location.hash.startsWith('#resume-')) revealStudyLink(getActiveProfile(loadStore()));
       else revealLinkedProblem();
+      revealInlineReview();
       if (location.hash.startsWith('#review-') || document.querySelector('.az-review-route')) {
         const active = getActiveProfile(loadStore());
         renderReviewRoute(active, deriveCurriculumProgress(active).categories);
