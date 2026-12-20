@@ -12,7 +12,7 @@ export function bindMapControls(
   onPause: () => void,
   signal: AbortSignal,
 ) {
-  const container = canvas.closest('[data-az-map-webgl]') ?? canvas.parentElement;
+  const container = canvas.closest('[data-az-map-webgl], [data-az-imap-webgl]') ?? canvas.parentElement;
   const readout = container?.querySelector<HTMLElement>('[data-az-zoom]');
   const minus = container?.querySelector<HTMLButtonElement>('[data-map-action="-"]');
   const plus = container?.querySelector<HTMLButtonElement>('[data-map-action="+"]');

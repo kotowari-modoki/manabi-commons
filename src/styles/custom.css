@@ -8515,3 +8515,523 @@ a.az-unit-card:hover {
     animation: none;
   }
 }
+
+/* ===== AI-Zemi island map window (島の地図): big 3D map with 方位・地図記号・縮尺・等高線 play ===== */
+.az-imap-open {
+  align-self: flex-start;
+  justify-self: start;
+  width: fit-content;
+  min-height: 44px;
+  margin: 0.25rem 0 0.5rem;
+  padding: 0.4rem 0.95rem;
+  font-size: 0.95rem;
+}
+
+.az-imap-shell {
+  max-width: 1400px;
+}
+
+.az-imap [hidden] {
+  display: none !important;
+}
+
+.az-imap {
+  display: grid;
+  gap: 1rem;
+}
+
+.az-imap > :where(*),
+.az-imap-stage > :where(*),
+.az-imap-play > :where(*),
+.az-mpanel > :where(*) {
+  margin-top: 0;
+}
+
+.az-imap-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+
+.az-imap-title {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+
+.az-imap-stage {
+  display: grid;
+  gap: 1rem;
+  align-items: start;
+}
+
+@media (min-width: 900px) {
+  .az-imap-stage {
+    grid-template-columns: minmax(0, 1fr) 340px;
+  }
+}
+
+.az-imap-map {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.az-imap-map .az-map-window {
+  aspect-ratio: auto;
+  height: max(70vh, 420px);
+}
+
+/* On phones the map stays at the top while the question panel scrolls under it. */
+@media (max-width: 899px) {
+  .az-imap-map {
+    position: sticky;
+    top: var(--sl-nav-height, 4rem);
+    z-index: 2;
+    padding-bottom: 0.4rem;
+    background: var(--sl-color-bg);
+  }
+
+  .az-imap-map .az-map-window {
+    height: max(48vh, 280px);
+  }
+}
+
+.az-imap-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.az-imap-pins {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.az-imap-pin {
+  position: absolute;
+  width: 40px;
+  height: 40px;
+  padding: 3px;
+  border: 2px solid #64748b;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 3px 6px #0f172a55;
+  transform: translate(-50%, -115%);
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+@media (max-width: 599px) {
+  .az-imap-pin {
+    width: 36px;
+    height: 36px;
+  }
+}
+
+.az-imap-map[data-az-imap-isolate] :is(.az-map-pin, .az-imap-pin) {
+  display: none;
+}
+
+.az-imap-pin::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -9px;
+  width: 2px;
+  height: 8px;
+  background: #64748b;
+  transform: translateX(-50%);
+}
+
+.az-imap-pin-icon {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.az-imap-pin:focus-visible {
+  outline: 3px solid #f59e0b;
+  outline-offset: 2px;
+}
+
+.az-imap-pin[data-from] {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 4px #93c5fd, 0 3px 6px #0f172a55;
+}
+
+.az-imap-pin[data-target] {
+  border-color: #dc2626;
+  box-shadow: 0 0 0 4px #fca5a5, 0 3px 6px #0f172a55;
+}
+
+.az-imap-pin[data-picked] {
+  border-color: #f59e0b;
+  box-shadow: 0 0 0 5px #fcd34d, 0 3px 6px #0f172a55;
+}
+
+.az-imap-pin[data-solved]::before {
+  content: '✓';
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #16a34a;
+  color: #fff;
+  font-size: 12px;
+  line-height: 18px;
+  text-align: center;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .az-imap-pin:is([data-from], [data-target]) {
+    animation: az-imap-pulse 1.6s ease-in-out infinite;
+  }
+}
+
+@keyframes az-imap-pulse {
+  50% { box-shadow: 0 0 0 8px #fca5a566, 0 3px 6px #0f172a55; }
+}
+
+.az-imap-compass {
+  position: absolute;
+  top: 0.6rem;
+  right: 0.6rem;
+  width: 56px;
+  height: 56px;
+  border: 3px solid #ffffff;
+  border-radius: 50%;
+  background: #0f2f4fcc;
+  box-shadow: 0 3px 8px #0f172a66;
+  cursor: pointer;
+}
+
+.az-imap-needle {
+  position: absolute;
+  inset: 6px;
+  display: block;
+  background:
+    linear-gradient(to bottom, transparent 0 8%, #ef4444 8% 50%, #e2e8f0 50% 92%, transparent 92%) center / 8px 100% no-repeat;
+}
+
+.az-imap-needle span {
+  position: absolute;
+  top: -5px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.az-imap-views {
+  display: inline-flex;
+  gap: 0.25rem;
+}
+
+.az-imap-ring {
+  fill: none;
+  stroke-width: 4;
+}
+
+.az-imap-ring--picked {
+  stroke: #f59e0b;
+}
+
+.az-imap-rose {
+  stroke: #ffffff;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.az-imap-rose--north {
+  stroke: #ef4444;
+  stroke-width: 4;
+}
+
+.az-imap-rose-label,
+.az-imap-tag,
+.az-imap-tick-label,
+.az-imap-hill-mark,
+.az-imap-level-label,
+.az-imap-flag-label {
+  font-weight: 800;
+  paint-order: stroke;
+  stroke: #ffffff;
+  stroke-width: 4px;
+  fill: #0f172a;
+}
+
+.az-imap-rose-label {
+  font-size: 15px;
+}
+
+.az-imap-tag {
+  font-size: 15px;
+}
+
+.az-imap-tag--answer {
+  font-size: 17px;
+  fill: #b91c1c;
+}
+
+.az-imap-arrow {
+  stroke: #f59e0b;
+  stroke-width: 5;
+  stroke-dasharray: 10 6;
+  stroke-linecap: round;
+}
+
+.az-imap-string {
+  stroke: #dc2626;
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+.az-imap-tick {
+  fill: #ffffff;
+  stroke: #dc2626;
+  stroke-width: 2;
+}
+
+.az-imap-tick-label {
+  font-size: 13px;
+  text-anchor: middle;
+}
+
+.az-imap-contour {
+  fill: none;
+  stroke: #7c2d12;
+  stroke-width: 2;
+}
+
+.az-imap-hill-mark {
+  font-size: 18px;
+  fill: #1d4ed8;
+}
+
+.az-imap-level {
+  stroke: #0f172a88;
+  stroke-width: 1.5;
+  stroke-dasharray: 4 4;
+}
+
+.az-imap-level--top {
+  stroke: #b91c1c;
+}
+
+.az-imap-level-label {
+  font-size: 12px;
+  text-anchor: end;
+}
+
+.az-imap-flag {
+  fill: #ef4444;
+  stroke: #7f1d1d;
+  stroke-width: 2;
+}
+
+.az-imap-flag-label {
+  font-size: 15px;
+  fill: #b91c1c;
+}
+
+.az-imap-play {
+  display: grid;
+  gap: 0.75rem;
+  padding: 0.9rem 1rem;
+  border: 2px solid var(--sl-color-gray-5);
+  border-radius: 16px;
+  background: var(--sl-color-bg);
+}
+
+.az-mtabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.az-mtab,
+.az-mchoice,
+.az-mtry,
+.az-mnext,
+.az-mtoggle {
+  min-height: 44px;
+  padding: 0.35rem 0.75rem;
+  border: 2px solid var(--sl-color-gray-4);
+  border-radius: 999px;
+  background: var(--sl-color-bg);
+  color: var(--sl-color-text);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.az-mtab[aria-pressed='true'],
+.az-mchoice[aria-pressed='true'] {
+  border-color: #1d4ed8;
+  background: #dbeafe;
+  color: #1e3a8a;
+}
+
+.az-mchoice.is-answer {
+  border-color: #16a34a;
+  background: #dcfce7;
+  color: #14532d;
+}
+
+.az-mtry,
+.az-mnext {
+  border-color: #1d4ed8;
+  background: #1d4ed8;
+  color: #ffffff;
+}
+
+.az-mtry:disabled,
+.az-mchoice:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.az-mchoice.is-answer:disabled {
+  opacity: 1;
+}
+
+.az-mpanel {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.az-mpanel p {
+  margin: 0;
+}
+
+.az-mhead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.75rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.az-mtoggle {
+  min-height: 36px;
+  font-size: 0.85rem;
+}
+
+.az-msteps {
+  display: flex;
+  gap: 0.3rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.85rem;
+}
+
+.az-msteps li {
+  margin: 0;
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+  background: var(--sl-color-gray-6);
+}
+
+.az-msteps li[aria-current] {
+  background: #fde68a;
+  color: #713f12;
+  font-weight: 800;
+}
+
+.az-mprompt {
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.7;
+}
+
+.az-mstatus {
+  font-size: 0.92rem;
+  color: var(--sl-color-gray-2);
+}
+
+.az-mchoices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.az-msym-big {
+  width: 72px;
+  height: 72px;
+  padding: 6px;
+  border: 2px solid #94a3b8;
+  border-radius: 50%;
+  background: #ffffff;
+}
+
+.az-mresult {
+  display: grid;
+  gap: 0.5rem;
+  padding: 0.75rem 0.85rem;
+  border-radius: 12px;
+  background: var(--sl-color-gray-6);
+}
+
+.az-mresult > :where(*) {
+  margin: 0;
+}
+
+.az-mok {
+  color: #15803d;
+}
+
+.az-mng {
+  color: #b45309;
+}
+
+.az-mlearned {
+  padding-left: 0.6rem;
+  border-left: 4px solid #f59e0b;
+}
+
+.az-mclear {
+  font-weight: 800;
+  color: #7c2d12;
+}
+
+.az-mlink {
+  font-weight: 700;
+}
+
+.az-imap-tips {
+  display: grid;
+  gap: 0.3rem;
+  margin: 0;
+  padding-left: 1.1rem;
+  font-size: 0.92rem;
+}
+
+.az-imap-tips li {
+  margin: 0;
+}
+
+.az-imap-lead {
+  font-weight: 700;
+}
+
+.az-imap-fallback {
+  padding: 0.9rem 1rem;
+  border-radius: 12px;
+  background: var(--sl-color-gray-6);
+}
+
+.az-imap rt {
+  font-size: 0.55em;
+}

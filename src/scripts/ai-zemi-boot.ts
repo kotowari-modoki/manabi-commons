@@ -54,6 +54,7 @@ import { renderWebGLAdventureMap } from './ai-zemi-webgl';
 import { mountLabScene } from './ai-zemi-lab-scenes';
 import { initDayThreeLabs } from './ai-zemi-labs';
 import { initBaseLab, initBaseLabOpener } from './ai-zemi-base-lab';
+import { initIslandMapPopout, initIslandMapWindow, renderIslandMapWindow } from './ai-zemi-map-skills-ui';
 
 type ManapikoMood = 'normal' | 'happy' | 'spark' | 'surprised' | 'cheer';
 
@@ -1285,23 +1286,25 @@ function renderAll(profile: AiZemiProfileV2): void {
     renderIslandLink(cat, suggestion, completedAreaSet.has(cat.id), mapProgress.reviewAreas.includes(cat.id));
   });
   const completedAreaIds = [...completedAreaSet];
+  const mapState = {
+    theme: profile.settings.theme,
+    completedAreas: completedAreaIds,
+    reviewAreas: mapProgress.reviewAreas,
+    boatUnlocked: mapProgress.boatUnlocked,
+    growthStage: growth.stage,
+  };
   document.querySelectorAll<HTMLElement>('[data-az-map-webgl]').forEach((el) => {
     el.hidden = false;
     const ok = renderWebGLAdventureMap(
       el,
-      {
-        theme: profile.settings.theme,
-        completedAreas: completedAreaIds,
-        reviewAreas: mapProgress.reviewAreas,
-        boatUnlocked: mapProgress.boatUnlocked,
-        growthStage: growth.stage,
-      },
+      mapState,
       () => {
         el.hidden = true;
       },
     );
     if (!ok) el.hidden = true;
   });
+  renderIslandMapWindow(mapState);
   document.querySelectorAll<HTMLElement>('[data-az-boat-banner]').forEach((el) => {
     el.textContent = mapProgress.boatUnlocked
       ? '⛵ 探検ボート出航！Day 4・Day 5 の島へも波をこえて冒険しよう（どの島からでも入れるよ）'
@@ -3044,6 +3047,15 @@ export function bootAiZemi(): void {
     },
     record: (experiment) => {
       const { profile, ok } = updateProfile(p => recordSimulatorRun(p, `base-lab-${experiment}`, true).profile);
+      renderAll(profile);
+      return ok;
+    },
+  });
+  initIslandMapPopout();
+  initIslandMapWindow({
+    getGradeBand: () => getActiveProfile(loadStore()).settings.gradeBand,
+    record: (activity) => {
+      const { profile, ok } = updateProfile(p => recordSimulatorRun(p, `island-map-${activity}`, true).profile);
       renderAll(profile);
       return ok;
     },

@@ -1,0 +1,97 @@
+---
+// ABOUTME: Markup for the island map window: the big 3D island map, its play panel, and the island list fallback.
+// ABOUTME: ai-zemi-map-skills-ui.ts draws the map with the shared WebGL renderer and runs the 方位・地図記号・縮尺・等高線 play.
+import { Icon } from '@astrojs/starlight/components';
+import { MASTERY_CURRICULUM } from '../scripts/ai-zemi-core';
+const base = '/manabi-commons';
+---
+<div class="az-imap" data-az-island-window>
+  <header class="az-imap-head">
+    <p class="az-imap-title">🗺️ 島の地図で地図のわざをためそう</p>
+    <button type="button" class="az-reset-btn az-imap-close" data-az-imap-close hidden>このウィンドウをとじる</button>
+  </header>
+
+  <div class="az-imap-stage">
+    <div class="az-map-webgl az-imap-map" data-az-imap-webgl hidden>
+      <div class="az-map-window">
+        <canvas class="az-webgl-canvas" role="img" tabindex="0" aria-label="5つの島と等高線の山の3Dマップ。矢印キーで回転、＋と－で大きさを変えます。拡大中はShiftと矢印キーで地図を動かせます。"></canvas>
+        {MASTERY_CURRICULUM.map((cat, i) => (
+          <span class="az-map-pin" data-az-pin={cat.id} aria-hidden="true"><span>Day </span>{i + 1}</span>
+        ))}
+        <svg class="az-imap-overlay" data-az-imap-overlay aria-hidden="true"></svg>
+        <div class="az-imap-pins" data-az-imap-pins></div>
+        <button type="button" class="az-imap-compass" data-az-imap-compass aria-label="方位じしゃく。押すと北が上になります">
+          <span class="az-imap-needle" data-az-imap-needle aria-hidden="true"><span>N</span></span>
+        </button>
+        <div class="az-map-visitor" data-az-visitor>
+          <span class="sr-only" role="status"></span>
+          <button type="button" data-az-observe hidden>
+            <Icon name="magnifier" />
+            <Icon name="left-arrow" />
+            <span></span>
+          </button>
+        </div>
+        <div class="az-visitor-caption" data-az-visitor-caption hidden>
+          <strong></strong><span></span>
+        </div>
+      </div>
+      <div class="az-map-tools" role="group" aria-label="3Dマップの操作">
+        <div class="az-map-zoom" role="group" aria-label="表示の大きさ">
+          <button type="button" data-map-action="-" aria-label="遠ざける">−</button>
+          <span data-az-zoom>100%</span>
+          <button type="button" data-map-action="+" aria-label="近づける">＋</button>
+        </div>
+        <div class="az-imap-views" role="group" aria-label="見る向き">
+          <button type="button" data-az-imap-view="top">真上から</button>
+          <button type="button" data-az-imap-view="tilt">ななめ</button>
+          <button type="button" data-az-imap-view="side">横から</button>
+        </div>
+        <button type="button" data-map-action="Home" aria-label="もとに戻す">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 4v6h6M3.5 10a9 9 0 1 1 1.6 8" />
+          </svg>
+          <span>戻す</span>
+        </button>
+        <button type="button" data-map-action="Enter" aria-label="動きを止める">止める</button>
+      </div>
+      <p class="az-observe-help" data-az-observe-help hidden><span>指1本で横になぞると回るよ。</span>
+        <span>指2本で大きさと位置を変えられるよ。</span></p>
+    </div>
+
+    <section class="az-imap-play" data-az-imap-play aria-label="地図のわざ">
+      <div class="az-mtabs" data-az-mtabs role="group" aria-label="わざをえらぶ"></div>
+      <div class="az-mpanel" data-az-mpanel></div>
+    </section>
+
+    <p class="az-imap-fallback" data-az-imap-fallback hidden>この画面では3Dの地図を表示できないため、地図のわざはお休みです。下の島から単元をえらべるよ。<a href={`${base}/social/grade-3/local-map/`}>地図記号と<ruby>方位<rt>ほうい</rt></ruby>の教科書を読む</a></p>
+  </div>
+
+  <nav class="az-map-route az-imap-route" aria-label="島から単元をさがす">
+    {MASTERY_CURRICULUM.map((cat, i) => (
+      <div class="az-island-row">
+        <a class="az-island" href={`${base}/ai-zemi/#island-${cat.id}`} data-az-island={cat.id}>
+          <span class="az-island-heading">
+            <span class="az-island-day"><span>Day </span>{i + 1}</span>
+            <span class="az-island-name">{cat.name}</span>
+            <small data-az-island-guide></small>
+            <small data-az-map-status></small>
+          </span>
+          <span class="az-island-progress">
+            <svg viewBox="0 0 160 128" aria-hidden="true">
+              <use href={`${base}/images/ai-zemi/islands.svg#land`} />
+              <use href={`${base}/images/ai-zemi/islands.svg#${cat.id}`} />
+              <use class="az-island-flag" href={`${base}/images/ai-zemi/islands.svg#flag`} />
+            </svg>
+            <span class="az-island-track" aria-hidden="true">
+              {cat.units.filter(unit => unit.href).map(unit => <i data-az-segment={unit.id} />)}
+            </span>
+            <span data-az-island-count>0 / {cat.units.filter(unit => unit.href).length}</span>
+            <span class="sr-only">単元マスター</span>
+          </span>
+          <span class="az-island-all"><span class="sr-only">単元</span>一覧</span>
+        </a>
+        <a class="az-island-next" data-az-island-next={cat.id} hidden></a>
+      </div>
+    ))}
+  </nav>
+</div>

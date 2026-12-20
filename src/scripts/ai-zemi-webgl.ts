@@ -449,13 +449,14 @@ function createMapPainter(gl: WebGLRenderingContext) {
   const location = uniform('uVisitor');
   if (visitor) gl.uniform3fv(uniform('uStroke'), visitorStroke(visitor));
 
-  function upload(models: ReturnType<typeof buildIslands>, state: WebGLMapState) {
+  function upload(models: ReturnType<typeof buildIslands>, state: WebGLMapState, extra: MeshBuilder[] = []) {
     // One interleaved buffer. The ranges correspond to uPart in the map shaders.
     const groups = [
       [ocean()], models.map(i => i.mesh), [sailboat(state.boatUnlocked)],
       [clouds()], [gulls()], [windmillBlades(0)],
+      // The visitor keeps part 6 and the extra shapes part 7, even when no visitor came.
+      swimmer ? [swimmer] : [], extra,
     ];
-    if (swimmer) groups.push([swimmer]);
     const size = groups.flat().reduce((sum, m) => sum + m.positions.length * 3, 0);
     const data = new Float32Array(size);
     ranges.length = 0;
@@ -477,7 +478,7 @@ function createMapPainter(gl: WebGLRenderingContext) {
     gl.uniform3fv(water, THEME_PALETTE[state.theme].water);
   }
 
-  function draw(matrix: Float32Array, seconds: number, unlocked: boolean, position: Vec3 | null, observing: boolean) {
+  function draw(matrix: Float32Array, seconds: number, unlocked: boolean, position: Vec3 | null, observing: boolean, onlyExtra = false) {
     gl.viewport(0, 0, gl.drawingBufferWidth, gl.drawingBufferHeight);
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
     gl.uniformMatrix4fv(camera, false, matrix);
@@ -489,6 +490,7 @@ function createMapPainter(gl: WebGLRenderingContext) {
     else if (visitor) gl.uniform4f(location, 0, 0, 0, 0);
     ranges.forEach(({ first, count }, i) => {
       if (observing && i !== 0 && i !== 6) return;
+      if (onlyExtra && i !== 0 && i !== 7) return;
       if (i === 6 && !position) return;
       gl.uniform1i(part, i);
       gl.drawArrays(gl.TRIANGLES, first, count);
@@ -504,10 +506,25 @@ function createMapPainter(gl: WebGLRenderingContext) {
   };
 }
 
+/** Optional extras for a page that plays on the map; the top page uses none of them. */
+export interface AdventureMapHooks {
+  /** Shapes drawn and lit like the islands, such as the contour-model hill. */
+  extraMeshes?: MeshBuilder[];
+  /** Called whenever the camera changes; the matrix is null while a sea visitor is being observed. */
+  onProject?: (matrix: Float32Array | null, width: number, height: number) => void;
+  /** While this returns true, only the sea and the extra shapes are drawn, e.g. for a clear side view. */
+  onlyExtras?: () => boolean;
+  /** Return true to handle a tap yourself instead of opening the tapped island. */
+  onTap?: (u: number, v: number, island: string | undefined) => boolean;
+  /** Receives camera control once the map is ready. */
+  onReady?: (camera: { setView: (view: typeof homeView) => void; getView: () => typeof homeView }) => void;
+}
+
 export function renderWebGLAdventureMap(
   container: HTMLElement,
   state: WebGLMapState,
   onContextLost?: () => void,
+  hooks: AdventureMapHooks = {},
 ): boolean {
   const current = mapControllers.get(container);
   if (current) {
@@ -537,7 +554,8 @@ export function renderWebGLAdventureMap(
   let savedMap: typeof homeView | undefined;
   let matrix = mapCamera(view, 1, Boolean(painter.visitor));
   let models = buildIslands(state);
-  painter.upload(models, state);
+  const extra = hooks.extraMeshes ?? [];
+  painter.upload(models, state, extra);
 
   // Position the labels in CSS pixels only when the projection changes.
   const resize = () => {
@@ -549,9 +567,11 @@ export function renderWebGLAdventureMap(
     if (canvas.height !== h) canvas.height = h;
     if (savedMap) {
       matrix = visitorCamera(view, width / height);
+      hooks.onProject?.(null, width, height);
       return;
     }
     matrix = mapCamera(view, width / height, Boolean(painter.visitor));
+    hooks.onProject?.(matrix, width, height);
     const layout = mapPins(matrix, width, height);
     pins.forEach((pin, i) => {
       const { x, y, visible } = layout[i];
@@ -589,7 +609,7 @@ export function renderWebGLAdventureMap(
       }
       const observing = Boolean(savedMap);
       const swimmer = painter.visitor && visitorPosition(visitSeconds, observing);
-      painter.draw(matrix, seconds, state.boatUnlocked, swimmer, observing);
+      painter.draw(matrix, seconds, state.boatUnlocked, swimmer, observing, Boolean(hooks.onlyExtras?.()));
       // The encounter stays available on this page even once the animal has dived.
       if (swimmer && observe?.hidden) {
         observe.hidden = false;
@@ -664,6 +684,7 @@ export function renderWebGLAdventureMap(
       return x >= box.left && x <= box.right && y >= box.top && y <= box.bottom;
     });
     const id = pin?.dataset.azPin ?? pickIsland(models, matrix, u, v, seconds);
+    if (hooks.onTap?.(u, v, id)) return;
     if (id) {
       container.closest('.az-base-map')?.querySelector<HTMLAnchorElement>(`[data-az-island="${id}"]`)?.click();
     } else if (observe && !observe.hidden) {
@@ -713,6 +734,7 @@ export function renderWebGLAdventureMap(
       }
     }, { signal });
   }
+  hooks.onReady?.({ setView, getView: () => view });
   resize();
   syncAnimation();
 
@@ -721,7 +743,7 @@ export function renderWebGLAdventureMap(
       if (JSON.stringify(state) === JSON.stringify(next)) return;
       state = next;
       models = buildIslands(state);
-      painter.upload(models, state);
+      painter.upload(models, state, extra);
       refresh();
     },
   });
