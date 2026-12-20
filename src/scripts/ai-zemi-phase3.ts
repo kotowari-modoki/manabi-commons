@@ -17,6 +17,7 @@ import {
   type ThemeId,
 } from './ai-zemi-core';
 import { renderWebGLBaseScene } from './ai-zemi-webgl';
+import { buildAvatarSvg } from './ai-zemi-avatar';
 
 type UpdateProfileFn = (
   updater: (profile: AiZemiProfileV2) => AiZemiProfileV2,
@@ -37,102 +38,6 @@ const BASE_BUILDING_SVG: Record<1 | 2 | 3 | 4 | 5, string> = {
   4: `<rect x="92" y="72" width="136" height="50" rx="10" fill="#f8fafc" stroke="#1d4ed8" stroke-width="3"/><path d="M116 72 A44 40 0 0 1 204 72 Z" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/><line x1="160" y1="32" x2="160" y2="20" stroke="#1d4ed8" stroke-width="3"/><circle cx="160" cy="18" r="5" fill="#f59e0b"/><rect x="145" y="92" width="30" height="30" rx="5" fill="#bfdbfe"/><circle cx="118" cy="96" r="9" fill="#38bdf8"/><circle cx="202" cy="96" r="9" fill="#38bdf8"/>`,
   5: `<ellipse cx="160" cy="128" rx="66" ry="8" fill="#0ea5e9" opacity="0.35"/><path d="M84 86 Q160 58 236 86 L220 112 Q160 122 100 112 Z" fill="#f8fafc" stroke="#4f46e5" stroke-width="3"/><path d="M120 74 A40 34 0 0 1 200 74 Z" fill="#a5f3fc" stroke="#4f46e5" stroke-width="3"/><circle cx="122" cy="96" r="7" fill="#fbbf24"/><circle cx="160" cy="98" r="8" fill="#34d399"/><circle cx="198" cy="96" r="7" fill="#fbbf24"/>`,
 };
-
-const OUTFIT_PIXEL_PALETTE: Record<string, { main: string; trim: string }> = {
-  starter: { main: '#0f766e', trim: '#5eead4' },
-  'outfit-lab': { main: '#f8fafc', trim: '#0ea5e9' },
-  'outfit-nature': { main: '#15803d', trim: '#facc15' },
-  'outfit-star': { main: '#4338ca', trim: '#fde047' },
-};
-
-function px(x: number, y: number, w: number, h: number, fill: string): string {
-  return `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}"/>`;
-}
-
-// 20x16 crisp pixel-art explorer avatar (+ side pixel pet when selected)
-function buildAvatarSvg(profile: AiZemiProfileV2): string {
-  const { hat, outfit, item } = profile.avatar.equipped;
-  const pal = OUTFIT_PIXEL_PALETTE[outfit] ?? OUTFIT_PIXEL_PALETTE.starter;
-  const petId = profile.pet.activePetId;
-
-  const layers: string[] = [
-    // Background checkerboard tint
-    px(0, 0, 20, 16, '#e0f2fe'),
-    px(0, 13, 20, 3, '#bae6fd'),
-    // Hair & head outline
-    px(5, 3, 6, 1, '#451a03'),
-    px(4, 4, 8, 5, '#fde68a'),
-    px(4, 4, 1, 2, '#451a03'),
-    px(11, 4, 1, 2, '#451a03'),
-    // Eyes & blush & smile
-    px(6, 6, 1, 1, '#0f172a'),
-    px(9, 6, 1, 1, '#0f172a'),
-    px(5, 7, 1, 1, '#fda4af'),
-    px(10, 7, 1, 1, '#fda4af'),
-    px(7, 8, 2, 1, '#b45309'),
-    // Outfit body & arms
-    px(4, 9, 8, 4, pal.main),
-    px(7, 9, 2, 4, pal.trim),
-    px(3, 10, 1, 2, '#fde68a'),
-    px(12, 10, 1, 2, '#fde68a'),
-    // Boots
-    px(5, 13, 2, 2, '#334155'),
-    px(9, 13, 2, 2, '#334155'),
-  ];
-
-  // Pixel Hats
-  if (hat === 'hat-explorer') {
-    layers.push(px(4, 2, 8, 2, '#2563eb'), px(3, 3, 10, 1, '#1d4ed8'), px(7, 2, 2, 1, '#facc15'));
-  } else if (hat === 'hat-leaf') {
-    layers.push(px(5, 2, 6, 2, '#16a34a'), px(4, 3, 8, 1, '#15803d'), px(9, 1, 3, 1, '#4ade80'));
-  } else if (hat === 'hat-space') {
-    layers.push(
-      px(3, 2, 10, 1, '#818cf8'),
-      px(3, 3, 1, 6, '#818cf8'),
-      px(12, 3, 1, 6, '#818cf8'),
-      px(7, 1, 2, 1, '#fde047'),
-    );
-  }
-
-  // Pixel Held Items (left hand)
-  if (item === 'item-loupe') {
-    layers.push(px(1, 8, 2, 2, '#38bdf8'), px(2, 10, 1, 2, '#0f172a'));
-  } else if (item === 'item-compass') {
-    layers.push(px(1, 9, 2, 2, '#fef08a'), px(1, 9, 1, 1, '#ef4444'));
-  } else if (item === 'item-tablet') {
-    layers.push(px(1, 8, 2, 3, '#0f172a'), px(1, 9, 2, 1, '#38bdf8'));
-  }
-
-  // Pixel Companion Pet (right side)
-  if (petId === 'pet-owl') {
-    layers.push(
-      px(14, 9, 4, 4, '#92400e'),
-      px(15, 10, 2, 2, '#fef3c7'),
-      px(15, 10, 1, 1, '#0f172a'),
-      px(17, 10, 1, 1, '#0f172a'),
-      px(16, 11, 1, 1, '#f59e0b'),
-    );
-  } else if (petId === 'pet-penguin') {
-    layers.push(
-      px(14, 9, 4, 5, '#1e293b'),
-      px(15, 11, 2, 3, '#ffffff'),
-      px(15, 10, 1, 1, '#ffffff'),
-      px(17, 10, 1, 1, '#ffffff'),
-      px(16, 11, 1, 1, '#f97316'),
-    );
-  } else if (petId === 'pet-fox') {
-    layers.push(
-      px(14, 9, 1, 1, '#ea580c'),
-      px(17, 9, 1, 1, '#ea580c'),
-      px(14, 10, 4, 4, '#f97316'),
-      px(15, 12, 2, 2, '#fff7ed'),
-      px(15, 11, 1, 1, '#0f172a'),
-      px(17, 11, 1, 1, '#0f172a'),
-    );
-  }
-
-  return `<svg viewBox="0 0 20 16" class="az-pixel-avatar" shape-rendering="crispEdges" role="img" aria-label="ドット絵アバター">${layers.join('')}</svg>`;
-}
 
 export function renderPhase3BaseAndAvatar(profile: AiZemiProfileV2): void {
   const stage = deriveBaseLevel(profile);
@@ -192,7 +97,7 @@ export function renderPhase3BaseAndAvatar(profile: AiZemiProfileV2): void {
   });
 
   document.querySelectorAll<HTMLElement>('[data-az-avatar-preview]').forEach((el) => {
-    el.innerHTML = buildAvatarSvg(profile);
+    el.innerHTML = buildAvatarSvg(profile.avatar.equipped, profile.pet.activePetId);
   });
 
   document.querySelectorAll<HTMLElement>('[data-az-avatar-equip]').forEach((el) => {

@@ -7119,12 +7119,6 @@ main:has(.bench-memo) h1 {
   outline-offset: -3px;
 }
 
-.az-pixel-avatar {
-  display: block;
-  image-rendering: pixelated;
-  image-rendering: crisp-edges;
-}
-
 .az-base-avatar-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(17.5rem, 1fr));
@@ -7190,13 +7184,61 @@ main:has(.bench-memo) h1 {
   line-height: 0;
 }
 
-.az-pixel-avatar {
+.az-avatar-svg {
   display: block;
   width: auto;
   height: 100%;
   max-width: 100%;
-  aspect-ratio: 20 / 16;
-  image-rendering: pixelated;
+  aspect-ratio: 200 / 160;
+  overflow: visible;
+}
+
+.az-avatar-svg .az-av-bob {
+  animation: az-av-bob 2.8s ease-in-out infinite;
+}
+
+.az-avatar-svg .az-av-hop {
+  animation: az-av-hop 2.2s ease-in-out infinite;
+}
+
+.az-avatar-svg .az-av-eyes {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: az-av-blink 4.6s infinite;
+}
+
+.az-avatar-svg .az-av-sparkles {
+  animation: az-av-twinkle 3.2s ease-in-out infinite;
+}
+
+@keyframes az-av-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+
+@keyframes az-av-hop {
+  0%, 70%, 100% { transform: translateY(0); }
+  80% { transform: translateY(-7px); }
+  90% { transform: translateY(0) scale(1.03, 0.97); }
+}
+
+@keyframes az-av-blink {
+  0%, 92%, 100% { transform: scaleY(1); }
+  95% { transform: scaleY(0.1); }
+}
+
+@keyframes az-av-twinkle {
+  0%, 100% { opacity: 0.9; }
+  50% { opacity: 0.35; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .az-avatar-svg .az-av-bob,
+  .az-avatar-svg .az-av-hop,
+  .az-avatar-svg .az-av-eyes,
+  .az-avatar-svg .az-av-sparkles {
+    animation: none;
+  }
 }
 
 .az-shop-header {
