@@ -6,9 +6,11 @@ import {
   bladeAngle, boatPosition, buildIslands, homeView, hub, islands, mapCamera, mapPins,
   pickIsland, windmillBlades, type WebGLMapState,
 } from './ai-zemi-islands';
-import { clouds, gulls, mapFragment, mapVertex, ocean, sailboat } from './ai-zemi-map-art';
+import {
+  chooseSeaVisitor, clouds, gulls, mapFragment, mapVertex, ocean, sailboat, seaVisitorMesh, visitorPosition, visitorStroke,
+} from './ai-zemi-map-art';
 import { bindMapControls } from './ai-zemi-map-controls';
-import { createBuilder, pushBox, type MeshBuilder } from './ai-zemi-mesh';
+import { createBuilder, pushBox, type MeshBuilder, type Vec3 } from './ai-zemi-mesh';
 export { createBuilder, pushBox, type MeshBuilder } from './ai-zemi-mesh';
 export type { WebGLMapState } from './ai-zemi-islands';
 
@@ -440,6 +442,11 @@ function createMapPainter(gl: WebGLRenderingContext) {
   const part = uniform('uPart'), water = uniform('uWater'), rotor = uniform('uRotor');
   gl.uniform3fv(uniform('uCoast[0]'), islands.flatMap(i => [i.x, i.z, i.radius]));
   const ranges: Array<{ first: number; count: number }> = [];
+  // Roll once per map, independent of changes to progress, camera and theme.
+  const visitor = chooseSeaVisitor(Math.random());
+  const swimmer = visitor && seaVisitorMesh(visitor);
+  const location = uniform('uVisitor');
+  if (visitor) gl.uniform3fv(uniform('uStroke'), visitorStroke(visitor));
 
   function upload(models: ReturnType<typeof buildIslands>, state: WebGLMapState) {
     // One interleaved buffer. The ranges correspond to uPart in the map shaders.
@@ -447,6 +454,7 @@ function createMapPainter(gl: WebGLRenderingContext) {
       [ocean()], models.map(i => i.mesh), [sailboat(state.boatUnlocked)],
       [clouds()], [gulls()], [windmillBlades(0)],
     ];
+    if (swimmer) groups.push([swimmer]);
     const size = groups.flat().reduce((sum, m) => sum + m.positions.length * 3, 0);
     const data = new Float32Array(size);
     ranges.length = 0;
@@ -468,7 +476,7 @@ function createMapPainter(gl: WebGLRenderingContext) {
     gl.uniform3fv(water, THEME_PALETTE[state.theme].water);
   }
 
-  function draw(matrix: Float32Array, seconds: number, unlocked: boolean) {
+  function draw(matrix: Float32Array, seconds: number, unlocked: boolean, position: Vec3 | null) {
     gl.viewport(0, 0, gl.drawingBufferWidth, gl.drawingBufferHeight);
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
     gl.uniformMatrix4fv(camera, false, matrix);
@@ -476,14 +484,17 @@ function createMapPainter(gl: WebGLRenderingContext) {
     gl.uniform3fv(boat, boatPosition(unlocked, seconds));
     const angle = bladeAngle(seconds);
     gl.uniform4f(rotor, hub[0], hub[1], Math.cos(angle), Math.sin(angle));
+    if (position) gl.uniform4f(location, ...position, 1);
+    else if (visitor) gl.uniform4f(location, 0, 0, 0, 0);
     ranges.forEach(({ first, count }, i) => {
+      if (i === 6 && !position) return;
       gl.uniform1i(part, i);
       gl.drawArrays(gl.TRIANGLES, first, count);
     });
   }
 
   return {
-    upload, draw,
+    upload, draw, visitor,
     dispose() {
       gl.deleteBuffer(buffer);
       gl.deleteProgram(program);
@@ -515,9 +526,10 @@ export function renderWebGLAdventureMap(
   const { signal } = controller;
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const pause = container.querySelector<HTMLButtonElement>('[data-map-action="Enter"]')!;
+  const notice = container.querySelector<HTMLElement>('[data-az-visitor]');
   const pins = Array.from(container.querySelectorAll<HTMLElement>('[data-az-pin]'));
   let view = homeView;
-  let matrix = mapCamera(view, 1);
+  let matrix = mapCamera(view, 1, Boolean(painter.visitor));
   let models = buildIslands(state);
   painter.upload(models, state);
 
@@ -529,7 +541,7 @@ export function renderWebGLAdventureMap(
     const w = Math.round(width * dpr), h = Math.round(height * dpr);
     if (canvas.width !== w) canvas.width = w;
     if (canvas.height !== h) canvas.height = h;
-    matrix = mapCamera(view, width / height);
+    matrix = mapCamera(view, width / height, Boolean(painter.visitor));
     const layout = mapPins(matrix, width, height);
     pins.forEach((pin, i) => {
       const { x, y, visible } = layout[i];
@@ -540,8 +552,11 @@ export function renderWebGLAdventureMap(
   };
 
   let visible = !('IntersectionObserver' in window);
+  let foregroundVisible = visible || !notice;
   let paused = false;
   let seconds = 0;
+  let visitSeconds = 0;
+  let visiting = false;
   let last: number | undefined;
   let request: number | undefined;
   let dirty = true;
@@ -556,9 +571,19 @@ export function renderWebGLAdventureMap(
     if (!visible || document.hidden || gl.isContextLost()) return;
     const elapsed = last === undefined ? 0 : now - last;
     if (dirty || elapsed >= 1000 / 30 - 1) {
-      if (!paused && !motion.matches) seconds += Math.min(elapsed, 100) / 1000;
+      const step = paused || motion.matches ? 0 : Math.min(elapsed, 100) / 1000;
+      seconds += step;
       last = now;
-      painter.draw(matrix, seconds, state.boatUnlocked);
+      if (painter.visitor && foregroundVisible) {
+        // Show a still, surfaced pose even when the map starts with animation disabled.
+        visitSeconds = motion.matches && visitSeconds === 0 ? 9 : visitSeconds + step;
+      }
+      const position = painter.visitor && visitorPosition(visitSeconds);
+      painter.draw(matrix, seconds, state.boatUnlocked, position);
+      if (notice && visiting !== Boolean(position)) {
+        visiting = Boolean(position);
+        notice.textContent = visiting ? painter.visitor + 'が来たよ！' : '';
+      }
       dirty = false;
     }
     schedule();
@@ -576,10 +601,15 @@ export function renderWebGLAdventureMap(
   }
 
   const observer = visible ? null : new IntersectionObserver(entries => {
-    visible = entries[entries.length - 1].isIntersecting;
+    for (const entry of entries) {
+      if (entry.target === canvas) visible = entry.isIntersecting;
+      else if (entry.target === notice) foregroundVisible = entry.isIntersecting;
+    }
     syncAnimation();
   });
   observer?.observe(canvas);
+  // The top of the map can be on screen long before the water at the bottom.
+  if (painter.visitor && notice) observer?.observe(notice);
   const sizeObserver = new ResizeObserver(() => {
     resize();
     refresh();
@@ -591,6 +621,7 @@ export function renderWebGLAdventureMap(
   const dispose = () => {
     controller.abort();
     observer?.disconnect();
+    if (notice) notice.textContent = '';
     sizeObserver.disconnect();
     if (request !== undefined) cancelAnimationFrame(request);
     if (!gl.isContextLost()) painter.dispose();

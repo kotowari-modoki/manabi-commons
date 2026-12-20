@@ -6757,6 +6757,27 @@ main:has(.bench-memo) h1 {
   cursor: grabbing;
 }
 
+.az-map-visitor {
+  position: absolute;
+  bottom: 0.35rem;
+  left: 0.5rem;
+  min-width: 1px;
+  min-height: 1px;
+  pointer-events: none;
+  user-select: none;
+}
+
+.az-map-visitor:not(:empty) {
+  padding: 0.18rem 0.65rem;
+  border-radius: 99px;
+  background: #f5fffc;
+  color: #094c68;
+  box-shadow: 0 2px 5px #08426447;
+  font-size: clamp(0.75rem, 1.2vw, 0.875rem);
+  font-weight: 800;
+  line-height: 1.35;
+}
+
 .az-map-pin {
   position: absolute;
   transform: translate(-50%, -50%);

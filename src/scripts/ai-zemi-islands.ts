@@ -43,7 +43,7 @@ export function moveView(view: typeof homeView, yaw: number, pitch: number, scal
   };
 }
 
-export function mapCamera(view: typeof homeView, aspect: number) {
+export function mapCamera(view: typeof homeView, aspect: number, hasVisitor = false) {
   const { yaw, pitch, zoom, offsetX, offsetY } = view;
   const c = Math.cos(yaw), s = Math.sin(yaw);
   const up = Math.cos(pitch), depth = Math.sin(pitch);
@@ -55,6 +55,8 @@ export function mapCamera(view: typeof homeView, aspect: number) {
     bottom = Math.min(bottom, y - radius * depth - 0.53);
     top = Math.max(top, y + Math.max((height + 1.7) * up, radius * depth + height * up) + 0.35);
   }
+  // Reserve foreground water for the entire visit so the camera never jumps on surfacing or diving.
+  if (hasVisitor) bottom -= 0.9;
   const sy = zoom / Math.max((top - bottom) / 2, halfWidth / aspect);
   const sx = sy / aspect;
   // Column-major, with the nearest surface at the smallest clip-space Z.

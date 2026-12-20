@@ -30,7 +30,7 @@ content_status:
     - /japanese/grade-3-kanji-aquarium/
     - /math/grade-5-cosmo-quest/
     - /parent-guide/habit-tracking-sheet/
-  update_note: "AIゼミ Phase 1 基盤更新：案内ロボを「まなピコ」へ改称し、v2 学習きろく（週間リズム・お休みチケット・XP・バッジLv.1〜2・手動バックアップ）とお祝い演出を追加。まなピコの効果音と、学習で育つ5段階の姿を追加。3Dの島からも単元を選べるようにし、島のリンクにクリアと復習を表示。島の地図、ミニチャレンジ、5日分のミッションへの近道を表紙に追加。端末の記録から取り組み中の単元へ戻れるようにし、地図とミッションから単元を選びやすくした。島ごとの習得数と再開先を表示し、島の間を直接行き来できるようにした。まなピコに話題を選んで質問できるようにし、星の数と5段階の成長を図で示した。学習した曜日と習得した単元数を示し、きろくから復習する問題を直接開けるようにした。未レビュー教材のため保護者確認を必須としている。"
+  update_note: "AIゼミ Phase 1 基盤更新：案内ロボを「まなピコ」へ改称し、v2 学習きろく（週間リズム・お休みチケット・XP・バッジLv.1〜2・手動バックアップ）とお祝い演出を追加。まなピコの効果音と、学習で育つ5段階の姿を追加。3Dの島からも単元を選べるようにし、島のリンクにクリアと復習を表示。島の地図、ミニチャレンジ、5日分のミッションへの近道を表紙に追加。端末の記録から取り組み中の単元へ戻れるようにし、地図とミッションから単元を選びやすくした。島ごとの習得数と再開先を表示し、島の間を直接行き来できるようにした。まなピコに話題を選んで質問できるようにし、星の数と5段階の成長を図で示した。学習した曜日と習得した単元数を示し、きろくから復習する問題を直接開けるようにした。3Dの島の地図に、ごくまれに海の生きものが訪れる演出を追加。未レビュー教材のため保護者確認を必須としている。"
 ---
 
 import { Icon } from '@astrojs/starlight/components';
@@ -100,6 +100,7 @@ import AiZemiBoot from '../../../components/AiZemiBoot.astro';
         {MASTERY_CURRICULUM.map((cat, i) => (
           <span class="az-map-pin" data-az-pin={cat.id} aria-hidden="true"><span>Day </span>{i + 1}</span>
         ))}
+        <span class="az-map-visitor" data-az-visitor role="status"></span>
       </div>
       <div class="az-map-tools" role="group" aria-label="3Dマップの操作">
         <button type="button" data-map-action="-" aria-label="遠ざける">－</button>

@@ -3,6 +3,7 @@
 
 import { describe, expect, it } from 'vitest';
 import { MISSION_AREAS } from './ai-zemi-core';
+import { chooseSeaVisitor, seaVisitorMesh, visitorPosition } from './ai-zemi-map-art';
 import {
   boatPosition, buildIslands, homeView, mapCamera, mapPins, moveView, pickIsland, project, windmillBlades, type WebGLMapState,
 } from './ai-zemi-islands';
@@ -94,6 +95,59 @@ describe('map camera and hit testing', () => {
     expect(high.zoom).toBeLessThanOrEqual(3);
     expect(low.zoom).toBeGreaterThan(0);
     expect([low.offsetX, low.offsetY]).toEqual([0, 0]);
+  });
+});
+
+describe('rare sea visitors', () => {
+  const names = ['ラッコ', 'イルカ', 'ジンベイザメ', 'クジラ', 'ウミガメ', 'タコ', 'イカ', 'アザラシ'] as const;
+
+  it('reserves one percent of rolls for visits, shared equally by all eight species', () => {
+    const draws = Array.from({ length: 800 }, (_, i) => chooseSeaVisitor((i + 0.5) / 800));
+    expect(draws.filter(Boolean)).toEqual(names);
+    expect(chooseSeaVisitor(0)).toBe(names[0]);
+    expect(chooseSeaVisitor(0.01)).toBeNull();
+  });
+
+  it('builds a distinct finite mesh for each visitor', () => {
+    const shapes = names.map(name => {
+      const mesh = seaVisitorMesh(name);
+      expect(mesh.positions.length).toBeGreaterThan(0);
+      expect(mesh.positions.length % 9).toBe(0);
+      expect(mesh.normals).toHaveLength(mesh.positions.length);
+      expect(mesh.colors).toHaveLength(mesh.positions.length);
+      expect([mesh.positions, mesh.normals, mesh.colors].every(a => a.every(Number.isFinite))).toBe(true);
+      return mesh.positions.join(',');
+    });
+    expect(new Set(shapes).size).toBe(names.length);
+  });
+
+  it('surfaces once in open water, crosses the default view and dives away', () => {
+    const models = buildIslands(initial);
+    const matrix = mapCamera(homeView, 1.72, true);
+    expect(visitorPosition(0)).toBeNull();
+    for (let t = 3; t <= 15; t += 0.5) {
+      const [x, y, z] = visitorPosition(t)!;
+      expect(y).toBeGreaterThan(0);
+      const [u, v] = project(matrix, x, y, z);
+      expect(Math.max(Math.abs(u), Math.abs(v))).toBeLessThan(1);
+      expect(pickIsland(models, matrix, u, v)).toBeUndefined();
+    }
+    expect(visitorPosition(3)![0]).toBeLessThan(visitorPosition(15)![0]);
+    expect(visitorPosition(18)).toBeNull();
+    expect(visitorPosition(600)).toBeNull();
+  });
+
+  it('keeps the swimming lane below the Day 5 pin and above the lower edge', () => {
+    for (const [width, height] of [[288, 240], [358, 240], [600, 349]]) {
+      const matrix = mapCamera(homeView, width / height, true);
+      const pin = mapPins(matrix, width, height)[4];
+      for (let t = 3; t <= 15; t += 0.25) {
+        const [x, y, z] = visitorPosition(t)!;
+        const top = project(matrix, x, y + 0.84, z)[1];
+        expect((1 - top) * height / 2).toBeGreaterThan(pin.y + (width < 400 ? 12 : 14));
+        expect(project(matrix, x, 0, z + 0.69)[1]).toBeGreaterThan(-1);
+      }
+    }
   });
 });
 
