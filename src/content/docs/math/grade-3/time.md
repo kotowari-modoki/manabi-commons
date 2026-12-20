@@ -17,6 +17,8 @@ review:
 content_status:
   claim_status: tentative
   update_note: 秒と、時こく・時間を扱う小学3年生向けの新規教材。
+sidebar:
+  order: 20
 ---
 
 ## 1分より短い時間をはかろう

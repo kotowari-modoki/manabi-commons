@@ -18,6 +18,8 @@ review:
 content_status:
   claim_status: tentative
   update_note: 心の発達、心と体の双方向の関係、相談と対処を扱う第5学年の教材を追加。
+sidebar:
+  order: 10
 ---
 
 <!-- ABOUTME: 心の発達・心と体の関わりと不安や悩みへの対処を扱う小学校5年生の教材です。 -->

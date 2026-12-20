@@ -18,6 +18,8 @@ review:
 content_status:
   claim_status: tentative
   update_note: 場所と材料から始める造形遊びを追加。
+sidebar:
+  order: 10
 ---
 
 <!-- ABOUTME: 場所の特徴を見つけて、材料の置き方を試す高学年向けの教材です。 -->

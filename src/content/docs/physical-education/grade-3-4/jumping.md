@@ -18,6 +18,8 @@ review:
 content_status:
   claim_status: tentative
   update_note: 新規教材。公開前の確認事項は「幅跳びと高跳びの着地の違い、砂場と用具の準備」。
+sidebar:
+  order: 40
 ---
 
 <!-- ABOUTME: 小学校3・4年生の体育「幅跳び・高跳びで踏切りと着地を試す」の教材です。 -->

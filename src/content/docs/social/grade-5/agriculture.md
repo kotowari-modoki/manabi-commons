@@ -20,6 +20,8 @@ review:
 content_status:
   claim_status: tentative
   update_note: 初版。新潟県の米の収穫量と、田んぼから店までの仕事を手がかりに、秋にとれた米を春にも買える理由を考えます。
+sidebar:
+  order: 30
 ---
 
 <!-- ABOUTME: 小学5年社会「米作りなどの農業と食料の流通・確保」の単元教材。 -->

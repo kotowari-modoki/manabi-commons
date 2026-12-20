@@ -17,6 +17,8 @@ review:
 content_status:
   claim_status: tentative
   update_note: 辺と角で調べる三角形を扱う小学3年生向けの新規教材。
+sidebar:
+  order: 130
 ---
 
 ## 3本の紙のぼうで、どんな三角形ができる？

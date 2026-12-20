@@ -21,6 +21,8 @@ review:
 content_status:
   claim_status: tentative
   update_note: 雅楽とガムランの具体的な演奏を聴き比べ、音の特徴と資料で知った背景を結ぶ鑑賞活動を追加。
+sidebar:
+  order: 40
 ---
 
 二つの合奏を聴きます。楽器の名前が分からなくても、「長くのびる音の間に、短い音が二つ入った」のように、耳で追えた音から始められます。

@@ -17,6 +17,8 @@ content_status:
   claim_status: tentative
   related_pages:
     - japanese
+sidebar:
+  order: 100
 ---
 
 「たんぽぽの白いわた毛は、どうして遠くへとんでいくのかな。」これを友だちにせつめいするために、図書館で一さつえらびます。花の絵が表紙にある本なら、どの本にも答えがあるでしょうか。

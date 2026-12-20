@@ -17,6 +17,8 @@ review:
 content_status:
   claim_status: tentative
   update_note: 新規教材。公開前の確認事項は「養護教諭と、小4の用語・個人差・プライバシーと相談先を確認」。
+sidebar:
+  order: 10
 ---
 
 <!-- ABOUTME: 小学校4年生の体育「体の発育・思春期の変化とよりよい生活」の教材です。 -->

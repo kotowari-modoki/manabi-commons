@@ -17,6 +17,8 @@ content_status:
   claim_status: tentative
   related_pages:
     - japanese
+sidebar:
+  order: 30
 ---
 
 「花だんの花はいつも同じ数だけさいているのかな。」次の観察（かんさつ）メモを使って、その場にいなかった友だちに知らせる文を書きましょう。

@@ -19,6 +19,8 @@ review:
 content_status:
   claim_status: tentative
   update_note: 小学6年生向けの新規単元教材。2026-12 に練習を作図1題から6問に増やした（点対称の対応点、軸からの長さのまちがい、身近な四角形・三角形の対称、正多角形、対応する辺）（T342）。
+sidebar:
+  order: 10
 ---
 
 ## 同じ三角形から、二つの模様を作ろう

@@ -18,6 +18,8 @@ review:
 content_status:
   claim_status: tentative
   update_note: 病気に関わる複数の条件と、個人・学級で予防に取り組む例を追加。
+sidebar:
+  order: 10
 ---
 
 <!-- ABOUTME: 病気の起こり方・感染症と生活習慣病の予防を扱う小学校6年生の教材です。 -->

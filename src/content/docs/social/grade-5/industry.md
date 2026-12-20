@@ -18,6 +18,8 @@ review:
 content_status:
   claim_status: tentative
   update_note: 初版。愛知県の自動車工業と名古屋港の貨物を例に、部品工場、組み立て工場、港のつながりを説明します。
+sidebar:
+  order: 50
 ---
 
 <!-- ABOUTME: 小学5年社会「工業地域・製品づくりと運輸・貿易」の単元教材。 -->

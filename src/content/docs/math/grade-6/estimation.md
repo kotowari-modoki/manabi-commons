@@ -19,6 +19,8 @@ review:
 content_status:
   claim_status: tentative
   update_note: 小学6年生向けの新規単元教材。2026-12 に練習を2問から6問に増やした（池を円とみる、空き地を三角形とみる、外側の長さで体積を出すまちがい、台形の花だんと苗の本数）（T342）。
+sidebar:
+  order: 80
 ---
 
 ## 花だんに、土をおおうシートを用意しよう

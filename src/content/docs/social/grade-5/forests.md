@@ -20,6 +20,8 @@ review:
 content_status:
   claim_status: tentative
   update_note: 初版。高知県と大阪府の森林率を比べ、人工林で木を間引く仕事が下流のくらしにどうつながるのかを考えます。
+sidebar:
+  order: 90
 ---
 
 <!-- ABOUTME: 小学5年社会「森林のはたらきと国土を守る人々」の単元教材。 -->

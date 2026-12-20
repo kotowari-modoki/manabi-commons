@@ -17,6 +17,8 @@ review:
 content_status:
   claim_status: tentative
   update_note: 初版。パンの売れ方と品切れの記録を読み、店が注文を決める仕組みを、店と買い手の両方から考えます。
+sidebar:
+  order: 70
 ---
 
 <!-- ABOUTME: 小学5年社会「情報を生かして変わる産業と生活」の単元教材。 -->

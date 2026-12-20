@@ -19,6 +19,8 @@ review:
 content_status:
   claim_status: tentative
   update_note: 初版。地形や気候と災害の関係を確かめ、2015年の鬼怒川の水害で、被害を小さくし、くらしを取り戻す仕事を調べます。
+sidebar:
+  order: 80
 ---
 
 <!-- ABOUTME: 小学5年社会「国土の自然災害と防災・復旧」の単元教材。 -->

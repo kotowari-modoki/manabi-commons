@@ -17,6 +17,8 @@ review:
 content_status:
   claim_status: tentative
   update_note: 何倍かな？ もとの長さを見つけようを扱う小学3年生向けの新規教材。
+sidebar:
+  order: 120
 ---
 
 ## どちらを1つ分と見る？

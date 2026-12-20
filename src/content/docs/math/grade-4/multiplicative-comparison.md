@@ -17,6 +17,8 @@ review:
 content_status:
   claim_status: tentative
   update_note: テープが何cmのびたか、もとの何倍になったかを調べ、問いに合うくらべ方を選ぼう。
+sidebar:
+  order: 70
 ---
 
 工作で使うかざりテープAとBに、それぞれ同じ長さのテープをつぎ足しました。どちらの長さもこんなに変わりました。

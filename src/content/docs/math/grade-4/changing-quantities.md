@@ -17,6 +17,8 @@ review:
 content_status:
   claim_status: tentative
   update_note: 正方形を横につなぐときの正方形の数と棒の本数を、表の二つの読み方で調べよう。
+sidebar:
+  order: 120
 ---
 
 同じ長さの棒で正方形を作ります。たくさん作るときは横一列につなぎ、となり合う二つの正方形の間には棒を1本だけ置きます。

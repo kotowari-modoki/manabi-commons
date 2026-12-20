@@ -22,6 +22,8 @@ content_status:
   related_pages:
     - /art/sakuhin-furikaeri/
   update_note: 「作品振り返りシート」を補い、美術作品や文化遺産、生活の道具を見比べる対話を追加。
+sidebar:
+  order: 40
 ---
 
 <!-- ABOUTME: 北斎の版画、火焔型土器、身近な器を同じ視点で見比べる鑑賞教材です。 -->

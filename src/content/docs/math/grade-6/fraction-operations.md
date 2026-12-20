@@ -19,6 +19,8 @@ review:
 content_status:
   claim_status: tentative
   update_note: 小学6年生向けの新規単元教材。2026-12 に練習を3問から8問に増やした（分数のかけ算、とちゅうで約分、逆数にしないまちがい、ペンキのぬれる広さ、整数 ÷ 分数でロープを切る）（T342）。
+sidebar:
+  order: 30
 ---
 
 ## 1 mより短いリボンは何 g？

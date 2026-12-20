@@ -19,6 +19,8 @@ review:
 content_status:
   claim_status: tentative
   update_note: 初版。京都の祇園祭を例に、祭りを支える場所と人の仕事を読み取ります。
+sidebar:
+  order: 60
 ---
 
 <!-- ABOUTME: 京都の祇園祭を例に、祭りを支える場所と人の仕事を読み取ります。 -->

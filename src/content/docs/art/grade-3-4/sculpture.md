@@ -17,6 +17,8 @@ review:
 content_status:
   claim_status: tentative
   update_note: 紙工作とは別に、粘土の量や向き、支え方を試して動きを表す活動を追加。
+sidebar:
+  order: 20
 ---
 
 <!-- ABOUTME: 粘土のかたまりを組み合わせて、感じた動きを立体に表す教材です。 -->

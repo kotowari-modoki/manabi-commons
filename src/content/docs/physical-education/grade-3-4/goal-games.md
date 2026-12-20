@@ -18,6 +18,8 @@ review:
 content_status:
   claim_status: tentative
   update_note: 新規教材。公開前の確認事項は「パスを受ける位置、接触を防ぐ守り方と得点ルール」。
+sidebar:
+  order: 60
 ---
 
 <!-- ABOUTME: 小学校3・4年生の体育「ゴール型ゲームで空いた場所を見つける」の教材です。 -->

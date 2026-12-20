@@ -17,6 +17,8 @@ content_status:
   claim_status: tentative
   related_pages:
     - japanese
+sidebar:
+  order: 80
 ---
 
 本で見つけた言葉を使って、友だちに考えをつたえます。後で「これは本に書いてあったこと？　それとも自分が思ったこと？」とまよわないメモを作りましょう。

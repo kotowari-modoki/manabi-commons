@@ -20,6 +20,8 @@ review:
 content_status:
   claim_status: tentative
   update_note: 初版。京都府内の地場産業、自然を守り生かす地域、国際交流の事例を比べます。
+sidebar:
+  order: 80
 ---
 
 <!-- ABOUTME: 京都府内の地場産業、自然を守り生かす地域、国際交流の事例を比べます。 -->

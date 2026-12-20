@@ -20,6 +20,8 @@ review:
 content_status:
   claim_status: tentative
   update_note: 初版。横浜市の資料で、ごみか下水のどちらかを選んで調べます。
+sidebar:
+  order: 30
 ---
 
 <!-- ABOUTME: 横浜市の資料で、ごみか下水のどちらかを選んで調べます。 -->

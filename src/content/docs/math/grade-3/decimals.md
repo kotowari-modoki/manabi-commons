@@ -17,6 +17,8 @@ review:
 content_status:
   claim_status: tentative
   update_note: 小数で表そう — 0.1がいくつ分？を扱う小学3年生向けの新規教材。
+sidebar:
+  order: 90
 ---
 
 ## 1 Lを10こに分けよう

@@ -21,6 +21,8 @@ content_status:
   related_pages:
     - /math/grade-5-cosmo-quest/
   update_note: グラフを選ぶ練習に、質問づくり、作図、別の組との比較を加える。
+sidebar:
+  order: 100
 ---
 
 図書係が「次の読み聞かせで、どんな本を読みたい人が多いのかな」と考えました。1組と2組では人数がちがいます。どんな表やグラフなら、希望のちがいを伝えられるでしょう。

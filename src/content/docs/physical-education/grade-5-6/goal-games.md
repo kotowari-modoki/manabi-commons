@@ -18,6 +18,8 @@ review:
 content_status:
   claim_status: tentative
   update_note: ゴール型のボールを持たないときの動きとチームの作戦を追加。
+sidebar:
+  order: 70
 ---
 
 <!-- ABOUTME: ゴール型で空間を生かすチームの作戦を扱う小学校5・6年生の教材です。 -->

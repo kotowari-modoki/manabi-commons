@@ -17,6 +17,8 @@ content_status:
   claim_status: tentative
   related_pages:
     - japanese
+sidebar:
+  order: 10
 ---
 
 「どうしたら、みんなが図書室の本を手に取ってくれるかな。」本をしょうかいする係（かかり）の人に、どんなくふうをしたか聞いて、クラスに知らせましょう。

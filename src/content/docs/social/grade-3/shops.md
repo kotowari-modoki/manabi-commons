@@ -18,6 +18,8 @@ content_status:
   claim_status: tentative
   related_pages: [/social/field-trip-notebook/]
   update_note: 初版。売り場と仕入れを調べ、消費者が選ぶ理由を考える教材を追加。
+sidebar:
+  order: 30
 ---
 
 <!-- ABOUTME: 果物屋の売り場を例に、商品の売り方と消費者の願いを結び付けます。 -->

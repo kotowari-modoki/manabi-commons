@@ -18,6 +18,8 @@ review:
 content_status:
   claim_status: tentative
   update_note: 授業で泳ぎと呼吸を結び付け、安全確保につながる浮き方を学ぶ教材を追加。
+sidebar:
+  order: 60
 ---
 
 <!-- ABOUTME: クロール・平泳ぎと安全確保につながる運動を扱う小学校5・6年生の教材です。 -->
