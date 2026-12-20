@@ -30,11 +30,11 @@ content_status:
     - /japanese/grade-3-kanji-aquarium/
     - /math/grade-5-cosmo-quest/
     - /parent-guide/habit-tracking-sheet/
-  update_note: "AIゼミ Phase 1 基盤更新：案内ロボを「まなピコ」へ改称し、v2 学習きろく（週間リズム・お休みチケット・XP・バッジLv.1〜2・手動バックアップ）とお祝い演出を追加。まなピコの効果音と、学習で育つ5段階の姿を追加。3Dの島からも単元を選べるようにし、島のリンクにクリアと復習を表示。島の地図、ミニチャレンジ、5日分のミッションへの近道を表紙に追加。端末の記録から取り組み中の単元へ戻れるようにし、地図とミッションから単元を選びやすくした。島ごとの習得数と再開先を表示し、島の間を直接行き来できるようにした。未レビュー教材のため保護者確認を必須としている。"
+  update_note: "AIゼミ Phase 1 基盤更新：案内ロボを「まなピコ」へ改称し、v2 学習きろく（週間リズム・お休みチケット・XP・バッジLv.1〜2・手動バックアップ）とお祝い演出を追加。まなピコの効果音と、学習で育つ5段階の姿を追加。3Dの島からも単元を選べるようにし、島のリンクにクリアと復習を表示。島の地図、ミニチャレンジ、5日分のミッションへの近道を表紙に追加。端末の記録から取り組み中の単元へ戻れるようにし、地図とミッションから単元を選びやすくした。島ごとの習得数と再開先を表示し、島の間を直接行き来できるようにした。まなピコに話題を選んで質問できるようにし、星の数と5段階の成長を図で示した。未レビュー教材のため保護者確認を必須としている。"
 ---
 
 import { Icon } from '@astrojs/starlight/components';
-import { MASTERY_CURRICULUM } from '../../../scripts/ai-zemi-core';
+import { MANAPIKO_STAGES, MASTERY_CURRICULUM } from '../../../scripts/ai-zemi-core';
 import AiZemiBoot from '../../../components/AiZemiBoot.astro';
 
 <div class="az-shell az-home">
@@ -220,7 +220,10 @@ import AiZemiBoot from '../../../components/AiZemiBoot.astro';
 </section>
 
 <section id="manapiko" aria-label="まなピコと探検基地">
-  <h2>まなピコといっしょ</h2>
+  <div class="az-talk-head">
+    <h2>まなピコといっしょ</h2>
+    <button type="button" class="az-theme-btn" data-az-sound aria-label="まなピコの音" aria-pressed="true">♪ 音 オン</button>
+  </div>
   <div class="az-labot-row">
     <button
       type="button"
@@ -228,44 +231,74 @@ import AiZemiBoot from '../../../components/AiZemiBoot.astro';
       data-az-manapiko-btn
       aria-label="まなピコに話しかける"
     >
-      <div class="az-labot-avatar" aria-hidden="true">
+      <span class="az-labot-avatar" aria-hidden="true">
         <img
           src="/manabi-commons/images/ai-zemi/manapiko-icon.webp"
           alt=""
           class="az-manapiko-img"
-          width="76"
-          height="76"
+          width="128"
+          height="128"
           loading="eager"
           decoding="async"
         />
         <span class="az-manapiko-mood" data-az-manapiko-mood>😊</span>
         <svg class="az-sprout" viewBox="0 0 80 54">
-          <ellipse cx="40" cy="47" rx="9" ry="5" fill="#ffcb56" stroke="#76482d" stroke-width="2" />
-          <g class="az-leaves" stroke="#126546" stroke-width="2.5">
-            <path d="M40 47V25" />
-            <path d="M40 41Q20 45 13 24Q34 21 40 41Z" fill="#a0e35f" />
-            <path d="M40 37Q42 19 67 20Q64 39 40 37Z" fill="#39c07b" />
-          </g>
-          <path class="az-bud" d="M40 30Q20 20 40 6Q60 20 40 30Z" fill="#ff868d" stroke="#aa3963" stroke-width="2" />
-          <g class="az-flower">
-            <path d="M33 12Q40 -6 47 12Q67 14 52 26Q54 43 40 33Q26 43 28 26Q13 14 33 12Z" fill="#ff8aa0" stroke="#a82454" stroke-width="2" />
-            <circle cx="40" cy="21" r="7" fill="#ffec77" />
-          </g>
-          <path class="az-star-flower" d="M40 3 46 14 60 16 50 26 53 39 40 32 27 39 30 26 20 16 34 14Z" fill="#ffdf55" stroke="#ab5e0c" stroke-width="2.5" />
+          <defs>
+            <ellipse id="az-plant-1" cx="40" cy="47" rx="9" ry="5" fill="#ffcb56" stroke="#76482d" stroke-width="2" />
+            <g id="az-plant-2" stroke="#126546" stroke-width="2.5">
+              <use href="#az-plant-1" />
+              <path d="M40 47V25" />
+              <path d="M40 41Q20 45 13 24Q34 21 40 41Z" fill="#a0e35f" />
+              <path d="M40 37Q42 19 67 20Q64 39 40 37Z" fill="#39c07b" />
+            </g>
+            <g id="az-plant-3">
+              <use href="#az-plant-2" />
+              <path d="M40 30Q20 20 40 6Q60 20 40 30Z" fill="#ff868d" stroke="#aa3963" stroke-width="2" />
+            </g>
+            <g id="az-plant-4">
+              <use href="#az-plant-2" />
+              <path d="M33 12Q40 -6 47 12Q67 14 52 26Q54 43 40 33Q26 43 28 26Q13 14 33 12Z" fill="#ff8aa0" stroke="#a82454" stroke-width="2" />
+              <circle cx="40" cy="21" r="7" fill="#ffec77" />
+            </g>
+            <g id="az-plant-5">
+              <use href="#az-plant-2" />
+              <path d="M40 3 46 14 60 16 50 26 53 39 40 32 27 39 30 26 20 16 34 14Z" fill="#ffdf55" stroke="#ab5e0c" stroke-width="2.5" />
+            </g>
+          </defs>
+          <use data-az-sprout href="#az-plant-1" />
         </svg>
-      </div>
-      <span class="az-manapiko-tap-hint">タップで会話</span>
+      </span>
+      <span class="az-manapiko-tap-hint">話しかける</span>
     </button>
-    <div class="az-labot-bubble">
-      <div class="az-controls-stack">
-        <span class="az-labot-name">案内ロボ・まなピコ</span>
-        <button type="button" class="az-theme-btn" data-az-sound aria-label="まなピコの音" aria-pressed="true">♪ 音 オン</button>
+    <div id="az-reply" class="az-labot-bubble" aria-live="polite" aria-atomic="true">
+      <span class="az-labot-name">案内ロボ・まなピコ</span>
+      <span data-az-labot-msg>まなピコだよ。きょうはどの島を探検しようか？</span>
+    </div>
+    <div class="az-talk-actions">
+      <div class="az-topics" role="group" aria-label="まなピコに聞く">
+        <button type="button" data-az-topic="next" aria-pressed="false" aria-controls="az-reply">つぎは？</button>
+        <button type="button" data-az-topic="tip" aria-pressed="false" aria-controls="az-reply">考えるコツ</button>
+        <button type="button" data-az-topic="rest" aria-pressed="false" aria-controls="az-reply">ひと休み</button>
       </div>
-      <span data-az-labot-msg aria-live="polite">ようこそ探検基地へ！まなピコだよ。気になる研究棟をタップして、きょうの実験をえらぼう。</span>
-      <div class="az-growth">
-        <strong data-az-growth role="status"></strong>
-        <span>はじめて答えた問題は、まちがえても星が1こ。単元をマスターすると、さらに2こ！ 星でまなピコが育つよ。お休みしてもそのままだよ。</span>
+      <a data-az-talk-link aria-live="polite" hidden></a>
+    </div>
+    <div class="az-growth">
+      <div class="az-growth-now" role="status">
+        <strong data-az-growth></strong>
+        <span data-az-growth-goal></span>
       </div>
+      <ol class="az-growth-path" aria-label="まなピコの成長と星の数">
+        {MANAPIKO_STAGES.map((stage, i) => (
+          <li data-az-growth-step>
+            <svg viewBox={i === 0 ? '20 31 40 32' : '0 0 80 54'} aria-hidden="true">
+              <use href={'#az-plant-' + (i + 1)} />
+            </svg>
+            <strong>{stage.name}</strong>
+            <small>★ {stage.min}こ</small>
+          </li>
+        ))}
+      </ol>
+      <p>はじめて答える問題は、まちがえても星が1こ。単元をマスターすると、さらに2こ！　お休みしても星はへらないよ。</p>
     </div>
   </div>
   <div class="az-controls-stack">

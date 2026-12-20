@@ -2,7 +2,9 @@
 // ABOUTME: Checks visible feedback, keyboard-compatible buttons and local settings across boots.
 
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { createEmptyStore, recordAnswer, recordMission, STORAGE_KEYS } from './ai-zemi-core';
+import {
+  createEmptyStore, MANAPIKO_STAGES, MASTERY_CURRICULUM, recordAnswer, recordMission, STORAGE_KEYS,
+} from './ai-zemi-core';
 import { bindMapControls } from './ai-zemi-map-controls';
 import { bootAiZemi } from './ai-zemi-boot';
 
@@ -141,6 +143,108 @@ describe('detective choices', () => {
     expect(feedback.textContent).toMatch(/正解.*理由/);
     found.click();
     expect(found.querySelectorAll('.az-claim-label')).toHaveLength(1);
+  });
+});
+
+describe('Manapiko conversations', () => {
+  function mount() {
+    document.body.innerHTML = `
+      <button data-az-manapiko-btn></button>
+      <span data-az-labot-msg></span><a data-az-talk-link hidden></a>
+      <button data-az-topic="next"></button><button data-az-topic="tip"></button>
+      <button data-az-topic="rest"></button>
+      <ol>${MANAPIKO_STAGES.map(() => '<li data-az-growth-step></li>').join('')}</ol>`;
+    bootAiZemi();
+    return {
+      robot: document.querySelector<HTMLButtonElement>('[data-az-manapiko-btn]')!,
+      message: document.querySelector('[data-az-labot-msg]')!,
+      link: document.querySelector<HTMLAnchorElement>('[data-az-talk-link]')!,
+      topics: document.querySelectorAll<HTMLButtonElement>('[data-az-topic]'),
+      steps: document.querySelectorAll<HTMLElement>('[data-az-growth-step]'),
+    };
+  }
+
+  function answer(id: string, correct: boolean) {
+    document.dispatchEvent(new CustomEvent('manabi:quiz-answer', { detail: { id, correct } }));
+  }
+
+  it('offers a first activity, a thinking prompt or a break without saving a conversation', () => {
+    const { robot, message, link, topics: [next, tip, rest] } = mount();
+    const before = { ...localStorage };
+    next.click();
+    expect(link.hidden).toBe(false);
+    expect(link.hash).toBe('#step-1');
+    expect(link.textContent).toContain('計算');
+    tip.click();
+    expect(message.textContent).toContain('問題');
+    expect(next.getAttribute('aria-pressed')).toBe('false');
+    expect(tip.getAttribute('aria-pressed')).toBe('true');
+    rest.click();
+    expect(link.hidden).toBe(true);
+    expect(message.textContent).toContain('星はへらない');
+    robot.click();
+    expect(rest.getAttribute('aria-pressed')).toBe('false');
+    expect(message.textContent).not.toContain('星はへらない');
+    expect({ ...localStorage }).toEqual(before);
+  });
+
+  it('matches the current island and updates the next destination when the unit is finished', () => {
+    const { link, message, topics: [next, tip] } = mount();
+    tip.click();
+    answer('az-detective-56-1', false);
+    expect(message.textContent).toContain('文');
+    expect(link.pathname).toContain('day-2-ai-detective');
+    expect(link.hash).toBe('#step-2');
+    next.click();
+    expect(link.textContent).toContain('つづき');
+    answer('az-detective-56-1', true);
+    answer('az-detective-56-2', true);
+    expect(link.pathname).toContain('day-1-foundations');
+    expect(link.hash).toBe('#step-1');
+    expect(link.textContent).not.toContain('つづき');
+  });
+
+  it('explains the remaining task when a quiz alone does not finish a unit', () => {
+    const { message, topics: [next] } = mount();
+    answer('az-sim-lever-q1', true);
+    next.click();
+    expect(message.textContent).toContain('実験');
+    for (const id of ['az-d5-fact-1', 'az-d5-fact-2', 'az-d5-q1']) answer(id, true);
+    expect(message.textContent).toContain('スタンプ');
+  });
+
+  it('marks a first attempt as growth and restores the unfinished step on return', () => {
+    const { steps } = mount();
+    expect(steps[0].getAttribute('aria-current')).toBe('step');
+    answer('az-d1-56-q1', false);
+    expect(steps[0].hasAttribute('aria-current')).toBe(false);
+    expect(steps[1].getAttribute('aria-current')).toBe('step');
+    const resumed = mount();
+    expect(resumed.link.hash).toBe('#step-2');
+    expect(resumed.link.hidden).toBe(false);
+    expect(resumed.steps[1].getAttribute('aria-current')).toBe('step');
+  });
+
+  it('offers a choice of units for review after mastery and marks only the final growth step', () => {
+    const store = createEmptyStore();
+    let profile = store.profiles.default;
+    for (const unit of MASTERY_CURRICULUM.flatMap(category => category.units)) {
+      if (unit.missionId) profile = recordMission(profile, { missionId: unit.missionId, stamp: 'wakatta' }).profile;
+      for (const questionId of unit.questionIds ?? []) {
+        profile = recordAnswer(profile, {
+          questionId, band: '3-4', area: unit.categoryId, tags: [], correct: true, choiceCount: 2,
+        }).profile;
+      }
+    }
+    store.profiles.default = profile;
+    localStorage.setItem(STORAGE_KEYS.storeV2, JSON.stringify(store));
+    const { steps, link, topics: [next, tip] } = mount();
+    expect(document.querySelectorAll('[aria-current="step"]')).toHaveLength(1);
+    expect(steps[4].getAttribute('aria-current')).toBe('step');
+    next.click();
+    expect(link.hash).toBe('#az-all');
+    tip.click();
+    expect(link.hash).toBe('#az-all');
   });
 });
 

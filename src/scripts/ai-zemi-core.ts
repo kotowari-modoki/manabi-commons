@@ -2162,7 +2162,7 @@ export function deriveStudySuggestion(
   return latest;
 }
 
-const MANAPIKO_STAGES = [
+export const MANAPIKO_STAGES = [
   { min: 0, name: 'たね', line: '頭の上に、小さなたねをのせたよ。何が出てくるかな？' },
   { min: 1, name: 'ふたば', line: 'ぴょこっ！ きみが考えたら、ふたばが出たよ。' },
   { min: 5, name: 'つぼみ', line: 'つぼみがふくらんだよ。どんな色の花がさくと思う？' },

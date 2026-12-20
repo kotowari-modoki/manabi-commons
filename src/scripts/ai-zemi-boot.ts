@@ -284,12 +284,20 @@ const CHALLENGE_BANK: SparkQuestion[] = [
 ];
 
 const MANAPIKO_TIPS = [
-  'きょうも会えてうれしいな！気になる研究棟をのぞいてみよう。',
+  'きょうも会えてうれしいな！気になる島をのぞいてみよう。',
   'まちがえてもぜんぜん大丈夫！やり直してわかったら、それが一番のパワーだよ。',
   'おやすみしても大丈夫。じぶんのペースで、週にすこしずつ続けようね。',
   '豆ちしき：AIはときどき「もっともらしいウソ」を言うよ。本や図鑑でたしかめると安心！',
   'Day 3 のジュース屋さんは、実験のまえに「予想」をしてから動かすと発見がふえるよ！',
 ];
+
+const ISLAND_TIPS: Record<DerivedCurriculumUnit['categoryId'], string> = {
+  'day-1': '問題で聞かれているのは何かな？　わかっていることに丸をつけてみよう。',
+  'day-2': 'この文、本当かな？　数字や「いつも」「ぜったい」に注目して、もとの資料とくらべよう。',
+  'day-3': 'まず結果を予想してみてね。変えるところを一つにしぼると、ちがいが見つけやすいよ。',
+  'day-4': '気づいたことを絵にかいて、ふしぎだと思ったところに「？」をつけてみよう。',
+  'day-5': '「たしかめられること」と「だれかの考え」を分けてみよう。どの言葉が手がかりかな？',
+};
 
 let storageWarningShown = false;
 let unknownFutureVersion = false;
@@ -587,7 +595,48 @@ function renderManapikoFace(mood: ManapikoMood): void {
   });
 }
 
-function getManapikoStatusMessage(profile: AiZemiProfileV2): { text: string; mood: ManapikoMood } {
+interface ManapikoReply {
+  text: string;
+  mood: ManapikoMood;
+  link?: { href: string; label: string };
+}
+
+function getManapikoReply(
+  profile: AiZemiProfileV2,
+  unit: DerivedCurriculumUnit | null,
+  topic?: string,
+): ManapikoReply {
+  if (topic === 'rest') {
+    return { mood: 'happy', text: 'ひと休みしよう。お休みしても星はへらないよ。またやりたくなったら、ここで会おうね。' };
+  }
+  if (!unit) {
+    return {
+      mood: 'cheer',
+      text: topic === 'tip'
+        ? 'お気に入りの問題を一つえらんで、答えの理由をまなピコに教えるつもりで話してみよう。'
+        : 'ぜんぶの単元をマスターしたね！　もう一度やってみたいのはどれかな？',
+      link: { href: '#az-all', label: '単元をえらぶ' },
+    };
+  }
+  const resume = unit.status === 'in_progress';
+  const link = { href: unit.href ?? '#az-all', label: resume ? `${unit.title}のつづきへ` : `${unit.title}へ` };
+  if (topic === 'tip') return { mood: 'spark', text: ISLAND_TIPS[unit.categoryId], link };
+  if (resume) {
+    if (unit.missionId && unit.totalQuestions > 0 && unit.solvedCount === unit.totalQuestions) {
+      const task = unit.missionId.startsWith('sim:')
+        ? 'つぎは実験のクリアをめざそう！'
+        : '気づいたことを思い出して、ふり返りスタンプをえらぼう。';
+      return { mood: 'happy', text: 'クイズはぜんぶ正解！　' + task, link };
+    }
+    if (topic === 'next') {
+      return { mood: 'cheer', text: 'この単元がとちゅうだよ。わかるところから、ひとつずつ進めてみよう。', link };
+    }
+    const progress = unit.solvedCount > 0 ? `${unit.totalQuestions}問のうち${unit.solvedCount}問に正解したよ。` : '';
+    return { mood: 'happy', text: `${progress}前にとりくんだ単元のつづき、いっしょにやってみようか？`, link };
+  }
+  if (topic === 'next') {
+    return { mood: 'cheer', text: 'この単元はどうかな？　ほかの島から始めてもいいよ。', link };
+  }
   const badges = deriveBadges(profile);
   const unlocked = badges.filter((b) => b.level >= 1).length;
   const streak = deriveStreakSummary(profile);
@@ -615,6 +664,21 @@ function getManapikoStatusMessage(profile: AiZemiProfileV2): { text: string; moo
     mood: 'cheer',
     text: `いま ${unlocked}つのバッジが光ってるよ！今週は ${streak.activeDaysThisWeek}日 とりくめたね。つぎはどの島にする？`,
   };
+}
+
+function showManapikoReply(reply: ManapikoReply): void {
+  const message = document.querySelector<HTMLElement>('[data-az-labot-msg]');
+  if (message && message.textContent !== reply.text) message.textContent = reply.text;
+  const link = document.querySelector<HTMLAnchorElement>('[data-az-talk-link]');
+  if (link) {
+    link.hidden = !reply.link;
+    if (reply.link) {
+      link.href = reply.link.href;
+      const label = reply.link.label + ' →';
+      if (link.textContent !== label) link.textContent = label;
+    }
+  }
+  renderManapikoFace(reply.mood);
 }
 
 function applyTheme(theme: ThemeId): void {
@@ -728,10 +792,20 @@ function renderAll(profile: AiZemiProfileV2): void {
   const growth = deriveManapikoGrowth(profile, curriculum);
   document.querySelectorAll<HTMLElement>('[data-az-manapiko-btn]').forEach(btn => {
     btn.dataset.stage = String(growth.stage);
+    btn.querySelector('[data-az-sprout]')?.setAttribute('href', '#az-plant-' + growth.stage);
+  });
+  document.querySelectorAll<HTMLElement>('[data-az-growth-step]').forEach((step, index) => {
+    step.classList.toggle('is-grown', index < growth.stage);
+    if (index + 1 === growth.stage) step.setAttribute('aria-current', 'step');
+    else step.removeAttribute('aria-current');
   });
   document.querySelectorAll<HTMLElement>('[data-az-growth]').forEach(el => {
-    const goal = growth.next ? `あと${growth.next.min - growth.stars}こで「${growth.next.name}」` : '星の花がさいたよ！';
-    el.textContent = `今は「${growth.name}」　★ ${growth.stars}こ　${goal}`;
+    const text = `今は「${growth.name}」　★ ${growth.stars}こ`;
+    if (el.textContent !== text) el.textContent = text;
+  });
+  document.querySelectorAll<HTMLElement>('[data-az-growth-goal]').forEach(el => {
+    const text = growth.next ? `あと${growth.next.min - growth.stars}こで「${growth.next.name}」` : '星の花がさいたよ！';
+    if (el.textContent !== text) el.textContent = text;
   });
   document.querySelectorAll<HTMLElement>('.az-topbar').forEach(nav => {
     let link = nav.querySelector<HTMLAnchorElement>('.az-growth-link');
@@ -769,13 +843,10 @@ function renderAll(profile: AiZemiProfileV2): void {
     el.textContent = `${streak.restTickets}枚`;
   });
 
-  const statusMsg = getManapikoStatusMessage(profile);
-  document.querySelectorAll<HTMLElement>('[data-az-labot-msg]').forEach((el) => {
-    if (el.dataset.azCustomTalk !== 'true') {
-      el.textContent = statusMsg.text;
-    }
-  });
-  renderManapikoFace(statusMsg.mood);
+  if (document.querySelector('[data-az-labot-msg]')) {
+    const selected = document.querySelector<HTMLElement>('[data-az-topic][aria-pressed="true"]');
+    showManapikoReply(getManapikoReply(profile, suggestion, selected?.dataset.azTopic));
+  }
 
   const mapProgress = deriveMapProgress(profile);
   const completedAreaSet = new Set<string>(badges.filter((b) => b.level >= 1).map((b) => b.area));
@@ -1267,6 +1338,18 @@ function initControls(): void {
     });
   });
 
+  const topics = document.querySelectorAll<HTMLButtonElement>('[data-az-topic]');
+  topics.forEach(btn => {
+    if (btn.dataset.azBound) return;
+    btn.dataset.azBound = 'true';
+    btn.addEventListener('click', () => {
+      topics.forEach(other => other.setAttribute('aria-pressed', String(other === btn)));
+      const profile = getActiveProfile(loadStore());
+      const suggestion = deriveStudySuggestion(profile, deriveCurriculumProgress(profile));
+      showManapikoReply(getManapikoReply(profile, suggestion, btn.dataset.azTopic));
+    });
+  });
+
   document.querySelectorAll<HTMLButtonElement>('[data-az-manapiko-btn]').forEach((btn) => {
     if (btn.dataset.azBound === 'true') return;
     btn.dataset.azBound = 'true';
@@ -1283,11 +1366,8 @@ function initControls(): void {
       const msg = dynamicLines[manapikoTapIndex % dynamicLines.length];
       manapikoTapIndex += 1;
       const moods: ManapikoMood[] = ['happy', 'spark', 'cheer', 'surprised', 'normal'];
-      renderManapikoFace(moods[manapikoTapIndex % moods.length]);
-      document.querySelectorAll<HTMLElement>('[data-az-labot-msg]').forEach((el) => {
-        el.dataset.azCustomTalk = 'true';
-        el.textContent = msg;
-      });
+      topics.forEach(topic => topic.setAttribute('aria-pressed', 'false'));
+      showManapikoReply({ text: msg, mood: moods[manapikoTapIndex % moods.length] });
       btn.classList.remove('az-manapiko-bounce');
       void btn.offsetWidth;
       btn.classList.add('az-manapiko-bounce');
