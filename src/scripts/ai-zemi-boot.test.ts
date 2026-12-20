@@ -450,6 +450,38 @@ it('refreshes the study link, including the step, as an attempt is saved and com
 });
 
 describe('island navigation', () => {
+  it('links directly to each island’s next unit, keeping the full island list one tap away', () => {
+    document.body.innerHTML = MASTERY_CURRICULUM.map(cat => `
+      <a data-az-island="${cat.id}" href="#island-${cat.id}"></a>
+      <a data-az-island-next="${cat.id}" hidden></a>
+    `).join('') + '<div data-az-curriculum-map></div>';
+    bootAiZemi();
+    const shortcuts = document.querySelectorAll<HTMLAnchorElement>('[data-az-island-next]');
+    expect(shortcuts).toHaveLength(5);
+    const checkRoutes = () => {
+      shortcuts.forEach(link => {
+        const id = link.dataset.azIslandNext;
+        const card = document.querySelector<HTMLAnchorElement>(`#island-${id} .az-unit-card--recommended`)!;
+        expect(link.hidden).toBe(false);
+        expect(link.href).toBe(card.href);
+        expect(link.textContent).toContain(card.querySelector('.az-unit-title')!.textContent);
+        expect(document.querySelector(`[data-az-island="${id}"]`)?.getAttribute('href')).toBe(`#island-${id}`);
+      });
+    };
+    checkRoutes();
+    const solve = (id: string, area: string) =>
+      document.dispatchEvent(new CustomEvent('manabi:quiz-answer', { detail: { id, area, correct: true } }));
+    solve('az-detective-56-1', 'day-2');
+    solve('az-d1-34-q1', 'day-1');
+    checkRoutes();
+    expect(shortcuts[1].hash).toBe('#step-2');
+    expect(shortcuts[1].getAttribute('aria-label')).toContain('つづき');
+    solve('az-detective-56-2', 'day-2');
+    checkRoutes();
+    expect(shortcuts[1].hash).toBe('#step-1');
+    expect(shortcuts[1].getAttribute('aria-label')).not.toContain('つづき');
+  });
+
   it('shows progress and points to the same unfinished unit on the island and the map', () => {
     document.body.innerHTML = `
       <a data-az-island="day-1"><span data-az-island-count></span><span data-az-island-guide></span></a>
@@ -483,6 +515,7 @@ describe('island navigation', () => {
   it('keeps completed islands open for review and links both ends of the route', () => {
     document.body.innerHTML = `
       <a data-az-island="day-4"><span data-az-island-count></span><span data-az-map-status></span></a>
+      <a data-az-island-next="day-4" href="#old">以前の単元</a>
       <div data-az-curriculum-map></div>`;
     const store = createEmptyStore();
     for (const n of [1, 2, 3, 4]) {
@@ -493,6 +526,9 @@ describe('island navigation', () => {
     expect(document.querySelector('[data-az-island]')?.textContent).toContain('4 / 4');
     expect(document.querySelector('[data-az-map-status]')?.textContent).toContain('全単元マスター');
     expect(document.querySelector('#island-day-4 .az-island-goal')).toBeNull();
+    const shortcut = document.querySelector<HTMLAnchorElement>('[data-az-island-next]')!;
+    expect(shortcut.hidden).toBe(true);
+    expect(shortcut.hasAttribute('href')).toBe(false);
     expect(document.querySelectorAll('#island-day-4 a.az-unit-card--mastered')).toHaveLength(4);
     expect(document.querySelector('#island-day-1 a[href="#island-day-5"]')).toBeTruthy();
     expect(document.querySelector('#island-day-5 a[href="#island-day-1"]')).toBeTruthy();

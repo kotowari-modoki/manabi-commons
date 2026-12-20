@@ -776,6 +776,23 @@ function renderIslandLink(
   }
 }
 
+function renderIslandShortcut(category: DerivedCurriculumCategory, goal: DerivedCurriculumUnit | null) {
+  const link = document.querySelector<HTMLAnchorElement>(`[data-az-island-next="${category.id}"]`);
+  if (!link) return;
+  if (!goal?.href) {
+    link.hidden = true;
+    link.removeAttribute('href');
+    link.removeAttribute('aria-label');
+    link.textContent = '';
+    return;
+  }
+  const action = goal.status === 'in_progress' ? 'つづきから始める' : 'はじめる';
+  link.href = goal.href;
+  link.textContent = goal.title;
+  link.setAttribute('aria-label', `${category.name}　${goal.title}を${action}`);
+  link.hidden = false;
+}
+
 function renderWeekCalendar(profile: AiZemiProfileV2, week: ReturnType<typeof deriveStreakSummary>) {
   const calendar = document.querySelector<HTMLElement>('[data-az-week-calendar]');
   if (!calendar) return;
@@ -943,6 +960,7 @@ function renderAll(profile: AiZemiProfileV2): void {
       head.append(title, sub);
 
       const goal = deriveStudySuggestion(profile, cat);
+      renderIslandShortcut(cat, goal);
       const intro = [islandNavigation(curriculum.categories, index), head];
       if (goal?.href && goal.status === 'in_progress') {
         const start = document.createElement('a');
