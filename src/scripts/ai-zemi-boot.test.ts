@@ -419,6 +419,64 @@ describe('learning records', () => {
     expect(document.querySelector('.az-mastery-card')?.textContent).toContain('1問');
   });
 
+  it('keeps a way back to the list and follows the review queue only after the linked problem is solved', () => {
+    saveQuestions('az-d1-34-q2', 'az-d1-56-q1', 'az-logic-order');
+    const links = mountRecords().querySelectorAll('a');
+    window.history.replaceState(null, '', links[0].hash);
+    try {
+      document.body.innerHTML = `<div class="az-shell"><div class="az-practice">
+        ${['az-d1-34-q2', 'az-d1-34-q3', 'az-d1-56-q1'].map(id =>
+          `<div class="az-problem"><div class="quiz-container" data-quiz-id="${id}"></div></div>`).join('')}
+      </div></div>`;
+      bootAiZemi();
+      const answer = (id: string, correct: boolean) => document.dispatchEvent(
+        new CustomEvent('manabi:quiz-answer', { detail: { id, correct } }));
+      const route = () => document.querySelector<HTMLElement>('.az-review-route')!;
+      const next = () => route().querySelector<HTMLAnchorElement>('.az-review-next');
+      expect(route().querySelector('a')?.getAttribute('href')).toBe('/manabi-commons/ai-zemi/#az-review-title');
+      answer('az-d1-34-q2', false);
+      expect(next()).toBeNull();
+      answer('az-d1-34-q2', true);
+      expect(next()?.href).toBe(links[1].href);
+      expect(next()?.textContent).toContain('1問目');
+      expect(document.querySelector('[aria-current="step"]')?.textContent).toBe('1');
+      const saved = localStorage.getItem(STORAGE_KEYS.storeV2);
+      window.history.replaceState(null, '', links[1].hash);
+      window.dispatchEvent(new HashChangeEvent('hashchange'));
+      expect(document.querySelectorAll('.az-review-route')).toHaveLength(1);
+      expect(route().parentElement?.id).toBe('review-az-d1-56-q1');
+      expect(next()).toBeNull();
+      expect(localStorage.getItem(STORAGE_KEYS.storeV2)).toBe(saved);
+      answer('az-d1-56-q1', true);
+      expect(next()?.href).toBe(links[2].href);
+      expect(next()?.textContent).toContain('2問目');
+      window.history.replaceState(null, '', '#step-1');
+      window.dispatchEvent(new HashChangeEvent('hashchange'));
+      expect(route()).toBeNull();
+    } finally {
+      window.history.replaceState(null, '', location.pathname);
+    }
+  });
+
+  it.each([true, false])('returns to the right home section after a standalone review (mini quiz left: %s)', pending => {
+    saveQuestions('az-sim-eco-q1', ...(pending ? ['az-spark-34-1'] : []));
+    document.body.innerHTML = '<div class="az-shell"><div class="quiz-container" data-quiz-id="az-sim-eco-q1"></div></div>';
+    window.history.replaceState(null, '', '#review-az-sim-eco-q1');
+    try {
+      bootAiZemi();
+      document.dispatchEvent(new CustomEvent('manabi:quiz-answer', { detail: { id: 'az-sim-eco-q1', correct: true } }));
+      const route = document.querySelector<HTMLElement>('.quiz-container .az-review-route')!;
+      expect(route.querySelectorAll('a')).toHaveLength(1);
+      expect(route.querySelector('a')?.hash).toBe('#az-review-title');
+      expect(route.textContent).toContain(pending ? 'ひらめき算数' : 'つぎの一歩');
+      localStorage.clear();
+      bootAiZemi();
+      expect(document.querySelector('.az-review-route')).toBeNull();
+    } finally {
+      window.history.replaceState(null, '', location.pathname);
+    }
+  });
+
   it('starts a new attempt only on the linked standalone quiz without revealing its solution', () => {
     document.body.innerHTML = `<div class="az-shell">
       <div class="quiz-container" data-quiz-id="az-test">

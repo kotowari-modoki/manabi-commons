@@ -38,6 +38,7 @@ import {
   type DerivedCurriculumCategory,
   type DerivedCurriculumUnit,
   type GradeBand,
+  type ReviewQueueItem,
   type StampId,
   type ThemeId,
 } from './ai-zemi-core';
@@ -1045,6 +1046,67 @@ function renderWeekCalendar(profile: AiZemiProfileV2, week: ReturnType<typeof de
   calendar.replaceChildren(...days);
 }
 
+function reviewDestination(item: ReviewQueueItem, units: DerivedCurriculumUnit[]) {
+  const inlineQ = CHALLENGE_BANK.find(q => !q.unscored && q.id === item.questionId);
+  const unit = units.find(entry => entry.questionIds?.includes(item.questionId));
+  const number = unit?.questionIds && unit.questionIds.length > 1
+    ? `${unit.questionIds.indexOf(item.questionId) + 1}問目` : '';
+  const href = unit?.href ? unit.href.split('#')[0] + '#review-' + item.questionId : undefined;
+  const title = unit?.title ?? inlineQ?.tag ?? AREA_TITLES[item.area] ?? 'ウォームアップ問題';
+  return { inlineQ, number, href, title };
+}
+
+function renderReviewRoute(profile: AiZemiProfileV2, categories: DerivedCurriculumCategory[]) {
+  const previous = document.querySelector<HTMLElement>('.az-review-route');
+  const target = location.hash.startsWith('#review-') ? document.getElementById(location.hash.slice(1)) : null;
+  if (!target?.matches('.az-problem, .quiz-container')) {
+    previous?.remove();
+    return;
+  }
+  const id = target.id.slice('review-'.length);
+  const queue = deriveReviewQueue(profile);
+  const pending = queue.some(item => item.questionId === id);
+  // Only announce completion for a review that was offered in this view.
+  if (!pending && (previous?.parentElement !== target || profile.questions[id]?.lastCorrectAt !== localDateKey())) {
+    previous?.remove();
+    return;
+  }
+
+  const route = previous ?? document.createElement('nav');
+  route.className = 'az-review-route';
+  route.setAttribute('aria-label', 'きょうの復習');
+  const heading = document.createElement('strong');
+  heading.textContent = 'きょうの復習';
+  const back = document.createElement('a');
+  back.href = '/manabi-commons/ai-zemi/#az-review-title';
+  back.textContent = '復習の一覧へ';
+  route.replaceChildren(heading, back);
+  target.append(route);
+  if (pending) return;
+
+  const status = document.createElement('strong');
+  status.textContent = '✓ 復習できたね！';
+  heading.after(status);
+  if (queue.length) {
+    const next = reviewDestination(queue[0], categories.flatMap(category => category.units));
+    if (next.href) {
+      const link = document.createElement('a');
+      link.className = 'az-review-next';
+      link.href = next.href;
+      const label = document.createElement('small');
+      label.textContent = ['つぎの復習', next.number].filter(Boolean).join(' ・ ');
+      link.append(label, next.title);
+      route.append(link);
+    } else {
+      // Mini challenges are solved inside the review list on the home page.
+      status.textContent = `つぎは「${next.title}」`;
+    }
+  } else {
+    status.textContent = '✓ きょうの復習はここまで';
+    back.textContent = 'つぎの一歩へ';
+  }
+}
+
 function renderAll(profile: AiZemiProfileV2): void {
   applyTheme(profile.settings.theme);
   applyGradeBand(profile.settings.gradeBand);
@@ -1060,6 +1122,7 @@ function renderAll(profile: AiZemiProfileV2): void {
   const curriculum = deriveCurriculumProgress(profile);
   const suggestion = deriveStudySuggestion(profile, curriculum);
   renderLessonRoute(profile, curriculum.categories);
+  renderReviewRoute(profile, curriculum.categories);
   renderWeekCalendar(profile, streak);
   const mastered = document.querySelector('[data-az-mastered-total]');
   if (mastered) mastered.textContent = `${curriculum.masteredCount} / ${curriculum.availableCount}単元`;
@@ -1390,17 +1453,12 @@ function renderAll(profile: AiZemiProfileV2): void {
       const title = document.createElement('span');
       title.className = 'az-log-title';
       title.id = 'az-review-label-' + index;
-      const inlineQ = CHALLENGE_BANK.find(q => !q.unscored && q.id === item.questionId);
-      const unit = units.find(entry => entry.questionIds?.includes(item.questionId));
-      const reviewHref = unit?.href
-        ? unit.href.split('#')[0] + '#review-' + item.questionId
-        : AREA_URLS[item.area];
+      const { inlineQ, number, href, title: name } = reviewDestination(item, units);
+      const reviewHref = href ?? AREA_URLS[item.area];
       const label = document.createElement('small');
       label.textContent = item.reason === 'resurrect' ? 'ふっかつ問題' : 'おさらい';
-      if (unit?.questionIds && unit.questionIds.length > 1) {
-        label.textContent += ` ・ ${unit.questionIds.indexOf(item.questionId) + 1}問目`;
-      }
-      title.append(label, unit?.title ?? inlineQ?.tag ?? AREA_TITLES[item.area] ?? 'ウォームアップ問題');
+      if (number) label.textContent += ` ・ ${number}`;
+      title.append(label, name);
 
       if (inlineQ) {
         const openBtn = document.createElement('button');
@@ -2897,6 +2955,10 @@ export function bootAiZemi(): void {
     window.addEventListener('hashchange', () => {
       if (location.hash.startsWith('#resume-')) revealStudyLink(getActiveProfile(loadStore()));
       else revealLinkedProblem();
+      if (location.hash.startsWith('#review-') || document.querySelector('.az-review-route')) {
+        const active = getActiveProfile(loadStore());
+        renderReviewRoute(active, deriveCurriculumProgress(active).categories);
+      }
     });
     window.addEventListener('storage', (event) => {
       if (event.key === STORAGE_KEYS.storeV2) {

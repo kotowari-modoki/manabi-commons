@@ -6692,6 +6692,7 @@ main:has(.bench-memo) h1 {
       grid-template-columns: minmax(0, 1fr);
       gap: .7rem;
     }
+    #az-review-title { scroll-margin-block-start: 1rem; }
     h3 { margin: 0; font-size: 1.15rem; }
     .az-record-next, .az-review-item-head {
       display: flex;
@@ -7581,7 +7582,7 @@ main:has(.bench-memo) h1 {
   }
 }
 
-.az-island-goal {
+.az-island-goal, .az-review-next {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
@@ -7594,13 +7595,55 @@ main:has(.bench-memo) h1 {
   background: var(--az-primary);
   color: white;
   text-decoration: none;
-  strong { font-size: .85rem; }
+  strong, small { font-size: .85rem; }
   &::after { content: '→'; grid-column: -2; }
   &:is(:hover, :focus-visible) { text-decoration: underline; }
   @media (width < 40rem) {
     grid-template-columns: minmax(0, 1fr) auto;
     &::after { grid-row: 1 / 3; }
   }
+}
+
+.az-review-route {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .1rem .75rem;
+  margin: 0;
+  padding: .3rem .8rem;
+  background: var(--mc-wash);
+  border-radius: .85rem;
+  font: 800 .95rem/1.5 var(--mc-round);
+  strong { color: inherit; }
+  > a:first-of-type {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    margin-inline-start: auto;
+    color: var(--az-label);
+    text-underline-offset: .25em;
+    font-size: .9rem;
+  }
+  .az-review-next {
+    flex-basis: 100%;
+    margin-block: 0 .5rem;
+    font-size: 1rem;
+    text-wrap: balance;
+  }
+}
+
+/* 解き直しで答えをかくした間は、一覧へのリンクだけを残す。 */
+:is(.az-problem, .quiz-container):not(:has(.az-redo)) > .az-review-route {
+  strong + strong, .az-review-next { display: none; }
+}
+:is(.az-problem, .quiz-container):has(.az-redo) > .az-review-route strong:has(+ strong) {
+  display: none;
+}
+
+/* 復習中は教材の並び順と復習の順番を同時に案内しない。 */
+.az-practice:has(> .az-problem:not([hidden]) .az-review-route) {
+  > .az-practice-footer, > .az-practice-finish { display: none; }
 }
 
 .az-resume {
@@ -7743,7 +7786,7 @@ main:has(.bench-memo) h1 {
 }
 
 @media print {
-  .az-lesson-route, .az-lesson-notice, .az-resume { display: none; }
+  .az-lesson-route, .az-lesson-notice, .az-resume, .az-review-route { display: none; }
 }
 
 /* 全単元の一覧では、各島の移動リンクの繰り返しを省く。 */
