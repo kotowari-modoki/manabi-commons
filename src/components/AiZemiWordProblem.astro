@@ -1,6 +1,6 @@
 ---
 // ABOUTME: Presents a word problem with separate reading, diagram and equation hints.
-// ABOUTME: Draws an equal-part bar model or a double number line, with the shared Quiz recording answers.
+// ABOUTME: Draws an equal-part bar model (with an optional short remainder) or a double number line, and records answers via Quiz.
 import Quiz from './Quiz.astro';
 
 type LineTick = [at: number, top: string, bottom: string];
@@ -18,6 +18,7 @@ interface Props {
   parts?: string[];
   mark?: number;
   markedLabel?: string;
+  rest?: string;
   line?: DoubleNumberLine;
   draw: string;
   equation: string;
@@ -27,7 +28,7 @@ interface Props {
   explanation: string;
 }
 
-const { id, focus, whole, parts, mark = 0, markedLabel, line, draw, equation, question, choices, answer, explanation } = Astro.props;
+const { id, focus, whole, parts, mark = 0, markedLabel, rest, line, draw, equation, question, choices, answer, explanation } = Astro.props;
 const unknown = (label: string) => /[？?□]/.test(label);
 const lineLabel = line && `二本の数直線。上は${line.top}、下は${line.bottom}。` +
   line.ticks.map(([, top, bottom]) => `${line.bottom}が${bottom}のとき、${line.top}は${top}。`).join('');
@@ -42,10 +43,11 @@ const lineLabel = line && `二本の数直線。上は${line.top}、下は${line
     <summary>ヒント2　図にかこう</summary>
     <p>{draw}</p>
     {parts && (
-      <div class="az-strip" role="img" aria-label={`線分図。${whole}。同じ長さの${parts.length}つに分けて、左から${parts.join('、')}。${markedLabel ? '左から' + mark + 'つ分が' + markedLabel + '。' : ''}`}>
+      <div class="az-strip" role="img" aria-label={`線分図。${whole}。同じ長さの${parts.length}つに分けて、左から${parts.join('、')}。${rest ? 'さいごに、1つ分より短い' + rest + 'がのこる。' : ''}${markedLabel ? '左から' + mark + 'つ分が' + markedLabel + '。' : ''}`}>
         <div class="az-strip-whole">{whole}</div>
-        <div class="az-strip-parts">
+        <div class="az-strip-parts" style={rest ? { 'grid-template-columns': `repeat(${parts.length}, minmax(0, 1fr)) minmax(2.6em, 0.5fr)` } : undefined}>
           {parts.map((label, i) => <span class:list={{ 'az-strip-mark': i < mark }}>{label}</span>)}
+          {rest && <span class="az-strip-rest">{rest}</span>}
         </div>
         {markedLabel && <div class="az-strip-bracket" style={{ width: `${100 * mark / parts.length}%` }}>{markedLabel}</div>}
       </div>

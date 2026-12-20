@@ -8320,6 +8320,14 @@ a.az-unit-card:hover {
   background: repeating-linear-gradient(135deg, #e7a72c55 0 4px, #e7a72c22 4px 8px);
 }
 
+/* The remainder is drawn shorter than one equal part, so it cannot form another group. */
+.az-strip-parts .az-strip-rest {
+  background: transparent;
+  border-style: dashed;
+  border-left: 0;
+  white-space: nowrap;
+}
+
 /* Double number line: two parallel lines whose ticks pair the same moment of both quantities. */
 .az-dnl {
   --az-dnl-gap: 3.2em;

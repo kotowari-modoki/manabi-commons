@@ -1783,15 +1783,21 @@ export const MASTERY_CURRICULUM: CurriculumCategory[] = [
       },
       {
         id: 'words-3', categoryId: 'day-1', step: 'special',
-        title: '小3 文章題・何こ分？', shortDesc: '1つ分と全部を見分けよう',
+        title: '小3 文章題・何こ分？何時何分？', shortDesc: '1つ分・あまり・時こく・□の式を図で考えよう',
         href: '/manabi-commons/ai-zemi/unit-words-3/',
-        questionIds: ['az-words-3-1', 'az-words-3-2', 'az-words-3-3'],
+        questionIds: [
+          'az-words-3-1', 'az-words-3-2', 'az-words-3-3', 'az-words-3-4', 'az-words-3-5',
+          'az-words-3-6', 'az-words-3-7', 'az-words-3-8', 'az-words-3-9', 'az-words-3-10',
+        ],
       },
       {
         id: 'words-4', categoryId: 'day-1', step: 'special',
-        title: '小4 文章題・計算の順番', shortDesc: '先に何を出せばいいかな？',
+        title: '小4 文章題・計算の順番・概数・何倍', shortDesc: '計算の順番、見積もり、何倍かを考えよう',
         href: '/manabi-commons/ai-zemi/unit-words-4/',
-        questionIds: ['az-words-4-1', 'az-words-4-2', 'az-words-4-3'],
+        questionIds: [
+          'az-words-4-1', 'az-words-4-2', 'az-words-4-3', 'az-words-4-4', 'az-words-4-5',
+          'az-words-4-6', 'az-words-4-7', 'az-words-4-8', 'az-words-4-9', 'az-words-4-10',
+        ],
       },
       {
         id: 'words-5', categoryId: 'day-1', step: 'special',

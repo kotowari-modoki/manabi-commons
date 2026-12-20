@@ -741,8 +741,8 @@ describe('Phase 3: base level, point shop, avatar, pet abilities, and co-study t
     expect(units().slice(0, 4).map(unit => unit.step)).toEqual([1, 2, 3, 4]);
     const sets = units().filter(unit => unit.step === 'special');
     expect(sets.map(unit => unit.id)).toEqual(['words-3', 'words-4', 'words-5', 'words-5-speed', 'words-6', 'words-6-fraction']);
-    expect(sets.map(unit => unit.totalQuestions)).toEqual([3, 3, 3, 10, 3, 10]);
-    expect(new Set(sets.flatMap(unit => unit.questionIds)).size).toBe(32);
+    expect(sets.map(unit => unit.totalQuestions)).toEqual([10, 10, 3, 10, 3, 10]);
+    expect(new Set(sets.flatMap(unit => unit.questionIds)).size).toBe(46);
     for (const [index, unit] of sets.entries()) {
       for (const [i, questionId] of unit.questionIds!.entries()) {
         profile = recordAnswer(profile, {
