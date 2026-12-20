@@ -681,9 +681,9 @@ describe('Phase 3: base level, point shop, avatar, pet abilities, and co-study t
     let p = createEmptyProfile();
     const initial = deriveCurriculumProgress(p);
     expect(initial.categories).toHaveLength(5);
-    expect(initial.totalCount).toBe(31);
-    expect(initial.availableCount).toBe(31);
-    expect(initial.categories.map((category) => category.availableCount)).toEqual([10, 5, 8, 4, 4]);
+    expect(initial.totalCount).toBe(32);
+    expect(initial.availableCount).toBe(32);
+    expect(initial.categories.map((category) => category.availableCount)).toEqual([10, 5, 8, 5, 4]);
     expect(initial.masteredCount).toBe(0);
     expect(initial.categories[0].units[0].isRecommended).toBe(true);
     expect(initial.categories[0].units[1].isRecommended).toBe(false);
@@ -770,15 +770,31 @@ describe('Phase 3: base level, point shop, avatar, pet abilities, and co-study t
     expect(unit()?.status).toBe('mastered');
   });
 
+  it('masters the adult-mistake inquiry only after its three questions and the paper check note', () => {
+    let profile = createEmptyProfile();
+    const unit = () => deriveCurriculumProgress(profile).categories[3].units.find(u => u.id === 'real-adult-check');
+    expect(unit()?.step).toBe('special');
+    expect(unit()?.href).toBe('/manabi-commons/ai-zemi/unit-adult-check/');
+    expect(unit()?.questionIds).toEqual(['az-adult-check-first', 'az-adult-check-self', 'az-adult-check-ask']);
+    profile = recordMission(profile, { missionId: 'day-4-adult-check', stamp: 'wakatta' }).profile;
+    expect(unit()?.status).toBe('in_progress');
+    for (const questionId of unit()!.questionIds!) {
+      profile = recordAnswer(profile, {
+        questionId, area: 'day-4', band: '3-4', tags: ['reading'], correct: true, choiceCount: 3,
+      }).profile;
+    }
+    expect(unit()?.status).toBe('mastered');
+  });
+
   it('keeps the experiment notebook and paper prototype stamps independent of earlier fieldwork', () => {
     let profile = recordMission(createEmptyProfile(), { missionId: 'day-4', stamp: 'wakatta' }).profile;
     const fieldwork = () => deriveCurriculumProgress(profile).categories[3].units;
     expect(fieldwork()[2].status).toBe('not_started');
     expect(fieldwork()[3].status).toBe('not_started');
     profile = recordMission(profile, { missionId: 'day-4-step-3', stamp: 'wakatta' }).profile;
-    expect(fieldwork().map((unit) => unit.status)).toEqual(['not_started', 'not_started', 'mastered', 'not_started']);
+    expect(fieldwork().map((unit) => unit.status)).toEqual(['not_started', 'not_started', 'mastered', 'not_started', 'not_started']);
     profile = recordMission(profile, { missionId: 'day-4-step-4', stamp: 'wakatta' }).profile;
-    expect(fieldwork().map((unit) => unit.status)).toEqual(['not_started', 'not_started', 'mastered', 'mastered']);
+    expect(fieldwork().map((unit) => unit.status)).toEqual(['not_started', 'not_started', 'mastered', 'mastered', 'not_started']);
   });
 
   it('tracks simulator goals, separated Day 4 steps, Day 5 fact checks, legacy migrated quizzes, and Lv.2 badge upgrade via 2 mastered steps', () => {

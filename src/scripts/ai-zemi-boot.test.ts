@@ -8,6 +8,16 @@ import {
 import { bindMapControls } from './ai-zemi-map-controls';
 import { bootAiZemi } from './ai-zemi-boot';
 
+type TestProfile = ReturnType<typeof createEmptyStore>['profiles'][string];
+function finishAdultCheck(profile: TestProfile): TestProfile {
+  for (const questionId of ['az-adult-check-first', 'az-adult-check-self', 'az-adult-check-ask']) {
+    profile = recordAnswer(profile, {
+      questionId, area: 'day-4', band: '3-4', tags: ['reading'], correct: true, choiceCount: 3,
+    }).profile;
+  }
+  return recordMission(profile, { missionId: 'day-4-adult-check', stamp: 'wakatta' }).profile;
+}
+
 afterEach(() => {
   document.body.replaceChildren();
   localStorage.clear();
@@ -1079,9 +1089,10 @@ describe('lesson navigation', () => {
         missionId: 'day-4-step-' + n, stamp: 'wakatta',
       }).profile;
     }
+    store.profiles.default = finishAdultCheck(store.profiles.default);
     localStorage.setItem(STORAGE_KEYS.storeV2, JSON.stringify(store));
     const route = mount('unit-design-solution/');
-    expect(route.textContent).toContain('3 / 4');
+    expect(route.textContent).toContain('4 / 5');
     expect(route.querySelector('p:not([hidden])')?.textContent).toContain('このページ');
     expect(route.querySelector('.az-island-goal[href]')).toBeNull();
     expect(route.textContent).not.toContain('全単元マスター');
@@ -1211,15 +1222,16 @@ describe('island navigation', () => {
     for (const n of [1, 2, 3, 4]) {
       store.profiles.default = recordMission(store.profiles.default, { missionId: 'day-4-step-' + n, stamp: 'wakatta' }).profile;
     }
+    store.profiles.default = finishAdultCheck(store.profiles.default);
     localStorage.setItem(STORAGE_KEYS.storeV2, JSON.stringify(store));
     bootAiZemi();
-    expect(document.querySelector('[data-az-island]')?.textContent).toContain('4 / 4');
+    expect(document.querySelector('[data-az-island]')?.textContent).toContain('5 / 5');
     expect(document.querySelector('[data-az-map-status]')?.textContent).toContain('全単元マスター');
     expect(document.querySelector('#island-day-4 .az-island-goal')).toBeNull();
     const shortcut = document.querySelector<HTMLAnchorElement>('[data-az-island-next]')!;
     expect(shortcut.hidden).toBe(true);
     expect(shortcut.hasAttribute('href')).toBe(false);
-    expect(document.querySelectorAll('#island-day-4 a.az-unit-card--mastered')).toHaveLength(4);
+    expect(document.querySelectorAll('#island-day-4 a.az-unit-card--mastered')).toHaveLength(5);
     expect(document.querySelector('#island-day-1 a[href="#island-day-5"]')).toBeTruthy();
     expect(document.querySelector('#island-day-5 a[href="#island-day-1"]')).toBeTruthy();
   });

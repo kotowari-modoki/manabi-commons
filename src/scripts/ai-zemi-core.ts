@@ -1998,6 +1998,13 @@ export const MASTERY_CURRICULUM: CurriculumCategory[] = [
         href: '/manabi-commons/ai-zemi/unit-design-solution/',
         missionId: 'day-4-step-4',
       },
+      {
+        id: 'real-adult-check', categoryId: 'day-4', step: 'special',
+        title: '大人がまちがえているかも？', shortDesc: 'たしかめる・自分も見直す・ていねいに聞く',
+        href: '/manabi-commons/ai-zemi/unit-adult-check/',
+        questionIds: ['az-adult-check-first', 'az-adult-check-self', 'az-adult-check-ask'],
+        missionId: 'day-4-adult-check',
+      },
     ],
   },
   {

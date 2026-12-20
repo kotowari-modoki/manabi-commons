@@ -170,6 +170,7 @@ export default defineConfig({
             "ai-zemi/day-4-real-world",
             "ai-zemi/unit-hypothesis-lab",
             "ai-zemi/unit-design-solution",
+            "ai-zemi/unit-adult-check",
             "ai-zemi/day-5-future-news",
             "ai-zemi/unit-real-news-1",
             "ai-zemi/unit-real-news-2",
