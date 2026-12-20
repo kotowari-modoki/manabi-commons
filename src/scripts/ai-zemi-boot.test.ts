@@ -84,7 +84,49 @@ describe('Manapiko sound', () => {
   });
 });
 
+it('refreshes the study link, including the step, as an attempt is saved and completed', () => {
+  document.body.innerHTML = `
+    <div data-az-study>
+      <span data-az-study-label></span><h2></h2><p></p>
+      <a data-az-study-link><span></span></a>
+    </div>
+    <article data-az-mission-card="day-1"><span data-az-mission-status></span></article>
+    <article data-az-mission-card="day-2"><span data-az-mission-status></span></article>`;
+  bootAiZemi();
+  const link = document.querySelector('a')!;
+  expect(link.hash).toBe('#step-1');
+  expect(link.textContent).toBe('はじめる');
+  function solve(id: string) {
+    document.dispatchEvent(new CustomEvent('manabi:quiz-answer', { detail: { id, correct: true } }));
+  }
+  solve('az-d1-56-q1');
+  expect(link.hash).toBe('#step-2');
+  expect(link.textContent).toBe('つづきから');
+  expect(document.querySelector('[data-az-mission-card="day-1"]')!.textContent).toContain('とちゅう');
+  expect(document.querySelector('[data-az-mission-card="day-2"]')!.textContent).not.toContain('とちゅう');
+  expect(document.querySelector('h2')!.textContent).toContain('割合');
+  expect(document.querySelector('[data-az-study-label]')!.textContent).toContain('1 / 3問');
+  solve('az-d1-56-q2');
+  solve('az-d1-56-q3');
+  expect(link.hash).toBe('#step-1');
+  expect(link.textContent).toBe('はじめる');
+  expect(document.querySelector('[data-az-mission-card="day-1"]')!.textContent).toContain('単元マスター');
+});
+
 describe('island navigation', () => {
+  it('keeps the selected island as the same fragment target while updating progress', () => {
+    document.body.innerHTML = '<div data-az-curriculum-map><p class="az-curriculum-fallback">…</p></div>';
+    bootAiZemi();
+    const first = document.getElementById('island-day-1')!;
+    first.focus();
+    document.dispatchEvent(new CustomEvent('manabi:quiz-answer', { detail: { id: 'az-d1-34-q1', correct: true } }));
+    expect(document.getElementById('island-day-1')).toBe(first);
+    expect(document.activeElement).toBe(first);
+    expect(first.querySelector('.az-unit-card--in_progress')).toBeTruthy();
+    expect(document.querySelectorAll('.az-curriculum-cat')).toHaveLength(5);
+    expect(document.querySelector('.az-curriculum-fallback')).toBeNull();
+  });
+
   it('targets each group without WebGL and marks islands with mastered units', () => {
     document.body.innerHTML = `
       <a data-az-island="day-1" href="#island-day-1"></a>

@@ -12,6 +12,7 @@ import {
   deriveMapProgress,
   deriveReviewQueue,
   deriveStreakSummary,
+  deriveStudySuggestion,
   deriveTagMastery,
   deriveWeeklyChart,
   encodeBackup,
@@ -643,6 +644,22 @@ function applyGradeBand(band: GradeBand): void {
   });
 }
 
+function renderStudyStart(profile: AiZemiProfileV2, curriculum: ReturnType<typeof deriveCurriculumProgress>): void {
+  const root = document.querySelector('[data-az-study]');
+  const link = root?.querySelector<HTMLAnchorElement>('[data-az-study-link]');
+  if (!root || !link) return;
+
+  const unit = deriveStudySuggestion(profile, curriculum);
+  const resume = unit?.status === 'in_progress';
+  const progress = resume && unit.totalQuestions ? `　${unit.solvedCount} / ${unit.totalQuestions}問 正解` : '';
+  root.querySelector('[data-az-study-label]')!.textContent =
+    resume ? `とちゅうの単元${progress}` : unit ? 'きょうのおすすめ' : '全単元マスター！';
+  root.querySelector('h2')!.textContent = unit?.title ?? 'もう一度、どの島に行く？';
+  root.querySelector('p')!.textContent = unit?.shortDesc ?? '気になる単元をえらんで、もう一度やってみよう。';
+  link.href = unit?.href ?? '#az-all';
+  link.querySelector('span')!.textContent = resume ? 'つづきから' : unit ? 'はじめる' : '単元をえらぶ';
+}
+
 function renderAll(profile: AiZemiProfileV2): void {
   applyTheme(profile.settings.theme);
   applyGradeBand(profile.settings.gradeBand);
@@ -655,6 +672,7 @@ function renderAll(profile: AiZemiProfileV2): void {
   const isLower = profile.settings.gradeBand === '3-4';
 
   const curriculum = deriveCurriculumProgress(profile);
+  renderStudyStart(profile, curriculum);
   const growth = deriveManapikoGrowth(profile, curriculum);
   document.querySelectorAll<HTMLElement>('[data-az-manapiko-btn]').forEach(btn => {
     btn.dataset.stage = String(growth.stage);
@@ -753,12 +771,18 @@ function renderAll(profile: AiZemiProfileV2): void {
     el.textContent = `${curriculum.masteredCount} / ${curriculum.availableCount} 単元マスター`;
   });
   document.querySelectorAll<HTMLElement>('[data-az-curriculum-map]').forEach((container) => {
-    container.textContent = '';
+    container.querySelector('.az-curriculum-fallback')?.remove();
     curriculum.categories.forEach((cat) => {
-      const catEl = document.createElement('div');
-      catEl.className = 'az-curriculum-cat';
-      catEl.id = `island-${cat.id}`;
-      catEl.tabIndex = -1;
+      // Replacing the fragment target would close the selected island on every update.
+      const id = `island-${cat.id}`;
+      let catEl = container.querySelector<HTMLElement>(`#${id}`);
+      if (!catEl) {
+        catEl = document.createElement('div');
+        catEl.className = 'az-curriculum-cat';
+        catEl.id = id;
+        catEl.tabIndex = -1;
+        container.appendChild(catEl);
+      }
 
       const head = document.createElement('div');
       head.className = 'az-curriculum-cat-head';
@@ -818,8 +842,7 @@ function renderAll(profile: AiZemiProfileV2): void {
         unitGrid.appendChild(card);
       });
 
-      catEl.append(head, unitGrid);
-      container.appendChild(catEl);
+      catEl.replaceChildren(head, unitGrid);
     });
   });
 
@@ -1060,17 +1083,19 @@ function renderAll(profile: AiZemiProfileV2): void {
     const badge = card.querySelector<HTMLElement>('[data-az-mission-status]');
     const entry = id ? profile.missions[id] : undefined;
     const b = id ? badgeMap.get(id) : undefined;
-    if (entry && b && b.level >= 1) {
+    if (b && b.level >= 1) {
       card.classList.add('az-card--done');
       if (badge) {
-        const stampLabel = entry.stamp ? STAMP_LABELS[entry.stamp] : '✅ 完了';
+        const stampLabel = entry?.stamp ? STAMP_LABELS[entry.stamp] : entry ? '完了' : '単元マスター';
         badge.textContent = `✓ Lv.${b.level}（${stampLabel}）`;
         badge.classList.add('az-status--done');
       }
     } else {
       card.classList.remove('az-card--done');
       if (badge) {
-        badge.textContent = '○ まだ挑戦していないよ';
+        const island = curriculum.categories.find(category => category.id === id);
+        const started = island?.units.some(unit => unit.status === 'in_progress');
+        badge.textContent = started ? '▶ とちゅうの単元あり' : '○ これから';
         badge.classList.remove('az-status--done');
       }
     }

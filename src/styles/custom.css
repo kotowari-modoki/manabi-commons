@@ -5504,12 +5504,6 @@ main:has(.bench-memo) h1 {
   object-fit: cover;
 }
 
-#manapiko {
-  scroll-margin-top: 6rem;
-  padding-top: 1.6rem;
-  justify-content: center;
-}
-
 .az-growth {
   display: grid;
   margin-top: 0.65rem;
@@ -5687,47 +5681,195 @@ main:has(.bench-memo) h1 {
     }
   }
 
-  .az-shell:has(.az-launch) {
+  .az-home {
+    & > section { min-width: 0; }
+    & > section > * { margin-block-start: 0; }
+    h2 { margin: 0; font-size: var(--sl-text-h2); }
+    a { text-underline-offset: .22em; }
     .az-hero {
       padding: 0;
       border: 0;
       border-radius: 0;
       box-shadow: none;
       background: none;
+      gap: 1.5rem;
     }
     .az-launch {
       display: grid;
       align-items: center;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-      gap: 1.25rem;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.5rem;
+      h2 {
+        margin-block: .65rem;
+        font: 800 clamp(1.5rem, 3.1vw, 2.15rem)/1.4 var(--mc-round);
+        word-break: auto-phrase;
+        text-wrap: balance;
+      }
+      p { text-wrap: pretty; }
+      nav {
+        margin-top: 1.1rem;
+        display: flex;
+        flex-wrap: wrap;
+        gap: .5rem 1.25rem;
+      }
+      a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 3rem;
+        gap: .45rem;
+        font-weight: 700;
+      }
+      .az-start {
+        background: var(--az-primary);
+        color: white;
+        border-radius: .75rem;
+        padding: .6rem 1.25rem;
+        text-decoration: none;
+        &:hover { text-decoration: underline; }
+      }
     }
-    .az-launch h2 {
-      margin-block: .7rem;
-      font: 800 clamp(1.5rem, 3.35vw, 2.2rem)/1.4 var(--mc-round);
-    }
-    .az-launch nav {
-      margin-top: 1rem;
+    .az-today, .az-week {
       display: flex;
+      align-items: center;
+      gap: .5rem;
+      font-size: .95rem;
+    }
+    .az-today {
+      color: var(--az-label);
+      font-weight: 800;
+      svg { color: #ed8a10; font-size: 1.4rem; }
+    }
+    .az-week {
       flex-wrap: wrap;
-      gap: .6rem 1rem;
-      align-items: center;
-    }
-    .az-launch a {
-      display: inline-flex;
-      align-items: center;
-      min-height: 3rem;
-      font-weight: 700;
-      text-underline-offset: .2rem;
-    }
-    .az-launch .az-start {
-      background: var(--az-primary);
-      color: white;
-      border-radius: .75rem;
-      padding: .6rem 1rem;
-      text-decoration: none;
-      &:hover { text-decoration: underline; }
+      gap: .2rem .85rem;
+      margin-top: 1.15rem;
+      color: var(--mc-muted);
+      font-size: .875rem;
+      span + span { border-inline-start: 1px solid var(--mc-rule); padding-left: .85rem; }
+      strong { color: var(--mc-ink); margin-left: .25rem; }
     }
     .az-cover-art { margin: 0; box-shadow: none; }
+    .az-shortcuts {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding-block: .55rem;
+      background: var(--mc-wash);
+      border-radius: 1rem;
+      a {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 2.75rem;
+        gap: .55rem;
+        font-weight: 800;
+        color: var(--mc-ink);
+        text-decoration: none;
+        &:hover { text-decoration: underline; }
+      }
+      a + a { border-left: 1px solid var(--mc-rule); }
+      svg { color: var(--az-label); font-size: 1.35rem; }
+    }
+
+    /* 島のリンク先は3D表示の有無を問わず共通。全単元の一覧にも直接移動できる。 */
+    .az-base-map {
+      border: 0;
+      background: none;
+      padding: .8rem 0 0;
+      gap: .8rem;
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .az-progress-head span { font-size: .9rem; color: var(--az-label); }
+    .az-progress-track { height: .5rem; background: var(--mc-rule); }
+    .az-map-picker {
+      display: grid;
+      align-items: start;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1rem;
+    }
+    .az-map-help {
+      border: 0;
+      padding: 0;
+      background: none;
+      summary { padding: .4rem; text-align: center; }
+    }
+    .az-map-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: .4rem 1rem;
+      justify-content: space-between;
+      font-size: .92rem;
+    }
+    .az-map-actions a, .az-back-map, .az-top-link {
+      display: inline-flex;
+      align-items: center;
+      gap: .3rem;
+      font-weight: 700;
+      min-height: 2.75rem;
+    }
+    .az-back-map, .az-top-link { justify-self: center; }
+    .az-curriculum-map { margin: 0; }
+    .az-curriculum-map:not(:target) .az-curriculum-cat:not(:target),
+    .az-curriculum-map:not(:target, :has(:target)) + .az-back-map,
+    .az-curriculum-map:has(.az-curriculum-cat):not(:target, :has(:target)) { display: none; }
+    .az-unit-title { font-size: 1rem; }
+    .az-unit-desc, .az-unit-top { font-size: .84rem; }
+    .az-unit-card .az-unit-state { color: var(--az-label); }
+    @media (min-width: 48rem) {
+      .az-map-picker:has(.az-map-webgl:not([hidden])) {
+        grid-template-columns: minmax(0, 1.6fr) minmax(17rem, 1fr);
+        .az-map-route {
+          display: grid;
+          grid-template-columns: 1fr;
+          gap: 0;
+          background: none;
+          padding: 0;
+        }
+        .az-island {
+          grid-template-columns: 4.8rem auto 1fr;
+          align-items: center;
+          justify-items: start;
+          width: 100%;
+          gap: 0 .6rem;
+          padding: .45rem;
+          color: var(--mc-ink);
+          font-size: 1rem;
+          border-bottom: 1px solid var(--mc-rule);
+          border-radius: 0;
+          svg { grid-row: span 2; }
+          small:first-of-type { color: var(--az-label); }
+          span { grid-row: 2; grid-column: 2 / -1; }
+          small:last-child { justify-self: end; }
+        }
+      }
+    }
+
+    #az-missions, #manapiko, #az-records {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      padding-top: .75rem;
+      & > h2 { margin-bottom: .8rem; }
+    }
+    .az-mission {
+      display: grid;
+      position: relative;
+      align-items: center;
+      grid-template-columns: 7.5rem minmax(0, 1fr) auto;
+      gap: .15rem 1rem;
+      padding-block: 1rem;
+      border-top: 1px solid var(--mc-rule);
+      img { border-radius: .65rem; width: 100%; height: auto; }
+      .az-mission-day { font-size: .82rem; font-weight: 700; color: var(--az-label); }
+      h3 { margin: .15rem 0; font-size: 1.1rem; }
+      a { display: inline-flex; align-items: center; gap: .25rem; color: inherit; text-decoration: none; }
+      a::after { content: ""; position: absolute; inset: 0; }
+      &:hover a { text-decoration: underline; }
+      svg { flex: none; color: var(--az-label); }
+      p { margin: 0; font-size: .9rem; color: var(--mc-muted); }
+      .az-status { font-size: .82rem; }
+      &.az-card--done { box-shadow: none; }
+    }
+
     .az-labot-row {
       padding: 1rem;
       border-radius: 1rem;
@@ -5737,6 +5879,7 @@ main:has(.bench-memo) h1 {
     .az-status-strip {
       grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: .6rem;
+      margin-bottom: 1rem;
     }
     .az-status-pill {
       border: 0;
@@ -5744,20 +5887,55 @@ main:has(.bench-memo) h1 {
       padding: .6rem .9rem;
     }
     .az-theme-btn:not([aria-pressed='true']) { border: 1px solid var(--mc-rule); }
-    .az-base-map { border-width: 1px; }
-
+    #manapiko > .az-controls-stack { margin-block: .85rem; }
+    .az-drawer {
+      padding: 0;
+      margin: 0;
+      border: none;
+      border-top: 1px solid var(--mc-rule);
+      background: transparent;
+      & > summary {
+        display: flex;
+        align-items: center;
+        gap: .7rem;
+        min-height: 3.75rem;
+        padding: .75rem .25rem;
+        color: var(--mc-ink);
+        font-weight: 700;
+        cursor: pointer;
+        list-style: none;
+        &::-webkit-details-marker, &::before { display: none; }
+        svg { flex: none; color: var(--az-label); font-size: 1.35rem; }
+        &::after { content: ''; margin: 0 .4rem 0 auto; flex: none; width: .55rem; height: .55rem; border: solid var(--az-label); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+        &:hover { color: var(--az-label); }
+      }
+      &[open] > summary::after { transform: rotate(225deg); }
+    }
+    .az-drawer-content {
+      display: grid;
+      gap: 1rem;
+      grid-template-columns: minmax(0, 1fr);
+      padding-bottom: 1.25rem;
+    }
     @media (width < 48rem) {
-      .az-launch { grid-template-columns: minmax(0, 1fr); gap: .8rem; }
+      .az-launch { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+      .az-launch nav { gap: .4rem 1rem; }
+      .az-launch .az-start { padding: .5rem .8rem; }
+      .az-week { margin-top: .8rem; }
+      .az-hero { gap: .9rem; }
       .az-cover-art { max-width: 26rem; margin-inline: auto; }
-      .az-launch nav { gap: .4rem .8rem; }
+      .az-shortcuts a { flex-direction: column; font-size: clamp(.75rem, 3.4vw, .92rem); gap: .25rem; }
       .az-status-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .az-labot-row { justify-content: center; gap: .65rem; padding: .75rem; }
       .az-labot-bubble { padding: .8rem; }
-    }
-    @media (width < 60rem) {
-      .az-launch a { font-size: .92rem; }
-      .az-launch .az-start { padding: .5rem .65rem; }
-      .az-launch a span { display: none; }
+      .az-mission {
+        grid-template-columns: 23% minmax(0, 1fr);
+        gap: .2rem .75rem;
+        img { align-self: start; aspect-ratio: 1; object-fit: cover; }
+        .az-status { grid-column: 2; }
+        h3 { font-size: 1rem; }
+        p { display: none; }
+      }
     }
   }
 }
@@ -5838,7 +6016,6 @@ main:has(.bench-memo) h1 {
 
 .az-curriculum-cat:target {
   outline: 3px solid var(--az-primary);
-  scroll-margin-top: 6rem;
 }
 
 .az-map-boat {

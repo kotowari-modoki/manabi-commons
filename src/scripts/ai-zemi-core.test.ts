@@ -14,6 +14,7 @@ import {
   deriveMapProgress,
   deriveReviewQueue,
   deriveStreakSummary,
+  deriveStudySuggestion,
   deriveTagMastery,
   deriveWeeklyChart,
   encodeBackup,
@@ -39,6 +40,49 @@ import {
   usePetAbility,
   weekKeyForDate,
 } from './ai-zemi-core';
+
+describe('study suggestion', () => {
+  const answer = (profile: ReturnType<typeof createEmptyProfile>, questionId: string, day: number) =>
+    recordAnswer(profile, {
+      questionId, band: '3-4', area: 'day-1', tags: [], correct: false,
+      choiceCount: 3, now: new Date(2026, 11, day),
+    }).profile;
+  const suggest = (profile: ReturnType<typeof createEmptyProfile>) =>
+    deriveStudySuggestion(profile, deriveCurriculumProgress(profile));
+
+  it('uses the map recommendation on first visit and offers free choice after completion', () => {
+    const profile = createEmptyProfile();
+    expect(suggest(profile)?.id).toBe('logic-1');
+    const done = deriveCurriculumProgress(profile);
+    for (const category of done.categories) {
+      for (const unit of category.units) unit.status = 'mastered';
+    }
+    done.recommendedUnit = null;
+    expect(deriveStudySuggestion(profile, done)).toBeNull();
+  });
+
+  it('prefers a recent unfinished unit, ignoring unrelated activity and completed units', () => {
+    let profile = answer(createEmptyProfile(), 'az-logic-table', 7);
+    profile = answer(profile, 'az-words-3-1', 8);
+    profile = recordSimulatorRun(profile, 'juice-5day', false, new Date(2026, 11, 8)).profile;
+    expect(suggest(profile)?.href).toContain('day-3-world-simulator/#step-2');
+    profile = recordSimulatorRun(profile, 'juice-5day', true, new Date(2026, 11, 9)).profile;
+    profile = answer(profile, 'unrelated', 9);
+    const before = JSON.stringify(profile);
+    expect(suggest(profile)?.id).toBe('words-3');
+    expect(JSON.stringify(profile)).toBe(before);
+    profile.streak.activityLog = {};
+    expect(suggest(profile)?.id).toBe('words-3');
+  });
+
+  it('includes a newly stamped unit that still has questions to finish', () => {
+    const profile = answer(createEmptyProfile(), 'az-logic-table', 7);
+    const next = recordMission(profile, {
+      missionId: 'day-5-step-2', stamp: 'wakatta', now: new Date(2026, 11, 7),
+    }).profile;
+    expect(suggest(next)?.id).toBe('news-2');
+  });
+});
 
 describe('localDateKey & weekKeyForDate', () => {
   it('uses local calendar date rather than UTC date across early morning hours', () => {

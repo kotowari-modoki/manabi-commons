@@ -2112,6 +2112,48 @@ export function deriveCurriculumProgress(profile: AiZemiProfileV2): CurriculumPr
   };
 }
 
+// The daily log orders distinct activities within each day. Older answers
+// can outlive that log, so use their dates to find an unfinished unit too.
+export function deriveStudySuggestion(profile: AiZemiProfileV2, curriculum: CurriculumProgressSummary) {
+  const unfinished = curriculum.categories.flatMap(category => category.units)
+    .filter(unit => unit.href && unit.status === 'in_progress');
+  if (!unfinished.length) return curriculum.recommendedUnit;
+
+  const byActivity = new Map<string, DerivedCurriculumUnit>();
+  let latest = unfinished[0];
+  let latestDay = '';
+  for (const unit of unfinished) {
+    const dates = [];
+    for (const id of unit.questionIds ?? []) {
+      byActivity.set(`q:${id}`, unit);
+      const answer = findQuestionRecord(profile, id);
+      dates.push(answer?.firstAt, answer?.lastCorrectAt);
+    }
+    const mission = unit.missionId;
+    if (mission) {
+      byActivity.set(mission.startsWith('sim:') ? mission : `mission:${mission}`, unit);
+      dates.push(profile.missions[mission]?.completedAt);
+    }
+    for (const day of dates) {
+      if (day && day > latestDay) {
+        latestDay = day;
+        latest = unit;
+      }
+    }
+  }
+  for (const [day, actions] of Object.entries(profile.streak.activityLog)) {
+    if (day < latestDay) continue;
+    for (const action of actions) {
+      const unit = byActivity.get(action);
+      if (unit) {
+        latestDay = day;
+        latest = unit;
+      }
+    }
+  }
+  return latest;
+}
+
 const MANAPIKO_STAGES = [
   { min: 0, name: 'たね', line: '頭の上に、小さなたねをのせたよ。何が出てくるかな？' },
   { min: 1, name: 'ふたば', line: 'ぴょこっ！ きみが考えたら、ふたばが出たよ。' },
