@@ -20,6 +20,8 @@ content_status:
   related_pages:
     - /art/pop-up-town-card/
   update_note: 「ひらくと とび出す ひみつの町」を補い、使う人と試して改良する過程を独立した単元にした。
+sidebar:
+  order: 30
 ---
 
 <!-- ABOUTME: 使う相手と目的から、工作の形と材料を選ぶ教材です。 -->

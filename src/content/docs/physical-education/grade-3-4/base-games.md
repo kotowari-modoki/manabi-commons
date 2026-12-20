@@ -18,6 +18,8 @@ review:
 content_status:
   claim_status: tentative
   update_note: 新規教材。公開前の確認事項は「打つ場所と走路・守備の分離、打具の扱いと得点判定」。
+sidebar:
+  order: 80
 ---
 
 <!-- ABOUTME: 小学校3・4年生の体育「ベースボール型ゲームの攻めと守り」の教材です。 -->

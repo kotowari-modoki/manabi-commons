@@ -19,6 +19,8 @@ review:
 content_status:
   claim_status: tentative
   update_note: 走るリズムを三つの種目で観察する高学年教材を追加。
+sidebar:
+  order: 40
 ---
 
 <!-- ABOUTME: 短距離走・リレーとハードル走のリズムを扱う小学校5・6年生の教材です。 -->

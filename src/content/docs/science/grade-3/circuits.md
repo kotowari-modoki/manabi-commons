@@ -19,6 +19,8 @@ content_status:
   related_pages:
     - /science/
   update_note: 回路の切れ目と材料の導通を、点灯する回路を基準に調べる新規教材。
+sidebar:
+  order: 70
 ---
 
 <!-- ABOUTME: 豆電球がつくつなぎ方をたしかめ、通り道のとちゅうにいろいろな材料を入れてくらべます。 -->

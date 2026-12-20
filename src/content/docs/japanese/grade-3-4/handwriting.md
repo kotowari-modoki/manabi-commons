@@ -18,6 +18,8 @@ content_status:
   claim_status: tentative
   related_pages:
     - japanese
+sidebar:
+  order: 140
 ---
 
 「林」の中には「木」が二つあります。左と右は、同じ形でしょうか。まず、教室の手本を指でなぞり、左の「木」のさいごの線がどこで終わるか見てみましょう。

@@ -18,6 +18,8 @@ review:
 content_status:
   claim_status: tentative
   update_note: 何ではかる？ 長さと重さを扱う小学3年生向けの新規教材。
+sidebar:
+  order: 50
 ---
 
 ## 教室の横の長さをはかるなら？

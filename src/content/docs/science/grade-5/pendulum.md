@@ -19,6 +19,8 @@ content_status:
   claim_status: tentative
   related_pages: [/science/]
   update_note: 小5理科の概説で紹介している内容を単元教材として新規追加。
+sidebar:
+  order: 80
 ---
 
 <!-- ABOUTME: 振り子の長さと一往復の数え方を確かめます。 -->

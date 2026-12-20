@@ -21,6 +21,8 @@ content_status:
   related_pages:
     - /english/elementary-foreign-language-summary/
   update_note: 初版。文字名を聞く活動から、身近な言葉のリズムや、遊びの合図の共通点・相違点を体験する活動へつなげた。
+sidebar:
+  order: 30
 ---
 
 <!-- ABOUTME: 聞こえた文字名に合う形を選び、言葉のリズムを手で表します。 -->

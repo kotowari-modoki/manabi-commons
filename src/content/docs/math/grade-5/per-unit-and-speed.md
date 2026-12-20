@@ -22,6 +22,8 @@ content_status:
   related_pages:
     - /math/grade-5-cosmo-quest/
   update_note: ならした値、面積あたりの本数、時間あたりの道のりを区別する単元を追加。
+sidebar:
+  order: 60
 ---
 
 「1日分にすると？」「畑1 m²分にすると？」「1分間に進む道のりは？」。どれもわり算を使います。わる前に、何を同じにそろえたいかを考えましょう。

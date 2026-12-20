@@ -18,6 +18,8 @@ review:
 content_status:
   claim_status: tentative
   update_note: 新規教材。公開前の確認事項は「水深・監視体制、立ち直りの手順と息をがまんさせない説明」。
+sidebar:
+  order: 50
 ---
 
 <!-- ABOUTME: 小学校3・4年生の体育「浮いて進む運動ともぐる・浮く運動」の教材です。 -->

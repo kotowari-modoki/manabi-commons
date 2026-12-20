@@ -17,6 +17,8 @@ review:
 content_status:
   claim_status: tentative
   update_note: 買い物の式を読んで、何をひとまとまりにして計算したのか説明しよう。
+sidebar:
+  order: 90
 ---
 
 80円のノート1さつと20円のえんぴつ1本をセットにして、3セット買います。**（80＋20）×3** の（　）の中は、何のねだんでしょう。

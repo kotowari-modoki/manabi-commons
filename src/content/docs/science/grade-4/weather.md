@@ -19,6 +19,8 @@ review:
 content_status:
   claim_status: tentative
   update_note: 小学4年理科の概説で紹介した内容を、予想と観察記録の読み取りで学ぶ新規教材。
+sidebar:
+  order: 20
 ---
 
 <!-- ABOUTME: 天気の違う二日について同じ時刻の気温を比べます。 -->

@@ -17,6 +17,8 @@ review:
 content_status:
   claim_status: tentative
   update_note: そろばんの玉を動かそうを扱う小学3年生向けの新規教材。
+sidebar:
+  order: 140
 ---
 
 ## どの玉を数えるの？

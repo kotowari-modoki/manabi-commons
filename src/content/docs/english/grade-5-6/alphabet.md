@@ -19,6 +19,8 @@ review:
 content_status:
   claim_status: tentative
   update_note: 概説で示した文字の目標を補完。文字名を聞く、形を選ぶ、四線に書く、語の初めの音に気付く活動に展開。
+sidebar:
+  order: 10
 ---
 
 看板で見た **BUS** と、絵本で見た **bus**。形が少しちがっても、どちらもバスです。同じ文字の大文字と小文字を見つけて、友だちと文字当てをしましょう。

@@ -20,6 +20,8 @@ content_status:
   related_pages:
     - /english/elementary-foreign-language-summary/
   update_note: 初版。時刻・曜日・持ち物を聞き返して、二人の予定をそろえる活動を追加。
+sidebar:
+  order: 40
 ---
 
 <!-- ABOUTME: 曜日と時刻と持ち物を選び、二人で遊ぶ予定を伝えます。 -->

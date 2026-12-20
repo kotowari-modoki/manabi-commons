@@ -19,6 +19,8 @@ review:
 content_status:
   claim_status: tentative
   update_note: 事故・犯罪の予防と、軽いけがの手当・救急要請の場面を追加。
+sidebar:
+  order: 20
 ---
 
 <!-- ABOUTME: 事故・犯罪によるけがの防止と簡単な手当を扱う小学校5年生の教材です。 -->

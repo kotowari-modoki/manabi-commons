@@ -18,6 +18,8 @@ review:
 content_status:
   claim_status: tentative
   update_note: ネット型の役割分担と空いた場所への返球を扱う高学年教材を追加。
+sidebar:
+  order: 80
 ---
 
 <!-- ABOUTME: ネット型で役割を分けて攻撃をつなぐを扱う小学校5・6年生の教材です。 -->

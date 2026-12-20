@@ -19,6 +19,8 @@ review:
 content_status:
   claim_status: tentative
   update_note: 初版。青森県の陸奥湾で育てるホタテガイを例に、海での仕事と、水産物を食卓へ届ける仕事をたどります。
+sidebar:
+  order: 40
 ---
 
 <!-- ABOUTME: 小学5年社会「水産業の工夫と食卓までのつながり」の単元教材。 -->

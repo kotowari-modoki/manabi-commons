@@ -17,6 +17,8 @@ review:
 content_status:
   claim_status: tentative
   update_note: 一つひとつの記録を行と列が出会う場所に入れて、組み合わせの数を調べよう。
+sidebar:
+  order: 30
 ---
 
 図書室で8さつの貸し出しを記録しました。「午前と午後で、物語と図かんが何さつずつ借りられたか」を知るには、どんな表にするとよいでしょう。

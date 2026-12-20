@@ -20,6 +20,8 @@ review:
 content_status:
   claim_status: tentative
   update_note: 初版。倉敷市の記録と復興計画で、災害時の協力とその後の備えを読み分けます。
+sidebar:
+  order: 40
 ---
 
 <!-- ABOUTME: 倉敷市の記録と復興計画で、災害時の協力とその後の備えを読み分けます。 -->

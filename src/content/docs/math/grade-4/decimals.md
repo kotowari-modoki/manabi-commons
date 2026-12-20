@@ -18,6 +18,8 @@ content_status:
   claim_status: tentative
   related_pages: [math/sho4-hissan-practice]
   update_note: 既存の筆算練習を位取りから補う。小数に整数をかける・小数を整数でわる計算は小4、乗数・除数が小数の場合は小5と明示した。
+sidebar:
+  order: 60
 ---
 
 1 mを10等分すると0.1 m。それをさらに10等分すると0.01 m、もう一度10等分すると0.001 mです。小数点の右でも、**一つ右の位は、もとの位の10分の1**です。

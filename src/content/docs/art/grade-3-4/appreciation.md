@@ -19,6 +19,8 @@ content_status:
   related_pages:
     - /art/kotoba-no-chizu/
   update_note: 「ことばの地図」で作品を見合う問いを生かし、暮らしの中の造形も選んで鑑賞できる補完ページを追加。
+sidebar:
+  order: 40
 ---
 
 <!-- ABOUTME: 作品や日用品から見つけた形や色をもとに、感じたことを伝え合います。 -->

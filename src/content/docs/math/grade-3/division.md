@@ -17,6 +17,8 @@ review:
 content_status:
   claim_status: tentative
   update_note: わり算で何がわかる？を扱う小学3年生向けの新規教材。
+sidebar:
+  order: 30
 ---
 
 ## 同じ12÷3で、ちがうものがわかるよ

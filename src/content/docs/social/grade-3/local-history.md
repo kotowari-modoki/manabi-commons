@@ -18,6 +18,8 @@ content_status:
   claim_status: tentative
   related_pages: [/social/field-trip-notebook/]
   update_note: 初版。架空の市の同じ場所と人口を三つの時期で比較し、年表にまとめる教材を追加。
+sidebar:
+  order: 50
 ---
 
 <!-- ABOUTME: 三つの時期の地図メモと人口表から、市の様子の移り変わりを読み取ります。 -->
