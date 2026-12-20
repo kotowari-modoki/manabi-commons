@@ -113,6 +113,10 @@
     .pagination-links a { box-shadow: none; border-color: var(--mc-rule); }
   }
 
+  /* ページ送りはサイドバーのないページにもあるため [data-has-sidebar] の外に置く。
+     Starlight 既定の --sl-text-2xl ではスマホで h2 と同じ大きさになるので、本文より少し大きい程度にする。 */
+  .pagination-links .link-title { font-size: var(--sl-text-lg); line-height: 1.5; font-weight: 700; }
+
   /* 読み上げの状態は操作中・非対応時に表示し、待機中も読み上げ対象に残す。 */
   .page-tts-controls {
     display: flex;
