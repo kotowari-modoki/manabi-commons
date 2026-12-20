@@ -7,6 +7,9 @@ import {
   type TownPlan, type MeadowPopulation,
 } from './ai-zemi-core';
 import { mountLabScene } from './ai-zemi-lab-scenes';
+import {
+  TOWN_FAMILIES, TOWN_GOAL_YEARS, TOWN_LANDFILL_CAPACITY, simulateTownSystems, type TownSeason,
+} from './ai-zemi-lab-models';
 
 function drawChart(root: HTMLElement, history: MeadowPopulation[]) {
   const max = Math.max(10, ...history.flatMap(s => [s.grass, s.rabbits, s.foxes]));
@@ -34,11 +37,13 @@ export function initDayThreeLabs(record: (lab: string, cleared: boolean) => bool
     result.textContent = '';
   });
 
-  if (lab === 'garden' || lab === 'lever') {
+  if (lab === 'garden' || lab === 'lever' || lab === 'town-systems') {
     const history = root.querySelector<HTMLElement>('[data-trials]')!;
     const list = history.querySelector('ol')!;
     const preview = () => {
-      if (lab === 'garden') {
+      if (lab === 'town-systems') {
+        previewTown(root, count('savers'), count('sorters'));
+      } else if (lab === 'garden') {
         const height = count('height'), width = count('width');
         root.querySelector('[data-garden]')!.setAttribute('transform', `translate(${159 - width * 11} ${114 - height * 11})`);
         const plot = root.querySelector('[data-plot]')!;
@@ -64,7 +69,9 @@ export function initDayThreeLabs(record: (lab: string, cleared: boolean) => bool
     preview();
     root.addEventListener('input', preview);
     runButton.addEventListener('click', () => {
-      const trial = lab === 'garden'
+      const trial = lab === 'town-systems'
+        ? townTrial(root, count('savers'), count('sorters'), field('season').value as TownSeason)
+        : lab === 'garden'
         ? gardenTrial(count('height'), count('width'))
         : leverTrial(root, count('weights'), count('arm'));
       const saved = record(lab, trial.cleared);
@@ -186,4 +193,43 @@ function leverTrial(root: HTMLElement, weights: number, arm: number) {
     : down === 'level' ? '次は右を1こか2こにしてみよう。'
     : '右のかけ算の答えを、左と同じにできるかな？';
   return { cleared, summary, message: summary + tip };
+}
+
+function previewTown(root: HTMLElement, savers: number, sorters: number) {
+  root.querySelectorAll<SVGGElement>('[data-house]').forEach((house, index) => {
+    house.querySelector<SVGElement>('[data-water]')!.style.display = index < savers ? '' : 'none';
+    house.querySelector<SVGElement>('[data-sort]')!.style.display = index < sorters ? '' : 'none';
+  });
+  // Hide the last outcome so children predict before the next run.
+  root.querySelectorAll('[data-flow]').forEach(label => { label.textContent = '？'; });
+  root.querySelector('[data-landfill]')!.setAttribute('width', '0');
+}
+
+function townTrial(root: HTMLElement, savers: number, sorters: number, season: TownSeason) {
+  const { water, waste, cleared } = simulateTownSystems({ savers, sorters, season });
+  const text = (key: string, value: string) => {
+    root.querySelector(`[data-flow="${key}"]`)!.textContent = value;
+  };
+  text('supply', `送れる ${water.supply}`);
+  text('used', `使いたい ${water.used}`);
+  text('river', `川へ ${water.cleanedToRiver}`);
+  text('burned', `燃やす ${waste.burned}ふくろ`);
+  text('recycled', `資源 ${waste.recycled}ふくろ`);
+  text('years', `あと約${waste.landfillYears}年`);
+  const longest = TOWN_LANDFILL_CAPACITY / TOWN_FAMILIES;
+  const left = Math.min(1, waste.landfillYears / longest);
+  root.querySelector('[data-landfill]')!.setAttribute('width', String(Math.round(58 * left)));
+
+  const day = season === 'dry' ? '雨が少ない夏' : '雨がふつうの日';
+  const waterLine = water.short > 0
+    ? `水が${water.short}目もり足りない！`
+    : `水は足りたよ（あまり${water.supply - water.used}目もり）。`;
+  const summary = `${day}・水を大切に${savers}けん・分別${sorters}けん。${waterLine}うめ立て地はあと約${waste.landfillYears}年。`;
+  const tip = cleared ? 'クリア！ 雨が少ない夏でも水が足りて、うめ立て地も15年以上使えるよ。'
+    : water.short > 0 ? '水を大切に使う家を何けんふやせば足りるかな？'
+    : waste.landfillYears < TOWN_GOAL_YEARS ? 'うめ立て地を15年以上使うには、分別する家を何けんにすればいい？'
+    : '次は「雨が少ない夏の日」でもためしてみよう。';
+  const message = `浄水場が送れる水は${water.supply}目もり、家で使いたい水は${water.used}目もり。`
+    + `燃やすごみ${waste.burned}ふくろ、資源${waste.recycled}ふくろ。うめ立て地はあと約${waste.landfillYears}年。${tip}`;
+  return { cleared, summary, message };
 }

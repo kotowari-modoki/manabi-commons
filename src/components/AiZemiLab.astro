@@ -1,7 +1,7 @@
 ---
 // ABOUTME: Accessible controls and visual models for Day 3 experiments.
 // ABOUTME: Time series use a timeline, single trials show recent results for comparison.
-interface Props { lab: 'eco-power' | 'ecosystem' | 'garden' | 'lever' }
+interface Props { lab: 'eco-power' | 'ecosystem' | 'garden' | 'lever' | 'town-systems' }
 const { lab } = Astro.props;
 const town = lab === 'eco-power';
 const timeline = town || lab === 'ecosystem';
@@ -10,8 +10,13 @@ const headings = {
   ecosystem: '島のはじめの様子を決めよう',
   garden: '花だんの形を変えてみよう',
   lever: '右のおもりを動かそう',
+  'town-systems': 'まちの10けんの家を決めよう',
 };
-const fields = lab === 'garden' ? [
+const townSystems = lab === 'town-systems';
+const fields = townSystems ? [
+  { key: 'savers', name: '水を大切に使う家', unit: 'けん', max: 10, value: 3, min: 0 },
+  { key: 'sorters', name: 'ごみを分別する家', unit: 'けん', max: 10, value: 3, min: 0 },
+] : lab === 'garden' ? [
   { key: 'height', name: 'たて', unit: 'm', max: 9, value: 2 },
   { key: 'width', name: '横', unit: 'm', max: 9, value: 8 },
 ] : lab === 'lever' ? [
@@ -33,7 +38,7 @@ const stageName = town ? '発電するまち' : '草・ウサギ・キツネの�
   <div class="az-sim-controls">
     {fields.map(field => <label class="az-sim-field">
       <span>{field.name}　<strong data-reading={field.key}>{field.value}</strong> {field.unit}</span>
-      <input type="range" name={field.key} min={timeline ? 0 : 1} max={field.max} value={field.value} />
+      <input type="range" name={field.key} min={'min' in field ? field.min : timeline ? 0 : 1} max={field.max} value={field.value} />
     </label>)}
     {timeline && <label class="az-sim-field">{town ? 'この日の天気' : '雨のふり方'}
       {town ? <select name="weather">
@@ -42,7 +47,59 @@ const stageName = town ? '発電するまち' : '草・ウサギ・キツネの�
         <option value="regular">ほどよい雨</option><option value="dry">雨が少ない</option>
       </select>}
     </label>}
+    {townSystems && <label class="az-sim-field">この日の天気
+      <select name="season">
+        <option value="usual">雨がふつうにふった日</option><option value="dry">雨が少ない夏の日</option>
+      </select>
+    </label>}
   </div>
+  {townSystems && <div class="az-sim-stage">
+    <svg class="az-trial az-town-flow" viewBox="0 0 360 236" role="img" aria-label="水は、ダム、浄水場、家、下水処理場、川の順に流れます。ごみは家から清掃工場とリサイクルのしせつに分かれ、燃やした灰などはうめ立て地へ運ばれます。">
+      <defs>
+        <marker id="az-town-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto">
+          <path d="M0 0 8 4 0 8Z" fill="currentColor" />
+        </marker>
+      </defs>
+      <g fill="none" stroke="currentColor" stroke-width="2" marker-end="url(#az-town-arrow)">
+        <path d="M58 40H72" /><path d="M130 40H142" /><path d="M218 40H230" /><path d="M288 40H300" />
+        <path d="M160 94V140" /><path d="M206 94L238 140" /><path d="M108 176H86" />
+      </g>
+      <g font-size="11" font-weight="700" text-anchor="middle">
+        <rect x="2" y="14" width="56" height="52" rx="8" fill="#cfe8ff" stroke="#2c6aa0" />
+        <text x="30" y="36" fill="#13324f">ダム</text><text x="30" y="52" fill="#13324f">水源</text>
+        <rect x="74" y="14" width="56" height="52" rx="8" fill="#d8f3f0" stroke="#1f7a70" />
+        <text x="102" y="36" fill="#103d38">浄水場</text><text x="102" y="52" fill="#103d38" font-size="10">飲める水に</text>
+        <rect x="144" y="8" width="72" height="64" rx="8" fill="#fff4d6" stroke="#9a6a12" />
+        {Array.from({ length: 10 }, (_, i) => (
+          <g data-house={i} transform={`translate(${150 + (i % 5) * 13} ${i < 5 ? 14 : 42})`}>
+            <path d="M0 8 6 2 12 8V20H0Z" fill="#ffffff" stroke="#7a5310" />
+            <circle data-water cx="3.5" cy="14" r="2.6" fill="#2c7fd0" />
+            <rect data-sort x="6.5" y="11.5" width="4.5" height="5" fill="#2f9a52" />
+          </g>
+        ))}
+        <rect x="232" y="14" width="56" height="52" rx="8" fill="#e5e1ff" stroke="#5546a8" />
+        <text x="260" y="36" fill="#2a2263" font-size="10">下水処理場</text><text x="260" y="52" fill="#2a2263" font-size="10">よごれを取る</text>
+        <rect x="302" y="14" width="56" height="52" rx="8" fill="#cfe8ff" stroke="#2c6aa0" />
+        <text x="330" y="44" fill="#13324f">川・海</text>
+        <text x="102" y="86" fill="currentColor" data-flow="supply"></text>
+        <text x="180" y="86" fill="currentColor" data-flow="used"></text>
+        <text x="260" y="86" fill="currentColor" data-flow="river"></text>
+        <rect x="110" y="144" width="94" height="64" rx="8" fill="#ffe1d6" stroke="#a5482a" />
+        <text x="157" y="168" fill="#4f1d0d">清掃工場</text><text x="157" y="186" fill="#4f1d0d" data-flow="burned"></text>
+        <rect x="212" y="144" width="88" height="64" rx="8" fill="#dcf5dc" stroke="#2f7d3c" />
+        <text x="256" y="168" fill="#173d1d">リサイクル</text><text x="256" y="186" fill="#173d1d" data-flow="recycled"></text>
+        <rect x="6" y="138" width="78" height="76" rx="8" fill="#efe6da" stroke="#6d5435" />
+        <text x="45" y="156" fill="#3a2b17">うめ立て地</text>
+        <text x="45" y="196" fill="#3a2b17" font-size="9">赤い線＝15年</text>
+        <rect x="16" y="164" width="58" height="20" rx="3" fill="#ffffff" stroke="#6d5435" />
+        <rect x="16" y="164" width="0" height="20" rx="3" fill="#8a6a43" data-landfill />
+        <path d="M52 160V188" stroke="#b3261e" stroke-width="2" stroke-dasharray="3 2" />
+        <text x="45" y="209" fill="#3a2b17" data-flow="years"></text>
+        <text x="180" y="230" fill="currentColor" font-size="10">しるし：青い丸＝水を大切に使う家、緑の四角＝分別する家</text>
+      </g>
+    </svg>
+    <span>数は、しくみを考えるための「目もり」と「ふくろ」だよ。本当のまちの量ではないよ。</span>
+  </div>}
   {lab === 'garden' && <div class="az-sim-stage">
     <svg class="az-trial" viewBox="0 0 300 244" aria-hidden="true">
       <defs>
@@ -84,7 +141,7 @@ const stageName = town ? '発電するまち' : '草・ウサギ・キツネの�
     </svg>
     <span>左は3こ、まん中から2目もり。ボタンをおすと、ぼうから手をはなすよ。</span>
   </div>}
-  <button type="button" class="az-sim-btn" data-lab-run>{timeline ? (town ? '1日分を実験する' : '10ターン実験する') : 'この形で実験する'}</button>
+  <button type="button" class="az-sim-btn" data-lab-run>{timeline ? (town ? '1日分を実験する' : '10ターン実験する') : townSystems ? 'この計画で1日ためす' : 'この形で実験する'}</button>
   <p data-lab-result aria-live="polite"></p>
   {!timeline && <div hidden data-trials>
     <strong>くらべてみよう（新しいものから3回分）</strong>

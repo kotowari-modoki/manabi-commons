@@ -681,9 +681,9 @@ describe('Phase 3: base level, point shop, avatar, pet abilities, and co-study t
     let p = createEmptyProfile();
     const initial = deriveCurriculumProgress(p);
     expect(initial.categories).toHaveLength(5);
-    expect(initial.totalCount).toBe(28);
-    expect(initial.availableCount).toBe(28);
-    expect(initial.categories.map((category) => category.availableCount)).toEqual([10, 4, 6, 4, 4]);
+    expect(initial.totalCount).toBe(29);
+    expect(initial.availableCount).toBe(29);
+    expect(initial.categories.map((category) => category.availableCount)).toEqual([10, 4, 7, 4, 4]);
     expect(initial.masteredCount).toBe(0);
     expect(initial.categories[0].units[0].isRecommended).toBe(true);
     expect(initial.categories[0].units[1].isRecommended).toBe(false);
@@ -865,6 +865,7 @@ describe('Day 3 lab models', () => {
     ['ecosystem', 'az-sim-eco-balance-q1', 'sim-4'],
     ['garden', 'az-sim-garden-q1', 'sim-garden'],
     ['lever', 'az-sim-lever-q1', 'sim-lever'],
+    ['town-systems', 'az-sim-town-q1', 'sim-town-systems'],
   ])('requires a successful %s experiment and its own quiz', (lab, questionId, unitId) => {
     let profile = recordSimulatorRun(createEmptyProfile(), lab, false).profile;
     const unit = () => deriveCurriculumProgress(profile).categories[2].units.find(u => u.id === unitId);

@@ -1,0 +1,96 @@
+---
+# ABOUTME: 小4社会の水道とごみ処理を、10けんの家の工夫で変わる簡単なモデルで考えます。
+# ABOUTME: 雨が少ない夏の水不足とうめ立て地の残り年数を同時に解決する実験と確認問題です。
+title: まちのくらしを支えるしくみラボ
+description: 水を大切に使う家とごみを分別する家の数を変えて、雨が少ない夏でも水が足り、うめ立て地を長く使えるまちにしよう。
+template: splash
+sidebar:
+  label: "特集：まちのくらしを支えるしくみ"
+learning_context:
+  grade: 小学4年
+  subject: 社会
+  unit: 人々の健康や生活環境を支える事業（飲料水の供給・廃棄物の処理）
+  curriculum_ref: "小学校学習指導要領（平成29年告示）社会 第4学年 内容（2）ア（ア）（イ）、イ（ア）（イ）。節水や分別など自分たちにできることを考える活動。数値は学習用の簡単なモデル。"
+review:
+  source_ref:
+    - "文部科学省「小学校学習指導要領（平成29年告示）解説 社会編」第4学年 https://www.mext.go.jp/content/20230308-mxt_kyoiku02-100002607_003.pdf"
+    - "環境省「一般廃棄物処理実態調査結果」（実際のごみ量・処理量を調べるときの資料） https://www.env.go.jp/recycle/waste_tech/ippan/index.html"
+  ai_process: [structure, synthesize, fact_check]
+  confidence: medium
+  human_review: required
+  safety_review: required
+  age_level_review: required
+content_status:
+  claim_status: tentative
+  related_pages: [/ai-zemi/day-3-world-simulator/, /social/grade-4/utilities/, /social/grade-4/waste/]
+  update_note: "初版（2026-12-21）。水とごみの量は「目もり」「ふくろ」という学習用の単位で、実際のまちの量ではない。10けんのうち7けん以上が水を大切に使い、7けん以上が分別するとクリアになるように数を決めた。"
+---
+
+import AiZemiBoot from '../../../components/AiZemiBoot.astro';
+import AiZemiLab from '../../../components/AiZemiLab.astro';
+import Quiz from '../../../components/Quiz.astro';
+
+<div class="az-shell">
+<nav class="az-topbar" aria-label="AIゼミ ナビゲーション">
+  <a class="az-back-link" href="/manabi-commons/ai-zemi/">← 探検基地にもどる</a>
+  <a class="az-step-pill" href="/manabi-commons/ai-zemi/day-3-world-simulator/">しくみ実験へ</a>
+</nav>
+
+<details class="az-review-banner">
+  <summary>保護者の方へ（レビュー前の教材）</summary>
+  <p>小4社会「人々の健康や生活環境を支える事業」の発展として、節水と分別の効果を簡単なモデルで比べます。水の量・ごみの量・うめ立て地の年数はすべて学習用の数で、実際の自治体の量ではありません。浄水場の送水量は「雨が少ない夏の日」だけ80目もりに減る、と決めています。実際のしくみや数値は、お住まいの自治体の資料や<a href="https://www.env.go.jp/recycle/waste_tech/ippan/index.html">環境省「一般廃棄物処理実態調査結果」</a>で確かめてください。<a href="https://www.mext.go.jp/content/20230308-mxt_kyoiku02-100002607_003.pdf">文部科学省「小学校学習指導要領解説 社会編」</a></p>
+</details>
+
+<section class="az-hero">
+  <span class="az-hero-kicker">しくみ実験 ・ 小4 社会</span>
+  <p>じゃ口から出る水も、毎日出すごみも、家の外でたくさんの人の仕事につながっているよ。まなピコは「水やごみのことは、市役所や工場の人にまかせておけば大じょうぶ」と言うけれど、本当かな？</p>
+</section>
+
+## 水とごみの行き先をたどろう
+
+このラボのまちには、家が10けんあるよ。水はダムから<ruby>浄水場<rt>じょうすいじょう</rt></ruby>で飲める水になり、家で使ったあと<ruby>下水処理場<rt>げすいしょりじょう</rt></ruby>できれいにして川や海へもどる。ごみは<ruby>清掃工場<rt>せいそうこうじょう</rt></ruby>で燃やすものと、リサイクルして<ruby>資源<rt>しげん</rt></ruby>にするものに分かれ、燃やしたあとの<ruby>灰<rt>はい</rt></ruby>などは、うめ立て地へ運ばれるよ。
+
+このラボの決まり（本当のまちの量ではなく、考えるための数だよ）
+
+- 1けんの家が1日に使いたい水は10目もり。歯みがき中に水を止めるなど、水を大切に使う家は7目もり。
+- 浄水場が送れる水は、ふつうの日は100目もり。雨が少ない夏の日は、ダムの水がへるので80目もり。
+- ごみは1けん10ふくろ。<ruby>分別<rt>ぶんべつ</rt></ruby>する家は、そのうち4ふくろを資源に出せる。
+- うめ立て地は、分別しない家1けんで1年に3目もり、分別する家なら1目もりずつうまっていく。
+
+## よそうして、ためして、たしかめよう
+
+1. **よそう**　まず「雨が少ない夏の日」を選ぶよ。水が足りるには、10けんのうち何けんが水を大切に使えばいいかな？ ノートに書いてから実験しよう。
+2. **ためす**　つまみを動かして、「この計画で1日ためす」をおそう。家の青い丸と緑の四角が、工夫している家のしるしだよ。
+3. **クリア条件**　**雨が少ない夏の日でも水が足りて、うめ立て地をあと15年以上使える**計画を見つけよう。
+
+<AiZemiLab lab="town-systems" />
+
+**考えるヒント**　1けんが水を大切に使うと、使いたい水が3目もりへるよ。80目もりにおさめるには、100目もりから何目もりへらせばいいかな？
+
+## わかったことをまとめよう
+
+- 水もごみも、家・浄水場・下水処理場・清掃工場・うめ立て地が、一本の道のようにつながっている。
+- 一けんだけの工夫では小さくても、たくさんの家がそろうと、まち全体の水やうめ立て地を守れる。
+- 本当のまちでは、水が足りないときに市や町が節水をよびかけたり、分別のしかたを決めたりしている。自分のまちのきまりは、市区町村の案内で調べよう。
+
+## まなピコに教えよう
+
+<details class="az-hint">
+  <summary>ヒントを見る</summary>
+  <p>分別する家がふえると、燃やすごみと資源のふくろの数はそれぞれどう変わるかな？</p>
+  <details>
+    <summary>もう一つのヒント</summary>
+    <p>分別しない家はうめ立て地を1年に3目もり、分別する家は1目もりうめるよ。5けんと8けんで計算してくらべよう。</p>
+  </details>
+</details>
+
+<Quiz id="az-sim-town-q1" area="day-3" tags={['system']}
+  question="このラボのまちで、ごみを分別する家が5けんから8けんにふえると、どうなる？"
+  choices={['燃やすごみがふえて、うめ立て地が早くいっぱいになる', '資源はふえるけれど、うめ立て地の残りの年数は同じ', '燃やすごみがへって、うめ立て地を長く使えるようになる']}
+  answer={2} explanation="分別する家は4ふくろを資源に出すので、燃やすごみは80ふくろから68ふくろにへるよ。うめ立て地は1年に20目もりから14目もりしかうまらなくなり、残りは約12年から約17年にのびるよ。" />
+
+実験をクリアして、クイズにも正解するとマスターだよ。教科書で[水を届ける仕事](/manabi-commons/social/grade-4/utilities/)と[ごみや下水を処理する仕組み](/manabi-commons/social/grade-4/waste/)をたしかめよう。
+
+<a class="az-cta" href="/manabi-commons/ai-zemi/unit-garden-lab/">花だんの広さくらべも試そう →</a>
+</div>
+<AiZemiBoot />

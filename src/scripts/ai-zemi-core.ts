@@ -1926,6 +1926,12 @@ export const MASTERY_CURRICULUM: CurriculumCategory[] = [
         href: '/manabi-commons/ai-zemi/unit-lever-lab/',
         missionId: 'sim:lever', questionIds: ['az-sim-lever-q1'],
       },
+      {
+        id: 'sim-town-systems', categoryId: 'day-3', step: 'special',
+        title: 'まちのくらしを支えるしくみ', shortDesc: '水とごみの行き先をたどり、雨が少ない夏をのりこえよう',
+        href: '/manabi-commons/ai-zemi/unit-town-systems-lab/',
+        missionId: 'sim:town-systems', questionIds: ['az-sim-town-q1'],
+      },
     ],
   },
   {
