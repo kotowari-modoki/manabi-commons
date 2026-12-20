@@ -1,0 +1,24 @@
+<!-- ABOUTME: 算数の「数えてみる」への入口を表す、グラフとえんぴつです。 -->
+<!-- ABOUTME: 目盛りや答えを載せず、調べ方の目印として使います。 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 126">
+  <defs><pattern id="squares" width="13" height="13" patternUnits="userSpaceOnUse"><path d="M13 0H0V13" fill="none" stroke="#89a9bc" opacity=".7"/></pattern></defs>
+  <path fill="#d9eaf4" d="M0 0h340v126H0z"/>
+  <circle cx="222" cy="122" r="109" fill="#aecfe7"/>
+  <path fill="url(#squares)" d="M47 85h293v41H47z"/>
+  <g stroke="#1d4762" stroke-width="2.5" stroke-linejoin="round" transform="rotate(-9 204 78)">
+    <rect x="112" y="28" width="134" height="120" rx="5" fill="#1d4762"/>
+    <rect x="121" y="20" width="134" height="121" rx="5" fill="#fffbea"/>
+    <path fill="url(#squares)" stroke="none" d="M127 29h123v109H127z"/>
+    <path d="M142 49v60h91" fill="none"/>
+    <path d="M151 109V79h17v30" fill="#f1b44e"/>
+    <path d="M178 109V47h17v62" fill="#ee7550"/>
+    <path d="M205 109V62h17v47" fill="#5da491"/>
+    <g transform="rotate(40 269 60)">
+      <path d="M259 11q0-6 6-6h8q6 0 6 6v86l-10 22-10-22Z" fill="#fff5d5"/>
+      <path d="M259 26h20v71l-6-4-4 4-5-4-5 4Z" fill="#ffbf4a"/>
+      <path d="M259 18v-8q0-5 5-5h10q5 0 5 5v8Z" fill="#f37b61"/>
+      <path d="M266 27v64m7-64v64m-8 20h8l-4 8Z" fill="#1d4762"/>
+    </g>
+    <path d="m90 57 10 5m-17 8h13m-4 16 10-6" stroke-linecap="round"/>
+  </g>
+</svg>

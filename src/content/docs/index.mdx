@@ -1,103 +1,157 @@
 ---
+# ABOUTME: 教科、学年、身近な問いのどこからでも教材を選べるトップページです。
+# ABOUTME: 公園の特集から、数・時間・地図を手がかりにする既存教材へつなぎます。
 title: まなびコモンズ
-description: 公開中の学習コンテンツに、トップページからすぐたどり着ける無料教科書サイトです。
-template: splash # Remove or comment out this line to display the site sidebar on this page.
+description: 小学生・中学生の無料教科書。教科や学年から教材をさがしたり、身近なふしぎをいくつかの教科から考えたりできます。
+template: splash
 hero:
-  tagline: 小学生・中学生向けの無料教科書です。今日、何を学ぶ？
-  image:
-    file: ../../assets/houston.webp
+  title: 小学生・中学生の無料教科書
   actions:
     - text: 教科からさがす
       link: "#公開中のコンテンツ"
+      variant: minimal
       icon: down-arrow
     - text: 学年からさがす
       link: "#学年目的からさがす"
+      variant: minimal
       icon: down-arrow
-    - text: ふしぎから考える
-      link: /manabi-commons/integrated-studies/grade-3-6/park-bench/
-      icon: right-arrow
-      attrs:
-        class: home-inquiry
-    - text: 算数を学ぶ
-      link: /manabi-commons/math/elementary-math-overview/
+    - text: おうちの方へ
+      link: "#おうちの方家庭学習向け"
       variant: minimal
-    - text: 国語を学ぶ
-      link: /manabi-commons/japanese/
-      variant: minimal
-    - text: 体育で体を動かす
-      link: /manabi-commons/physical-education/
-      variant: minimal
+      icon: down-arrow
+review:
+  source_ref:
+    - "/integrated-studies/grade-3-6/park-bench/"
+    - "/math/grade-3/bar-graphs/"
+    - "/science/grade-3/shadows/"
+    - "/social/grade-3/local-map/"
+  ai_process: [structure, rewrite]
+  confidence: high
+  human_review: required
+  age_level_review: required
+content_status:
+  update_note: 公園の問いから三つの関連教材へ進む入口を追加。教科一覧と学年別のおすすめを分け、家庭科・道徳・特別活動・総合の案内を加えた。
 ---
 
-import { Card, CardGrid, LinkButton } from '@astrojs/starlight/components';
+import { Icon } from '@astrojs/starlight/components';
 
-<section class="home-feature" aria-labelledby="bench-question">
-  <p><strong>ひとつのふしぎ</strong>　小3〜6　<span>紙とえんぴつでできる</span></p>
-  <h2 id="bench-question">公園にベンチをもうひとつ。<span>きみならどこにおく？</span></h2>
-  <div class="home-feature-links">
-    <LinkButton href="/manabi-commons/integrated-studies/grade-3-6/park-bench/" icon="right-arrow">考えてみる</LinkButton>
-    <a href="/manabi-commons/integrated-studies/grade-3-6/park-bench/#guide">おうちの方・先生へ</a>
-  </div>
-</section>
+export const clues = [
+  { subject: '算数', art: 'count', action: '数えてみる', lesson: '表とぼうグラフ', path: 'math/grade-3/bar-graphs' },
+  { subject: '理科', art: 'shadow', action: '時間を変えてみる', lesson: 'かげの向きと日なた・日かげ', path: 'science/grade-3/shadows' },
+  { subject: '社会', art: 'map', action: '地図にかいてみる', lesson: '地図記号と方位', path: 'social/grade-3/local-map' },
+];
 
-## 公開中のコンテンツ
+export const subjects = [
+  ['算数', 'math/elementary-math-overview'],
+  ['国語', 'japanese'],
+  ['理科', 'science'],
+  ['社会', 'social'],
+  ['外国語', 'english/elementary-foreign-language-summary'],
+  ['音楽', 'music'],
+  ['図工・アート', 'art'],
+  ['体育', 'physical-education'],
+  ['家庭科', 'home-economics'],
+  ['道徳', 'moral-education'],
+  ['特別活動', 'special-activities'],
+  ['総合的な学習', 'integrated-studies'],
+];
 
-トップから迷わないように、今読めるページをここにまとめています。
-気になる項目をそのまま選んでください。
+export const grades = [
+  { label: '小学1・2年生', links: [
+    ['九九を覚えるコツ', 'math/sho2-kuku-oboekata'],
+    ['自転車にのるれんしゅう', 'physical-education/hajimete-no-jitensha-renshu'],
+    ['小学校の学びのやくそく', 'school-guide/shogakko-manabi-no-yakusoku'],
+  ] },
+  { label: '小学3・4年生', links: [
+    ['3年生の漢字 水族館ドリル', 'japanese/grade-3-kanji-aquarium'],
+    ['4年生からの筆算練習', 'math/sho4-hissan-practice'],
+    ['青虫からチョウへ', 'science/caterpillar-butterfly-observation'],
+    ['社会科見学ノート', 'social/field-trip-notebook'],
+    ['逆上がりのコツ', 'physical-education/sakaagari-no-kotsu'],
+  ] },
+  { label: '小学5・6年生', links: [
+    ['5年生の算数 コスモクエスト', 'math/grade-5-cosmo-quest'],
+    ['小学校で習う漢字一覧', 'japanese/elementary-kanji-by-grade'],
+    ['百人一首って何？', 'japanese/hyakunin-isshu'],
+    ['中学受験で大切なこと', 'school-guide/chugaku-juken-kangaekata'],
+  ] },
+  { label: '中学生', id: '中学生向け', links: [
+    ['数学', 'math/junior-high-math-overview'],
+    ['国語', 'japanese/junior-high-japanese-overview'],
+    ['理科', 'science/junior-high-science-summary'],
+    ['社会', 'social/junior-high-social-overview'],
+    ['外国語', 'english/junior-high-foreign-language-summary'],
+    ['中学校の学びのやくそく', 'school-guide/chugakko-manabi-no-yakusoku'],
+  ] },
+  { label: '学び方・生活', links: [
+    ['時間のつかい方', 'school-guide/kodomo-no-jikan-tsukaikata'],
+    ['何から始める？', 'school-guide/how-to-tackle-hard-tasks'],
+    ['自学ノートのまとめ方', 'school-guide/self-study-notebook-guide'],
+    ['まちがいを言われたとき', 'school-guide/machigai-no-uketorikata'],
+  ] },
+  { label: 'おうちの方へ', id: 'おうちの方家庭学習向け', links: [
+    ['家庭学習のガイド', 'parent-guide'],
+    ['1か月記録シート', 'parent-guide/habit-tracking-sheet'],
+    ['読書記録ノート', 'parent-guide/reading-log-notebook'],
+    ['図工の準備', 'art/parent-prep-guide'],
+    ['運動会の準備', 'physical-education/undokai-chokuzen-zenjitsu'],
+    ['利用ライセンス（CC BY 4.0）', 'about/license'],
+  ] },
+];
 
-<CardGrid stagger>
-	<Card title="算数・数学" icon="open-book">
-		小学校の算数から中学校の数学までをやさしくまとめました。[小学生の算数で学ぶこと](/manabi-commons/math/elementary-math-overview/) / [中学校数学で学ぶこと](/manabi-commons/math/junior-high-math-overview/)
-	</Card>
-	<Card title="国語" icon="document">
-		小学校と中学校の国語で大切にすることを学年に合わせてまとめました。[小学校の国語で学ぶこと](/manabi-commons/japanese/) / [中学校の国語で学ぶこと](/manabi-commons/japanese/junior-high-japanese-overview/) / [3年生の漢字 水族館ドリル](/manabi-commons/japanese/grade-3-kanji-aquarium/)
-	</Card>
-	<Card title="理科" icon="document">
-		小学校と中学校の理科で学ぶ内容をまとめています。[小学校理科で学ぶこと](/manabi-commons/science/) / [中学校理科で学ぶこと](/manabi-commons/science/junior-high-science-summary/)
-	</Card>
-	<Card title="社会" icon="document">
-		小学校と中学校の社会科の学びをまとめました。[小学生の社会って何を学ぶの？](/manabi-commons/social/) / [中学生の社会って何を学ぶの？](/manabi-commons/social/junior-high-social-overview/)
-	</Card>
-	<Card title="外国語" icon="document">
-		外国語で学ぶことを学年に合わせてまとめました。[小学校の外国語って何を学ぶの？](/manabi-commons/english/elementary-foreign-language-summary/) / [中学校の外国語って何を学ぶの？](/manabi-commons/english/junior-high-foreign-language-summary/)
-	</Card>
-	<Card title="音楽" icon="document">
-		五線譜や音符・拍子など、楽譜の読み方をやさしくまとめました。[音楽](/manabi-commons/music/)
-	</Card>
-	<Card title="図工・アート" icon="pencil">
-		おうちで楽しめる図工・アート活動と保護者向けの準備ガイドをまとめました。[図工・アート](/manabi-commons/art/)
-	</Card>
-	<Card title="体育" icon="document">
-		体を安全に動かす練習の始め方をまとめました。[体育](/manabi-commons/physical-education/) / [初めて自転車に乗るれんしゅうのやり方](/manabi-commons/physical-education/hajimete-no-jitensha-renshu/) / [逆上がりのコツ](/manabi-commons/physical-education/sakaagari-no-kotsu/)
-	</Card>
-	<Card title="学びのガイド" icon="star">
-		学校生活や学び方の悩みに役立つページです。[小学校の学びのやくそく](/manabi-commons/school-guide/shogakko-manabi-no-yakusoku/) / [子どもの時間のつかい方](/manabi-commons/school-guide/kodomo-no-jikan-tsukaikata/) / [「何から始める？」を見つける作戦ノート](/manabi-commons/school-guide/how-to-tackle-hard-tasks/) / [自学ノートをおもしろくする調べ方・まとめ方](/manabi-commons/school-guide/self-study-notebook-guide/) / [まちがいを言われたときの受け止め方](/manabi-commons/school-guide/machigai-no-uketorikata/)
-	</Card>
-	<Card title="おうちの方へ" icon="open-book">
-		家庭での学習習慣づくりや読書記録に使えるガイドをまとめました。[おうちの方へ](/manabi-commons/parent-guide/)
-	</Card>
-	<Card title="利用ルールを確認する" icon="document">
-		使う前に [利用ライセンス](/manabi-commons/about/license/) を読むと、必要な表示がすぐわかります。
-	</Card>
-</CardGrid>
+<div class="manabi-home not-content">
+  <section class="home-feature" aria-labelledby="bench-question">
+    <div>
+      <p class="home-kicker"><Icon name="sun" />ひとつのふしぎ<span>小学3〜6年生</span></p>
+      <h2 id="bench-question"><span>公園にベンチをもうひとつ。</span>きみならどこにおく？</h2>
+      <p>木の下？　入り口のそば？<br />紙とえんぴつで考えてみよう。</p>
+      <div class="home-feature-links">
+        <a class="home-start" href="/manabi-commons/integrated-studies/grade-3-6/park-bench/">考えてみる <Icon name="right-arrow" /></a>
+        <a href="/manabi-commons/integrated-studies/grade-3-6/park-bench/#guide">おうちの方・先生へ</a>
+      </div>
+    </div>
+    <img src="/manabi-commons/images/home/park.svg" width="600" height="354" alt="開いた本の上に、木やベンチ、池、小道のある公園が広がっています。" />
+  </section>
 
-## 学年・目的からさがす
+  <section aria-labelledby="clues">
+    <h2 id="clues">どの手がかりを使う？</h2>
+    <div class="home-clues">
+      {clues.map(item => (
+        <a href={'/manabi-commons/' + item.path + '/'}>
+          <div class="home-art">
+            <img src={'/manabi-commons/images/home/' + item.art + '.svg'} width="340" height="126" alt="" />
+            <span>{item.subject}</span>
+          </div>
+          <h3>{item.action} <Icon name="right-arrow" /></h3>
+          <p>{item.lesson}</p>
+        </a>
+      ))}
+    </div>
+  </section>
 
-教科だけでなく、今の学年ややりたいことからもすぐ選べます。
+  <section id="公開中のコンテンツ" aria-labelledby="subjects">
+    <h2 id="subjects">教科からさがす</h2>
+    <div class="home-subjects">
+      {subjects.map(([label, path]) => (
+        <a href={'/manabi-commons/' + path + '/'}>{label} <Icon name="right-arrow" /></a>
+      ))}
+    </div>
+    <a class="home-junior" href="#中学生向け">中学校の5教科を見る <Icon name="down-arrow" /></a>
+  </section>
 
-### 小学生向け
-
-- **低学年（1〜2年生）**: [九九を覚えるコツまとめ](/manabi-commons/math/sho2-kuku-oboekata/) / [初めて自転車に乗るれんしゅうのやり方](/manabi-commons/physical-education/hajimete-no-jitensha-renshu/) / [小学校の学びのやくそく](/manabi-commons/school-guide/shogakko-manabi-no-yakusoku/)
-- **中学年（3〜4年生）**: [3年生の漢字 水族館ドリル](/manabi-commons/japanese/grade-3-kanji-aquarium/) / [4年生からの筆算練習](/manabi-commons/math/sho4-hissan-practice/) / [青虫を育てて、チョウの羽化を見守ろう](/manabi-commons/science/caterpillar-butterfly-observation/) / [社会科見学をもっと深める 見学ノート](/manabi-commons/social/field-trip-notebook/) / [逆上がりのコツ](/manabi-commons/physical-education/sakaagari-no-kotsu/)
-- **高学年（5〜6年生）**: [5年生の算数 コスモクエスト](/manabi-commons/math/grade-5-cosmo-quest/) / [小学校で習う漢字一覧](/manabi-commons/japanese/elementary-kanji-by-grade/) / [百人一首って何？](/manabi-commons/japanese/hyakunin-isshu/) / [中学受験を考えるときに大切なこと](/manabi-commons/school-guide/chugaku-juken-kangaekata/)
-- **学び方・生活のヒント**: [子どもの時間のつかい方](/manabi-commons/school-guide/kodomo-no-jikan-tsukaikata/) / [「何から始める？」を見つける作戦ノート](/manabi-commons/school-guide/how-to-tackle-hard-tasks/) / [自学ノートをおもしろくする調べ方・まとめ方](/manabi-commons/school-guide/self-study-notebook-guide/) / [まちがいを言われたときの受け止め方](/manabi-commons/school-guide/machigai-no-uketorikata/)
-
-### 中学生向け
-
-- **主要5教科のまとめ**: [中学校数学で学ぶこと](/manabi-commons/math/junior-high-math-overview/) / [中学校の国語で学ぶこと](/manabi-commons/japanese/junior-high-japanese-overview/) / [中学校理科で学ぶこと](/manabi-commons/science/junior-high-science-summary/) / [中学生の社会って何を学ぶの？](/manabi-commons/social/junior-high-social-overview/) / [中学校の外国語って何を学ぶの？](/manabi-commons/english/junior-high-foreign-language-summary/)
-- **学び方の土台**: [中学校の学びのやくそく](/manabi-commons/school-guide/chugakko-manabi-no-yakusoku/)
-
-### おうちの方・家庭学習向け
-
-- **印刷して使えるシート**: [できた日を見つける 1か月記録シート](/manabi-commons/parent-guide/habit-tracking-sheet/) / [本との出会いを残す 読書記録ノート](/manabi-commons/parent-guide/reading-log-notebook/)
-- **おうちでのサポート**: [保護者のための準備ガイド（図工・アート）](/manabi-commons/art/parent-prep-guide/) / [運動会の直前にできること、前日に気をつけること](/manabi-commons/physical-education/undokai-chokuzen-zenjitsu/) / [利用ライセンス（CC BY 4.0）](/manabi-commons/about/license/)
+  <section id="学年目的からさがす" aria-labelledby="grades">
+    <h2 id="grades">学年・目的からさがす</h2>
+    <div id="小学生向け">
+      {grades.map(group => (
+        <div class="home-grade" id={group.id}>
+          <h3>{group.label}</h3>
+          <ul>
+            {group.links.map(([label, path]) => (
+              <li><a href={'/manabi-commons/' + path + '/'}>{label}</a></li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </section>
+</div>

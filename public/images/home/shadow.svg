@@ -1,0 +1,17 @@
+<!-- ABOUTME: 理科の「時間を変えてみる」への入口を表す、木と太陽です。 -->
+<!-- ABOUTME: 公園の木かげに注目し、光がさす方向を意識できる構図にします。 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 126">
+  <defs><pattern id="dots" width="5" height="5" patternUnits="userSpaceOnUse"><circle r="1" cx="2" cy="2" fill="#1b6259" opacity=".5"/></pattern></defs>
+  <path fill="#fce6c9" d="M0 0h340v126H0z"/>
+  <circle cx="270" cy="41" r="23" fill="#f18a3f"/>
+  <path d="M270 11V6m22 13 4-4m5 26h6m-15 22 4 4m-26 5v6m-21-15-5 5m-5-27h-6m16-22-5-5" stroke="#db672a" stroke-width="3" stroke-linecap="round"/>
+  <path fill="#fffaf0" d="M69 70q8-14 20-10 12-27 32-4 18-2 21 14Zm202-9q10-15 21-8 10-17 21 0 15-1 18 8Z"/>
+  <path d="M0 88q68-21 148 0t192-9v47H0Z" fill="#bdcf7a"/>
+  <path d="M0 112q73-34 180-8t160-6v28H0Z" fill="#8ebe77"/>
+  <path d="M0 112q73-34 180-8t160-6v28H0Z" fill="url(#dots)"/>
+  <path d="m188 98-58 7c-57-5-99 11-61 15h61q31-4 11-10l55-9Z" fill="#418369"/>
+  <path d="M193 78q-51 1-44-27 0-13 12-18 9-25 30-23 23-3 30 20 23 5 15 31-4 20-43 17" fill="#2c846b"/>
+  <path d="M161 33q15-34 45-20 13 6 15 17 18 5 16 23-31 9-39-7-23 0-37-13" fill="#64aa66"/>
+  <path d="M149 51q2-17 24-12l39 32q-10 17-54 2-13-9-9-22Z" fill="url(#dots)"/>
+  <path d="M193 99V41m0 28-18-17m18 6 16-18" fill="none" stroke="#194b48" stroke-width="5" stroke-linecap="round"/>
+</svg>

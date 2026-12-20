@@ -1,0 +1,103 @@
+<!-- ABOUTME: 開いた本の上に広がる、想像の公園の挿絵です。 -->
+<!-- ABOUTME: 木かげと日なた、池と小道を描き、ベンチを増やす場所は読者に委ねます。 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 354" fill="none">
+  <defs>
+    <pattern id="dots" width="5" height="5" patternUnits="userSpaceOnUse">
+      <circle cx="1.5" cy="1.5" r="1.1" fill="#133f4a" opacity=".27"/>
+    </pattern>
+    <pattern id="hatch" patternUnits="userSpaceOnUse" height="6" width="6" patternTransform="rotate(30)">
+      <path d="M0 0V6" stroke="#fff7cc" stroke-width="2" opacity=".55"/>
+    </pattern>
+    <g id="pine">
+      <path d="M-3 3v-56h6V3" fill="#224353"/>
+      <path d="M-22-17 0-97l22 80Z" fill="#166764"/>
+      <path d="M0-97v80h22Z" fill="url(#dots)"/>
+    </g>
+    <g id="grass" stroke="#28674a" stroke-width="2" stroke-linecap="round">
+      <path d="m0 0-4-5m9 4 1-7m4 9 4-4"/>
+    </g>
+    <g id="flower">
+      <path d="M0 1v10" stroke="#237363" stroke-width="2"/>
+      <path d="M-2 0h4m-2-2v4" stroke="#fffbed" stroke-width="5" stroke-linecap="round"/>
+      <circle r="2.3" fill="#efa436"/>
+    </g>
+    <g id="tree">
+      <path d="M-5 0v-92h10V0" fill="#194656"/>
+      <path d="M-4-39Q-55-40-52-76c2-21 18-26 16-44-2-22 15-40 39-40 36 0 35 36 46 56 23 43 1 69-53 65Z" fill="#55ab7a"/>
+      <path d="M-36-120q8-37 39-40c36 0 35 36 46 56 23 43 1 69-53 65q39-24 15-64-13-29-47-17" fill="#18776a"/>
+      <path d="M-43-55q-21-42 37-78 38-8 55 29c23 43 1 69-53 65q-27 0-39-16" fill="url(#dots)"/>
+      <path d="M0-14v-103M0-60l-29-23M0-77l26-24" stroke="#164652" stroke-width="5" stroke-linecap="round"/>
+    </g>
+  </defs>
+
+  <!-- 遠くの空と、丘の向こうの町 -->
+  <path fill="#d2e9e6" d="M54 202c0-63 67-49 99-98 39-60 102-111 177-81 54 22 76 21 136 30 79 11 80 76 64 111l-24 52Z"/>
+  <circle cx="391" cy="80" r="53" fill="#ffba42"/>
+  <path d="M338 77a53 53 0 0 0 106 3Z" fill="url(#hatch)"/>
+  <path fill="#fffdf1" d="M204 64q12-18 26-12c5-30 49-32 58-3q20-5 30 15ZM415 97q5-16 28-13c13-21 35-19 43 1q20-4 27 12Z"/>
+  <path d="M76 141 221 79l88 49 56-32 112 48v37H76Z" fill="#87bcbc"/>
+  <path d="m182 96 39-17 43 24-37-9-8 6-7-8Z" fill="#fffdf1"/>
+  <path d="m107 140 114-61 49 27-49-4-48 49Z" fill="url(#dots)"/>
+  <path d="M199 147q57-43 108-20 34-5 57-14 50-27 115 34v38H199" fill="#53a695"/>
+  <path d="M271 118q17 0 36 9 34-5 57-14 50-27 115 34v38H272" fill="url(#hatch)"/>
+  <g stroke="#18474f" stroke-width="2.5" stroke-linejoin="round">
+    <path d="M298 45q8-2 14 6 2-9 12-11m-51 37q6-2 10 4 1-7 9-8M91 45q9 0 14 9 4-11 16-11" stroke-linecap="round"/>
+    <path d="M289 144v-21h31v21m-3-9v-18h20v24m74 2v-20h30v26" fill="#fff3ce"/>
+    <path d="m285 123 19-12 19 12zm29-6 13-10 13 10zm93 6 19-12 19 12z" fill="#ea6c49"/>
+    <path d="M303 131v7m22-17v8m6-8v8m96 1v7"/>
+  </g>
+
+  <!-- 見開きの表紙と重なったページ -->
+  <ellipse cx="304" cy="306" rx="221" ry="21" fill="#31756d" opacity=".14"/>
+  <g stroke="#173f49" stroke-linejoin="round" stroke-width="4">
+    <path fill="#176764" d="m21 246 33-34 465-15 61 37v31q-156 6-249 58-19 17-40 3-130-54-270-44Z"/>
+    <path fill="#f5d79d" d="M35 235v37q114-10 269 47 122-57 262-63v-35Z"/>
+    <path fill="#fffae7" d="M35 234v28q127-6 269 57 129-65 262-73v-24Z"/>
+    <path fill="#fff4ce" d="M35 236v16q136-3 269 67 108-65 262-83v-15Z"/>
+    <path fill="#ec6844" d="M195 286q18 1 36 8l-22 46-10-17-23 6Z" stroke-width="3"/>
+    <path fill="#fffbdf" d="M26 241 145 126q106-4 163 39 66-51 155-47l110 106q-178 20-269 95-93-81-278-78Z"/>
+    <path d="M304 319q-10-51 4-154" stroke-width="2"/>
+  </g>
+  <!-- 草地の曲線と道 -->
+  <path d="M41 232 137 135q94-39 172 9 80-31 155-21l90 93q-143 13-248 82-91-61-265-66Z" fill="#accc72"/>
+  <path d="M41 232q129-33 216 2l49 64q-91-61-265-66Z" fill="#74b46d"/>
+  <path d="M50 226q74-18 148 4l63 44q-74-35-220-42Z" fill="url(#dots)"/>
+  <path d="M361 263q93-38 193-47l-51-53q-25-20-81 0Z" fill="#69b386"/>
+  <path d="M358 128q-80 16-35 42 55 27 109 28 32 2 23 15l-56 32 96-21q13-24-29-32-172-28-108-64Z" fill="#ffe2a1"/>
+  <path d="M358 128q-80 16-35 42 55 27 109 28 32 2 23 15l-56 32" stroke="#fff8d6" stroke-width="3"/>
+  <path d="M404 212c9-15-63-12-75-30-11-16-60-14-77 3-22 23 65 32 42 45-24 15-3 35 44 23 54-14 17-23 51-31Z" fill="#59b5bd" stroke="#fff4c8" stroke-width="3"/>
+  <path d="M260 183q15-14 48-9l-26 14 31 7-11 6q-50-8-42-18m38 56q18-13 31-1l40-6q-12 17-48 17Z" fill="#329695"/>
+  <path d="M309 210h24m17-1h18m-48 12h20m-18 14h18m-69-47h17" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+  <use href="#pine" transform="translate(499 169) scale(.99)"/>
+  <use href="#pine" transform="translate(528 194) scale(.7)"/>
+  <use href="#pine" transform="translate(250 150) scale(.7)"/>
+  <use href="#pine" transform="translate(278 148) scale(.5)"/>
+  <ellipse cx="163" cy="185" rx="100" ry="22" fill="#397e64" opacity=".52"/>
+  <ellipse cx="455" cy="165" rx="54" ry="11" fill="#347456" opacity=".5"/>
+  <use href="#tree" transform="translate(447 163) scale(.68)"/>
+  <use href="#tree" transform="translate(100 190) scale(.7)"/>
+  <use href="#tree" transform="translate(170 176) scale(1.06)"/>
+  <path d="M82 187 99 159q9-7 17 5l-1 19M460 181q-1-29 23-24 20-14 27 6l-3 10" fill="#e2d665"/>
+  <!-- 手前の木のベンチ -->
+  <g transform="translate(155 185) rotate(8)" stroke="#183f48" stroke-linejoin="round" stroke-width="3">
+    <path d="M12-6v43m76-43v43M0 17v27m75-27v27" stroke-width="6"/>
+    <path d="m1-24 99 1-2 28L0 4Z" fill="#f48643"/>
+    <path d="M0-11h99M8-17h3m76 0h3"/>
+    <path d="M-13 23v6h101l17-19v-6" fill="#cd5935"/>
+    <path d="M3 5h102L88 23H-13Z" fill="#ffb349"/>
+    <path d="M-4 14h99" stroke-width="2"/>
+  </g>
+  <use href="#flower" x="100" y="201"/>
+  <use href="#flower" x="115" y="218"/>
+  <use href="#flower" x="442" y="180"/>
+  <use href="#flower" x="499" y="195"/>
+  <use href="#flower" x="513" y="187"/>
+  <use href="#flower" x="288" y="255"/>
+  <use href="#grass" x="79" y="217"/>
+  <use href="#grass" x="265" y="165"/>
+  <use href="#grass" x="371" y="168"/>
+  <use href="#grass" x="419" y="221"/>
+  <use href="#grass" x="246" y="252"/>
+  <use href="#grass" x="329" y="266"/>
+  <path d="m478 23 4 12 13 4-13 4-4 13-4-13-13-4 13-4Zm78 82 4 10 10 3-10 3-4 10-4-10-10-3 10-3ZM50 124l4 12 12 4-12 4-4 11-4-11-12-4 12-4Z" fill="#f6ac2f"/>
+</svg>
