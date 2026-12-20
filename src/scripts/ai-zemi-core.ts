@@ -1800,6 +1800,15 @@ export const MASTERY_CURRICULUM: CurriculumCategory[] = [
         questionIds: ['az-words-5-1', 'az-words-5-2', 'az-words-5-3'],
       },
       {
+        id: 'words-5-speed', categoryId: 'day-1', step: 'special',
+        title: '小5 文章題・速さとこみぐあい', shortDesc: '1あたりの量を二本の数直線で考えよう',
+        href: '/manabi-commons/ai-zemi/unit-words-5-speed/',
+        questionIds: [
+          'az-words-5-speed-1', 'az-words-5-speed-2', 'az-words-5-speed-3', 'az-words-5-speed-4', 'az-words-5-speed-5',
+          'az-words-5-speed-6', 'az-words-5-speed-7', 'az-words-5-speed-8', 'az-words-5-speed-9', 'az-words-5-speed-10',
+        ],
+      },
+      {
         id: 'words-6', categoryId: 'day-1', step: 'special',
         title: '小6 文章題・比', shortDesc: '合計やちがいから1つ分を見つけよう',
         href: '/manabi-commons/ai-zemi/unit-words-6/',

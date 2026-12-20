@@ -1046,7 +1046,7 @@ describe('lesson navigation', () => {
     expect(route.querySelector(`a[href="${home}day-2-ai-detective/"]`)).toBeTruthy();
     expect(route.querySelectorAll('a')).toHaveLength(4);
     expect(route.textContent).toContain('考える力');
-    expect(route.textContent).toContain('0 / 8');
+    expect(route.textContent).toContain('0 / 9');
   });
 
   it('resumes another unfinished unit first and advances past mastered units without losing focus', () => {
@@ -1066,7 +1066,7 @@ describe('lesson navigation', () => {
     expect(goal.pathname).toBe(home + 'unit-prompt-design/');
     for (const id of ['az-prompt-condition', 'az-prompt-order', 'az-prompt-example']) solve(id);
     expect(goal.pathname).toBe(home + 'unit-words-3/');
-    expect(route.textContent).toContain('2 / 8');
+    expect(route.textContent).toContain('2 / 9');
     expect(document.activeElement).toBe(goal);
   });
 
@@ -1120,7 +1120,7 @@ describe('island navigation', () => {
     toggle()!.click();
     expect(visible()).toHaveLength(3);
     expect(visible()[0].classList.contains('az-unit-card--in_progress')).toBe(true);
-    expect(document.querySelectorAll('#island-day-1 .az-unit-card:not([hidden])')).toHaveLength(8);
+    expect(document.querySelectorAll('#island-day-1 .az-unit-card:not([hidden])')).toHaveLength(9);
     toggle()!.click();
     expect(visible()).toHaveLength(4);
     expect(localStorage.getItem(STORAGE_KEYS.storeV2)).toBe(saved);
@@ -1175,7 +1175,7 @@ describe('island navigation', () => {
       <div data-az-curriculum-map></div>`;
     bootAiZemi();
     const [first, second] = document.querySelectorAll('[data-az-island]');
-    expect(first.textContent).toContain('0 / 8');
+    expect(first.textContent).toContain('0 / 9');
     expect(second.textContent).toContain('0 / 4');
     expect(first.textContent).toContain('おすすめ');
     function solve(id: string) {

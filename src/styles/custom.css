@@ -8286,6 +8286,91 @@ a.az-unit-card:hover {
   background: repeating-linear-gradient(135deg, #e7a72c55 0 4px, #e7a72c22 4px 8px);
 }
 
+/* Double number line: two parallel lines whose ticks pair the same moment of both quantities. */
+.az-dnl {
+  --az-dnl-gap: 3.2em;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-rows: 2.2em var(--az-dnl-gap) 2.2em;
+  column-gap: 0.4rem;
+  width: min(96%, 32rem);
+  margin: 0.8rem auto 1.1rem;
+  font-weight: 700;
+  font-size: clamp(0.82rem, 3.6vw, 1rem);
+}
+
+.az-dnl > * { margin-top: 0; }
+
+.az-dnl-name {
+  grid-column: 1;
+  grid-row: 2;
+  font-size: 0.85em;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.az-dnl-name--top {
+  align-self: start;
+  transform: translateY(-50%);
+}
+
+.az-dnl-name--bottom {
+  align-self: end;
+  transform: translateY(50%);
+}
+
+.az-dnl-track {
+  grid-column: 2;
+  grid-row: 2;
+  position: relative;
+  margin-inline: 1.4em;
+  border-block: 2px solid currentColor;
+}
+
+.az-dnl-tick {
+  position: absolute;
+  inset-block: -0.45em;
+  left: calc(var(--az-at) * 100%);
+  width: 0;
+  border-left: 2px dashed color-mix(in srgb, currentColor 45%, transparent);
+}
+
+.az-dnl-tick::before,
+.az-dnl-tick::after {
+  content: '';
+  position: absolute;
+  left: -2px;
+  height: 0.9em;
+  border-left: 2px solid currentColor;
+}
+
+.az-dnl-tick::before { top: 0; }
+.az-dnl-tick::after { bottom: 0; }
+
+.az-dnl-top,
+.az-dnl-bottom {
+  position: absolute;
+  left: 0;
+  translate: -50% 0;
+  padding: 0 0.25em;
+  border-radius: 0.4em;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.az-dnl-top { bottom: calc(100% + 0.15em); }
+.az-dnl-bottom { top: calc(100% + 0.15em); }
+
+.az-dnl-unknown {
+  background: color-mix(in srgb, #e7a72c 35%, transparent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .az-word details[open] .az-dnl {
+    animation: az-reveal 240ms ease-out;
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .az-word details[open] .az-strip {
     animation: az-reveal 240ms ease-out;

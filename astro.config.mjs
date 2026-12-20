@@ -153,6 +153,7 @@ export default defineConfig({
             "ai-zemi/unit-words-3",
             "ai-zemi/unit-words-4",
             "ai-zemi/unit-words-5",
+            "ai-zemi/unit-words-5-speed",
             "ai-zemi/unit-words-6",
             "ai-zemi/day-2-ai-detective",
             "ai-zemi/unit-graph-detective",

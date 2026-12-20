@@ -1,15 +1,24 @@
 ---
-// ABOUTME: Presents a word problem with separate reading, bar model and equation hints.
-// ABOUTME: Equal divisions represent equal quantities, with the shared Quiz recording answers.
+// ABOUTME: Presents a word problem with separate reading, diagram and equation hints.
+// ABOUTME: Draws an equal-part bar model or a double number line, with the shared Quiz recording answers.
 import Quiz from './Quiz.astro';
+
+type LineTick = [at: number, top: string, bottom: string];
+
+interface DoubleNumberLine {
+  top: string;
+  bottom: string;
+  ticks: LineTick[];
+}
 
 interface Props {
   id: string;
   focus: string;
-  whole: string;
-  parts: string[];
+  whole?: string;
+  parts?: string[];
   mark?: number;
   markedLabel?: string;
+  line?: DoubleNumberLine;
   draw: string;
   equation: string;
   question: string;
@@ -18,7 +27,10 @@ interface Props {
   explanation: string;
 }
 
-const { id, focus, whole, parts, mark = 0, markedLabel, draw, equation, question, choices, answer, explanation } = Astro.props;
+const { id, focus, whole, parts, mark = 0, markedLabel, line, draw, equation, question, choices, answer, explanation } = Astro.props;
+const unknown = (label: string) => /[？?□]/.test(label);
+const lineLabel = line && `二本の数直線。上は${line.top}、下は${line.bottom}。` +
+  line.ticks.map(([, top, bottom]) => `${line.bottom}が${bottom}のとき、${line.top}は${top}。`).join('');
 ---
 <section class="az-section-box az-word">
   <slot />
@@ -29,13 +41,29 @@ const { id, focus, whole, parts, mark = 0, markedLabel, draw, equation, question
   <details>
     <summary>ヒント2　図にかこう</summary>
     <p>{draw}</p>
-    <div class="az-strip" role="img" aria-label={`線分図。${whole}。同じ長さの${parts.length}つに分けて、左から${parts.join('、')}。${markedLabel ? '左から' + mark + 'つ分が' + markedLabel + '。' : ''}`}>
-      <div class="az-strip-whole">{whole}</div>
-      <div class="az-strip-parts">
-        {parts.map((label, i) => <span class:list={{ 'az-strip-mark': i < mark }}>{label}</span>)}
+    {parts && (
+      <div class="az-strip" role="img" aria-label={`線分図。${whole}。同じ長さの${parts.length}つに分けて、左から${parts.join('、')}。${markedLabel ? '左から' + mark + 'つ分が' + markedLabel + '。' : ''}`}>
+        <div class="az-strip-whole">{whole}</div>
+        <div class="az-strip-parts">
+          {parts.map((label, i) => <span class:list={{ 'az-strip-mark': i < mark }}>{label}</span>)}
+        </div>
+        {markedLabel && <div class="az-strip-bracket" style={{ width: `${100 * mark / parts.length}%` }}>{markedLabel}</div>}
       </div>
-      {markedLabel && <div class="az-strip-bracket" style={{ width: `${100 * mark / parts.length}%` }}>{markedLabel}</div>}
-    </div>
+    )}
+    {line && (
+      <div class="az-dnl" role="img" aria-label={lineLabel}>
+        <span class="az-dnl-name az-dnl-name--top" aria-hidden="true">{line.top}</span>
+        <span class="az-dnl-name az-dnl-name--bottom" aria-hidden="true">{line.bottom}</span>
+        <div class="az-dnl-track" aria-hidden="true">
+          {line.ticks.map(([at, top, bottom]) => (
+            <span class="az-dnl-tick" style={{ '--az-at': String(at) }}>
+              <b class:list={['az-dnl-top', { 'az-dnl-unknown': unknown(top) }]}>{top}</b>
+              <b class:list={['az-dnl-bottom', { 'az-dnl-unknown': unknown(bottom) }]}>{bottom}</b>
+            </span>
+          ))}
+        </div>
+      </div>
+    )}
   </details>
   <details>
     <summary>ヒント3　式を立てよう</summary>
