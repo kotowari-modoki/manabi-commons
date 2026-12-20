@@ -17,7 +17,7 @@ content_status:
   claim_status: tentative
   related_pages:
     - japanese
-  update_note: 2026-12-21 振り返りの観点と記述例（答えのある問いには答えと考え方）を折りたたみで加えた（T385）。本文の説明は変えていない。
+  update_note: 2026-12-21 本だなの報告文の書き方の例と、最後の問いの答えと考え方を加えた（折りたたみ、T385）。本文の説明は変えていない。
 sidebar:
   order: 30
 ---
