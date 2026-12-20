@@ -98,4 +98,11 @@ export function bindMapControls(
   container?.querySelectorAll<HTMLElement>('[data-map-action]').forEach(button => {
     button.addEventListener('click', actions[button.dataset.mapAction!], { signal });
   });
+
+  // A gesture begun in one view must not select an island in another.
+  return (next: typeof homeView) => {
+    pointers.clear();
+    start = tap = undefined;
+    change(next);
+  };
 }

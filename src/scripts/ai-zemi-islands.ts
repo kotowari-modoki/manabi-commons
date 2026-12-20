@@ -44,7 +44,7 @@ export function moveView(view: typeof homeView, yaw: number, pitch: number, scal
 }
 
 export function mapCamera(view: typeof homeView, aspect: number, hasVisitor = false) {
-  const { yaw, pitch, zoom, offsetX, offsetY } = view;
+  const { yaw, pitch } = view;
   const c = Math.cos(yaw), s = Math.sin(yaw);
   const up = Math.cos(pitch), depth = Math.sin(pitch);
   // Fit the shore and the tallest landmark, including when the long axis turns vertical.
@@ -57,14 +57,26 @@ export function mapCamera(view: typeof homeView, aspect: number, hasVisitor = fa
   }
   // Reserve foreground water for the entire visit so the camera never jumps on surfacing or diving.
   if (hasVisitor) bottom -= 0.9;
-  const sy = zoom / Math.max((top - bottom) / 2, halfWidth / aspect);
+  return cameraMatrix(view, aspect, Math.max((top - bottom) / 2, halfWidth / aspect), (top + bottom) / 2);
+}
+
+export function visitorCamera(view: typeof homeView, aspect: number) {
+  // Leave water around the longest tail and above the whale's spray.
+  return cameraMatrix(view, aspect, Math.max(1.12, 1.38 / aspect), 0.14);
+}
+
+function cameraMatrix(view: typeof homeView, aspect: number, halfHeight: number, center: number) {
+  const { yaw, pitch, zoom, offsetX, offsetY } = view;
+  const c = Math.cos(yaw), s = Math.sin(yaw);
+  const up = Math.cos(pitch), depth = Math.sin(pitch);
+  const sy = zoom / halfHeight;
   const sx = sy / aspect;
   // Column-major, with the nearest surface at the smallest clip-space Z.
   return new Float32Array([
     c * sx, -s * depth * sy, -s * up / 50, 0,
     0, up * sy, -depth / 50, 0,
     -s * sx, -c * depth * sy, -c * up / 50, 0,
-    offsetX, offsetY - (top + bottom) / 2 * sy, 0, 1,
+    offsetX, offsetY - center * sy, 0, 1,
   ]);
 }
 

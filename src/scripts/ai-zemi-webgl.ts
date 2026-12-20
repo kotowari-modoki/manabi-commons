@@ -4,10 +4,11 @@
 import type { ThemeId } from './ai-zemi-core';
 import {
   bladeAngle, boatPosition, buildIslands, homeView, hub, islands, mapCamera, mapPins,
-  pickIsland, windmillBlades, type WebGLMapState,
+  pickIsland, project, visitorCamera, windmillBlades, type WebGLMapState,
 } from './ai-zemi-islands';
 import {
-  chooseSeaVisitor, clouds, gulls, mapFragment, mapVertex, ocean, sailboat, seaVisitorMesh, visitorPosition, visitorStroke,
+  chooseSeaVisitor, clouds, gulls, mapFragment, mapVertex, ocean, sailboat, seaVisitorMesh, visitorClues,
+  visitorPosition, visitorStroke,
 } from './ai-zemi-map-art';
 import { bindMapControls } from './ai-zemi-map-controls';
 import { createBuilder, pushBox, type MeshBuilder, type Vec3 } from './ai-zemi-mesh';
@@ -476,7 +477,7 @@ function createMapPainter(gl: WebGLRenderingContext) {
     gl.uniform3fv(water, THEME_PALETTE[state.theme].water);
   }
 
-  function draw(matrix: Float32Array, seconds: number, unlocked: boolean, position: Vec3 | null) {
+  function draw(matrix: Float32Array, seconds: number, unlocked: boolean, position: Vec3 | null, observing: boolean) {
     gl.viewport(0, 0, gl.drawingBufferWidth, gl.drawingBufferHeight);
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
     gl.uniformMatrix4fv(camera, false, matrix);
@@ -484,9 +485,10 @@ function createMapPainter(gl: WebGLRenderingContext) {
     gl.uniform3fv(boat, boatPosition(unlocked, seconds));
     const angle = bladeAngle(seconds);
     gl.uniform4f(rotor, hub[0], hub[1], Math.cos(angle), Math.sin(angle));
-    if (position) gl.uniform4f(location, ...position, 1);
+    if (position) gl.uniform4f(location, ...position, observing ? 2 : 1);
     else if (visitor) gl.uniform4f(location, 0, 0, 0, 0);
     ranges.forEach(({ first, count }, i) => {
+      if (observing && i !== 0 && i !== 6) return;
       if (i === 6 && !position) return;
       gl.uniform1i(part, i);
       gl.drawArrays(gl.TRIANGLES, first, count);
@@ -527,8 +529,12 @@ export function renderWebGLAdventureMap(
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const pause = container.querySelector<HTMLButtonElement>('[data-map-action="Enter"]')!;
   const notice = container.querySelector<HTMLElement>('[data-az-visitor]');
+  const status = notice?.querySelector<HTMLElement>('[role="status"]');
+  const observe = notice?.querySelector<HTMLButtonElement>('[data-az-observe]');
+  const caption = container.querySelector<HTMLElement>('[data-az-visitor-caption]');
   const pins = Array.from(container.querySelectorAll<HTMLElement>('[data-az-pin]'));
   let view = homeView;
+  let savedMap: typeof homeView | undefined;
   let matrix = mapCamera(view, 1, Boolean(painter.visitor));
   let models = buildIslands(state);
   painter.upload(models, state);
@@ -541,6 +547,10 @@ export function renderWebGLAdventureMap(
     const w = Math.round(width * dpr), h = Math.round(height * dpr);
     if (canvas.width !== w) canvas.width = w;
     if (canvas.height !== h) canvas.height = h;
+    if (savedMap) {
+      matrix = visitorCamera(view, width / height);
+      return;
+    }
     matrix = mapCamera(view, width / height, Boolean(painter.visitor));
     const layout = mapPins(matrix, width, height);
     pins.forEach((pin, i) => {
@@ -556,7 +566,6 @@ export function renderWebGLAdventureMap(
   let paused = false;
   let seconds = 0;
   let visitSeconds = 0;
-  let visiting = false;
   let last: number | undefined;
   let request: number | undefined;
   let dirty = true;
@@ -574,15 +583,17 @@ export function renderWebGLAdventureMap(
       const step = paused || motion.matches ? 0 : Math.min(elapsed, 100) / 1000;
       seconds += step;
       last = now;
-      if (painter.visitor && foregroundVisible) {
+      if (painter.visitor && foregroundVisible && !savedMap) {
         // Show a still, surfaced pose even when the map starts with animation disabled.
         visitSeconds = motion.matches && visitSeconds === 0 ? 9 : visitSeconds + step;
       }
-      const position = painter.visitor && visitorPosition(visitSeconds);
-      painter.draw(matrix, seconds, state.boatUnlocked, position);
-      if (notice && visiting !== Boolean(position)) {
-        visiting = Boolean(position);
-        notice.textContent = visiting ? painter.visitor + 'が来たよ！' : '';
+      const observing = Boolean(savedMap);
+      const swimmer = painter.visitor && visitorPosition(visitSeconds, observing);
+      painter.draw(matrix, seconds, state.boatUnlocked, swimmer, observing);
+      // The encounter stays available on this page even once the animal has dived.
+      if (swimmer && observe?.hidden) {
+        observe.hidden = false;
+        if (status) status.textContent = painter.visitor + 'が来たよ！';
       }
       dirty = false;
     }
@@ -621,7 +632,8 @@ export function renderWebGLAdventureMap(
   const dispose = () => {
     controller.abort();
     observer?.disconnect();
-    if (notice) notice.textContent = '';
+    if (status) status.textContent = '';
+    if (observe) observe.hidden = true;
     sizeObserver.disconnect();
     if (request !== undefined) cancelAnimationFrame(request);
     if (!gl.isContextLost()) painter.dispose();
@@ -635,11 +647,12 @@ export function renderWebGLAdventureMap(
   }, { signal });
   document.addEventListener('astro:before-swap', dispose, { signal });
 
-  bindMapControls(canvas, next => {
+  const setView = bindMapControls(canvas, next => {
     view = next;
     resize();
     refresh();
   }, (u, v) => {
+    if (savedMap) return;
     const rect = canvas.getBoundingClientRect();
     const x = rect.left + (1 + u) * rect.width / 2;
     const y = rect.top + (1 - v) * rect.height / 2;
@@ -649,11 +662,55 @@ export function renderWebGLAdventureMap(
       return x >= box.left && x <= box.right && y >= box.top && y <= box.bottom;
     });
     const id = pin?.dataset.azPin ?? pickIsland(models, matrix, u, v, seconds);
-    if (id) container.closest('.az-base-map')?.querySelector<HTMLAnchorElement>(`[data-az-island="${id}"]`)?.click();
+    if (id) {
+      container.closest('.az-base-map')?.querySelector<HTMLAnchorElement>(`[data-az-island="${id}"]`)?.click();
+    } else if (observe && !observe.hidden) {
+      // A tap can arrive before the first frame after returning from the close-up.
+      const swimmer = visitorPosition(visitSeconds);
+      if (!swimmer) return;
+      const [cx, cy] = project(matrix, ...swimmer);
+      const size = Math.hypot(matrix[0], matrix[8]) * rect.width / 2;
+      const distance = Math.hypot((cx - u) * rect.width / 2, (cy - v) * rect.height / 2);
+      if (distance <= Math.max(22, size)) observe.click();
+    }
   }, () => {
     if (!motion.matches) paused = !paused;
     syncAnimation();
   }, signal);
+  const visitor = painter.visitor;
+  if (visitor && observe && caption) {
+    const mapLabel = canvas.getAttribute('aria-label') ?? '';
+    const label = observe.querySelector('span')!;
+    const reset = container.querySelector<HTMLElement>('[data-map-action="Home"]')!;
+    const help = container.querySelector<HTMLElement>('[data-az-observe-help]')!;
+    const action = visitor + 'を見る';
+    label.textContent = action;
+    caption.querySelector('strong')!.textContent = visitor;
+    caption.querySelector('span')!.textContent = visitorClues[visitor];
+
+    const toggleObservation = () => {
+      if (observe.hidden) return;
+      const previous = savedMap;
+      const observing = !previous;
+      savedMap = observing ? view : undefined;
+      container.toggleAttribute('data-observing', observing);
+      label.textContent = observing ? '地図にもどる' : action;
+      reset.textContent = observing ? '向きを戻す' : 'もとに戻す';
+      caption.hidden = help.hidden = !observing;
+      canvas.setAttribute('aria-label', observing
+        ? visitor + 'の観察。' + visitorClues[visitor] + ' 矢印キーで回転、＋と－で大きさを変えます。Escapeキーで地図にもどります。'
+        : mapLabel);
+      setView(previous ?? homeView);
+      (observing ? canvas : observe).focus({ preventScroll: true });
+    };
+    observe.addEventListener('click', toggleObservation, { signal });
+    container.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && savedMap) {
+        e.preventDefault();
+        toggleObservation();
+      }
+    }, { signal });
+  }
   resize();
   syncAnimation();
 

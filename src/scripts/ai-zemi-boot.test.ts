@@ -556,14 +556,31 @@ describe('adventure map input', () => {
     vi.spyOn(canvas, 'getBoundingClientRect').mockReturnValue(new DOMRect(20, 10, 300, 200));
     const change = vi.fn(), tap = vi.fn(), pause = vi.fn();
     const controller = new AbortController();
-    bindMapControls(canvas, change, tap, pause, controller.signal);
+    const setView = bindMapControls(canvas, change, tap, pause, controller.signal);
     function pointer(type: string, id: number, x: number, y = 60) {
       const event = new MouseEvent(type, { clientX: x, clientY: y });
       Object.defineProperty(event, 'pointerId', { value: id });
       canvas.dispatchEvent(event);
     }
-    return { canvas, change, tap, pause, pointer, controller };
+    return { canvas, change, tap, pause, pointer, controller, setView };
   }
+
+  it('restores the previous camera and discards taps from the other view', () => {
+    const { canvas, change, tap, pointer, setView } = mount();
+    const key = (key: string) => canvas.dispatchEvent(new KeyboardEvent('keydown', { key }));
+    key('+');
+    key('ArrowRight');
+    const map = change.mock.lastCall![0];
+    document.querySelector('button')!.click();
+    key('ArrowLeft');
+    pointer('pointerdown', 1, 94);
+    pointer('pointerup', 1, 94);
+    setView(map);
+    canvas.click();
+    expect(tap).not.toHaveBeenCalled();
+    key('ArrowLeft');
+    expect(change.mock.lastCall![0]).toMatchObject({ yaw: 0, zoom: 1.25 });
+  });
 
   it('accepts a slightly wobbly tap but never a drag, cancel or remaining finger of a pinch', () => {
     const { canvas, pointer, change, tap } = mount();

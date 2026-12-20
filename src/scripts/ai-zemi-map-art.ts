@@ -59,9 +59,12 @@ export const mapFragment = `
     float swell = sin(p.x * 3.3 + p.y * 4.2 + t);
     float ripple = sin(p.y * 13.0 + t * 1.8 + 0.7 * swell + sin(p.x * 6.0 - t));
     float d = 30.0;
-    for (int i = 0; i < 5; ++i) {
-      vec2 delta = (p - uCoast[i].xy) * vec2(1.0, 1.07);
-      d = min(d, length(delta) - uCoast[i].z);
+    // uVisitor.w: 0 = ordinary sea, 1 = swimming past, 2 = close-up without the islands.
+    if (uVisitor.w < 1.5) {
+      for (int i = 0; i < 5; ++i) {
+        vec2 delta = (p - uCoast[i].xy) * vec2(1.0, 1.07);
+        d = min(d, length(delta) - uCoast[i].z);
+      }
     }
     d += 0.045 * swell + 0.022 * ripple;
     float shallows = 1.0 - smoothstep(0.0, 0.85, d);
@@ -126,8 +129,18 @@ export function gulls() {
   return mesh;
 }
 
-const visitors = ['ラッコ', 'イルカ', 'ジンベイザメ', 'クジラ', 'ウミガメ', 'タコ', 'イカ', 'アザラシ'] as const;
-type SeaVisitor = typeof visitors[number];
+export const visitorClues = {
+  ラッコ: 'おなかの上に何がある？',
+  イルカ: '口の先はどんな形？',
+  ジンベイザメ: '白い点はどこにある？',
+  クジラ: '頭の上に何が見える？',
+  ウミガメ: 'こうらはどんなもよう？',
+  タコ: 'うでを数えてみよう。',
+  イカ: 'とがったところを探そう。',
+  アザラシ: '背中のもようを探そう。',
+};
+type SeaVisitor = keyof typeof visitorClues;
+const visitors = Object.keys(visitorClues) as SeaVisitor[];
 
 export function chooseSeaVisitor(roll: number): SeaVisitor | null {
   const chance = 0.01;
@@ -135,8 +148,10 @@ export function chooseSeaVisitor(roll: number): SeaVisitor | null {
 }
 
 // Use visible map time so a visit never elapses while the learner is elsewhere.
-export function visitorPosition(seconds: number): Vec3 | null {
-  if (seconds < 1 || seconds >= 17) return null;
+export function visitorPosition(seconds: number, observing = false): Vec3 | null {
+  if (seconds < 1) return null;
+  if (observing) return [0, 0.12, 0];
+  if (seconds >= 17) return null;
   const progress = (seconds - 1) / 16;
   const dive = Math.max(0, 1 - Math.min(seconds - 1, 17 - seconds) / 2);
   return [

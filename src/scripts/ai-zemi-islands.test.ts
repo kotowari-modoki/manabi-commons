@@ -5,7 +5,7 @@ import { describe, expect, it } from 'vitest';
 import { MISSION_AREAS } from './ai-zemi-core';
 import { chooseSeaVisitor, seaVisitorMesh, visitorPosition } from './ai-zemi-map-art';
 import {
-  boatPosition, buildIslands, homeView, mapCamera, mapPins, moveView, pickIsland, project, windmillBlades, type WebGLMapState,
+  boatPosition, buildIslands, homeView, mapCamera, mapPins, moveView, pickIsland, project, visitorCamera, windmillBlades, type WebGLMapState,
 } from './ai-zemi-islands';
 
 const initial: WebGLMapState = {
@@ -146,6 +146,34 @@ describe('rare sea visitors', () => {
         const top = project(matrix, x, y + 0.84, z)[1];
         expect((1 - top) * height / 2).toBeGreaterThan(pin.y + (width < 400 ? 12 : 14));
         expect(project(matrix, x, 0, z + 0.69)[1]).toBeGreaterThan(-1);
+      }
+    }
+  });
+
+  it('allows a surfaced close-up after an encounter without bringing the swimmer back to the map', () => {
+    expect(visitorPosition(0, true)).toBeNull();
+    expect(visitorPosition(1, true)).toEqual(visitorPosition(600, true));
+    const [x, y, z] = visitorPosition(600, true)!;
+    expect([x, z]).toEqual([0, 0]);
+    expect(y).toBeGreaterThan(0);
+    expect(visitorPosition(600)).toBeNull();
+  });
+
+  it('fits each model in the close-up as it turns, including on narrow screens', () => {
+    for (const name of names) {
+      const { positions } = seaVisitorMesh(name);
+      const [, rise] = visitorPosition(9, true)!;
+      for (const aspect of [1.2, 1.72]) {
+        for (const yaw of [0, Math.PI / 2, Math.PI, -Math.PI / 2]) {
+          const matrix = visitorCamera({ ...homeView, yaw }, aspect);
+          let extent = 0;
+          for (let i = 0; i < positions.length; i += 3) {
+            const [u, v] = project(matrix, positions[i], positions[i + 1] + rise, positions[i + 2]);
+            extent = Math.max(extent, Math.abs(u), Math.abs(v));
+          }
+          expect(extent).toBeLessThan(1);
+          expect(extent).toBeGreaterThan(0.3);
+        }
       }
     }
   });
