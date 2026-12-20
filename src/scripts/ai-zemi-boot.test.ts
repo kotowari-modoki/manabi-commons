@@ -459,7 +459,9 @@ describe('learning records', () => {
       vi.setSystemTime(new Date(2027, 0, 1, 0, 1));
       bootAiZemi();
       expect(recap.hidden).toBe(true);
-      expect(list.textContent).toContain('2問目から');
+      // Spaced review (T361): a question answered right on review comes back 1 day later.
+      expect(list.textContent).toContain('おさらい');
+      expect(list.textContent).not.toContain('2問目から');
     } finally {
       vi.useRealTimers();
     }
@@ -591,6 +593,47 @@ describe('learning records', () => {
       expect(document.activeElement).toBe(document.querySelector('[data-az-review-heading]'));
       expect(list.querySelector('[aria-expanded="true"]')).toBeNull();
       expect(localStorage.getItem(STORAGE_KEYS.storeV2)).toBe(before);
+    } finally {
+      window.history.replaceState(null, '', location.pathname);
+    }
+  });
+
+  it('shows a word problem due for review with new numbers and a recomputed answer, and the original otherwise', () => {
+    const wordHtml = (id: string) => `<div class="az-shell"><div class="az-problem" id="review-${id}"><section class="az-word">
+      <p>1ふくろにクッキーが6こずつ入っています。4ふくろでは、全部で何こありますか。</p>
+      <details><summary>ヒント1</summary><p>4ふくろ</p></details>
+      <details><summary>ヒント2</summary><p>4つに分けよう</p>
+        <div class="az-strip" role="img" aria-label="old"><div class="az-strip-whole">全部で ？こ</div>
+        <div class="az-strip-parts"><span>6こ</span><span>6こ</span><span>6こ</span><span>6こ</span></div></div></details>
+      <details><summary>ヒント3</summary><p>6×4</p></details>
+      <div class="quiz-container" data-answer="1" data-quiz-id="${id}">
+        <p class="quiz-question">クッキーは全部で何こ？</p>
+        <div class="quiz-choices"><button class="quiz-choice">10こ</button><button class="quiz-choice">24こ</button><button class="quiz-choice">18こ</button></div>
+        <div class="quiz-explanation" hidden>6×4＝24</div><div class="quiz-feedback" hidden></div>
+      </div></section></div></div>`;
+    saveQuestions('az-words-3-1');
+    window.history.replaceState(null, '', '#review-az-words-3-1');
+    try {
+      document.body.innerHTML = wordHtml('az-words-3-1');
+      bootAiZemi();
+      const word = document.querySelector<HTMLElement>('.az-word')!;
+      const quiz = word.querySelector<HTMLElement>('.quiz-container')!;
+      const body = word.querySelector(':scope > p:not(.az-variant-note)')!.textContent!;
+      const [perBag, bags] = body.match(/\d+/g)!.slice(1).map(Number);
+      expect(word.querySelector('.az-variant-note')?.textContent).toContain('数字をかえた');
+      expect(`${perBag}x${bags}`).not.toBe('6x4');
+      const choices = Array.from(quiz.querySelectorAll('.quiz-choice'), b => b.textContent);
+      expect(choices[Number(quiz.dataset.answer)]).toBe(`${perBag * bags}こ`);
+      expect(word.querySelectorAll('.az-strip-parts span')).toHaveLength(bags);
+      expect(quiz.querySelector('.quiz-explanation')?.textContent).toContain(`${perBag}×${bags}＝${perBag * bags}`);
+      bootAiZemi();
+      expect(word.querySelectorAll('.az-variant-note')).toHaveLength(1);
+      // Not due for review: the original problem stays.
+      localStorage.clear();
+      document.body.innerHTML = wordHtml('az-words-3-1');
+      bootAiZemi();
+      expect(document.querySelector('.az-variant-note')).toBeNull();
+      expect(document.querySelector<HTMLElement>('.quiz-container')!.dataset.answer).toBe('1');
     } finally {
       window.history.replaceState(null, '', location.pathname);
     }

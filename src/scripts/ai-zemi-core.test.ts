@@ -1033,3 +1033,49 @@ describe('mastery rule: first-try correct or a correct review on another day', (
     expect(deriveCurriculumProgress(profile).categories[0].units[0].solvedCount).toBeGreaterThan(0);
   });
 });
+
+describe('review queue spacing 1 -> 3 -> 7 -> 14 days (T361)', () => {
+  const base = { band: '3-4', area: 'day-1', tags: ['calc'], choiceCount: 3, questionId: 'az-words-3-1' } as const;
+  const at = (day: number) => new Date(2026, 11, day, 10, 0, 0);
+  const queued = (p: ReturnType<typeof createEmptyProfile>, day: number) =>
+    deriveReviewQueue(p, at(day)).some((q) => q.questionId === base.questionId);
+
+  it('offers a review 1, 3, 7 and then 14 days after each correct answer', () => {
+    let p = recordAnswer(createEmptyProfile(), { ...base, correct: true, now: at(1) }).profile;
+    expect(queued(p, 1)).toBe(false);
+    expect(queued(p, 2)).toBe(true);
+    p = recordAnswer(p, { ...base, correct: true, now: at(2) }).profile;
+    expect([3, 4].map((d) => queued(p, d))).toEqual([false, false]);
+    expect(queued(p, 5)).toBe(true);
+    p = recordAnswer(p, { ...base, correct: true, now: at(5) }).profile;
+    expect(queued(p, 11)).toBe(false);
+    expect(queued(p, 12)).toBe(true);
+    p = recordAnswer(p, { ...base, correct: true, now: at(12) }).profile;
+    expect(queued(p, 25)).toBe(false);
+    expect(queued(p, 26)).toBe(true);
+    expect(p.questions[base.questionId]).toMatchObject({ reviewStep: 4, nextReviewAt: '2026-12-26' });
+  });
+
+  it('brings the question back the next day after a wrong review', () => {
+    let p = recordAnswer(createEmptyProfile(), { ...base, correct: true, now: at(1) }).profile;
+    p = recordAnswer(p, { ...base, correct: true, now: at(2) }).profile;
+    p = recordAnswer(p, { ...base, correct: false, now: at(5) }).profile;
+    // It stays on today's list so the child can try again, and comes back tomorrow either way.
+    expect(queued(p, 5)).toBe(true);
+    expect(queued(p, 6)).toBe(true);
+    const retried = recordAnswer(p, { ...base, correct: true, now: at(5) }).profile;
+    expect(queued(retried, 5)).toBe(false);
+    expect(queued(retried, 6)).toBe(true);
+    p = recordAnswer(p, { ...base, correct: true, now: at(6) }).profile;
+    expect(queued(p, 7)).toBe(true);
+  });
+
+  it('keeps the schedule through save and load', () => {
+    const store = createEmptyStore();
+    store.profiles.default = recordAnswer(store.profiles.default, { ...base, correct: true, now: at(1) }).profile;
+    const { store: loaded } = normalizeStore(JSON.parse(JSON.stringify(store)));
+    expect(loaded.profiles.default.questions[base.questionId]).toMatchObject({
+      reviewStep: 1, nextReviewAt: '2026-12-02', lastAnsweredAt: '2026-12-01',
+    });
+  });
+});

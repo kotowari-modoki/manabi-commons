@@ -7510,6 +7510,11 @@ main:has(.bench-memo) h1 {
     &:focus-visible { outline: 2px solid currentColor; outline-offset: .2rem; }
   }
   .az-redo::before, .az-redo-note::before { content: '↻'; font-size: 1.3rem; }
+  .az-variant-note {
+    margin: 0 0 .5rem;
+    font: 800 .9rem/1.5 var(--mc-round);
+    color: var(--az-label);
+  }
   .az-review-later {
     margin: .5rem 0 0;
     padding: .45rem .7rem;

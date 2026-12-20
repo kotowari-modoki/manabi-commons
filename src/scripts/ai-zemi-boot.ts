@@ -44,6 +44,7 @@ import {
   type StampId,
   type ThemeId,
 } from './ai-zemi-core';
+import { generateWordVariant, variantSeed } from './ai-zemi-word-variants';
 import {
   initPhase3Widgets,
   renderPhase3BaseAndAvatar,
@@ -1100,6 +1101,80 @@ function renderReviewRecap(profile: AiZemiProfileV2, units: DerivedCurriculumUni
   }));
 }
 
+// A word problem offered for review shows the same story with new numbers when a safe generator exists (T361).
+function applyReviewVariant(problem: HTMLElement, questionId: string) {
+  const word = problem.querySelector<HTMLElement>('.az-word');
+  const quiz = word?.querySelector<HTMLElement>('.quiz-container');
+  if (!word || !quiz || word.dataset.azVariant) return;
+  const variant = generateWordVariant(questionId, variantSeed(questionId, localDateKey()));
+  const buttons = quiz.querySelectorAll<HTMLButtonElement>('.quiz-choice');
+  const body = word.querySelector<HTMLElement>(':scope > p');
+  const hints = word.querySelectorAll<HTMLElement>(':scope > details > p');
+  if (!variant || !body || hints.length < 3 || buttons.length !== variant.choices.length) return;
+  word.dataset.azVariant = 'true';
+
+  body.replaceChildren(...variant.body.map(part => {
+    if (typeof part === 'string') return document.createTextNode(part);
+    const ruby = document.createElement('ruby');
+    const rt = document.createElement('rt');
+    rt.textContent = part[1];
+    ruby.append(part[0], rt);
+    return ruby;
+  }));
+  hints[0].textContent = variant.focus;
+  hints[1].textContent = variant.draw;
+  hints[2].textContent = variant.equation;
+
+  const strip = word.querySelector<HTMLElement>('.az-strip');
+  if (strip && variant.strip) {
+    const { whole, parts } = variant.strip;
+    strip.querySelector('.az-strip-whole')!.textContent = whole;
+    strip.querySelector('.az-strip-parts')!.replaceChildren(...parts.map(label => {
+      const span = document.createElement('span');
+      span.textContent = label;
+      return span;
+    }));
+    strip.setAttribute('aria-label', `線分図。${whole}。同じ長さの${parts.length}つに分けて、左から${parts.join('、')}。`);
+  }
+  const line = word.querySelector<HTMLElement>('.az-dnl');
+  const ticks = line?.querySelectorAll<HTMLElement>('.az-dnl-tick');
+  if (line && ticks && variant.line && ticks.length === variant.line.ticks.length) {
+    const top = line.querySelector('.az-dnl-name--top')?.textContent ?? '';
+    const bottom = line.querySelector('.az-dnl-name--bottom')?.textContent ?? '';
+    variant.line.ticks.forEach(([at, upper, lower], i) => {
+      ticks[i].style.setProperty('--az-at', String(at));
+      const [upperEl, lowerEl] = ticks[i].querySelectorAll('b');
+      upperEl.textContent = upper;
+      lowerEl.textContent = lower;
+      upperEl.classList.toggle('az-dnl-unknown', /[？?□]/.test(upper));
+      lowerEl.classList.toggle('az-dnl-unknown', /[？?□]/.test(lower));
+    });
+    line.setAttribute('aria-label', `二本の数直線。上は${top}、下は${bottom}。` +
+      variant.line.ticks.map(([, upper, lower]) => `${bottom}が${lower}のとき、${top}は${upper}。`).join(''));
+  }
+
+  quiz.dataset.answer = String(variant.answer);
+  buttons.forEach((button, i) => {
+    button.textContent = variant.choices[i];
+    button.disabled = false;
+    button.classList.remove('correct', 'incorrect');
+  });
+  const explanation = quiz.querySelector<HTMLElement>('.quiz-explanation');
+  if (explanation) {
+    explanation.textContent = variant.explanation;
+    explanation.hidden = true;
+  }
+  const feedback = quiz.querySelector<HTMLElement>('.quiz-feedback');
+  if (feedback) {
+    feedback.hidden = true;
+    feedback.replaceChildren();
+  }
+  const note = document.createElement('p');
+  note.className = 'az-variant-note';
+  note.textContent = '復習用に、数字をかえた問題だよ。考え方は同じ。';
+  word.prepend(note);
+}
+
 function renderReviewRoute(profile: AiZemiProfileV2, categories: DerivedCurriculumCategory[]) {
   const previous = document.querySelector<HTMLElement>('.az-review-route');
   const target = location.hash.startsWith('#review-') ? document.getElementById(location.hash.slice(1)) : null;
@@ -1110,6 +1185,7 @@ function renderReviewRoute(profile: AiZemiProfileV2, categories: DerivedCurricul
   const id = target.id.slice('review-'.length);
   const queue = deriveReviewQueue(profile);
   const pending = queue.some(item => item.questionId === id);
+  if (pending) applyReviewVariant(target, id);
   // Only announce completion for a review that was offered in this view.
   if (!pending && (previous?.parentElement !== target || profile.questions[id]?.lastCorrectAt !== localDateKey())) {
     previous?.remove();

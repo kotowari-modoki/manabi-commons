@@ -1,7 +1,7 @@
 // ABOUTME: Pure state, progression, streak, migration, and backup logic for AI-Zemi v2.
 // ABOUTME: Keeps all storage writes fact-based and derives badges, mastery, and streak summaries deterministically.
 
-import { isQuestionRecordMastered } from './ai-zemi-review';
+import { isQuestionRecordMastered, reviewDueDate, scheduleAfterAnswer } from './ai-zemi-review';
 
 export { isQuestionRecordMastered };
 
@@ -29,6 +29,10 @@ export interface QuestionRecord {
   lastCorrectAt: string | null;
   reviewCorrectDates: string[];
   lifetimeRewardClaimed: boolean;
+  /** Spaced review (T361): correct answers in a row on separate days, the next due date and the last answer date. */
+  reviewStep?: number;
+  nextReviewAt?: string;
+  lastAnsweredAt?: string;
 }
 
 export interface MissionRecord {
@@ -439,6 +443,11 @@ export function normalizeProfile(raw: unknown, id = 'default'): AiZemiProfileV2 
         lastCorrectAt: asDateKeyOrNull(entry.lastCorrectAt),
         reviewCorrectDates: asStringArray(entry.reviewCorrectDates).filter((d) => Boolean(asDateKeyOrNull(d))),
         lifetimeRewardClaimed: entry.lifetimeRewardClaimed === true,
+        ...(typeof entry.reviewStep === 'number' && Number.isInteger(entry.reviewStep) && entry.reviewStep >= 0
+          ? { reviewStep: entry.reviewStep }
+          : {}),
+        ...(asDateKeyOrNull(entry.nextReviewAt) ? { nextReviewAt: asDateKeyOrNull(entry.nextReviewAt)! } : {}),
+        ...(asDateKeyOrNull(entry.lastAnsweredAt) ? { lastAnsweredAt: asDateKeyOrNull(entry.lastAnsweredAt)! } : {}),
       };
     }
   }
@@ -969,6 +978,8 @@ export function recordAnswer(rawProfile: AiZemiProfileV2, input: AnswerInput): A
     }
   }
 
+  nextRecord = { ...nextRecord, ...scheduleAfterAnswer(existing, input.correct, todayKey) };
+
   const nextPet = consumePersistedFox
     ? {
         ...profile.pet,
@@ -1220,29 +1231,35 @@ export function deriveWeeklyChart(
 
 export function deriveReviewQueue(profile: AiZemiProfileV2, now: Date = new Date()): ReviewQueueItem[] {
   const todayKey = localDateKey(now);
-  const refreshCutoff = addDaysToKey(todayKey, -3);
-  const items: ReviewQueueItem[] = [];
+  const items: (ReviewQueueItem & { due: string })[] = [];
 
   for (const [questionId, rec] of Object.entries(profile.questions)) {
     if (questionId.startsWith('legacy:')) continue;
     // Never propose a question on the same day it was first attempted.
     if (rec.firstAt === todayKey) continue;
+    // Reviews come back 1, 3, 7, then 14 days after each correct answer, and the next day after a wrong one.
+    // A review answered wrong today stays on today's list until it is answered right, then returns tomorrow.
+    const due = reviewDueDate(rec);
+    const missedToday = rec.lastAnsweredAt === todayKey && rec.reviewStep === 0 && rec.lastCorrectAt !== todayKey;
+    if (!due || (due > todayKey && !missedToday)) continue;
 
-    const notSolvedYet = !rec.lastCorrectAt;
-    // Same-day retries are not mastered yet, so they come back on a later day.
-    const needsResurrect = !isQuestionRecordMastered(rec);
-    const needsRefresh = Boolean(rec.lastCorrectAt && rec.lastCorrectAt <= refreshCutoff);
-
-    if (notSolvedYet) {
-      items.push({ questionId, area: rec.area, tags: rec.tags, reason: 'resurrect', priority: 100 });
-    } else if (needsResurrect) {
-      items.push({ questionId, area: rec.area, tags: rec.tags, reason: 'resurrect', priority: 80 });
-    } else if (needsRefresh) {
-      items.push({ questionId, area: rec.area, tags: rec.tags, reason: 'refresh', priority: 40 });
+    const item = { questionId, area: rec.area, tags: rec.tags, due };
+    if (!rec.lastCorrectAt) {
+      items.push({ ...item, reason: 'resurrect', priority: 100 });
+    } else if (!isQuestionRecordMastered(rec)) {
+      // Same-day retries are not mastered yet, so they come back on a later day.
+      items.push({ ...item, reason: 'resurrect', priority: 80 });
+    } else if (rec.reviewStep === 0) {
+      // Mastered before, but the last review was wrong.
+      items.push({ ...item, reason: 'resurrect', priority: 60 });
+    } else {
+      items.push({ ...item, reason: 'refresh', priority: 40 });
     }
   }
 
-  return items.sort((a, b) => b.priority - a.priority);
+  return items
+    .sort((a, b) => b.priority - a.priority || a.due.localeCompare(b.due))
+    .map(({ due: _due, ...item }) => item);
 }
 
 export function deriveMapProgress(profile: AiZemiProfileV2, now: Date = new Date()): MapProgressSummary {

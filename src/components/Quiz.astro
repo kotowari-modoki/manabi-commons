@@ -183,7 +183,8 @@ const questionKey = id ?? `quiz-${question.replace(/[\s？?]/g, '-').toLowerCase
     buttons.forEach((btn, i) => {
       btn.addEventListener('click', () => {
         buttons.forEach((b) => (b.disabled = true));
-        const isCorrect = checkAnswer(i, answerIndex);
+        // Read the answer at click time: AI-Zemi reviews may swap in a variant with new numbers.
+        const isCorrect = checkAnswer(i, Number(container.dataset.answer));
 
         if (isCorrect) {
           btn.classList.add('correct');
