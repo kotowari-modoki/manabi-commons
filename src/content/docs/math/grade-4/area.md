@@ -17,6 +17,8 @@ review:
 content_status:
   claim_status: tentative
   update_note: 正方形が何こ並ぶかを考えて、ノートの広さから土地の広さまで表そう。
+sidebar:
+  order: 130
 ---
 
 1 cm四方の正方形の広さを **1 cm²（1平方センチメートル）** といいます。この正方形をすきまなく並べて何こ分か数えると、面の広さ、つまり **面積（めんせき）** がわかります。

@@ -19,6 +19,8 @@ content_status:
   claim_status: tentative
   related_pages:
     - japanese
+sidebar:
+  order: 130
 ---
 
 「君がため」は「あなたのために」という意味です。昔の歌では、どんな声の調子が合いそうでしょう。

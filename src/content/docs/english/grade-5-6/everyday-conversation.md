@@ -19,6 +19,8 @@ review:
 content_status:
   claim_status: tentative
   update_note: 日課や得意なことを、相手の答えに合わせて聞き返す活動を追加。
+sidebar:
+  order: 20
 ---
 
 休み時間に友だちと何をしてみたい？　朝の過ごし方や得意なことを聞くと、いっしょに楽しめることが見つかるかもしれません。

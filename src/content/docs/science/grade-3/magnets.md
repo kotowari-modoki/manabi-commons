@@ -19,6 +19,8 @@ content_status:
   related_pages:
     - /science/
   update_note: 材料による違いと磁極の組み合わせを別々に調べる新規教材。
+sidebar:
+  order: 80
 ---
 
 <!-- ABOUTME: 鉄やアルミニウムにじしゃくを近づけ、二つのじしゃくのはしを向かい合わせたときの動きもくらべます。 -->

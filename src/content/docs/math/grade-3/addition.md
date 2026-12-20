@@ -17,6 +17,8 @@ review:
 content_status:
   claim_status: tentative
   update_note: 大きな数のたし算とひき算を扱う小学3年生向けの新規教材。
+sidebar:
+  order: 40
 ---
 
 ## くり上がった1は、いくつ分？

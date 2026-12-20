@@ -19,6 +19,8 @@ review:
 content_status:
   claim_status: tentative
   update_note: 新規教材。公開前の確認事項は「バトンの受けわたしと、ハードルの向き・間隔」。
+sidebar:
+  order: 30
 ---
 
 <!-- ABOUTME: 小学校3・4年生の体育「かけっこ・リレーと小型ハードル走」の教材です。 -->

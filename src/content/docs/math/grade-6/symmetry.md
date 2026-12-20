@@ -19,6 +19,8 @@ review:
 content_status:
   claim_status: tentative
   update_note: 小学6年生向けの新規単元教材。
+sidebar:
+  order: 10
 ---
 
 ## 同じ三角形から、二つの模様を作ろう

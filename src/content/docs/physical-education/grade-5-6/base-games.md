@@ -18,6 +18,8 @@ review:
 content_status:
   claim_status: tentative
   update_note: 授業用の得点・アウトの約束を明示し、走者と守備の判断を対にして追加。
+sidebar:
+  order: 90
 ---
 
 <!-- ABOUTME: ベースボール型で打球に応じた走塁・守備を選ぶを扱う小学校5・6年生の教材です。 -->

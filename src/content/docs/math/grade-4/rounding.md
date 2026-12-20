@@ -17,6 +17,8 @@ review:
 content_status:
   claim_status: tentative
   update_note: どの位に目をつけるかを決め、買い物の目的に合う見積もりを考えよう。
+sidebar:
+  order: 80
 ---
 
 お祭りに2486人が来ました。人出を短く伝えるなら「およそ2500人」と言えます。このように、おおよその大きさを表す数を **概数（がいすう）** といいます。

@@ -20,6 +20,8 @@ content_status:
   claim_status: tentative
   related_pages: [/ai-zemi/unit-graph-detective/]
   update_note: 小学6年生向けの新規単元教材。
+sidebar:
+  order: 110
 ---
 
 ## 平均が同じなら、記録も似ている？

@@ -18,6 +18,8 @@ review:
 content_status:
   claim_status: tentative
   update_note: 小学4年理科の概説で紹介した内容を、予想と観察記録の読み取りで学ぶ新規教材。
+sidebar:
+  order: 30
 ---
 
 <!-- ABOUTME: 乾電池を反転した回路で電流と回転の向きを比べます。 -->

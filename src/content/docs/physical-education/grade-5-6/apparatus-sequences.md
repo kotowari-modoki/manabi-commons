@@ -23,6 +23,8 @@ content_status:
     - /physical-education/tetsubo-kihon/
     - /physical-education/sakaagari-no-kotsu/
   update_note: 既存の技別教材を参照し、マット内・鉄棒上で既習技をつなぐ活動を補う。
+sidebar:
+  order: 20
 ---
 
 <!-- ABOUTME: マットと鉄棒でできる技を組み合わせ、動きを振り返るを扱う小学校5・6年生の教材です。 -->

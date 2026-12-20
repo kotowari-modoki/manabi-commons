@@ -22,6 +22,8 @@ content_status:
   related_pages:
     - /math/grade-5-cosmo-quest/
   update_note: 二つの量の変わり方と、もとにする量を決めて割合を求める学習を追加。
+sidebar:
+  order: 90
 ---
 
 図書係が記録用のノートを買います。1冊120円で、何冊買っても1冊の値段が同じなら、冊数と代金はどんなきまりで変わるでしょう。

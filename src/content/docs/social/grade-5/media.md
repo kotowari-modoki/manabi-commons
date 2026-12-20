@@ -17,6 +17,8 @@ review:
 content_status:
   claim_status: tentative
   update_note: 初版。架空のラジオ局の取材メモを読み、どの事実を確かめて放送するか、聞く人がどう判断するかを考えます。
+sidebar:
+  order: 60
 ---
 
 <!-- ABOUTME: 小学5年社会「放送・新聞などの情報産業と受け手」の単元教材。 -->

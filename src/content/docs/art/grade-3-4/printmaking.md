@@ -20,6 +20,8 @@ content_status:
   related_pages:
     - /art/home-art-activities/
   update_note: 「おうちでできるアート活動」の低学年向けの葉の版画に、紙版の反転を確かめて重ね方を選ぶ中学年の活動を追加。
+sidebar:
+  order: 30
 ---
 
 <!-- ABOUTME: 紙版と刷り上がりの向きを、試し刷りで比べる教材です。 -->

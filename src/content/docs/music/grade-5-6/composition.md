@@ -18,6 +18,8 @@ content_status:
   claim_status: tentative
   related_pages: [/manabi-commons/music/otozukuri-studio/]
   update_note: スタジオで試した短い音のまとまりを材料に、曲全体を組み直して理由を伝える課題を追加。
+sidebar:
+  order: 30
 ---
 
 「だれかが呼んで、遠くから返事が来る」。そんな場面を、二つの短い音のまとまりだけで表せるでしょうか。声、手拍子、鍵盤など、試しやすい音を一つ選びます。

@@ -18,6 +18,8 @@ review:
 content_status:
   claim_status: tentative
   update_note: つなぎ方を試し、表したい感じに合わせて立体を組む活動を追加。
+sidebar:
+  order: 20
 ---
 
 <!-- ABOUTME: 材料の手ごたえやつなぎ方から、表したい立体を考える教材です。 -->

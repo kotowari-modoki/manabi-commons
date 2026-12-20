@@ -19,6 +19,8 @@ content_status:
   related_pages:
     - /science/
   update_note: 風とゴムのそれぞれで、条件をそろえて車の走った距離を比べる新規教材。
+sidebar:
+  order: 30
 ---
 
 <!-- ABOUTME: 風の強さやゴムをのばす長さを変えて、車が止まるまでのきょりを調べます。 -->

@@ -19,6 +19,8 @@ review:
 content_status:
   claim_status: tentative
   update_note: 創作の場面構成と、日本の民踊・外国のフォークダンスの特徴を追加。
+sidebar:
+  order: 100
 ---
 
 <!-- ABOUTME: ひとまとまりの表現とフォークダンスを扱う小学校5・6年生の教材です。 -->

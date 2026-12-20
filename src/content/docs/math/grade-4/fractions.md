@@ -17,6 +17,8 @@ review:
 content_status:
   claim_status: tentative
   update_note: 1 mを同じ長さに分けたテープを使って、1をこえる分数を読み書きしよう。
+sidebar:
+  order: 110
 ---
 
 1 mのテープを同じ長さに4つに分けます。一本分は **1/4 m（4分の1メートル）**。この短いテープがいくつ集まったか数えてみましょう。

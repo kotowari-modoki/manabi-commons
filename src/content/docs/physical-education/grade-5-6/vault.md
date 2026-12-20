@@ -18,6 +18,8 @@ review:
 content_status:
   claim_status: tentative
   update_note: 跳び箱の技を自分の課題に合わせて選ぶ高学年教材を追加。
+sidebar:
+  order: 30
 ---
 
 <!-- ABOUTME: 跳び箱で自分に合う技を選び動きを確かめるを扱う小学校5・6年生の教材です。 -->

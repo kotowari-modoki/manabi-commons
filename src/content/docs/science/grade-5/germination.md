@@ -19,6 +19,8 @@ content_status:
   claim_status: tentative
   related_pages: [/science/]
   update_note: 小5理科の概説で紹介している内容を単元教材として新規追加。
+sidebar:
+  order: 20
 ---
 
 <!-- ABOUTME: インゲンマメの発芽記録から水と温度の条件を読み取ります。 -->

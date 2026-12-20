@@ -20,6 +20,8 @@ review:
 content_status:
   claim_status: tentative
   update_note: 初版。三重県四日市市の年表から、住民、県、市、企業の取組と空気の変化をたどり、今も測定を続ける理由を考えます。
+sidebar:
+  order: 100
 ---
 
 <!-- ABOUTME: 小学5年社会「公害から環境と健康を守る人々の取組」の単元教材。 -->

@@ -21,6 +21,8 @@ content_status:
     - /social/
     - /social/field-trip-notebook/
   update_note: 初版。架空の町の地図と観察メモを比べて、土地利用の違いを説明する教材を追加。
+sidebar:
+  order: 10
 ---
 
 <!-- ABOUTME: 小学3年生が方位と地図記号を使い、場所による土地利用の違いを読み取る教材。 -->

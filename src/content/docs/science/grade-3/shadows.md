@@ -19,6 +19,8 @@ content_status:
   related_pages:
     - /science/
   update_note: 影の向きの継続記録と日なた・日かげの地面の温度、湿り気の比較を扱う新規教材。
+sidebar:
+  order: 40
 ---
 
 <!-- ABOUTME: 同じぼうのかげを朝から午後まで記録し、日なたと日かげの土の温度やしめりけをくらべます。 -->

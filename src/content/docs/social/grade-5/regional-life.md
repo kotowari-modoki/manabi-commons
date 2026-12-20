@@ -19,6 +19,8 @@ review:
 content_status:
   claim_status: tentative
   update_note: 初版。岐阜県海津市の堤防と沖縄県の畑の防風林から、土地や気候に合わせたくらしの工夫を読み取ります。
+sidebar:
+  order: 20
 ---
 
 <!-- ABOUTME: 小学5年社会「自然条件に合わせた地域のくらし」の単元教材。 -->

@@ -19,6 +19,8 @@ review:
 content_status:
   claim_status: tentative
   update_note: 語順を確かめる書き写しと、例からことばを選んで相手に届ける活動を追加。
+sidebar:
+  order: 50
 ---
 
 カードを読む友だちに、何を知ってほしいですか。まず声で伝え、次に紙に書いて届けましょう。名前はニックネームでも、お話の人物の名前でもかまいません。

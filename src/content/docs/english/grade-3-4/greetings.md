@@ -20,6 +20,8 @@ content_status:
   related_pages:
     - /english/elementary-foreign-language-summary/
   update_note: 概説のあいさつの例を、相手を替えて名前と気持ちを聞き合う活動に広げた補完教材。
+sidebar:
+  order: 10
 ---
 
 <!-- ABOUTME: 初めて会う場面で、呼ばれたい名前と気持ちを伝え合います。 -->

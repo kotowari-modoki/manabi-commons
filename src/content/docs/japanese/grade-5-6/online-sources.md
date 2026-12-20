@@ -24,6 +24,8 @@ content_status:
   claim_status: tentative
   related_pages: [japanese/grade-3-4/citations, japanese/grade-5-6/opinion, school-guide/self-study-notebook-guide]
   update_note: 本から一文を写す練習を発展させ、Webの表現を使う目的と公開範囲を比べる教材を追加。授業での利用と一般公開の区別、引用の条件、児童への説明を原典と照らして要確認。
+sidebar:
+  order: 3.5
 ---
 
 「雨の音を、こんなふうに書けるんだ！　この文と絵を、クラスの新聞で紹介したいな。」

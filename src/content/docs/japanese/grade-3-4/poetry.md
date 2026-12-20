@@ -21,6 +21,8 @@ content_status:
     - japanese/hyakunin-isshu
     - japanese/hyakunin-isshu-complete
   update_note: 既存の百人一首紹介と歌の一覧を生かし、俳句との読み比べと創作を別ページで補う。
+sidebar:
+  order: 50
 ---
 
 海の波がゆっくりよせて、また引いていきます。その動きが聞こえるように、昔の人が作った俳句（はいく）を声に出してみましょう。

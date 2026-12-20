@@ -20,6 +20,8 @@ content_status:
   claim_status: tentative
   related_pages: [/social/field-trip-notebook/]
   update_note: 初版。江戸川区の農家と学校給食の資料を使った読み取りを追加。
+sidebar:
+  order: 20
 ---
 
 <!-- ABOUTME: 江戸川区の小松菜を例に、仕事の順序と生産者の工夫を読む教材です。 -->

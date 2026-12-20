@@ -21,6 +21,8 @@ content_status:
   related_pages:
     - /math/grade-5-cosmo-quest/
   update_note: 底面の名前を確かめる練習に、辺を対応させて展開図をかく活動を加える。
+sidebar:
+  order: 120
 ---
 
 三角形の面が両はしにある箱を、紙の上にかいてみましょう。箱を横から少しななめに見た形と、切り開いた形では、同じ辺がどこに見えるでしょうか。
