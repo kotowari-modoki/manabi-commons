@@ -12,6 +12,12 @@ import {
   type PatternRuleId, type PatternScene,
   TOWN_FAMILIES, TOWN_GOAL_YEARS, TOWN_LANDFILL_CAPACITY, simulateTownSystems, type TownSeason,
 } from './ai-zemi-lab-models';
+import {
+  GARDEN_SECOND_FENCE, checkEcoPowerAllWeather, checkEcosystemDryDays, checkGardenSecond, checkLeverTwoHooks, labMissionId,
+  type LabChallenge,
+} from './ai-zemi-lab-challenges';
+
+const WEATHER_NAMES = { sunny: '晴れ', windy: '風の強い日', cloudy: 'くもり' } as const;
 
 function drawChart(root: HTMLElement, history: MeadowPopulation[]) {
   const max = Math.max(10, ...history.flatMap(s => [s.grass, s.rabbits, s.foxes]));
@@ -31,6 +37,23 @@ export function initDayThreeLabs(record: (lab: string, cleared: boolean) => bool
   const count = (name: string) => Number(field(name).value);
   const result = root.querySelector<HTMLElement>('[data-lab-result]')!;
   const runButton = root.querySelector<HTMLButtonElement>('[data-lab-run]')!;
+  const challengeSelect = root.querySelector<HTMLSelectElement>('[name="challenge"]');
+  const challenge = (): LabChallenge => (challengeSelect?.value === '2' ? 2 : 1);
+  const rain = root.querySelector<HTMLSelectElement>('[name="rain"]');
+  const applyChallenge = () => {
+    root.querySelectorAll<HTMLElement>('[data-challenge-only]').forEach(el => {
+      el.hidden = el.dataset.challengeOnly !== String(challenge());
+    });
+    // The second ecosystem challenge is always a run of days with little rain.
+    if (rain) {
+      if (challenge() === 2) rain.value = 'dry';
+      rain.disabled = challenge() === 2;
+    }
+    root.querySelector('[data-trials] ol')?.replaceChildren();
+  };
+  challengeSelect?.addEventListener('input', applyChallenge);
+  applyChallenge();
+  const recordRun = (cleared: boolean) => record(labMissionId(lab, challenge()), cleared);
   root.addEventListener('input', (event) => {
     const input = event.target as HTMLInputElement;
     if (input.name === 'time') return;
@@ -71,6 +94,12 @@ export function initDayThreeLabs(record: (lab: string, cleared: boolean) => bool
         right.querySelectorAll('rect').forEach((weight, index) => {
           weight.style.display = index < count('weights') ? '' : 'none';
         });
+        const second = root.querySelector<SVGGElement>('[data-hook="right2"]')!;
+        second.style.display = challenge() === 2 ? '' : 'none';
+        second.setAttribute('transform', `translate(${170 + count('arm2') * 24} 0)`);
+        second.querySelectorAll('rect').forEach((weight, index) => {
+          weight.style.display = index < count('weights2') ? '' : 'none';
+        });
       }
     };
     preview();
@@ -79,9 +108,11 @@ export function initDayThreeLabs(record: (lab: string, cleared: boolean) => bool
       const trial = lab === 'town-systems'
         ? townTrial(root, count('savers'), count('sorters'), field('season').value as TownSeason)
         : lab === 'garden'
-        ? gardenTrial(count('height'), count('width'))
+        ? gardenTrial(count('height'), count('width'), challenge())
+        : challenge() === 2
+        ? leverTwoHookTrial(root, count('weights'), count('arm'), count('weights2'), count('arm2'))
         : leverTrial(root, count('weights'), count('arm'));
-      const saved = record(lab, trial.cleared);
+      const saved = recordRun(trial.cleared);
       result.textContent = trial.message + (saved ? '' : ' この端末に記録を保存できませんでした。');
       const row = document.createElement('li');
       row.textContent = trial.summary;
@@ -103,15 +134,22 @@ export function initDayThreeLabs(record: (lab: string, cleared: boolean) => bool
       weather: field('weather').value as TownPlan['weather'],
     };
     const run = simulateEcoPowerTown(plan);
+    const allWeather = challenge() === 2 ? checkEcoPowerAllWeather(plan) : null;
     let outcome = 'クリア！ 予算内で、夜まで停電ゼロ！';
     if (run.unmet > 0) {
       outcome = `電気が ${run.unmet} 目もり足りなかったよ。足りなくなった時間を探そう。`;
     } else if (run.cost > TOWN_BUDGET) {
       outcome = `停電ゼロ！ あと ${run.cost - TOWN_BUDGET} コイン節約できるかな？`;
     }
+    const allWeatherMessage = allWeather && (allWeather.days
+      .map(day => `${WEATHER_NAMES[day.weather]}：${day.unmet === 0 ? '停電ゼロ' : `${day.unmet}目もり足りない`}`).join('、')
+      + `。費用は ${allWeather.cost} / ${TOWN_BUDGET} コイン。`
+      + (allWeather.cleared ? 'クリア！ 同じ組み合わせで、3つの天気とも停電ゼロ！'
+        : allWeather.cost > TOWN_BUDGET ? '予算をこえているよ。どれかを1つ小さくできるかな？'
+        : '足りない天気がある。「この日の天気」をその天気にして、足りなくなる時間を見よう。'));
     return {
-      cleared: run.cleared,
-      message: `1日の発電 ${run.generated}、必要 ${run.demand}、実際に使えた電気 ${run.demand - run.unmet}（目もり）。`
+      cleared: allWeather ? allWeather.cleared : run.cleared,
+      message: allWeatherMessage ?? `1日の発電 ${run.generated}、必要 ${run.demand}、実際に使えた電気 ${run.demand - run.unmet}（目もり）。`
         + `減らせたCO₂は ${run.co2Saved} ポイント。費用は ${run.cost} / ${TOWN_BUDGET} コイン。${outcome}`,
       show(index: number) {
         const period = run.periods[index];
@@ -123,12 +161,14 @@ export function initDayThreeLabs(record: (lab: string, cleared: boolean) => bool
   };
 
   const prepareMeadow = () => {
-    const run = simulateEcosystemCycles({
-      grass: count('grass'), rabbits: count('rabbits'), foxes: count('foxes'),
-      rain: field('rain').value === 'dry' ? 'dry' : 'regular',
-    });
+    const start = { grass: count('grass'), rabbits: count('rabbits'), foxes: count('foxes') };
+    const run = challenge() === 2
+      ? checkEcosystemDryDays(start)
+      : simulateEcosystemCycles({ ...start, rain: field('rain').value === 'dry' ? 'dry' : 'regular' });
     const last = run.history[run.history.length - 1];
-    const outcome = run.cleared ? 'クリア！ 3種類とも残ったよ。' : 'どれが先に0になったかな？ グラフをたどろう。';
+    const outcome = run.cleared
+      ? (challenge() === 2 ? 'クリア！ 雨が少なくても、3種類とも残ったよ。' : 'クリア！ 3種類とも残ったよ。')
+      : 'どれが先に0になったかな？ グラフをたどろう。';
     drawChart(root, run.history);
     const marker = root.querySelector('[data-chart-time]')!;
     return {
@@ -164,7 +204,7 @@ export function initDayThreeLabs(record: (lab: string, cleared: boolean) => bool
   });
   runButton.addEventListener('click', () => {
     window.clearInterval(timer);
-    const saved = record(lab, experiment.cleared);
+    const saved = recordRun(experiment.cleared);
     result.textContent = experiment.message + (saved ? '' : ' この端末に記録を保存できませんでした。');
     const end = Number(time.max);
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -181,11 +221,12 @@ export function initDayThreeLabs(record: (lab: string, cleared: boolean) => bool
   show(0);
 }
 
-function gardenTrial(height: number, width: number) {
-  const { perimeter, area, cleared } = simulateGarden(height, width);
-  const summary = `たて${height} m、横${width} m。周り${perimeter} m、面積${area} m²。`;
-  const tip = perimeter > 20 ? `さくが${perimeter - 20} m足りないよ。`
-    : perimeter < 20 ? `さくが${20 - perimeter} mあまるよ。`
+function gardenTrial(height: number, width: number, challenge: LabChallenge) {
+  const fence = challenge === 2 ? GARDEN_SECOND_FENCE : 20;
+  const { perimeter, area, cleared } = challenge === 2 ? checkGardenSecond(height, width) : simulateGarden(height, width);
+  const summary = `さく${fence} m・たて${height} m、横${width} m。周り${perimeter} m、面積${area} m²。`;
+  const tip = perimeter > fence ? `さくが${perimeter - fence} m足りないよ。`
+    : perimeter < fence ? `さくが${fence - perimeter} mあまるよ。`
     : cleared ? 'クリア！ 正方形でいちばん広くなったよ。'
     : 'さくはぴったり！ 長い辺を1 m短く、短い辺を1 m長くしたらどうなる？';
   return { cleared, summary, message: `周りは（${height}＋${width}）×2＝${perimeter} m。面積は${height}×${width}＝${area} m²。${tip}` };
@@ -199,6 +240,17 @@ function leverTrial(root: HTMLElement, weights: number, arm: number) {
   const tip = cleared ? 'クリア！ 右のおもりのほうが少ないね。'
     : down === 'level' ? '次は右を1こか2こにしてみよう。'
     : '右のかけ算の答えを、左と同じにできるかな？';
+  return { cleared, summary, message: summary + tip };
+}
+
+function leverTwoHookTrial(root: HTMLElement, weights: number, arm: number, weights2: number, arm2: number) {
+  const { left, right, down, samePlace, cleared } = checkLeverTwoHooks({ weights, arm, weights2, arm2 });
+  root.style.setProperty('--az-angle', down === 'level' ? '0deg' : down === 'left' ? '-12deg' : '12deg');
+  const outcome = down === 'level' ? 'つり合ったよ。' : down === 'left' ? '左が下がったよ。' : '右が下がったよ。';
+  const summary = `左 3×2＝${left}、右 ${weights}×${arm}＋${weights2}×${arm2}＝${right}。${outcome}`;
+  const tip = samePlace ? '2つが同じ目もりにつるしてあるよ。ちがう目もりに分けてみよう。'
+    : cleared ? 'クリア！ 2か所に分けても、右の「おもり×目もり」をたした数が左と同じならつり合うね。'
+    : '右の2つのかけ算をたした答えを、左と同じにできるかな？';
   return { cleared, summary, message: summary + tip };
 }
 

@@ -9335,3 +9335,13 @@ a.az-unit-card:hover {
   line-height: 1.5;
   padding-block: 0.3rem;
 }
+
+/* AIゼミ：シミュレーターの課題えらび */
+.az-sim-challenge {
+  margin-block: 0 0.75rem;
+}
+
+.az-sim-challenge select {
+  min-height: 44px;
+  width: 100%;
+}
