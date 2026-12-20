@@ -53,7 +53,7 @@ import { renderWebGLAdventureMap } from './ai-zemi-webgl';
 
 import { mountLabScene } from './ai-zemi-lab-scenes';
 import { initDayThreeLabs } from './ai-zemi-labs';
-import { initBaseLab, initBaseLabOpener } from './ai-zemi-base-lab';
+import { initBaseLab } from './ai-zemi-base-lab';
 import { initIslandMapPopout, initIslandMapWindow, renderIslandMapWindow } from './ai-zemi-map-skills-ui';
 
 type ManapikoMood = 'normal' | 'happy' | 'spark' | 'surprised' | 'cheer';
@@ -3038,12 +3038,18 @@ export function bootAiZemi(): void {
     renderAll(profile);
     return ok;
   });
-  initBaseLabOpener();
   initBaseLab({
     getLevel: () => {
       const current = getActiveProfile(loadStore());
       const stage = deriveBaseLevel(current);
-      return { level: stage.level, name: stage.name, icon: stage.icon, xpToLab: Math.max(0, BASE_STAGES[2].minXp - current.points.totalEarned) };
+      return {
+        level: stage.level,
+        name: stage.name,
+        icon: stage.icon,
+        xpToLab: Math.max(0, BASE_STAGES[2].minXp - current.points.totalEarned),
+        theme: current.settings.theme,
+        placedItems: current.base.placedItems,
+      };
     },
     record: (experiment) => {
       const { profile, ok } = updateProfile(p => recordSimulatorRun(p, `base-lab-${experiment}`, true).profile);

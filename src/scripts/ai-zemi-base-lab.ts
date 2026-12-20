@@ -1,39 +1,64 @@
-// ABOUTME: Wires the base-lab play window (magnets, mirror light, pendulum) and the button that opens it in its own window.
-// ABOUTME: Reads the base level to unlock experiments and records one play mission per experiment when its goal is met.
+// ABOUTME: Runs the 3D base lab page: camera, taps on stations and parts, and the magnet, mirror and pendulum simulations.
+// ABOUTME: Unlocks experiments by base level and records one play mission per experiment when its goal is met.
 import {
   BASE_LAB_EXPERIMENTS,
-  changedPendulumConditions,
-  checkHiddenPoleGuess,
+  LIGHT_RIG,
+  MIRROR_STEPS,
+  guessMystery,
   magnetMeeting,
+  magnetsAtGap,
+  magnetsAtRest,
   mirrorLight,
+  pendulumFeedback,
   pendulumTenSwings,
+  pickNearest,
+  probeMystery,
+  settleMagnets,
+  startMystery,
+  startSwing,
+  stepMagnets,
+  stepSwing,
+  traceMirror,
   unlockedExperiments,
   type ExperimentId,
   type PendulumSetup,
   type Pole,
 } from './ai-zemi-base-lab-logic';
+import {
+  OVERVIEW_CAMERA,
+  STATIONS,
+  buildLabMesh,
+  paintFallback,
+  screenAnchors,
+  stationCamera,
+  type LabSceneState,
+  type StationId,
+} from './ai-zemi-base-lab-scene';
+import type { ThemeId } from './ai-zemi-core';
+import { createGLScene, type GLScene, type SceneCamera } from './ai-zemi-webgl';
 
 export interface BaseLabDeps {
-  getLevel: () => { level: number; name: string; icon: string; xpToLab: number };
+  getLevel: () => {
+    level: number;
+    name: string;
+    icon: string;
+    xpToLab: number;
+    theme: ThemeId;
+    placedItems: string[];
+  };
   record: (experiment: ExperimentId) => boolean;
 }
 
-const WINDOW_NAME = 'az-base-lab';
+const HINTS: Record<StationId | 'overview', string> = {
+  overview: 'ドラッグで回す・ホイールやピンチで近づく・実験台をタップして入ろう',
+  magnet: 'じしゃくをタップすると、向きが入れかわるよ',
+  light: 'かがみをタップすると、少しずつ回るよ',
+  pendulum: 'パネルで条件を1つ変えて、10往復をはかろう',
+  moon: 'Lv.4でひらく予定の実験だよ',
+  electro: 'Lv.5でひらく予定の実験だよ',
+};
 
-export function initBaseLabOpener(): void {
-  document.querySelectorAll<HTMLAnchorElement>('[data-az-base-lab-open]').forEach((link) => {
-    if (link.dataset.azBound === 'true') return;
-    link.dataset.azBound = 'true';
-    link.addEventListener('click', (event) => {
-      const opened = window.open(link.href, WINDOW_NAME, 'popup,width=900,height=700');
-      if (opened) {
-        event.preventDefault();
-        opened.focus();
-      }
-      // When the popup is blocked, the link's own target opens the lab in a new tab.
-    });
-  });
-}
+const ZOOM = { min: 2.2, max: 18 };
 
 function reducedMotion(): boolean {
   return window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
@@ -43,12 +68,14 @@ function checked(root: HTMLElement, name: string): string | null {
   return root.querySelector<HTMLInputElement>(`input[name="${name}"]:checked`)?.value ?? null;
 }
 
-function showTakeaway(root: HTMLElement, id: ExperimentId, extra: string, saved: boolean): void {
+function showTakeaway(pane: HTMLElement, id: ExperimentId, extra: string, saved: boolean): void {
   const exp = BASE_LAB_EXPERIMENTS.find((e) => e.id === id)!;
-  const box = root.querySelector<HTMLElement>(`[data-az-blab-takeaway="${id}"]`)!;
+  const box = pane.querySelector<HTMLElement>(`[data-az-blab-takeaway="${id}"]`)!;
   box.textContent = '';
   const title = document.createElement('p');
-  title.innerHTML = '<strong>③ わかったこと</strong>';
+  const strong = document.createElement('strong');
+  strong.textContent = '③ わかったこと';
+  title.append(strong);
   const body = document.createElement('p');
   body.textContent = `${exp.takeaway}${extra}`;
   const link = document.createElement('a');
@@ -65,242 +92,7 @@ function showTakeaway(root: HTMLElement, id: ExperimentId, extra: string, saved:
   box.hidden = false;
 }
 
-function initMagnet(root: HTMLElement, record: BaseLabDeps['record']): void {
-  const card = root.querySelector<HTMLElement>('[data-az-blab-exp="magnet"]');
-  if (!card) return;
-  const facing: Record<'left' | 'right', Pole> = { left: 'N', right: 'N' };
-  const tried = new Set<string>();
-  const result = card.querySelector<HTMLElement>('[data-az-blab-result="magnet"]')!;
-  const triedText = card.querySelector<HTMLElement>('[data-az-magnet-tried]')!;
-  const mystery = card.querySelector<HTMLElement>('[data-az-magnet-mystery]')!;
-  const hidden: Pole = Math.random() < 0.5 ? 'N' : 'S';
-  let done = false;
-
-  const paint = () => {
-    (['left', 'right'] as const).forEach((side) => {
-      const near = facing[side];
-      const far: Pole = near === 'N' ? 'S' : 'N';
-      const color = (p: Pole) => (p === 'N' ? '#ef4444' : '#3b82f6');
-      card.querySelector(`[data-az-magnet-near="${side}"]`)!.setAttribute('fill', color(near));
-      card.querySelector(`[data-az-magnet-far="${side}"]`)!.setAttribute('fill', color(far));
-      card.querySelector(`[data-az-magnet-near-label="${side}"]`)!.textContent = near;
-      card.querySelector(`[data-az-magnet-far-label="${side}"]`)!.textContent = far;
-    });
-    card.style.setProperty('--az-magnet-shift', '0px');
-  };
-  paint();
-
-  card.querySelectorAll<HTMLButtonElement>('[data-az-magnet-flip]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const side = btn.dataset.azMagnetFlip as 'left' | 'right';
-      facing[side] = facing[side] === 'N' ? 'S' : 'N';
-      result.textContent = '';
-      paint();
-    });
-  });
-
-  card.querySelector('[data-az-blab-try="magnet"]')!.addEventListener('click', () => {
-    const guess = checked(card, 'az-magnet-predict');
-    if (!guess) {
-      result.textContent = 'まず①の予想をえらんでね。';
-      return;
-    }
-    const outcome = magnetMeeting(facing.left, facing.right);
-    card.style.setProperty('--az-magnet-shift', outcome === 'attract' ? '28px' : '-22px');
-    const pair = `${facing.left}と${facing.right}`;
-    tried.add([facing.left, facing.right].sort().join(''));
-    const verb = outcome === 'attract' ? '引き合った' : 'しりぞけ合った';
-    result.textContent = `${pair}を向かい合わせたら、${verb}！ ${guess === outcome ? '予想どおり！' : '予想とちがったね。なぜかな？'}`;
-    triedText.textContent = `ためした組み合わせ：${[...tried].map((t) => `${t[0]}と${t[1]}`).join('、')}（NとN・NとS・SとSの3つをためそう）`;
-    if (tried.size === 3) mystery.hidden = false;
-  });
-
-  const probeResult = card.querySelector<HTMLElement>('[data-az-mystery-probe-result]')!;
-  card.querySelectorAll<HTMLButtonElement>('[data-az-mystery-probe]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const probe = btn.dataset.azMysteryProbe as Pole;
-      const outcome = magnetMeeting(probe, hidden);
-      probeResult.textContent = `${probe}極を近づけたら、${outcome === 'attract' ? '引き合った' : 'しりぞけ合った'}よ。`;
-    });
-  });
-  const mysteryResult = card.querySelector<HTMLElement>('[data-az-mystery-result]')!;
-  card.querySelectorAll<HTMLButtonElement>('[data-az-mystery-guess]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      if (!probeResult.textContent) {
-        mysteryResult.textContent = 'まずN極かS極を近づけて、動きを見てみよう。';
-        return;
-      }
-      if (checkHiddenPoleGuess(hidden, btn.dataset.azMysteryGuess as Pole)) {
-        mysteryResult.textContent = `せいかい！ かくれたはしは${hidden}極だったよ。`;
-        if (!done) {
-          done = true;
-          showTakeaway(card, 'magnet', ' しりぞけ合う動きを見れば、かくれた極も見分けられる。', record('magnet'));
-        }
-      } else {
-        mysteryResult.textContent = 'ざんねん。しりぞけ合うのは同じ極どうしだったね。もう一度考えよう。';
-      }
-    });
-  });
-}
-
-function initLight(root: HTMLElement, record: BaseLabDeps['record']): void {
-  const card = root.querySelector<HTMLElement>('[data-az-blab-exp="light"]');
-  if (!card) return;
-  const slider = card.querySelector<HTMLInputElement>('input[name="az-light-mirrors"]')!;
-  const count = card.querySelector<HTMLElement>('[data-az-light-count]')!;
-  const mirrorsG = card.querySelector<SVGGElement>('[data-az-light-mirrors]')!;
-  const beamsG = card.querySelector<SVGGElement>('[data-az-light-beams]')!;
-  const target = card.querySelector<SVGCircleElement>('[data-az-light-target]')!;
-  const thermo = card.querySelector<SVGRectElement>('[data-az-light-thermo]')!;
-  const result = card.querySelector<HTMLElement>('[data-az-blab-result="light"]')!;
-  const table = card.querySelector<HTMLTableElement>('[data-az-light-table]')!;
-  const tried = new Set<number>();
-  let done = false;
-  const NS = 'http://www.w3.org/2000/svg';
-  const targetFills = ['#94a3b8', '#fde68a', '#fcd34d', '#fbbf24'];
-  const looks = ['暗い（光が当たっていない）', '明るい', 'もっと明るい', 'とても明るい'];
-
-  const setThermo = (rise: number) => {
-    const h = 18 + rise * 9;
-    thermo.setAttribute('height', String(h));
-    thermo.setAttribute('y', String(128 - h));
-  };
-
-  const paint = () => {
-    const n = Number(slider.value);
-    count.textContent = String(n);
-    mirrorsG.textContent = '';
-    beamsG.textContent = '';
-    for (let i = 0; i < 3; i += 1) {
-      const x = 92 + i * 44;
-      const mirror = document.createElementNS(NS, 'rect');
-      mirror.setAttribute('x', String(x));
-      mirror.setAttribute('y', '124');
-      mirror.setAttribute('width', '30');
-      mirror.setAttribute('height', '8');
-      mirror.setAttribute('rx', '2');
-      mirror.setAttribute('fill', i < n ? '#bae6fd' : '#e2e8f0');
-      mirror.setAttribute('stroke', i < n ? '#0284c7' : '#94a3b8');
-      mirrorsG.append(mirror);
-      if (i < n) {
-        const beam = document.createElementNS(NS, 'path');
-        beam.setAttribute('d', `M44 40 L${x + 15} 124 L226 66`);
-        beam.setAttribute('stroke', '#facc15');
-        beam.setAttribute('stroke-width', '4');
-        beam.setAttribute('fill', 'none');
-        beam.setAttribute('opacity', '0.8');
-        beamsG.append(beam);
-      }
-    }
-    target.setAttribute('fill', targetFills[n]);
-    setThermo(0);
-    result.textContent = '';
-  };
-  paint();
-  slider.addEventListener('input', paint);
-
-  card.querySelector('[data-az-blab-try="light"]')!.addEventListener('click', () => {
-    const guess = checked(card, 'az-light-predict');
-    if (!guess) {
-      result.textContent = 'まず①の予想をえらんでね。';
-      return;
-    }
-    const run = mirrorLight(Number(slider.value));
-    setThermo(run.riseAfter3Min);
-    result.textContent = `かがみ${run.mirrors}まい：3分後は ${20 + run.riseAfter3Min} ℃（${run.riseAfter3Min} ℃上がった）。`;
-    if (!tried.has(run.mirrors)) {
-      tried.add(run.mirrors);
-      const row = document.createElement('tr');
-      [`${run.mirrors}まい`, looks[run.mirrors], `${20 + run.riseAfter3Min} ℃`].forEach((text) => {
-        const cell = document.createElement('td');
-        cell.textContent = text;
-        row.append(cell);
-      });
-      const body = table.tBodies[0];
-      const rows = [...body.rows, row].sort((a, b) => parseInt(a.cells[0].textContent!) - parseInt(b.cells[0].textContent!));
-      body.replaceChildren(...rows);
-      table.hidden = false;
-    }
-    if (!done && tried.has(1) && tried.has(3)) {
-      done = true;
-      const verdict = guess === 'up' ? '予想どおり、もっと上がったね。' : '予想とちがって、もっと上がったね。';
-      showTakeaway(card, 'light', ` ${verdict}（温度の数字は、教科書の記録の例をもとにした目安だよ）`, record('light'));
-    } else if (!done) {
-      result.textContent += ' 1まいと3まいの両方をためして、くらべよう。';
-    }
-  });
-}
-
-function initPendulum(root: HTMLElement, record: BaseLabDeps['record']): void {
-  const card = root.querySelector<HTMLElement>('[data-az-blab-exp="pendulum"]');
-  if (!card) return;
-  const read = (name: string) => Number(card.querySelector<HTMLSelectElement>(`select[name="${name}"]`)!.value);
-  const setup = (): PendulumSetup => ({
-    lengthCm: read('az-pendulum-length'),
-    weightG: read('az-pendulum-weight'),
-    angleDeg: read('az-pendulum-angle'),
-  });
-  const arm = card.querySelector<SVGGElement>('[data-az-pendulum-arm]')!;
-  const string = card.querySelector<SVGLineElement>('[data-az-pendulum-string]')!;
-  const bob = card.querySelector<SVGCircleElement>('[data-az-pendulum-bob]')!;
-  const result = card.querySelector<HTMLElement>('[data-az-blab-result="pendulum"]')!;
-  const checkedText = card.querySelector<HTMLElement>('[data-az-pendulum-checked]')!;
-  const fairTests = new Map<string, boolean>();
-  let prev: { setup: PendulumSetup; time: number } | null = null;
-  let done = false;
-
-  const paint = () => {
-    const s = setup();
-    const len = 30 + s.lengthCm * 1.2;
-    string.setAttribute('y2', String(14 + len));
-    bob.setAttribute('cy', String(14 + len + 4 + s.weightG / 5));
-    bob.setAttribute('r', String(6 + s.weightG / 5));
-    arm.style.setProperty('--az-swing', `${s.angleDeg}deg`);
-    arm.classList.remove('az-blab-swinging');
-  };
-  paint();
-  card.querySelectorAll('select').forEach((el) => el.addEventListener('change', paint));
-
-  card.querySelector('[data-az-blab-try="pendulum"]')!.addEventListener('click', () => {
-    const guess = checked(card, 'az-pendulum-predict');
-    if (!guess) {
-      result.textContent = 'まず①の予想をえらんでね。';
-      return;
-    }
-    const s = setup();
-    const time = pendulumTenSwings(s);
-    if (!reducedMotion()) {
-      arm.style.setProperty('--az-period', `${time / 10}s`);
-      arm.classList.remove('az-blab-swinging');
-      void arm.getBoundingClientRect();
-      arm.classList.add('az-blab-swinging');
-    }
-    let message = `10往復 ${time.toFixed(1)} 秒（1往復 約 ${(time / 10).toFixed(1)} 秒）。`;
-    if (prev) {
-      const changed = changedPendulumConditions(prev.setup, s);
-      const differs = Math.abs(prev.time - time) >= 0.1;
-      if (changed.length === 0) {
-        message += ' 前と同じ条件だね。どれか1つだけ変えてみよう。';
-      } else if (changed.length === 1) {
-        fairTests.set(changed[0], differs);
-        message += ` 前とくらべて変えたのは「${changed[0]}」だけ。時間は${differs ? '変わった' : 'ほとんど変わらなかった'}ね。`;
-      } else {
-        message += ` 前とくらべて「${changed.join('」と「')}」の${changed.length}つを変えたので、どれが時間を変えたのか決められないよ。1つだけ変えよう。`;
-      }
-    } else {
-      message += ' 次は、条件を1つだけ変えてはかろう。';
-    }
-    prev = { setup: s, time };
-    result.textContent = message;
-    const labels = ['長さ', '重さ', 'ふれはば'];
-    checkedText.textContent = `1つだけ変えてくらべた条件：${labels.map((l) => `${l}${fairTests.has(l) ? '✅' : '⬜'}`).join('　')}`;
-    if (!done && labels.every((l) => fairTests.has(l))) {
-      done = true;
-      const verdict = guess === '長さ' ? '予想どおり！' : '予想とちがったね。記録が教えてくれたよ。';
-      showTakeaway(card, 'pendulum', ` ${verdict}`, record('pendulum'));
-    }
-  });
-}
+const otherPole = (p: Pole): Pole => (p === 'N' ? 'S' : 'N');
 
 export function initBaseLab(deps: BaseLabDeps): void {
   const root = document.querySelector<HTMLElement>('[data-az-base-lab]');
@@ -308,27 +100,11 @@ export function initBaseLab(deps: BaseLabDeps): void {
   root.dataset.azBound = 'true';
 
   const info = deps.getLevel();
-  const unlocked = new Set(unlockedExperiments(info.level));
+  const unlockedIds = new Set(unlockedExperiments(info.level));
   root.querySelector('[data-az-blab-level]')!.textContent = `${info.icon} Lv.${info.level}：${info.name}`;
   root.querySelector('[data-az-blab-unlock-note]')!.textContent = info.level >= 3
-    ? '3つの実験であそべるよ。予想してから、ためしてみよう！'
-    : `いまは「じしゃく」だけためせるよ。あと ${info.xpToLab} XPで基地が「ひらめき研究ラボ」になると、全部の実験がひらくよ。`;
-
-  for (const exp of BASE_LAB_EXPERIMENTS) {
-    const card = root.querySelector<HTMLElement>(`[data-az-blab-exp="${exp.id}"]`);
-    if (!card) continue;
-    if (unlocked.has(exp.id)) continue;
-    card.classList.add('az-blab-locked');
-    card.querySelectorAll<HTMLButtonElement | HTMLInputElement | HTMLSelectElement>('button, input, select')
-      .forEach((el) => { el.disabled = true; });
-    const lock = document.createElement('p');
-    lock.className = 'az-blab-lock';
-    lock.textContent = `🔒 Lv.${exp.minLevel}「ひらめき研究ラボ」でひらくよ`;
-    card.prepend(lock);
-  }
-  root.querySelectorAll<HTMLElement>('[data-az-blab-teaser]').forEach((li) => {
-    if (info.level >= Number(li.dataset.azBlabTeaser)) li.prepend('🔓 もうすぐ実験室にならぶよ！ ');
-  });
+    ? '3つの実験台であそべるよ。予想してから、ためしてみよう！'
+    : `いまは「じしゃく」の実験台だけ使えるよ。あと ${info.xpToLab} XPで基地が「ひらめき研究ラボ」になると、全部の実験台がひらくよ。`;
 
   const close = root.querySelector<HTMLButtonElement>('[data-az-blab-close]');
   if (close && window.opener) {
@@ -336,7 +112,510 @@ export function initBaseLab(deps: BaseLabDeps): void {
     close.addEventListener('click', () => window.close());
   }
 
-  initMagnet(root, deps.record);
-  initLight(root, deps.record);
-  initPendulum(root, deps.record);
+  const state: LabSceneState = {
+    base: { theme: info.theme, level: Math.min(5, Math.max(1, info.level)) as 1 | 2 | 3 | 4 | 5, placedItems: info.placedItems },
+    unlocked: new Set<StationId>([...unlockedIds]),
+    focus: null,
+    magnet: { mode: 'pair', leftFacing: 'N', rightFacing: 'N', probe: null, pair: magnetsAtGap(1.0) },
+    light: { steps: LIGHT_RIG.mirrors.map((m) => m.startStep), rise: 0 },
+    pendulum: { setup: { lengthCm: 25, weightG: 10, angleDeg: 10 }, angle: (10 * Math.PI) / 180, swings: 0, ghost: false },
+  };
+
+  // ---- view: WebGL when possible, otherwise a still 2D painting of the same scene ----
+  const view = root.querySelector<HTMLElement>('[data-az-blab-view]')!;
+  let canvas = root.querySelector<HTMLCanvasElement>('[data-az-blab-canvas]')!;
+  let camera: SceneCamera = { ...OVERVIEW_CAMERA };
+  let scene: GLScene | null = null;
+  let still = false;
+
+  const useStill = () => {
+    scene = null;
+    still = true;
+    // A canvas that held a WebGL context cannot switch to 2D, so paint on a fresh one.
+    const fresh = canvas.cloneNode(false) as HTMLCanvasElement;
+    canvas.replaceWith(fresh);
+    canvas = fresh;
+    canvas.addEventListener('click', (e) => {
+      const rect = canvas.getBoundingClientRect();
+      handleTap(e.clientX - rect.left, e.clientY - rect.top);
+    });
+    root.querySelector<HTMLElement>('[data-az-blab-still]')!.hidden = false;
+    view.classList.add('az-blab-view-still');
+    draw();
+  };
+
+  scene = createGLScene(canvas, camera.yaw, camera.pitch, camera.dist, () => useStill(), {
+    target: camera.target,
+    zoom: ZOOM,
+    pitchRange: [0.12, 1.25],
+    onTap: (x, y) => handleTap(x, y),
+    onCamera: (c) => { camera = c; },
+  });
+
+  function describe(): string {
+    if (state.focus === 'magnet') {
+      const m = state.magnet;
+      return m.mode === 'pair'
+        ? `じしゃくの実験台。左のじしゃくは${m.leftFacing}極、右のじしゃくは${m.rightFacing}極を向かい合わせている。`
+        : `じしゃくの実験台。${m.probe ?? 'N'}極を、テープでかくしたはしに近づけている。`;
+    }
+    if (state.focus === 'light') return `かがみの実験台。的に重なった光は${litCount()}つ。`;
+    if (state.focus === 'pendulum') {
+      const s = state.pendulum.setup;
+      return `ふりこの実験台。長さ${s.lengthCm} cm、重さ${s.weightG} g、ふれはば${s.angleDeg}度。`;
+    }
+    return `3Dの研究ラボ。真ん中にLv.${state.base.level}の基地、まわりに実験台がある。`;
+  }
+
+  function draw(): void {
+    const { mesh, bg } = buildLabMesh(state);
+    canvas.setAttribute('aria-label', describe());
+    if (scene) scene.setMesh(mesh, bg, true);
+    else if (still) paintFallback(canvas, mesh, bg, camera);
+  }
+
+  // ---- camera ----
+  let cameraAnim = 0;
+  function moveCamera(next: SceneCamera): void {
+    cancelAnimationFrame(cameraAnim);
+    const from = scene ? scene.getCamera() : camera;
+    if (!scene || reducedMotion()) {
+      camera = next;
+      scene?.setCamera(next);
+      draw();
+      return;
+    }
+    // Turn the short way round.
+    let dy = next.yaw - from.yaw;
+    dy = Math.atan2(Math.sin(dy), Math.cos(dy));
+    const start = performance.now();
+    const step = (now: number) => {
+      const k = Math.min(1, (now - start) / 550);
+      const e = k * k * (3 - 2 * k);
+      const mix = (a: number, b: number) => a + (b - a) * e;
+      camera = {
+        yaw: from.yaw + dy * e,
+        pitch: mix(from.pitch, next.pitch),
+        dist: mix(from.dist, next.dist),
+        target: [mix(from.target[0], next.target[0]), mix(from.target[1], next.target[1]), mix(from.target[2], next.target[2])],
+      };
+      scene?.setCamera(camera);
+      if (k < 1) cameraAnim = requestAnimationFrame(step);
+    };
+    cameraAnim = requestAnimationFrame(step);
+  }
+
+  function nudgeCamera(kind: string): void {
+    if (kind === 'home') return leave();
+    const c = scene ? scene.getCamera() : camera;
+    const next: SceneCamera = { ...c };
+    if (kind === 'left') next.yaw -= 0.35;
+    if (kind === 'right') next.yaw += 0.35;
+    if (kind === 'in') next.dist = Math.max(ZOOM.min, c.dist * 0.8);
+    if (kind === 'out') next.dist = Math.min(ZOOM.max, c.dist * 1.25);
+    camera = next;
+    if (scene) scene.setCamera(next);
+    else draw();
+  }
+  root.querySelectorAll<HTMLButtonElement>('[data-az-blab-cam]').forEach((btn) => {
+    btn.addEventListener('click', () => nudgeCamera(btn.dataset.azBlabCam!));
+  });
+
+  // ---- panes and stations ----
+  const panes = new Map<string, HTMLElement>();
+  root.querySelectorAll<HTMLElement>('[data-az-blab-pane]').forEach((p) => panes.set(p.dataset.azBlabPane!, p));
+  const hint = root.querySelector<HTMLElement>('[data-az-blab-hint]')!;
+
+  function showPane(id: StationId | 'overview', moveFocus: boolean): void {
+    panes.forEach((pane, key) => { pane.hidden = key !== id; });
+    hint.textContent = HINTS[id];
+    if (moveFocus) panes.get(id)?.querySelector<HTMLElement>('h2')?.focus({ preventScroll: false });
+  }
+
+  function panelCovers(): boolean {
+    return view.parentElement!.clientWidth >= 900;
+  }
+
+  function enter(id: StationId, moveFocus = false): void {
+    stopAnim();
+    state.focus = id;
+    showPane(id, moveFocus);
+    moveCamera(stationCamera(id, panelCovers() ? 1.0 : 0, view.clientWidth < view.clientHeight));
+    draw();
+  }
+
+  function leave(moveFocus = false): void {
+    stopAnim();
+    state.focus = null;
+    showPane('overview', moveFocus);
+    moveCamera({ ...OVERVIEW_CAMERA, target: [...OVERVIEW_CAMERA.target] as SceneCamera['target'] });
+    draw();
+  }
+
+  root.querySelectorAll<HTMLButtonElement>('[data-az-blab-enter]').forEach((btn) => {
+    const id = btn.dataset.azBlabEnter as StationId;
+    if (!state.unlocked.has(id)) {
+      btn.classList.add('az-blab-station-locked');
+      btn.append(` 🔒 Lv.${STATIONS[id].minLevel}`);
+    }
+    btn.addEventListener('click', () => enter(id, true));
+  });
+  root.querySelectorAll<HTMLButtonElement>('[data-az-blab-leave]').forEach((btn) => {
+    btn.addEventListener('click', () => leave(true));
+  });
+
+  function handleTap(x: number, y: number): void {
+    const anchors = screenAnchors(state, scene ? scene.getCamera() : camera, canvas.clientWidth, canvas.clientHeight);
+    const hit = pickNearest(anchors, x, y, state.focus ? 70 : 90);
+    if (!hit) return;
+    if (hit.startsWith('station-')) enter(hit.slice(8) as StationId);
+    else if (hit === 'magnet-left' || hit === 'magnet-right') {
+      if (state.unlocked.has('magnet') && state.magnet.mode === 'pair') flipMagnet(hit === 'magnet-left' ? 'left' : 'right');
+    } else if (hit.startsWith('mirror-')) {
+      if (state.unlocked.has('light')) turnMirror(Number(hit.slice(7)));
+    }
+  }
+
+  // ---- shared animation loop for the simulations (user-started only) ----
+  let anim = 0;
+  let onAbort: (() => void) | null = null;
+  // Cancels a running simulation without counting it as a finished trial.
+  function stopAnim(): void {
+    cancelAnimationFrame(anim);
+    anim = 0;
+    const abort = onAbort;
+    onAbort = null;
+    abort?.();
+  }
+  // Runs step(dt) each frame until it returns false. Without motion, settle() jumps straight to the end.
+  function animate(step: (dt: number) => boolean, settle: () => void, finish: () => void, abort?: () => void): void {
+    stopAnim();
+    if (!scene || reducedMotion()) {
+      settle();
+      draw();
+      finish();
+      return;
+    }
+    let last = performance.now();
+    onAbort = abort ?? null;
+    const tick = (now: number) => {
+      const dt = Math.min(1 / 30, Math.max(0, (now - last) / 1000));
+      last = now;
+      const more = step(dt);
+      draw();
+      if (more) {
+        anim = requestAnimationFrame(tick);
+        return;
+      }
+      anim = 0;
+      onAbort = null;
+      finish();
+    };
+    anim = requestAnimationFrame(tick);
+  }
+
+  // Disable a locked experiment's controls and say when it opens.
+  for (const exp of BASE_LAB_EXPERIMENTS) {
+    if (unlockedIds.has(exp.id)) continue;
+    const pane = panes.get(exp.id)!;
+    pane.classList.add('az-blab-locked');
+    pane.querySelectorAll<HTMLButtonElement | HTMLInputElement>('button:not([data-az-blab-leave]), input')
+      .forEach((el) => { el.disabled = true; });
+    const lock = document.createElement('p');
+    lock.className = 'az-blab-lock';
+    lock.textContent = `🔒 Lv.${exp.minLevel}「ひらめき研究ラボ」でひらくよ`;
+    pane.querySelector('h2')!.after(lock);
+  }
+  root.querySelectorAll<HTMLElement>('[data-az-blab-teaser]').forEach((p) => {
+    if (info.level >= Number(p.dataset.azBlabTeaser)) p.textContent = '🔓 基地はもうこのレベル！ この実験台は、これから実験室にならぶよ。';
+  });
+
+  // ---- magnets ----
+  const magnetPane = panes.get('magnet')!;
+  const magnetResult = magnetPane.querySelector<HTMLElement>('[data-az-blab-result="magnet"]')!;
+  const facingText = magnetPane.querySelector<HTMLElement>('[data-az-magnet-facing]')!;
+  const triedText = magnetPane.querySelector<HTMLElement>('[data-az-magnet-tried]')!;
+  const mysteryBox = magnetPane.querySelector<HTMLElement>('[data-az-magnet-mystery]')!;
+  const probeResult = magnetPane.querySelector<HTMLElement>('[data-az-mystery-probe-result]')!;
+  const mysteryResult = magnetPane.querySelector<HTMLElement>('[data-az-mystery-result]')!;
+  const triedPairs = new Set<string>();
+  let mystery = startMystery();
+  let magnetDone = false;
+
+  const paintFacing = () => {
+    const m = state.magnet;
+    facingText.textContent = m.mode === 'pair'
+      ? `いま向かい合っているのは：左のじしゃくの${m.leftFacing}極 と 右のじしゃくの${m.rightFacing}極`
+      : 'いまは、テープでかくしたじしゃくを調べているよ。';
+  };
+  paintFacing();
+
+  function flipMagnet(side: 'left' | 'right'): void {
+    stopAnim();
+    const m = state.magnet;
+    m.mode = 'pair';
+    if (side === 'left') m.leftFacing = otherPole(m.leftFacing);
+    else m.rightFacing = otherPole(m.rightFacing);
+    m.pair = magnetsAtGap(1.0);
+    magnetResult.textContent = '';
+    paintFacing();
+    draw();
+  }
+  magnetPane.querySelectorAll<HTMLButtonElement>('[data-az-magnet-flip]').forEach((btn) => {
+    btn.addEventListener('click', () => flipMagnet(btn.dataset.azMagnetFlip as 'left' | 'right'));
+  });
+
+  function slideMagnets(meeting: 'attract' | 'repel', finish: () => void): void {
+    state.magnet.pair = magnetsAtGap(0.3);
+    animate(
+      (dt) => {
+        state.magnet.pair = stepMagnets(state.magnet.pair, meeting, dt);
+        return !magnetsAtRest(state.magnet.pair, meeting);
+      },
+      () => { state.magnet.pair = settleMagnets(state.magnet.pair, meeting); },
+      finish,
+    );
+  }
+
+  magnetPane.querySelector('[data-az-blab-try="magnet"]')!.addEventListener('click', () => {
+    const guess = checked(magnetPane, 'az-magnet-predict');
+    if (!guess) {
+      magnetResult.textContent = 'まず①の予想をえらんでね。';
+      return;
+    }
+    const m = state.magnet;
+    m.mode = 'pair';
+    paintFacing();
+    const { leftFacing, rightFacing } = m;
+    const outcome = magnetMeeting(leftFacing, rightFacing);
+    magnetResult.textContent = '近づけて、手をはなしたよ…';
+    slideMagnets(outcome, () => {
+      triedPairs.add([leftFacing, rightFacing].sort().join(''));
+      const verb = outcome === 'attract' ? '引き合って、くっついた' : 'しりぞけ合って、はなれた';
+      magnetResult.textContent = `${leftFacing}極と${rightFacing}極を向かい合わせたら、${verb}！ ${guess === outcome ? '予想どおり！' : '予想とちがったね。なぜかな？'}`;
+      triedText.textContent = `ためした組み合わせ：${[...triedPairs].map((t) => `${t[0]}と${t[1]}`).join('、')}（NとN・NとS・SとSの3つをためそう）`;
+      if (triedPairs.size === 3 && mysteryBox.hidden) {
+        mysteryBox.hidden = false;
+        triedText.textContent += ' 3つともためせたね！ 下の「ひみつのはし」にちょうせんしよう。';
+      }
+    });
+  });
+
+  magnetPane.querySelectorAll<HTMLButtonElement>('[data-az-mystery-probe]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const probe = btn.dataset.azMysteryProbe as Pole;
+      const result = probeMystery(mystery, probe);
+      const m = state.magnet;
+      m.mode = 'mystery';
+      m.probe = probe;
+      paintFacing();
+      probeResult.textContent = `${probe}極を近づけて、手をはなしたよ…`;
+      slideMagnets(result.outcome, () => {
+        // The probe counts only once the child has seen how the magnets moved.
+        mystery = result.state;
+        probeResult.textContent = `${probe}極を近づけたら、${result.outcome === 'attract' ? '引き合った' : 'しりぞけ合った'}よ。`;
+      });
+    });
+  });
+
+  magnetPane.querySelectorAll<HTMLButtonElement>('[data-az-mystery-guess]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const { state: next, verdict } = guessMystery(mystery, btn.dataset.azMysteryGuess as Pole);
+      const hidden = mystery.hidden;
+      mystery = next;
+      if (verdict === 'need-probe') {
+        mysteryResult.textContent = 'まずN極かS極を近づけて、動きを見てみよう。';
+      } else if (verdict === 'wrong') {
+        stopAnim();
+        state.magnet.pair = magnetsAtGap(1.0);
+        probeResult.textContent = '';
+        mysteryResult.textContent = 'ざんねん。しりぞけ合うのは同じ極どうしだったね。テープをはりかえたから、もう一度近づけて調べよう。';
+        draw();
+      } else if (verdict === 'correct') {
+        mysteryResult.textContent = `せいかい！ かくれたはしは${hidden}極だったよ。`;
+        if (!magnetDone) {
+          magnetDone = true;
+          showTakeaway(magnetPane, 'magnet', ' しりぞけ合う動きを見れば、かくれた極も見分けられる。', deps.record('magnet'));
+        }
+      }
+    });
+  });
+
+  // ---- mirror light ----
+  const lightPane = panes.get('light')!;
+  const lightStatus = lightPane.querySelector<HTMLElement>('[data-az-light-status]')!;
+  const lightResult = lightPane.querySelector<HTMLElement>('[data-az-blab-result="light"]')!;
+  const lightTable = lightPane.querySelector<HTMLTableElement>('[data-az-light-table]')!;
+  const lightTried = new Set<number>();
+  const looks = ['暗い（光が当たっていない）', '明るい', 'もっと明るい', 'とても明るい'];
+  let lightDone = false;
+
+  function litCount(): number {
+    return state.light.steps.filter((step, i) => traceMirror(i, step).hit).length;
+  }
+  const paintLight = () => {
+    const marks = state.light.steps.map((step, i) => `かがみ${i + 1} ${traceMirror(i, step).hit ? '🎯' : '…'}`).join('　');
+    lightStatus.textContent = `的に重なった光：${litCount()}つ（${marks}）`;
+  };
+  paintLight();
+
+  function turnMirror(i: number): void {
+    stopAnim();
+    state.light.steps[i] = (state.light.steps[i] + 1) % MIRROR_STEPS;
+    state.light.rise = 0;
+    lightResult.textContent = '';
+    paintLight();
+    draw();
+  }
+  lightPane.querySelectorAll<HTMLButtonElement>('[data-az-light-turn]').forEach((btn) => {
+    btn.addEventListener('click', () => turnMirror(Number(btn.dataset.azLightTurn)));
+  });
+
+  lightPane.querySelector('[data-az-blab-try="light"]')!.addEventListener('click', () => {
+    const guess = checked(lightPane, 'az-light-predict');
+    if (!guess) {
+      lightResult.textContent = 'まず①の予想をえらんでね。';
+      return;
+    }
+    const run = mirrorLight(litCount());
+    let elapsed = 0;
+    state.light.rise = 0;
+    animate(
+      (dt) => {
+        elapsed += dt;
+        const k = Math.min(1, elapsed / 2.4);
+        state.light.rise = run.riseAfter3Min * k;
+        lightResult.textContent = `まっているよ… ${Math.min(3, Math.floor(k * 3 + 1e-9))}分`;
+        return k < 1;
+      },
+      () => { state.light.rise = run.riseAfter3Min; },
+      () => {
+        state.light.rise = run.riseAfter3Min;
+        let text = `重ねた光${run.mirrors}つ：3分後は ${20 + run.riseAfter3Min} ℃（${run.riseAfter3Min} ℃上がった）。`;
+        if (run.mirrors === 0) text += ' 光が的に当たっていないね。かがみを回してみよう。';
+        if (!lightTried.has(run.mirrors)) {
+          lightTried.add(run.mirrors);
+          const row = document.createElement('tr');
+          [`${run.mirrors}つ`, looks[run.mirrors], `${20 + run.riseAfter3Min} ℃`].forEach((t) => {
+            const cell = document.createElement('td');
+            cell.textContent = t;
+            row.append(cell);
+          });
+          const body = lightTable.tBodies[0];
+          const rows = [...body.rows, row].sort((a, b) => parseInt(a.cells[0].textContent!) - parseInt(b.cells[0].textContent!));
+          body.replaceChildren(...rows);
+          lightTable.hidden = false;
+        }
+        if (!lightDone && lightTried.has(1) && lightTried.has(3)) {
+          lightDone = true;
+          const verdict = guess === 'up' ? '予想どおり、もっと上がったね。' : '予想とちがって、もっと上がったね。';
+          showTakeaway(lightPane, 'light', ` ${verdict}（温度の数字は、教科書の記録の例をもとにした目安だよ）`, deps.record('light'));
+        } else if (!lightDone) {
+          text += ' 光1つと3つの両方をためして、くらべよう。';
+        }
+        lightResult.textContent = text;
+      },
+      () => { lightResult.textContent = ''; },
+    );
+  });
+
+  // ---- pendulum ----
+  const pendulumPane = panes.get('pendulum')!;
+  const pendulumResult = pendulumPane.querySelector<HTMLElement>('[data-az-blab-result="pendulum"]')!;
+  const pendulumLive = pendulumPane.querySelector<HTMLElement>('[data-az-pendulum-live]')!;
+  const checkedText = pendulumPane.querySelector<HTMLElement>('[data-az-pendulum-checked]')!;
+  const tryPendulum = pendulumPane.querySelector<HTMLButtonElement>('[data-az-blab-try="pendulum"]')!;
+  const sliders = [...pendulumPane.querySelectorAll<HTMLInputElement>('input[type="range"]')];
+  const fast = pendulumPane.querySelector<HTMLInputElement>('input[name="az-pendulum-fast"]')!;
+  const fairTests = new Map<string, boolean>();
+  let prevRun: { setup: PendulumSetup; time: number } | null = null;
+  let pendulumDone = false;
+
+  const read = (name: string) => Number(pendulumPane.querySelector<HTMLInputElement>(`input[name="${name}"]`)!.value);
+  const setup = (): PendulumSetup => ({
+    lengthCm: read('az-pendulum-length'),
+    weightG: read('az-pendulum-weight'),
+    angleDeg: read('az-pendulum-angle'),
+  });
+  const holdAtStart = () => {
+    const s = setup();
+    state.pendulum.setup = s;
+    state.pendulum.angle = (s.angleDeg * Math.PI) / 180;
+    pendulumPane.querySelector('[data-az-pendulum-out="length"]')!.textContent = `${s.lengthCm} cm`;
+    pendulumPane.querySelector('[data-az-pendulum-out="weight"]')!.textContent = `${s.weightG} g`;
+    pendulumPane.querySelector('[data-az-pendulum-out="angle"]')!.textContent = `${s.angleDeg}度`;
+  };
+  holdAtStart();
+  sliders.forEach((el) => el.addEventListener('input', () => {
+    stopAnim();
+    holdAtStart();
+    state.pendulum.swings = 0;
+    state.pendulum.ghost = false;
+    pendulumLive.textContent = '';
+    draw();
+  }));
+
+  const setRunning = (on: boolean) => {
+    if (!unlockedIds.has('pendulum')) return;
+    tryPendulum.disabled = on;
+  };
+
+  tryPendulum.addEventListener('click', () => {
+    const guess = checked(pendulumPane, 'az-pendulum-predict');
+    if (!guess) {
+      pendulumResult.textContent = 'まず①の予想をえらんでね。';
+      return;
+    }
+    const s = setup();
+    state.pendulum.setup = s;
+    state.pendulum.ghost = false;
+    pendulumResult.textContent = '';
+    let swing = startSwing(s);
+    setRunning(true);
+    animate(
+      (dt) => {
+        swing = stepSwing(swing, s, dt * (fast.checked ? 4 : 1));
+        state.pendulum.angle = swing.angle;
+        state.pendulum.swings = Math.min(10, swing.swings);
+        pendulumLive.textContent = `往復 ${state.pendulum.swings} / 10　ストップウォッチ ${(swing.swings >= 10 ? swing.lastSwingTime : swing.time).toFixed(1)} 秒`;
+        return swing.swings < 10;
+      },
+      () => {
+        state.pendulum.swings = 10;
+        state.pendulum.angle = (s.angleDeg * Math.PI) / 180;
+        // Without motion, show the swing as a still sequence of positions.
+        state.pendulum.ghost = !scene || reducedMotion();
+      },
+      () => {
+        setRunning(false);
+        state.pendulum.angle = (s.angleDeg * Math.PI) / 180;
+        draw();
+        const time = pendulumTenSwings(s);
+        pendulumLive.textContent = `往復 10 / 10　ストップウォッチ ${time.toFixed(1)} 秒`;
+        const feedback = pendulumFeedback(prevRun, s, time);
+        if (feedback.fairTest) fairTests.set(feedback.fairTest.condition, feedback.fairTest.changed);
+        prevRun = { setup: s, time };
+        pendulumResult.textContent = feedback.message;
+        const labels = ['長さ', '重さ', 'ふれはば'];
+        checkedText.textContent = `1つだけ変えてくらべた条件：${labels.map((l) => `${l}${fairTests.has(l) ? '✅' : '⬜'}`).join('　')}`;
+        if (!pendulumDone && labels.every((l) => fairTests.has(l))) {
+          pendulumDone = true;
+          const verdict = guess === '長さ' ? '予想どおり！' : '予想とちがったね。記録が教えてくれたよ。';
+          showTakeaway(pendulumPane, 'pendulum', ` ${verdict}`, deps.record('pendulum'));
+        }
+      },
+      () => {
+        setRunning(false);
+        pendulumLive.textContent = 'とちゅうでやめたよ。もう一度はかろう。';
+      },
+    );
+  });
+
+  // ---- first paint ----
+  if (!scene) useStill();
+  else draw();
+  showPane('overview', false);
+  if (typeof ResizeObserver !== 'undefined') {
+    new ResizeObserver(() => draw()).observe(view);
+  }
 }

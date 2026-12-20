@@ -136,11 +136,54 @@ function compileShader(gl: WebGLRenderingContext, type: number, src: string): We
   return sh;
 }
 
-interface GLScene {
+export interface SceneCamera {
+  yaw: number;
+  pitch: number;
+  dist: number;
+  target: Vec3;
+}
+
+// Narrow canvases step back so the whole scene still fits across the width.
+export function cameraEye(camera: SceneCamera, aspect: number): Vec3 {
+  const effectiveDist = aspect < 1.5 ? camera.dist * (1.5 / Math.max(0.85, aspect)) : camera.dist;
+  const [tx, ty, tz] = camera.target;
+  return [
+    tx + Math.sin(camera.yaw) * Math.cos(camera.pitch) * effectiveDist,
+    ty + Math.sin(camera.pitch) * effectiveDist,
+    tz + Math.cos(camera.yaw) * Math.cos(camera.pitch) * effectiveDist,
+  ];
+}
+
+export function cameraMatrix(camera: SceneCamera, aspect: number): Float32Array {
+  const proj = mat4Perspective((42 * Math.PI) / 180, aspect, 0.1, 60);
+  return mat4Multiply(proj, mat4LookAt(cameraEye(camera, aspect), camera.target, [0, 1, 0]));
+}
+
+// Clip-space x and y (-1..1) and depth for a world point, or null behind the camera.
+export function projectPoint(matrix: Float32Array, p: Vec3): [number, number, number] | null {
+  const x = matrix[0] * p[0] + matrix[4] * p[1] + matrix[8] * p[2] + matrix[12];
+  const y = matrix[1] * p[0] + matrix[5] * p[1] + matrix[9] * p[2] + matrix[13];
+  const z = matrix[2] * p[0] + matrix[6] * p[1] + matrix[10] * p[2] + matrix[14];
+  const w = matrix[3] * p[0] + matrix[7] * p[1] + matrix[11] * p[2] + matrix[15];
+  if (w <= 1e-6) return null;
+  return [x / w, y / w, z / w];
+}
+
+export interface GLSceneOptions {
+  target?: Vec3;
+  zoom?: { min: number; max: number };
+  pitchRange?: [number, number];
+  onTap?: (x: number, y: number) => void;
+  onCamera?: (camera: SceneCamera) => void;
+}
+
+export interface GLScene {
   canvas: HTMLCanvasElement;
   gl: WebGLRenderingContext;
   setMesh: (mesh: MeshBuilder, bg: [number, number, number], redraw?: boolean) => void;
   setAngles: (yaw: number, pitch: number, dist: number) => void;
+  setCamera: (camera: SceneCamera) => void;
+  getCamera: () => SceneCamera;
   startLoop: (onFrame: (t: number) => void, orbit?: boolean) => void;
   renderOnce: () => void;
   dispose: () => void;
@@ -152,6 +195,7 @@ export function createGLScene(
   initialPitch: number,
   initialDist: number,
   onContextLost?: () => void,
+  options: GLSceneOptions = {},
 ): GLScene | null {
   const gl = getWebGL(canvas);
   if (!gl) return null;
@@ -182,6 +226,8 @@ export function createGLScene(
   let yaw = initialYaw;
   let pitch = initialPitch;
   let dist = initialDist;
+  let target: Vec3 = options.target ?? [0, 0.3, 0];
+  const [minPitch, maxPitch] = options.pitchRange ?? [0.25, 1.15];
   let dragging = false;
   let paused = false;
   let disposed = false;
@@ -217,15 +263,7 @@ export function createGLScene(
 
     gl.useProgram(prog);
     const aspect = canvas.width / Math.max(1, canvas.height);
-    const effectiveDist = aspect < 1.5 ? dist * (1.5 / Math.max(0.85, aspect)) : dist;
-    const proj = mat4Perspective((42 * Math.PI) / 180, aspect, 0.1, 60);
-    const eye: [number, number, number] = [
-      Math.sin(yaw) * Math.cos(pitch) * effectiveDist,
-      Math.sin(pitch) * effectiveDist,
-      Math.cos(yaw) * Math.cos(pitch) * effectiveDist,
-    ];
-    const view = mat4LookAt(eye, [0, 0.3, 0], [0, 1, 0]);
-    const mvp = mat4Multiply(proj, view);
+    const mvp = cameraMatrix({ yaw, pitch, dist, target }, aspect);
     gl.uniformMatrix4fv(uMvp, false, mvp);
     gl.uniform3f(uLightDir, 0.55, 0.85, 0.45);
     gl.uniform3f(uAmbient, 0.44, 0.46, 0.52);
@@ -276,45 +314,101 @@ export function createGLScene(
       e.preventDefault();
       yaw -= 0.22;
       renderOnce();
+      notifyCamera();
     } else if (e.key === 'ArrowRight') {
       e.preventDefault();
       yaw += 0.22;
       renderOnce();
+      notifyCamera();
     } else if (e.key === 'ArrowUp') {
       e.preventDefault();
-      pitch = Math.min(1.15, pitch + 0.1);
+      pitch = Math.min(maxPitch, pitch + 0.1);
       renderOnce();
     } else if (e.key === 'ArrowDown') {
       e.preventDefault();
-      pitch = Math.max(0.25, pitch - 0.1);
+      pitch = Math.max(minPitch, pitch - 0.1);
       renderOnce();
+    } else if (options.zoom && (e.key === '+' || e.key === '-')) {
+      e.preventDefault();
+      zoomBy(e.key === '+' ? 0.8 : 1.25);
     } else if (e.key === ' ' || e.key === 'Enter') {
       e.preventDefault();
       paused = !paused;
     }
   });
 
+  function notifyCamera(): void {
+    options.onCamera?.({ yaw, pitch, dist, target });
+  }
+
+  function zoomBy(factor: number): void {
+    if (!options.zoom) return;
+    dist = Math.min(options.zoom.max, Math.max(options.zoom.min, dist * factor));
+    renderOnce();
+    notifyCamera();
+  }
+
+  // Scenes with options.zoom pinch with two fingers; a press that barely moves counts as a tap.
+  const pointers = new Map<number, { x: number; y: number }>();
+  let pinchGap = 0;
+  let tapStart: { x: number; y: number } | null = null;
+  const gapOf = () => {
+    const [a, b] = [...pointers.values()];
+    return Math.max(8, Math.hypot(a.x - b.x, a.y - b.y));
+  };
+
   canvas.addEventListener('pointerdown', (e) => {
     dragging = true;
     lastX = e.clientX;
     lastY = e.clientY;
+    pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    tapStart = pointers.size === 1 ? { x: e.clientX, y: e.clientY } : null;
+    if (pointers.size === 2) pinchGap = gapOf();
     canvas.setPointerCapture?.(e.pointerId);
   });
   canvas.addEventListener('pointermove', (e) => {
     if (!dragging) return;
+    if (pointers.has(e.pointerId)) pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (tapStart && Math.hypot(e.clientX - tapStart.x, e.clientY - tapStart.y) >= 7) tapStart = null;
+    if (pointers.size >= 2 && options.zoom) {
+      const gap = gapOf();
+      zoomBy(pinchGap / gap);
+      pinchGap = gap;
+      return;
+    }
     const dx = e.clientX - lastX;
     const dy = e.clientY - lastY;
     lastX = e.clientX;
     lastY = e.clientY;
     yaw -= dx * 0.01;
-    pitch = Math.max(0.25, Math.min(1.15, pitch + dy * 0.008));
+    pitch = Math.max(minPitch, Math.min(maxPitch, pitch + dy * 0.008));
     renderOnce();
+    notifyCamera();
   });
-  const endDrag = () => {
-    dragging = false;
+  const endDrag = (e: PointerEvent) => {
+    pointers.delete(e.pointerId);
+    if (e.type === 'pointerup' && tapStart && options.onTap && pointers.size === 0) {
+      const rect = canvas.getBoundingClientRect();
+      options.onTap(e.clientX - rect.left, e.clientY - rect.top);
+    }
+    tapStart = null;
+    if (pointers.size === 0) dragging = false;
+    else {
+      const [rest] = [...pointers.values()];
+      lastX = rest.x;
+      lastY = rest.y;
+    }
   };
   canvas.addEventListener('pointerup', endDrag);
   canvas.addEventListener('pointercancel', endDrag);
+  if (options.zoom) {
+    // At a zoom limit the wheel scrolls the page instead.
+    canvas.addEventListener('wheel', (e) => {
+      const before = dist;
+      zoomBy(Math.exp(e.deltaY * (e.deltaMode === 0 ? 1 : 16) * 0.0015));
+      if (dist !== before) e.preventDefault();
+    }, { passive: false });
+  }
 
   function setMesh(mesh: MeshBuilder, bg: [number, number, number], redraw = true): void {
     if (disposed || gl.isContextLost()) return;
@@ -365,6 +459,14 @@ export function createGLScene(
       dist = d;
       renderOnce();
     },
+    setCamera(camera) {
+      yaw = camera.yaw;
+      pitch = Math.max(minPitch, Math.min(maxPitch, camera.pitch));
+      dist = options.zoom ? Math.min(options.zoom.max, Math.max(options.zoom.min, camera.dist)) : camera.dist;
+      target = camera.target;
+      renderOnce();
+    },
+    getCamera: () => ({ yaw, pitch, dist, target }),
     startLoop,
     renderOnce,
     dispose,
@@ -756,7 +858,7 @@ export function renderWebGLAdventureMap(
 
 const baseControllers = new WeakMap<HTMLElement, { update: (state: WebGLBaseState) => void }>();
 
-function buildBaseMesh(state: WebGLBaseState, t: number): { mesh: MeshBuilder; bg: [number, number, number] } {
+export function buildBaseMesh(state: WebGLBaseState, t: number): { mesh: MeshBuilder; bg: [number, number, number] } {
   const pal = THEME_PALETTE[state.theme] ?? THEME_PALETTE.lab;
   const b = createBuilder();
 

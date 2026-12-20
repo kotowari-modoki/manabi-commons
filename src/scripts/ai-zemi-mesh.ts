@@ -103,3 +103,60 @@ export function oval(mesh: MeshBuilder, x: number, y: number, z: number,
   band(mesh, mid, high, color);
   band(mesh, high, ring(x, y + ry, z, 0, 0), color);
 }
+
+// A box whose three edges follow the given unit axes (for mirrors, tilted panels and beams).
+export function pushOrientedBox(
+  b: MeshBuilder,
+  center: Vec3,
+  axes: [Vec3, Vec3, Vec3],
+  size: Vec3,
+  color: Vec3,
+): void {
+  const corner = (sx: number, sy: number, sz: number): Vec3 => [0, 1, 2].map(k =>
+    center[k] + axes[0][k] * sx * size[0] / 2 + axes[1][k] * sy * size[1] / 2 + axes[2][k] * sz * size[2] / 2) as Vec3;
+  const faces: Array<{ n: Vec3; v: Vec3[] }> = [];
+  for (let axis = 0; axis < 3; axis += 1) {
+    for (const sign of [1, -1]) {
+      const u = (axis + 1) % 3;
+      const w = (axis + 2) % 3;
+      const at = (a: number, c: number) => {
+        const s: [number, number, number] = [0, 0, 0];
+        s[axis] = sign;
+        s[u] = a;
+        s[w] = c;
+        return corner(...s);
+      };
+      // Counter-clockwise seen from outside.
+      const quad = sign > 0
+        ? [at(-1, -1), at(1, -1), at(1, 1), at(-1, 1)]
+        : [at(-1, -1), at(-1, 1), at(1, 1), at(1, -1)];
+      faces.push({ n: axes[axis].map(x => x * sign) as Vec3, v: quad });
+    }
+  }
+  for (const f of faces) {
+    for (const k of [0, 1, 2, 0, 2, 3]) {
+      b.positions.push(...f.v[k]);
+      b.normals.push(...f.n);
+      b.colors.push(...color);
+    }
+  }
+}
+
+// A thin square rod from one point to another, used for strings and light rays.
+export function pushSegment(b: MeshBuilder, from: Vec3, to: Vec3, width: number, color: Vec3): void {
+  const d: Vec3 = [to[0] - from[0], to[1] - from[1], to[2] - from[2]];
+  const length = Math.hypot(...d);
+  if (length < 1e-6) return;
+  const along: Vec3 = [d[0] / length, d[1] / length, d[2] / length];
+  const helper: Vec3 = Math.abs(along[1]) < 0.9 ? [0, 1, 0] : [1, 0, 0];
+  const side = cross(along, helper);
+  const up = cross(side, along);
+  const mid: Vec3 = [(from[0] + to[0]) / 2, (from[1] + to[1]) / 2, (from[2] + to[2]) / 2];
+  pushOrientedBox(b, mid, [side, along, up], [width, length, width], color);
+}
+
+function cross(a: Vec3, b: Vec3): Vec3 {
+  const c: Vec3 = [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+  const len = Math.hypot(...c) || 1;
+  return [c[0] / len, c[1] / len, c[2] / len];
+}
