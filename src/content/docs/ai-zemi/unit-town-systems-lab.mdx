@@ -29,6 +29,7 @@ content_status:
 import AiZemiBoot from '../../../components/AiZemiBoot.astro';
 import AiZemiLab from '../../../components/AiZemiLab.astro';
 import Quiz from '../../../components/Quiz.astro';
+import AiZemiTextbookLinks from '../../../components/AiZemiTextbookLinks.astro';
 
 <div class="az-shell">
 <nav class="az-topbar" aria-label="AIゼミ ナビゲーション">
@@ -90,6 +91,11 @@ import Quiz from '../../../components/Quiz.astro';
   answer={2} explanation="分別する家は4ふくろを資源に出すので、燃やすごみは80ふくろから68ふくろにへるよ。うめ立て地は1年に20目もりから14目もりしかうまらなくなり、残りは約12年から約17年にのびるよ。" />
 
 実験をクリアして、クイズにも正解するとマスターだよ。教科書で[水を届ける仕事](/manabi-commons/social/grade-4/utilities/)と[ごみや下水を処理する仕組み](/manabi-commons/social/grade-4/waste/)をたしかめよう。
+
+<AiZemiTextbookLinks links={[
+  { href: '/social/grade-4/utilities/', label: '小4 社会：水・電気・ガスなどを届ける事業を調べる' },
+  { href: '/social/grade-4/waste/', label: '小4 社会：ごみや下水を処理する仕組みと資源の利用' },
+]} />
 
 <a class="az-cta" href="/manabi-commons/ai-zemi/unit-garden-lab/">花だんの広さくらべも試そう →</a>
 </div>

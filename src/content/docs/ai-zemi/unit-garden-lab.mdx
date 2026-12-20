@@ -28,6 +28,7 @@ content_status:
 import AiZemiBoot from '../../../components/AiZemiBoot.astro';
 import AiZemiLab from '../../../components/AiZemiLab.astro';
 import Quiz from '../../../components/Quiz.astro';
+import AiZemiTextbookLinks from '../../../components/AiZemiTextbookLinks.astro';
 
 <div class="az-shell">
 <nav class="az-topbar" aria-label="AIゼミ ナビゲーション">
@@ -74,6 +75,10 @@ import Quiz from '../../../components/Quiz.astro';
   answer={1} explanation="周りはどちらも（たて＋横）×2で20 m。面積は2×8＝16 m²から4×6＝24 m²になり、24−16＝8 m²ふえるよ。" />
 
 実験をクリアして、クイズにも正解するとマスターだよ。[教科書で面積をたしかめる](/manabi-commons/math/grade-4/area/)
+
+<AiZemiTextbookLinks links={[
+  { href: '/math/grade-4/area/', label: '小4 算数：長方形・正方形の面積と広さの単位' },
+]} />
 
 <a class="az-cta" href="/manabi-commons/ai-zemi/unit-lever-lab/">てこのつり合いも試そう →</a>
 </div>

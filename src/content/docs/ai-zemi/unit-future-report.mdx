@@ -25,11 +25,14 @@ content_status:
   related_pages:
     - /ai-zemi/unit-real-news-2/
     - /ai-zemi/day-5-future-news/
+    - /japanese/grade-3-4/report/
+    - /japanese/grade-5-6/opinion/
   update_note: "⑤ 世界と未来 Step 4 の新規教材。1問ずつの表示と一覧を切り替えられるようにし、2段階のヒントを追加。クイズ全問正解後は、紙にレポートを書く手順から再開できるようにした。2026-12-21：選択肢を見直した。正解だけが長かった2問の長さをそろえ、冗談の誤答（「文字数を長くしてすごそうに見せるため」）を、しやすい誤解（注意点を書けば必ず賛成される、注意点が1つでもあればやめる）に置きかえた。正解の位置を柱①②はBからC、柱③はBからAに変え、柱③の説明に誤答への答えを足した。正解の意味は変えていない。"
 ---
 
 import AiZemiBoot from '../../../components/AiZemiBoot.astro';
 import Quiz from '../../../components/Quiz.astro';
+import AiZemiTextbookLinks from '../../../components/AiZemiTextbookLinks.astro';
 
 <div class="az-shell">
 
@@ -146,6 +149,11 @@ import Quiz from '../../../components/Quiz.astro';
     <button type="button" class="az-stamp-btn" data-az-stamp-btn="shirabetai" aria-pressed="false">🔎 もっと調べたい</button>
   </div>
 </section>
+
+<AiZemiTextbookLinks links={[
+  { href: '/japanese/grade-3-4/report/', label: '小3・4 国語：観察メモを組み立てて、ほうこく文を書こう' },
+  { href: '/japanese/grade-5-6/opinion/', label: '小5・6 国語：「みんな」は本当？　資料と見比べて意見文を直そう' },
+]} />
 
 <a class="az-cta" href="/manabi-commons/ai-zemi/">探検基地で単元マップを見る →</a>
 

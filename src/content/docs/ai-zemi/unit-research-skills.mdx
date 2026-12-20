@@ -39,6 +39,7 @@ content_status:
 
 import AiZemiBoot from '../../../components/AiZemiBoot.astro';
 import Quiz from '../../../components/Quiz.astro';
+import AiZemiTextbookLinks from '../../../components/AiZemiTextbookLinks.astro';
 
 <div class="az-shell">
 
@@ -282,6 +283,14 @@ Webの記事から引用するときも、出典を書くよ。Webのページ�
     <button type="button" class="az-stamp-btn" data-az-stamp-btn="shirabetai" aria-pressed="false">🔎 もっと調べたい</button>
   </div>
 </section>
+
+<AiZemiTextbookLinks links={[
+  { href: '/japanese/grade-3/library-shelves/', label: '小3 国語：図書館で、たなの番号をたどろう' },
+  { href: '/japanese/grade-3-4/dictionaries/', label: '小3・4 国語：二つの辞典で、言葉のなぞをとこう' },
+  { href: '/integrated-studies/grade-3-6/search-words/', label: '小3〜6 総合：ことばを変えて、公式ページをさがそう' },
+  { href: '/japanese/grade-3-4/citations/', label: '小3・4 国語：本の言葉と自分の考えを、メモに分けよう' },
+  { href: '/japanese/grade-5-6/online-sources/', label: '小5・6 国語：Webの文や絵を、どう紹介しよう？' },
+]} />
 
 <a class="az-cta" href="/manabi-commons/ai-zemi/">探検基地で単元マップを見る →</a>
 

@@ -29,6 +29,7 @@ content_status:
 
 import AiZemiBoot from '../../../components/AiZemiBoot.astro';
 import Word from '../../../components/AiZemiWordProblem.astro';
+import AiZemiTextbookLinks from '../../../components/AiZemiTextbookLinks.astro';
 
 <div class="az-shell">
 <nav class="az-topbar" aria-label="AIゼミ ナビゲーション">
@@ -214,6 +215,12 @@ import Word from '../../../components/AiZemiWordProblem.astro';
 9問目では、のびた長さはどちらも同じだったね。それでもAのほうがよくのびるといえるのは、何をもとにしたからかな？
 
 教科書でたしかめる：[計算の順序](/manabi-commons/math/grade-4/expressions/)　[概数と見積もり](/manabi-commons/math/grade-4/rounding/)　[何倍かでくらべる](/manabi-commons/math/grade-4/multiplicative-comparison/)
+
+<AiZemiTextbookLinks links={[
+  { href: '/math/grade-4/expressions/', label: '小4 算数：計算のじゅんじょと式の読み方' },
+  { href: '/math/grade-4/rounding/', label: '小4 算数：概数と四捨五入・見積もり' },
+  { href: '/math/grade-4/multiplicative-comparison/', label: '小4 算数：何倍になったかで二つの関係をくらべよう' },
+]} />
 
 <a class="az-cta" href="/manabi-commons/ai-zemi/unit-words-5/">小5の文章題へ →</a>
 </div>

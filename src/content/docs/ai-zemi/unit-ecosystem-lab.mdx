@@ -22,13 +22,14 @@ review:
   age_level_review: required
 content_status:
   claim_status: tentative
-  related_pages: [/ai-zemi/unit-eco-power-lab/]
+  related_pages: [/ai-zemi/unit-eco-power-lab/, /science/grade-6/ecosystems/, /math/grade-4/line-graphs/]
   update_note: "③ しくみ実験 Step 4 の新規教材。食べ物のつながりを調べるため、生き物と雨を単純なルールで表現。ふり返りの問題に2段階のヒントを追加。2026-12-21：ふり返りの問題の冗談の誤答（「キツネがウサギに変わる」）を、子どもがしやすい誤解（キツネも草を食べる、雨でキツネの水が足りなくなる）に置きかえ、正解の位置をCからBに変えた。正解の意味は変えていない。"
 ---
 
 import AiZemiBoot from '../../../components/AiZemiBoot.astro';
 import AiZemiLab from '../../../components/AiZemiLab.astro';
 import Quiz from '../../../components/Quiz.astro';
+import AiZemiTextbookLinks from '../../../components/AiZemiTextbookLinks.astro';
 
 <div class="az-shell">
 <nav class="az-topbar" aria-label="AIゼミ ナビゲーション">
@@ -79,6 +80,11 @@ import Quiz from '../../../components/Quiz.astro';
   question="草がへったあと、キツネもへることがあるのはなぜ？"
   choices={['キツネも草を食べるので、ウサギと草の取り合いになるから', '草を食べるウサギがへると、キツネの食べ物もへるから', '雨が少ないと、キツネの飲む水が足りなくなってしまうから']}
   answer={1} explanation="草の変化は、草を食べるウサギを通してキツネにも伝わるよ。雨を変えたときにその順番が見えるか、グラフでもう一度たしかめよう。" />
+
+<AiZemiTextbookLinks links={[
+  { href: '/science/grade-6/ecosystems/', label: '小6 理科：食べ物・空気・水を通した生物と環境の関わり' },
+  { href: '/math/grade-4/line-graphs/', label: '小4 算数：折れ線グラフで変わり方を読み表そう' },
+]} />
 
 <a class="az-cta" href="/manabi-commons/ai-zemi/">探検基地で「しくみ実験」の星を見よう →</a>
 </div>

@@ -25,10 +25,13 @@ content_status:
   related_pages:
     - /ai-zemi/unit-hypothesis-lab/
     - /ai-zemi/day-4-real-world/
+    - /integrated-studies/grade-3-6/local-inquiry/
+    - /integrated-studies/grade-3-6/park-bench/
   update_note: "④ リアル探究 Step 4 の新規教材。"
 ---
 
 import AiZemiBoot from '../../../components/AiZemiBoot.astro';
+import AiZemiTextbookLinks from '../../../components/AiZemiTextbookLinks.astro';
 
 <div class="az-shell">
 
@@ -101,6 +104,11 @@ import AiZemiBoot from '../../../components/AiZemiBoot.astro';
     <button type="button" class="az-stamp-btn" data-az-stamp-btn="shirabetai" aria-pressed="false">🔎 もっと調べたい</button>
   </div>
 </section>
+
+<AiZemiTextbookLinks links={[
+  { href: '/integrated-studies/grade-3-6/local-inquiry/', label: '小3〜6 総合：地域の「どうして？」を調べよう' },
+  { href: '/integrated-studies/grade-3-6/park-bench/', label: '小3〜6 総合：公園にベンチをもうひとつ。きみならどこにおく？' },
+]} />
 
 <a class="az-cta" href="/manabi-commons/ai-zemi/">探検基地で単元マップを見る →</a>
 

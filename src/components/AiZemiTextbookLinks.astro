@@ -1,0 +1,23 @@
+---
+// ABOUTME: Shows a small box of links from an AI Zemi page back to the matching textbook pages on this site.
+// ABOUTME: Each link is a site path like '/science/grade-6/electricity/' plus a short label with grade and subject.
+interface TextbookLink {
+  href: string;
+  label: string;
+}
+
+interface Props {
+  links: TextbookLink[];
+}
+
+const { links } = Astro.props;
+const base = '/manabi-commons';
+---
+<nav class="az-textbook-links" aria-label="この単元とつながる教科書のページ">
+  <p class="az-textbook-links__title">📘 教科書のページでたしかめよう</p>
+  <ul>
+    {links.map((link) => (
+      <li><a href={`${base}${link.href}`}>{link.label}</a></li>
+    ))}
+  </ul>
+</nav>

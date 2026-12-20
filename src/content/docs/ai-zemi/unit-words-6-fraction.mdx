@@ -27,6 +27,7 @@ content_status:
 
 import AiZemiBoot from '../../../components/AiZemiBoot.astro';
 import Word from '../../../components/AiZemiWordProblem.astro';
+import AiZemiTextbookLinks from '../../../components/AiZemiTextbookLinks.astro';
 
 <div class="az-shell">
 <nav class="az-topbar" aria-label="AIゼミ ナビゲーション">
@@ -214,6 +215,10 @@ import Word from '../../../components/AiZemiWordProblem.astro';
 まなピコが「わり算をすると、答えはいつもわられる数より小さくなるよね？」と言ったよ。7問目のリボンのねだんを使って、教えてあげよう。
 
 [教科書でたしかめる](/manabi-commons/math/grade-6/fraction-operations/)
+
+<AiZemiTextbookLinks links={[
+  { href: '/math/grade-6/fraction-operations/', label: '小6 算数：分数の乗法・除法と計算の意味' },
+]} />
 
 <a class="az-cta" href="/manabi-commons/ai-zemi/">探検基地にもどる →</a>
 </div>

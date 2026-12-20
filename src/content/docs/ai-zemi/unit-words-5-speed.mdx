@@ -27,6 +27,7 @@ content_status:
 
 import AiZemiBoot from '../../../components/AiZemiBoot.astro';
 import Word from '../../../components/AiZemiWordProblem.astro';
+import AiZemiTextbookLinks from '../../../components/AiZemiTextbookLinks.astro';
 
 <div class="az-shell">
 <nav class="az-topbar" aria-label="AIゼミ ナビゲーション">
@@ -214,6 +215,10 @@ import Word from '../../../components/AiZemiWordProblem.astro';
 まなピコが「72は24より大きいから、青い電車がいちばん速いよね？」と言ったよ。8問目の数直線を使って、何をそろえてからくらべればいいか教えてあげよう。
 
 [教科書でたしかめる](/manabi-commons/math/grade-5/per-unit-and-speed/)
+
+<AiZemiTextbookLinks links={[
+  { href: '/math/grade-5/per-unit-and-speed/', label: '小5 算数：平均・単位量あたりの大きさ・速さ' },
+]} />
 
 <a class="az-cta" href="/manabi-commons/ai-zemi/unit-words-6/">小6の文章題へ →</a>
 </div>

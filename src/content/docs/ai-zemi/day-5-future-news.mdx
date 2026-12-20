@@ -34,11 +34,15 @@ content_status:
     - /ai-zemi/day-2-ai-detective/
     - /ai-zemi/unit-prompt-design/
     - /school-guide/self-study-notebook-guide/
+    - /social/grade-5/information-industry/
+    - /social/grade-5/media/
+    - /japanese/grade-5-6/online-sources/
   update_note: "AIの仕組みと事実・意見の区別に続き、架空の答えを図書室の記録と計算で検証し、自分の言葉とヒントの利用箇所を分ける紙の練習を追加。1問ずつの表示と一覧を切り替えられるようにし、2段階のヒントを追加。ふり返りのあとに、同じ島の単元と島の地図を選べるようにした。クイズ全問正解後の再開先を、AIの答えをたしかめる紙の活動に設定。2026-12-21：クイズの選択肢を見直し、正解だけが長くならないように長さをそろえ、誤答を「たくさん学んだAIだからそのまま使う」「もう一度聞いて同じなら正しい」に変えた。正解の位置をBからCに変え、説明に「同じAIに何度聞いても同じまちがいをくり返すことがある」を足した。"
 ---
 
 import Quiz from '../../../components/Quiz.astro';
 import AiZemiBoot from '../../../components/AiZemiBoot.astro';
+import AiZemiTextbookLinks from '../../../components/AiZemiTextbookLinks.astro';
 
 <div class="az-shell">
 
@@ -191,6 +195,12 @@ import AiZemiBoot from '../../../components/AiZemiBoot.astro';
     <button type="button" class="az-stamp-btn" data-az-stamp-btn="shirabetai" aria-pressed="false">🔎 もっと調べたい</button>
   </div>
 </section>
+
+<AiZemiTextbookLinks links={[
+  { href: '/social/grade-5/information-industry/', label: '小5 社会：情報を生かして変わる産業と生活' },
+  { href: '/social/grade-5/media/', label: '小5 社会：放送・新聞などの情報産業と受け手' },
+  { href: '/japanese/grade-5-6/online-sources/', label: '小5・6 国語：Webの文や絵を、どう紹介しよう？' },
+]} />
 
 <a class="az-cta" href="/manabi-commons/ai-zemi/unit-real-news-1/">ほんとうのニュース①：宇宙・自然・エネルギーへ →</a>
 <a class="az-cta az-cta--secondary" href="/manabi-commons/ai-zemi/#az-records">きろくへ →</a>

@@ -9302,3 +9302,36 @@ a.az-unit-card:hover {
 .az-imap rt {
   font-size: 0.55em;
 }
+
+/* AIゼミ：単元から教科書のページへ戻るリンク */
+.az-textbook-links {
+  border: 2px solid rgba(37, 99, 235, 0.35);
+  border-radius: 0.9rem;
+  padding: 0.75rem 1rem;
+  background: rgba(37, 99, 235, 0.06);
+}
+
+.az-textbook-links > :where(*) {
+  margin-top: 0;
+}
+
+.az-textbook-links__title {
+  margin: 0 0 0.4rem;
+  font-weight: 700;
+}
+
+.az-textbook-links ul {
+  margin: 0;
+  padding-inline-start: 1.2rem;
+}
+
+.az-textbook-links li {
+  margin: 0.25rem 0 0;
+}
+
+.az-textbook-links a {
+  display: inline-block;
+  min-height: 36px;
+  line-height: 1.5;
+  padding-block: 0.3rem;
+}

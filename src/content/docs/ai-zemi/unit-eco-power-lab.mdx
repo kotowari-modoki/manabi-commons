@@ -21,13 +21,14 @@ review:
   age_level_review: required
 content_status:
   claim_status: tentative
-  related_pages: [/ai-zemi/day-3-world-simulator/, /ai-zemi/unit-ecosystem-lab/]
+  related_pages: [/ai-zemi/day-3-world-simulator/, /ai-zemi/unit-ecosystem-lab/, /science/grade-6/electricity/]
   update_note: "③ しくみ実験 Step 3 の新規教材。電気・費用・CO₂は比較用の架空の目もりで表す。ふり返りの問題に2段階のヒントを追加。"
 ---
 
 import AiZemiBoot from '../../../components/AiZemiBoot.astro';
 import AiZemiLab from '../../../components/AiZemiLab.astro';
 import Quiz from '../../../components/Quiz.astro';
+import AiZemiTextbookLinks from '../../../components/AiZemiTextbookLinks.astro';
 
 <div class="az-shell">
 <nav class="az-topbar" aria-label="AIゼミ ナビゲーション">
@@ -78,6 +79,10 @@ import Quiz from '../../../components/Quiz.astro';
   question="昼に余った電気を、太陽がしずんだあとに使うには？"
   choices={['夜になってから太陽光パネルをふやす', '昼のうちに電池にためておく', '昼に余った分をその場で使いきる']}
   answer={1} explanation="昼に使いきれない電気を電池にためておけば、夜に取り出せるよ。電池がいっぱいになると、それ以上はためられないよ。" />
+
+<AiZemiTextbookLinks links={[
+  { href: '/science/grade-6/electricity/', label: '小6 理科：発電・蓄電・変換と電気の効率的な利用' },
+]} />
 
 <a class="az-cta" href="/manabi-commons/ai-zemi/unit-ecosystem-lab/">Step 4「生態系バランス実験室」へ →</a>
 </div>

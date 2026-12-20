@@ -24,10 +24,13 @@ content_status:
   claim_status: tentative
   related_pages:
     - /ai-zemi/day-4-real-world/
+    - /science/grade-3/wind-rubber/
+    - /science/grade-5/pendulum/
   update_note: "④ リアル探究 Step 3 の新規教材。"
 ---
 
 import AiZemiBoot from '../../../components/AiZemiBoot.astro';
+import AiZemiTextbookLinks from '../../../components/AiZemiTextbookLinks.astro';
 
 <div class="az-shell">
 
@@ -82,6 +85,11 @@ import AiZemiBoot from '../../../components/AiZemiBoot.astro';
     <button type="button" class="az-stamp-btn" data-az-stamp-btn="shirabetai" aria-pressed="false">🔎 もっと調べたい</button>
   </div>
 </section>
+
+<AiZemiTextbookLinks links={[
+  { href: '/science/grade-3/wind-rubber/', label: '小3 理科：風やゴムで物が動く距離を比べる' },
+  { href: '/science/grade-5/pendulum/', label: '小5 理科：振り子の周期と条件のそろえ方' },
+]} />
 
 <a class="az-cta" href="/manabi-commons/ai-zemi/unit-design-solution/">つぎの Step 4：くらしの困りごと解決アイデアへ →</a>
 

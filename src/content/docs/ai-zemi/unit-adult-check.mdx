@@ -33,6 +33,7 @@ content_status:
 
 import AiZemiBoot from '../../../components/AiZemiBoot.astro';
 import Quiz from '../../../components/Quiz.astro';
+import AiZemiTextbookLinks from '../../../components/AiZemiTextbookLinks.astro';
 
 <div class="az-shell">
 
@@ -207,6 +208,11 @@ import Quiz from '../../../components/Quiz.astro';
     <button type="button" class="az-stamp-btn" data-az-stamp-btn="shirabetai" aria-pressed="false">🔎 もっと調べたい</button>
   </div>
 </section>
+
+<AiZemiTextbookLinks links={[
+  { href: '/science/grade-3/insects/', label: '小3 理科：昆虫の体・育ち方と生き物がすむ場所' },
+  { href: '/japanese/grade-5-6/check-together/', label: '小5・6 国語：先生の話とお知らせで、集合時刻がちがう！' },
+]} />
 
 <a class="az-cta" href="/manabi-commons/ai-zemi/">探検基地で単元マップを見る →</a>
 

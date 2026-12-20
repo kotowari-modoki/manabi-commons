@@ -32,12 +32,17 @@ content_status:
     - /japanese/grade-3-kanji-aquarium/
     - /math/grade-5-cosmo-quest/
     - /math/sho4-hissan-practice/
+    - /math/grade-4/expressions/
+    - /math/grade-5/decimal-multiplication-division/
+    - /math/grade-5/ratio-and-percent/
+    - /japanese/grade-3-4/expository/
   update_note: "小3〜6の文章題特集を案内し、学年コースの切り替えを廃止した現在の構成に説明を合わせた。1問ずつの表示と一覧を切り替えられるようにし、2段階のヒントを追加。ふり返りのあとに、同じ島の単元と島の地図を選べるようにした。2026-12-21：選択肢を見直した。暗号②は正解だけに付いていた「（1時間）」を外し（説明文で1時間にふれる）、ステップ3の暗号③は正解だけが長かったため4つの長さをそろえ、正解の位置をBからDに変えた。正解の意味は変えていない。"
 ---
 
 import AnimatedStep from '../../../components/AnimatedStep.astro';
 import Quiz from '../../../components/Quiz.astro';
 import AiZemiBoot from '../../../components/AiZemiBoot.astro';
+import AiZemiTextbookLinks from '../../../components/AiZemiTextbookLinks.astro';
 
 <div class="az-shell">
 
@@ -309,6 +314,13 @@ import AiZemiBoot from '../../../components/AiZemiBoot.astro';
     <button type="button" class="az-stamp-btn" data-az-stamp-btn="shirabetai" aria-pressed="false">🔎 もっと調べたい</button>
   </div>
 </section>
+
+<AiZemiTextbookLinks links={[
+  { href: '/math/grade-4/expressions/', label: '小4 算数：計算のじゅんじょと式の読み方' },
+  { href: '/math/grade-5/decimal-multiplication-division/', label: '小5 算数：小数のかけ算・わり算の意味と計算' },
+  { href: '/math/grade-5/ratio-and-percent/', label: '小5 算数：簡単な比例・割合と百分率' },
+  { href: '/japanese/grade-3-4/expository/', label: '小3・4 国語：説明文の中心を見つけて、要約しよう' },
+]} />
 
 <a class="az-cta" href="/manabi-commons/ai-zemi/unit-logic-puzzle/">条件を整理する論理パズルへ →</a>
 <a class="az-cta az-cta--secondary" aria-label="Day 2 へ（AI探偵団）" href="/manabi-commons/ai-zemi/day-2-ai-detective/">Day 2 へ →</a>

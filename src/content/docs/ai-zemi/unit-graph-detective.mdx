@@ -24,11 +24,15 @@ content_status:
   claim_status: tentative
   related_pages:
     - /ai-zemi/day-2-ai-detective/
+    - /math/grade-3/bar-graphs/
+    - /math/grade-5/ratio-and-percent/
+    - /math/grade-6/distribution/
   update_note: "② 見ぬく力 Step 3 の新規教材。1問ずつの表示と一覧を切り替えられるようにし、2段階のヒントを追加。2026-12-21：手がかり①の誤答「火曜は月曜の2倍！」を「火曜は月曜の2倍も借りられた！」にして、正解だけが長くならないようにした。"
 ---
 
 import AiZemiBoot from '../../../components/AiZemiBoot.astro';
 import Quiz from '../../../components/Quiz.astro';
+import AiZemiTextbookLinks from '../../../components/AiZemiTextbookLinks.astro';
 
 <div class="az-shell">
 
@@ -150,6 +154,12 @@ import Quiz from '../../../components/Quiz.astro';
 </div>
 
 </div>
+
+<AiZemiTextbookLinks links={[
+  { href: '/math/grade-3/bar-graphs/', label: '小3 算数：調べたことを表とぼうグラフにしよう' },
+  { href: '/math/grade-5/ratio-and-percent/', label: '小5 算数：簡単な比例・割合と百分率' },
+  { href: '/math/grade-6/distribution/', label: '小6 算数：代表値・度数分布と集団の比較' },
+]} />
 
 <a class="az-cta" href="/manabi-commons/ai-zemi/unit-source-check/">つぎの Step 4：情報源くらべとAIの限界へ →</a>
 

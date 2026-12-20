@@ -33,10 +33,13 @@ content_status:
     - /math/grade-5/survey-graphs/
     - /math/grade-5/measurement-average/
     - /social/grade-5/media/
+    - /math/grade-3/bar-graphs/
+    - /japanese/grade-5-6/opinion/
   update_note: "AIゼミ PoC Day 2 教材として新規作成。外部AI APIは使わず、事前に検証した例題で批判的思考を学ぶ。1問ずつの表示と一覧を切り替えられるようにし、2段階のヒントを追加。ふり返りのあとに、同じ島の単元と島の地図を選べるようにした。2026-12-21：事件を4件から12件にふやした（Step 1に写真の切り取り・アンケートのかたより・古いお知らせ・出どころのない数字、Step 2に広告の数字・相関と因果・平均・グラフの目もり）。4件ともまちがいがBだったため、12件でまちがいの位置がA〜Dに3件ずつ入るよう、もとの3件（Step 1じけん②、Step 2じけん①②）の選択肢の順番を入れかえた（文の中身は変えていない）。Step 1じけん①の説明から説明のない語「前提」を外し、Step 2じけん②の見出しの「根拠」を本文のルビつきに移した。正しい文を選んだときの表示を「もう一度」から「これは正しい文だよ。まちがいはほかにあるよ。」に変え、色をまちがいを思わせない青にした。進み具合は Step 1・Step 2 とも6件そろって「全問正解」になるため、以前2件で全問正解だった人も、新しい事件をとくまで「とちゅう」に戻る。"
 ---
 
 import AiZemiBoot from '../../../components/AiZemiBoot.astro';
+import AiZemiTextbookLinks from '../../../components/AiZemiTextbookLinks.astro';
 
 <div class="az-shell">
 
@@ -745,6 +748,14 @@ import AiZemiBoot from '../../../components/AiZemiBoot.astro';
     <button type="button" class="az-stamp-btn" data-az-stamp-btn="shirabetai" aria-pressed="false">🔎 もっと調べたい</button>
   </div>
 </section>
+
+<AiZemiTextbookLinks links={[
+  { href: '/math/grade-3/bar-graphs/', label: '小3 算数：調べたことを表とぼうグラフにしよう' },
+  { href: '/math/grade-5/survey-graphs/', label: '小5 算数：調査から帯グラフ・円グラフを作り結論を確かめる' },
+  { href: '/math/grade-5/measurement-average/', label: '小5 算数：繰り返し測った値を平均して測定結果を見積もる' },
+  { href: '/social/grade-5/media/', label: '小5 社会：放送・新聞などの情報産業と受け手' },
+  { href: '/japanese/grade-5-6/opinion/', label: '小5・6 国語：「みんな」は本当？　資料と見比べて意見文を直そう' },
+]} />
 
 <a class="az-cta" href="/manabi-commons/ai-zemi/unit-graph-detective/">グラフ探偵・データのトリックへ →</a>
 <a class="az-cta az-cta--secondary" aria-label="Day 3 へ（ワールドシミュレーター）" href="/manabi-commons/ai-zemi/day-3-world-simulator/">Day 3 へ →</a>

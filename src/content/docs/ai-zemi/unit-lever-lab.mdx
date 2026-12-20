@@ -28,6 +28,7 @@ content_status:
 import AiZemiBoot from '../../../components/AiZemiBoot.astro';
 import AiZemiLab from '../../../components/AiZemiLab.astro';
 import Quiz from '../../../components/Quiz.astro';
+import AiZemiTextbookLinks from '../../../components/AiZemiTextbookLinks.astro';
 
 <div class="az-shell">
 <nav class="az-topbar" aria-label="AIゼミ ナビゲーション">
@@ -74,6 +75,10 @@ import Quiz from '../../../components/Quiz.astro';
   answer={2} explanation="左は2×4＝8。右も4×2＝8で、はたらきが同じになるよ。重さが2倍なら、支点からのきょりは半分でいいね。" />
 
 実験をクリアして、クイズにも正解するとマスターだよ。[教科書でてこをたしかめる](/manabi-commons/science/grade-6/levers/)
+
+<AiZemiTextbookLinks links={[
+  { href: '/science/grade-6/levers/', label: '小6 理科：てこのつり合いと道具の工夫' },
+]} />
 
 <a class="az-cta" href="/manabi-commons/ai-zemi/unit-garden-lab/">花だんの広さもくらべよう →</a>
 </div>

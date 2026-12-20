@@ -28,6 +28,7 @@ content_status:
 
 import AiZemiBoot from '../../../components/AiZemiBoot.astro';
 import AiZemiBaseLab from '../../../components/AiZemiBaseLab.astro';
+import AiZemiTextbookLinks from '../../../components/AiZemiTextbookLinks.astro';
 
 <div class="az-shell">
 <nav class="az-topbar" aria-label="AIゼミ ナビゲーション">
@@ -40,5 +41,12 @@ import AiZemiBaseLab from '../../../components/AiZemiBaseLab.astro';
 </details>
 
 <AiZemiBaseLab />
+
+<AiZemiTextbookLinks links={[
+  { href: '/science/grade-3/magnets/', label: '小3 理科：磁石に付く物と磁極のはたらき' },
+  { href: '/science/grade-3/light/', label: '小3 理科：光の進み方と明るさ・暖かさ' },
+  { href: '/science/grade-5/pendulum/', label: '小5 理科：振り子の周期と条件のそろえ方' },
+]} />
+
 </div>
 <AiZemiBoot />

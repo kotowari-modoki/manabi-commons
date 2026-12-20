@@ -29,11 +29,13 @@ content_status:
     - /ai-zemi/unit-graph-detective/
     - /ai-zemi/day-2-ai-detective/
     - /social/grade-5/media/
+    - /japanese/grade-5-6/online-sources/
   update_note: "AIの答えを照合対象と明示。公式発表にも変更があるため、既存の三択の後に、小5社会のお話会を原文・更新日時・転載元までたどって訂正する紙の練習を追加。1問ずつの表示と一覧を切り替えられるようにし、2段階のヒントを追加。2026-12-21：3問とも正解がBで、正解だけが長かったため、誤答を、しやすい誤解（去年の延期の記録、「いいね」の数、同じ人のほかの動画）に変えて長さをそろえ、正解の位置をC・A・Bに変えた。ワザ②の説明を新しい誤答に合わせて書きかえた。正解の意味は変えていない。"
 ---
 
 import AiZemiBoot from '../../../components/AiZemiBoot.astro';
 import Quiz from '../../../components/Quiz.astro';
+import AiZemiTextbookLinks from '../../../components/AiZemiTextbookLinks.astro';
 
 <div class="az-shell">
 
@@ -188,6 +190,11 @@ import Quiz from '../../../components/Quiz.astro';
   </details>
   <p><a href="/manabi-commons/social/grade-5/media/#記者の机の上にあるもの">小5社会で、同じお話会を取材した記者のメモを読もう</a>。金曜午後3時に記者がたしかめたことと、返事をくらべてみよう。</p>
 </section>
+
+<AiZemiTextbookLinks links={[
+  { href: '/social/grade-5/media/', label: '小5 社会：放送・新聞などの情報産業と受け手' },
+  { href: '/japanese/grade-5-6/online-sources/', label: '小5・6 国語：Webの文や絵を、どう紹介しよう？' },
+]} />
 
 <a class="az-cta" href="/manabi-commons/ai-zemi/">探検基地で単元マップを見る →</a>
 
