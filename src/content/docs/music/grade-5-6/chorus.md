@@ -17,6 +17,8 @@ review:
 content_status:
   claim_status: tentative
   update_note: 読譜や個人練習に加え、歌詞の伝わり方と二つの声部の響きを聴いて歌い直す活動を追加。
+sidebar:
+  order: 10
 ---
 
 <!-- ABOUTME: 小学5〜6年生が、息つぎと発音を工夫して二つの声部で歌う教材です。 -->

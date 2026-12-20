@@ -19,6 +19,8 @@ review:
 content_status:
   claim_status: tentative
   update_note: 学校の掲示とメニューから、目的に合う情報を選んで相手に伝える活動を追加。
+sidebar:
+  order: 40
 ---
 
 学校のお店でジュースを買いたい！　案内の掲示とメニューから、行く部屋と注文する品を見つけましょう。

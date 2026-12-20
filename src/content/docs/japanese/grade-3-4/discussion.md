@@ -17,6 +17,8 @@ content_status:
   claim_status: tentative
   related_pages:
     - japanese
+sidebar:
+  order: 20
 ---
 
 雨の日の昼休み、教室で一年生と10分間いっしょに遊びます。何をして遊ぶか、三、四人で話し合いましょう。**司会（しかい）**は話を進める人です。まず司会と、意見を短く書く記録（きろく）をとる人を決めます。

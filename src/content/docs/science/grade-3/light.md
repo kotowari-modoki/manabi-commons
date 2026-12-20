@@ -19,6 +19,8 @@ content_status:
   related_pages:
     - /science/
   update_note: 鏡と的の間で光の通り道を確かめ、光を重ねたときの明るさと温度を読み取る新規教材。
+sidebar:
+  order: 50
 ---
 
 <!-- ABOUTME: かがみではね返した日光の通り道をさがし、光を重ねた場所の明るさと温度をくらべます。 -->

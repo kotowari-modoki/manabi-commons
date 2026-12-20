@@ -17,6 +17,8 @@ review:
 content_status:
   claim_status: tentative
   update_note: 小学3年生が万のまとまりを使って数を読み書きし、くらべるための新規教材。
+sidebar:
+  order: 70
 ---
 
 ## 千が10こ集まると？

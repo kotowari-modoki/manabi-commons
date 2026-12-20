@@ -18,6 +18,8 @@ review:
 content_status:
   claim_status: tentative
   update_note: 新規教材。公開前の確認事項は「器具の点検、待機位置、開脚跳びへ進む条件」。
+sidebar:
+  order: 20
 ---
 
 <!-- ABOUTME: 小学校3・4年生の体育「跳び箱運動の基本と安全な場の使い方」の教材です。 -->

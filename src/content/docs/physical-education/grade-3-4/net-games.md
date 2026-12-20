@@ -18,6 +18,8 @@ review:
 content_status:
   claim_status: tentative
   update_note: 新規教材。公開前の確認事項は「捕球を認める段階、声かけとネット際の安全」。
+sidebar:
+  order: 70
 ---
 
 <!-- ABOUTME: 小学校3・4年生の体育「ネット型ゲームでボールをつないで返す」の教材です。 -->

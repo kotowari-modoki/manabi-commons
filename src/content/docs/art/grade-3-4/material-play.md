@@ -17,6 +17,8 @@ review:
 content_status:
   claim_status: tentative
   update_note: 材料実験を記録する既存教材を踏まえ、材料と場所から次の遊び方を思い付く中学年の活動を追加。
+sidebar:
+  order: 10
 ---
 
 <!-- ABOUTME: 身近な材料と置く場所から発想する造形遊びです。 -->

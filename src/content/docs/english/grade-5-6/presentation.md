@@ -19,6 +19,8 @@ review:
 content_status:
   claim_status: tentative
   update_note: 思い出と希望を絵で整理し、聞き手が受け取った内容を返す活動を追加。
+sidebar:
+  order: 70
 ---
 
 転校してきた友だちに、学校の行事のことを教えるとしたら、どの場面を話したいですか。聞く人の頭にその場面が浮かぶように、絵を一枚用意しましょう。

@@ -19,6 +19,8 @@ review:
 content_status:
   claim_status: tentative
   update_note: 二つの角がある町の地図を使い、案内を聞いて場所を確かめる活動を追加。
+sidebar:
+  order: 30
 ---
 
 町に初めて来た友だちを、駅から案内しましょう。まず先生や友だちに “Go straight.”（まっすぐ進んで）、“Turn left.”（左に曲がって）、“Turn right.”（右に曲がって）と言ってもらい、手を動かしてみよう。

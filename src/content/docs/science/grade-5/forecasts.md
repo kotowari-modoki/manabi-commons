@@ -21,6 +21,8 @@ content_status:
   claim_status: tentative
   related_pages: [/science/]
   update_note: 小5理科の概説で紹介している内容を単元教材として新規追加。
+sidebar:
+  order: 10
 ---
 
 <!-- ABOUTME: 時刻の異なる衛星とレーダーの記録から天気を予想します。 -->

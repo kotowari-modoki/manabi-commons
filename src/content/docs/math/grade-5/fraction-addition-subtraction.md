@@ -22,6 +22,8 @@ content_status:
   related_pages:
     - /math/grade-5-cosmo-quest/
   update_note: テープの目盛りをそろえ、分数の大小と加減を一緒に考える単元を追加。
+sidebar:
+  order: 50
 ---
 
 同じ1 mのテープを2本用意し、1本は3等分、もう1本は4等分します。2/3 mと3/4 mではどちらが長いでしょう。分けた一切れの長さがちがうので、切れ数だけでは決められません。

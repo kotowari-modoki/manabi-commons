@@ -19,6 +19,8 @@ review:
 content_status:
   claim_status: tentative
   update_note: 初版。日本地図で47都道府県の名前と場所を結び付けます。
+sidebar:
+  order: 10
 ---
 
 <!-- ABOUTME: 日本地図で47都道府県の名前と場所を結び付けます。 -->

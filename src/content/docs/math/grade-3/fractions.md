@@ -17,6 +17,8 @@ review:
 content_status:
   claim_status: tentative
   update_note: 分数で長さを表そうを扱う小学3年生向けの新規教材。
+sidebar:
+  order: 100
 ---
 
 ## ものさしの1区切りは何 m？

@@ -21,6 +21,8 @@ content_status:
   related_pages:
     - /math/grade-5-cosmo-quest/
   update_note: 1 mあたりの重さとテープの長さを使って、小数をかける・小数でわる意味を説明する単元を追加。
+sidebar:
+  order: 10
 ---
 
 1 mで2.4 gの、どこも同じ太さの糸があります。0.6 m分の重さを予想しましょう。1 mより短いので、2.4 gより軽くなるはずです。

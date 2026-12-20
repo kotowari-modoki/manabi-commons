@@ -20,6 +20,8 @@ content_status:
   related_pages:
     - /english/elementary-foreign-language-summary/
   update_note: 初版。絵を見せながら好きなものを短く紹介し、聞き手が聞き取ったものを示す活動を追加。
+sidebar:
+  order: 50
 ---
 
 <!-- ABOUTME: 身近な場所や遊びを一つ選んで、絵を使った短い発表をします。 -->

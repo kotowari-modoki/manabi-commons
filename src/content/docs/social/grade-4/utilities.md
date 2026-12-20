@@ -19,6 +19,8 @@ review:
 content_status:
   claim_status: tentative
   update_note: 初版。横浜の水道を例に、水を届ける道すじと人の仕事をたどります。
+sidebar:
+  order: 20
 ---
 
 <!-- ABOUTME: 横浜の水道を例に、水を届ける道すじと人の仕事をたどります。 -->

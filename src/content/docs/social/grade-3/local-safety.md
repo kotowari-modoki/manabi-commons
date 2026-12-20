@@ -20,6 +20,8 @@ content_status:
   claim_status: tentative
   related_pages: [/social/field-trip-notebook/]
   update_note: 初版。緊急時の連絡と、ふだんの防火・交通安全・見守りの協力を扱う。
+sidebar:
+  order: 40
 ---
 
 <!-- ABOUTME: 火災と交通事故について、緊急時の対応と日頃の予防を読み分けます。 -->

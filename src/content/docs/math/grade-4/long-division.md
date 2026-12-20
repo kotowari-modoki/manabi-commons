@@ -18,6 +18,8 @@ content_status:
   claim_status: tentative
   related_pages: [math/sho4-hissan-practice]
   update_note: 既存の筆算練習の1けたでわる例に続けて、2けたでわるときの商の見当と直し方を扱う補完教材。
+sidebar:
+  order: 40
 ---
 
 156まいのカードを24まいずつ束にします。何束できて、何まいあまるでしょう。[4年生からの筆算練習](/manabi-commons/math/sho4-hissan-practice/)で使った「立てる、かける、ひく、おろす」を、2けたでわるときにも使います。

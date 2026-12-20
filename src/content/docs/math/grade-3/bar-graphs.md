@@ -17,6 +17,8 @@ review:
 content_status:
   claim_status: tentative
   update_note: 調査から作図までを小3の算数として学べる新規教材。
+sidebar:
+  order: 60
 ---
 
 ## 一人ひとつずつ調べよう

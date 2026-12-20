@@ -19,6 +19,8 @@ content_status:
   related_pages:
     - /science/
   update_note: 音の大きさと震え方、糸を伝わる震えを比べる新規教材。
+sidebar:
+  order: 60
 ---
 
 <!-- ABOUTME: たいこの上の紙の動きと糸電話の聞こえ方から、音と物のふるえのつながりを調べます。 -->

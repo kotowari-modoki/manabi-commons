@@ -19,6 +19,8 @@ review:
 content_status:
   claim_status: tentative
   update_note: 各学年で学ぶ単位の関係を小6で振り返る新規教材。
+sidebar:
+  order: 120
 ---
 
 ## 1 mと100 cmは同じ長さ

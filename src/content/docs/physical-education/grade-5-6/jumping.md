@@ -19,6 +19,8 @@ review:
 content_status:
   claim_status: tentative
   update_note: 二つの跳躍の方向・助走・着地を比べる高学年教材を追加。
+sidebar:
+  order: 50
 ---
 
 <!-- ABOUTME: 走り幅跳び・走り高跳びの助走と踏切りを扱う小学校5・6年生の教材です。 -->
