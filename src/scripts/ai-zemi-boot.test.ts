@@ -1104,7 +1104,8 @@ describe('lesson navigation', () => {
 
 describe('island navigation', () => {
   it('filters remaining units per island, keeping unfinished work and reopening the list at mastery', () => {
-    document.body.innerHTML = '<div data-az-curriculum-map></div>';
+    document.body.innerHTML = `<div data-az-curriculum-map></div>
+      <section data-az-complete-box="day-2-research-skills"><button data-az-stamp-btn="wakatta"></button></section>`;
     bootAiZemi();
     const island = document.getElementById('island-day-2')!;
     const toggle = () => island.querySelector<HTMLInputElement>('.az-remaining input');
@@ -1115,25 +1116,28 @@ describe('island navigation', () => {
     expect(toggle()).toBeNull();
     MASTERY_CURRICULUM[1].units[0].questionIds!.forEach(id => solve(id));
     solve('az-detective-56-1');
-    expect(visible()).toHaveLength(4);
-    expect(island.querySelector('.az-remaining')?.textContent).toContain('のこり3単元');
+    expect(visible()).toHaveLength(5);
+    expect(island.querySelector('.az-remaining')?.textContent).toContain('のこり4単元');
     const saved = localStorage.getItem(STORAGE_KEYS.storeV2);
     toggle()!.click();
-    expect(visible()).toHaveLength(3);
+    expect(visible()).toHaveLength(4);
     expect(visible()[0].classList.contains('az-unit-card--in_progress')).toBe(true);
     expect(document.querySelectorAll('#island-day-1 .az-unit-card:not([hidden])')).toHaveLength(10);
     toggle()!.click();
-    expect(visible()).toHaveLength(4);
+    expect(visible()).toHaveLength(5);
     expect(localStorage.getItem(STORAGE_KEYS.storeV2)).toBe(saved);
     toggle()!.click();
     MASTERY_CURRICULUM[1].units[1].questionIds!.slice(1).forEach(id => solve(id));
     expect(toggle()?.checked).toBe(true);
-    expect(visible()).toHaveLength(2);
+    expect(visible()).toHaveLength(3);
     for (const unit of MASTERY_CURRICULUM[1].units.slice(2)) {
       unit.questionIds?.forEach(solve);
     }
+    // The research skills feature also needs its paper mission stamp.
+    expect(visible()).toHaveLength(1);
+    document.querySelector<HTMLButtonElement>('[data-az-stamp-btn]')!.click();
     expect(toggle()).toBeNull();
-    expect(visible()).toHaveLength(4);
+    expect(visible()).toHaveLength(5);
   });
 
   it('links directly to each island’s next unit, keeping the full island list one tap away', () => {
@@ -1177,7 +1181,7 @@ describe('island navigation', () => {
     bootAiZemi();
     const [first, second] = document.querySelectorAll('[data-az-island]');
     expect(first.textContent).toContain('0 / 10');
-    expect(second.textContent).toContain('0 / 4');
+    expect(second.textContent).toContain('0 / 5');
     expect(first.textContent).toContain('おすすめ');
     function solve(id: string) {
       document.dispatchEvent(new CustomEvent('manabi:quiz-answer', { detail: { id, area: 'day-2', correct: true } }));
@@ -1192,10 +1196,10 @@ describe('island navigation', () => {
     expect(island.querySelector<HTMLAnchorElement>('.az-island-goal')?.href).toBe(next()?.href);
     expect(next()?.textContent).toContain('1/6');
     MASTERY_CURRICULUM[1].units[1].questionIds!.slice(1).forEach(id => solve(id));
-    expect(second.textContent).toContain('1 / 4');
+    expect(second.textContent).toContain('1 / 5');
     expect(next()?.hash).toBe('#step-1');
     expect(first.textContent).toContain('おすすめ');
-    expect(island.querySelectorAll('a.az-unit-card')).toHaveLength(4);
+    expect(island.querySelectorAll('a.az-unit-card')).toHaveLength(5);
   });
 
   it('keeps completed islands open for review and links both ends of the route', () => {

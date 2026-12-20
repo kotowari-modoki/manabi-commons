@@ -159,6 +159,7 @@ export default defineConfig({
             "ai-zemi/day-2-ai-detective",
             "ai-zemi/unit-graph-detective",
             "ai-zemi/unit-source-check",
+            "ai-zemi/unit-research-skills",
             "ai-zemi/day-3-world-simulator",
             "ai-zemi/unit-eco-power-lab",
             "ai-zemi/unit-ecosystem-lab",

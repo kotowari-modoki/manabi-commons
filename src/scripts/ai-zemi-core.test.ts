@@ -681,9 +681,9 @@ describe('Phase 3: base level, point shop, avatar, pet abilities, and co-study t
     let p = createEmptyProfile();
     const initial = deriveCurriculumProgress(p);
     expect(initial.categories).toHaveLength(5);
-    expect(initial.totalCount).toBe(30);
-    expect(initial.availableCount).toBe(30);
-    expect(initial.categories.map((category) => category.availableCount)).toEqual([10, 4, 8, 4, 4]);
+    expect(initial.totalCount).toBe(31);
+    expect(initial.availableCount).toBe(31);
+    expect(initial.categories.map((category) => category.availableCount)).toEqual([10, 5, 8, 4, 4]);
     expect(initial.masteredCount).toBe(0);
     expect(initial.categories[0].units[0].isRecommended).toBe(true);
     expect(initial.categories[0].units[1].isRecommended).toBe(false);
@@ -752,6 +752,22 @@ describe('Phase 3: base level, point shop, avatar, pet abilities, and co-study t
       }
       expect(deriveCurriculumProgress(profile).masteredCount).toBe(index + 1);
     }
+  });
+
+  it('masters the research skills feature only after every choice question and the paper mission', () => {
+    let profile = createEmptyProfile();
+    const unit = () => deriveCurriculumProgress(profile).categories[1].units.find(u => u.id === 'research-skills');
+    expect(unit()?.step).toBe('special');
+    expect(unit()?.href).toBe('/manabi-commons/ai-zemi/unit-research-skills/');
+    expect(unit()?.totalQuestions).toBe(6);
+    for (const questionId of unit()!.questionIds!) {
+      profile = recordAnswer(profile, {
+        questionId, area: 'day-2', band: '3-4', tags: ['reading'], correct: true, choiceCount: 3,
+      }).profile;
+    }
+    expect(unit()?.status).toBe('in_progress');
+    profile = recordMission(profile, { missionId: 'day-2-research-skills', stamp: 'wakatta' }).profile;
+    expect(unit()?.status).toBe('mastered');
   });
 
   it('keeps the experiment notebook and paper prototype stamps independent of earlier fieldwork', () => {

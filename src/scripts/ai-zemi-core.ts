@@ -1873,6 +1873,16 @@ export const MASTERY_CURRICULUM: CurriculumCategory[] = [
         href: '/manabi-commons/ai-zemi/unit-source-check/',
         questionIds: ['az-source-primary', 'az-source-cross', 'az-source-ai-limit'],
       },
+      {
+        id: 'research-skills', categoryId: 'day-2', step: 'special',
+        title: '調べるワザ', shortDesc: '図書館・辞典・検索語・公式ページ・引用を使い分けよう',
+        href: '/manabi-commons/ai-zemi/unit-research-skills/',
+        questionIds: [
+          'az-research-shelf', 'az-research-dictionary', 'az-research-search-words',
+          'az-research-official', 'az-research-quote', 'az-research-web-source',
+        ],
+        missionId: 'day-2-research-skills',
+      },
     ],
   },
   {

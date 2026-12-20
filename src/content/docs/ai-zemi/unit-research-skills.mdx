@@ -1,0 +1,290 @@
+---
+# ABOUTME: AIゼミ「② 見ぬく力」の特集「調べるワザ」です。図書館・辞典・検索語・公式ページ・引用を扱います。
+# ABOUTME: 6問の三択で道具の使い分けを確かめ、紙のミッションで自分の問いを調べる手順を記録します。
+title: "特集　調べるワザ"
+description: 図書館のたな、二つの辞典、検索語、公式ページ、引用と出典。知りたいことに合わせて、調べる道具を使い分けよう。
+template: splash
+sidebar:
+  label: "特集：調べるワザ"
+learning_context:
+  grade: 小学3〜6年（6問目のWebの出典は小学5〜6年の発展）
+  subject: 国語・総合的な学習の時間・情報活用
+  unit: 図書館・辞典・検索・公式情報・引用を使い分けて調べる
+  curriculum_ref: "小学校学習指導要領（平成29年告示）国語 第3学年及び第4学年 知識及び技能 (2) イ（引用の仕方や出典の示し方、辞書や事典の使い方）、第5学年及び第6学年 知識及び技能 (2) イ、総則 第2の2 (1) 情報活用能力、総則 第3の1 (7) 学校図書館の活用、総合的な学習の時間 第3の2 (3) に関連"
+  prerequisite: 五十音のじゅんばんがわかる
+review:
+  source_ref:
+    - "文部科学省『小学校学習指導要領（平成29年告示）』総則・国語・総合的な学習の時間 https://www.mext.go.jp/content/20230120-mxt_kyoiku02-100002604_01.pdf"
+    - "文部科学省『小学校学習指導要領（平成29年告示）解説 国語編』 https://www.mext.go.jp/content/20220606-mxt_kyoiku02-100002607_002.pdf"
+    - "文部科学省『学校図書館ガイドライン』 https://www.mext.go.jp/a_menu/shotou/dokusho/link/1380599.htm"
+    - "国立国会図書館 国際子ども図書館『図書館へ行こう』（NDCの読み方、館ごとの違い） https://www.kodomo.go.jp/guide/kids/research/library.html"
+    - "国立国会図書館 国際子ども図書館『インターネットで調べる』 https://www.kodomo.go.jp/guide/kids/research/internet.html"
+    - "国立国会図書館 国際子ども図書館『調べるための本を知ろう』（本の情報の記録） https://www.kodomo.go.jp/guide/kids/research/book.html"
+  ai_process: [structure, synthesize, compare, fact_check]
+  confidence: medium
+  human_review: required
+  safety_review: required
+  age_level_review: required
+content_status:
+  claim_status: tentative
+  related_pages:
+    - /japanese/grade-3/library-shelves/
+    - /japanese/grade-3-4/dictionaries/
+    - /japanese/grade-3-4/citations/
+    - /integrated-studies/grade-3-6/search-words/
+    - /japanese/grade-5-6/online-sources/
+    - /ai-zemi/unit-source-check/
+  update_note: "② 見ぬく力の特集として新規作成。教科書ページ5本（図書館のたな、二つの辞典、引用と出典、検索語、Webの出典）の要点を6問の三択にまとめ、紙のミッションで自分の問いを調べる手順を記録する。図書館・科学館・資料はすべて練習用の作り話。NDCの番号は探し方の一例で、図書館によってならべ方がちがうことを本文に書いた。"
+---
+
+import AiZemiBoot from '../../../components/AiZemiBoot.astro';
+import Quiz from '../../../components/Quiz.astro';
+
+<div class="az-shell">
+
+<nav class="az-topbar" aria-label="AIゼミ ナビゲーション">
+  <a class="az-back-link" href="/manabi-commons/ai-zemi/">← 探検基地にもどる</a>
+  <a class="az-step-pill" href="/manabi-commons/ai-zemi/unit-source-check/">② 見ぬく力の Step 4 へ</a>
+</nav>
+
+<details class="az-review-banner">
+  <summary>保護者の方へ（レビュー前の教材）</summary>
+  <p>対象は小学3〜6年、6問目（Webの記事の出典）は小学5〜6年の発展です。図書館・科学館・資料はすべて練習用の作り話で、このページだけで練習できます。紙のミッションでインターネットを使う場合は、学校やご家庭の約束のもとで、大人の方がいっしょに見てください。内容・安全性・学年に合った表現について、人による確認を予定しています。</p>
+</details>
+
+<section class="az-hero">
+  <span class="az-hero-kicker">② 見ぬく力 ・ 特集</span>
+  <p>知りたいことがあったら、どこで調べる？　本のたな、辞典、インターネット。<strong>問いに合う道具をえらぶ</strong>と、早く、たしかに調べられるよ。</p>
+  <p>6つのワザを三択でたしかめたら、さいごに紙のミッションで、自分の問いを調べてみよう。</p>
+</section>
+
+<div class="az-practice">
+
+<div class="az-problem">
+
+## ワザ1　図書館は、なかまの番号でさがす
+
+多くの図書館では、本を中身でなかま分けしているよ。これを<ruby>分類<rt>ぶんるい</rt></ruby>というよ。0から9までの十のなかまに分ける方法がよく使われているよ。番号はおぼえなくていいよ。入口の地図を見よう。
+
+| 番号 | なかま |
+| --- | --- |
+| 2 | <ruby>歴史<rt>れきし</rt></ruby>・地理（昔のこと、国や地いき） |
+| 4 | <ruby>自然科学<rt>しぜんかがく</rt></ruby>（生き物や星など） |
+| 9 | 文学（物語や詩など） |
+
+<details class="az-hint">
+  <summary>ヒントを見る</summary>
+  <p>知りたいのは、本当の星の動きだね。お話の本をさがしているのかな？</p>
+</details>
+
+<Quiz
+  id="az-research-shelf"
+  area="day-2"
+  tags={['reading']}
+  question="夜空の星がどう動くのか知りたいよ。入口の地図を見て、まずどのたなに行く？"
+  choices={[
+    '9の文学（物語や詩など）のたな',
+    '2の歴史・地理（昔のことや地いき）のたな',
+    '4の自然科学（生き物や星など）のたな',
+  ]}
+  answer={2}
+  explanation="星の動きは、自然のしくみだから4のたなだよ。星が出てくるお話の本なら9のたなにあるかもしれないね。ならべ方は図書館によってちがうから、見つからないときは、図書館の人に聞こう。"
+/>
+
+<p><a href="/manabi-commons/japanese/grade-3/library-shelves/">教科書：図書館で、たなの番号をたどろう</a></p>
+
+</div>
+
+<div class="az-problem">
+
+## ワザ2　二つの辞典を使い分ける
+
+言葉の意味を知りたいときは<ruby>国語辞典<rt>こくごじてん</rt></ruby>、漢字の読みや意味を知りたいときは<ruby>漢字辞典<rt>かんじじてん</rt></ruby>を使うよ。国語辞典は、言葉が五十音のじゅんにならんでいるよ。
+
+<details class="az-hint">
+  <summary>ヒントを見る</summary>
+  <p>読み方がわからないと、五十音のじゅんではさがせないね。読みを使わない引き方はどれかな？</p>
+</details>
+
+<Quiz
+  id="az-research-dictionary"
+  area="day-2"
+  tags={['reading']}
+  question="「晴」という字の読み方がわからないよ。どうやってさがす？"
+  choices={[
+    '漢字辞典で、部首や画数のさくいんを使う',
+    '漢字辞典で、読み方のさくいんを使う',
+    '国語辞典で、五十音のじゅんにさがす',
+  ]}
+  answer={0}
+  explanation="読み方がわからなくても、字の形からさがせるよ。「晴」なら、部首の「日（ひへん）」や、全部の画数の12画から引けるね。読み方のさくいんや国語辞典は、読みを知っているときに使えるよ。"
+/>
+
+<p><a href="/manabi-commons/japanese/grade-3-4/dictionaries/">教科書：二つの辞典で、言葉のなぞをとこう</a></p>
+
+</div>
+
+<div class="az-problem">
+
+## ワザ3　検索語は、足したり言いかえたりする
+
+インターネットでさがすときに使うことばを<ruby>検索語<rt>けんさくご</rt></ruby>というよ。多すぎたら言葉を足す。少なすぎたら、お知らせに書いてありそうな言葉に言いかえる。インターネットを使うときは、大人といっしょにね。
+
+<details class="az-hint">
+  <summary>ヒントを見る</summary>
+  <p>80件は多すぎるね。知りたいのは、科学館の何かな？</p>
+</details>
+
+<Quiz
+  id="az-research-search-words"
+  area="day-2"
+  tags={['ai-check', 'reading']}
+  question="「くもいろ科学館」でさがしたら、動画やおみやげの話まで80件（けん）も出たよ。何時に開くか知りたいとき、つぎはどうする？"
+  choices={[
+    '「科学館」だけにして、もっと広くさがす',
+    '館の名前に「開館時間」を足して、さがす',
+    'いちばん上に出たページを、そのまま信じる',
+  ]}
+  answer={1}
+  explanation="知りたいことを表す言葉を足すと、合うページがしぼれるよ。言葉をへらすと、もっと多くなってしまうね。いちばん上に出たページが、いつも正しいとはかぎらないよ。"
+/>
+
+<p><a href="/manabi-commons/integrated-studies/grade-3-6/search-words/">教科書：ことばを変えて、公式ページをさがそう</a></p>
+
+</div>
+
+<div class="az-problem">
+
+## ワザ4　だれが、いつのことを知らせている？
+
+科学館が自分で出しているページを、<ruby>公式<rt>こうしき</rt></ruby>ページというよ。予定は変わることがあるから、「だれが出したか」と「いつのことか」の両方を見よう。
+
+<details class="az-hint">
+  <summary>ヒントを見る</summary>
+  <p>時間を決めるのは、だれかな？　それは今年の話かな、去年の話かな？</p>
+</details>
+
+<Quiz
+  id="az-research-official"
+  area="day-2"
+  tags={['ai-check', 'reading']}
+  question="今年の6月14日に、科学館が何時に開くか知りたいよ。いちばんたよりになるのはどれ？"
+  choices={[
+    '町の新聞社が書いた「ふだんは朝9時に開く」',
+    '科学館が出した、去年の6月14日のお知らせ',
+    '科学館が出した、今年の6月14日の時間のお知らせ',
+  ]}
+  answer={2}
+  explanation="時間を決める科学館が、行く日のことを知らせているものがいちばんたよりになるよ。新聞社の話は「ふだん」のこと。去年のお知らせは公式でも、今年の予定とはかぎらないね。"
+/>
+
+</div>
+
+<div class="az-problem">
+
+## ワザ5　本の言葉は「　」で写して、出どころを書く
+
+本の言葉をそのまま使うことを<ruby>引用<rt>いんよう</rt></ruby>というよ。言葉を変えずに「　」でかこもう。どこで見つけたかを<ruby>出典<rt>しゅってん</rt></ruby>というよ。書いた人、本の題、ページを書いておくと、読んだ人も同じところを開けるね。
+
+<details class="az-hint">
+  <summary>ヒントを見る</summary>
+  <p>あとで読んだ人が、「本に書いてあること」と「自分の考え」を見分けられるかな？</p>
+</details>
+
+<Quiz
+  id="az-research-quote"
+  area="day-2"
+  tags={['reading']}
+  question="本の一文をメモに引用するよ。正しい書き方はどれ？"
+  choices={[
+    '言葉を変えずに「　」でかこみ、題とページも書く',
+    '読みやすく言葉を少し変えて、「　」でかこむ',
+    '自分の考えも同じ「　」の中に、続けて書く',
+  ]}
+  answer={0}
+  explanation="引用は、言葉や「、」「。」も変えずに写すよ。自分の考えは「　」の外に分けて書こう。そうすると、本が言っていることと、自分が考えたことの両方が伝わるね。"
+/>
+
+<p><a href="/manabi-commons/japanese/grade-3-4/citations/">教科書：本の言葉と自分の考えを、メモに分けよう</a></p>
+
+</div>
+
+<div class="az-problem">
+
+## ワザ6　Webの記事の出どころも書く（小5・6）
+
+Webの記事から引用するときも、出典を書くよ。Webのページは、あとで書きかえられることもあるね。だから、いつ読んだかも書いておこう。読んだ日を<ruby>閲覧日<rt>えつらんび</rt></ruby>というよ。
+
+<details class="az-hint">
+  <summary>ヒントを見る</summary>
+  <p>読んだ人が、同じ記事をもう一度見つけるには、何がわかればいいかな？</p>
+</details>
+
+<Quiz
+  id="az-research-web-source"
+  area="day-2"
+  tags={['ai-check', 'reading']}
+  question="Webの記事の一文を、自分の考えを説明するために引用したよ。出典に書くとよいのはどれ？"
+  choices={[
+    '記事を見つけたときに使った検索語',
+    '書いた人・記事の題・URL・読んだ日',
+    '記事についた「いいね」の数と日づけ',
+  ]}
+  answer={1}
+  explanation="書いた人、題、URL（ページのアドレス）、閲覧日があれば、読んだ人も同じ記事をたどれるよ。検索語や「いいね」の数では、どの記事かわからないね。絵や写真を使うときは、使ってよいかの約束も先にたしかめよう。"
+/>
+
+<p><a href="/manabi-commons/japanese/grade-5-6/online-sources/">教科書：Webの文や絵を、どう使う？</a></p>
+
+</div>
+
+</div>
+
+<section class="az-section-box" id="research-mission">
+  <span class="az-card-tag">紙とえんぴつのミッション</span>
+  <h2>自分の問いを、ワザを使って調べよう</h2>
+  <p>知りたいことを1つえらんで、紙に5つのらんを作ろう。思いつかないときは、下のれいから1つえらんでね。</p>
+  <ul>
+    <li>カモの足の水かきは、どこにあるのかな？</li>
+    <li>「目を通す」って、どんな意味かな？</li>
+    <li>学校の図書室で、星の本はどのたなにあるかな？</li>
+  </ul>
+
+  <ol>
+    <li><strong>問い</strong>：知りたいことを1文で書く。</li>
+    <li><strong>道具</strong>：図書館のたな、国語辞典、漢字辞典、インターネットのどれを使ったか。えらんだわけも書く。</li>
+    <li><strong>さがし方</strong>：たなの番号、辞典で引いた言葉、検索語など。うまくいかなかったさがし方も書いてよいよ。</li>
+    <li><strong>見つけたところ</strong>：本なら書いた人・題・ページ。Webならだれが出したページか、ページの名前、読んだ日。</li>
+    <li><strong>引用と考え</strong>：見つけた言葉を「　」で1文写す。自分の考えは「　」の外に書く。</li>
+  </ol>
+
+  <div class="az-howto">
+    <p class="az-howto-title">安心して調べるための約束</p>
+    <p>インターネットを使うときは、学校やおうちのきまりを守って、大人といっしょに使おう。検索語に、自分や友だちの名前、住所、学校の名前は入れないよ。見つからなくてもだいじょうぶ。「まだわからない」「図書館の人に聞いてみる」と書けば、それも大切な記録だよ。</p>
+  </div>
+
+  <details>
+    <summary>書き方のれいを見る</summary>
+    <p>① カモの足の水かきは、どこにあるのかな？<br />
+    ② 図書館のたな。生き物のことだから、4の自然科学のたなをえらんだ。<br />
+    ③ 4のたなから鳥の本をさがした。1さつ目には足の絵がなかったので、図書館の人に聞いて、図かんのたなに行った。<br />
+    ④ （本の書いた人・題・ページを書く）<br />
+    ⑤ 「（本の言葉をそのまま1文）」。自分の考え：足のつくりは、泳ぐのに役立っていそうだ。</p>
+  </details>
+</section>
+
+<section class="az-complete-box" data-az-complete-box="day-2-research-skills">
+  <h2 style="margin:0;">🏁 調べるワザのミッションスタンプ</h2>
+  <p class="az-complete-status" data-az-complete-status>5つのらんを紙に書けたら、今日の調べものに合うスタンプをえらぼう。</p>
+  <div class="az-stamp-row">
+    <button type="button" class="az-stamp-btn" data-az-stamp-btn="wakatta" aria-pressed="false">💡 わかった！</button>
+    <button type="button" class="az-stamp-btn" data-az-stamp-btn="omoshiroi" aria-pressed="false">✨ おもしろかった！</button>
+    <button type="button" class="az-stamp-btn" data-az-stamp-btn="shirabetai" aria-pressed="false">🔎 もっと調べたい</button>
+  </div>
+</section>
+
+<a class="az-cta" href="/manabi-commons/ai-zemi/">探検基地で単元マップを見る →</a>
+
+</div>
+
+<AiZemiBoot />
