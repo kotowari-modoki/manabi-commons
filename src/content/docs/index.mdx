@@ -3,22 +3,42 @@ title: まなびコモンズ
 description: 公開中の学習コンテンツに、トップページからすぐたどり着ける無料教科書サイトです。
 template: splash # Remove or comment out this line to display the site sidebar on this page.
 hero:
-  tagline: 小学生・中学生向けの学習コンテンツを、目的に合わせてすぐ見つけられます。
+  tagline: 小学生・中学生向けの無料教科書です。今日、何を学ぶ？
   image:
     file: ../../assets/houston.webp
   actions:
+    - text: 教科からさがす
+      link: "#公開中のコンテンツ"
+      icon: down-arrow
+    - text: 学年からさがす
+      link: "#学年目的からさがす"
+      icon: down-arrow
+    - text: ふしぎから考える
+      link: /manabi-commons/integrated-studies/grade-3-6/park-bench/
+      icon: right-arrow
+      attrs:
+        class: home-inquiry
     - text: 算数を学ぶ
       link: /manabi-commons/math/elementary-math-overview/
-      icon: right-arrow
+      variant: minimal
     - text: 国語を学ぶ
       link: /manabi-commons/japanese/
-      icon: right-arrow
+      variant: minimal
     - text: 体育で体を動かす
       link: /manabi-commons/physical-education/
-      icon: right-arrow
+      variant: minimal
 ---
 
-import { Card, CardGrid } from '@astrojs/starlight/components';
+import { Card, CardGrid, LinkButton } from '@astrojs/starlight/components';
+
+<section class="home-feature" aria-labelledby="bench-question">
+  <p><strong>ひとつのふしぎ</strong>　小3〜6　<span>紙とえんぴつでできる</span></p>
+  <h2 id="bench-question">公園にベンチをもうひとつ。<span>きみならどこにおく？</span></h2>
+  <div class="home-feature-links">
+    <LinkButton href="/manabi-commons/integrated-studies/grade-3-6/park-bench/" icon="right-arrow">考えてみる</LinkButton>
+    <a href="/manabi-commons/integrated-studies/grade-3-6/park-bench/#guide">おうちの方・先生へ</a>
+  </div>
+</section>
 
 ## 公開中のコンテンツ
 
