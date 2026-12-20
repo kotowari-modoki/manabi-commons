@@ -1714,6 +1714,8 @@ export interface DerivedCurriculumUnit extends CurriculumUnit {
   status: MasteryStatus;
   solvedCount: number;
   totalQuestions: number;
+  nextQuestionId: string | null;
+  missionDone: boolean;
   isRecommended: boolean;
 }
 
@@ -2045,7 +2047,8 @@ export function deriveCurriculumProgress(profile: AiZemiProfileV2): CurriculumPr
 
       const qIds = unit.questionIds ?? [];
       const totalQuestions = qIds.length;
-      const solvedCount = qIds.filter((qid) => hasSolvedQuestion(profile, qid)).length;
+      const remaining = qIds.filter((qid) => !hasSolvedQuestion(profile, qid));
+      const solvedCount = totalQuestions - remaining.length;
       const attemptedCount = qIds.filter((qid) => Boolean(findQuestionRecord(profile, qid))).length;
       const missionDone = unit.missionId
         ? Boolean(profile.missions[unit.missionId]?.completedAt || profile.missions[unit.missionId]?.legacyRecordedAt)
@@ -2082,6 +2085,8 @@ export function deriveCurriculumProgress(profile: AiZemiProfileV2): CurriculumPr
         status,
         solvedCount,
         totalQuestions,
+        nextQuestionId: remaining[0] ?? null,
+        missionDone,
         isRecommended,
       };
       if (isRecommended && !globalRecommended) {

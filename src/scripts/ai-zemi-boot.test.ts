@@ -85,6 +85,33 @@ describe('practice navigation', () => {
     expect(review.map(p => p.hidden)).toEqual([false, true, true]);
   });
 
+  it('offers the earliest skipped problem only after the last answer, without duplicating the previous button', () => {
+    const [one, two, three] = mount();
+    bootAiZemi();
+    const next = button('.az-practice-next');
+    const prev = button('.az-practice-prev');
+    button('[data-az-question-id="az-detective-test"]').click();
+    expect(next.hidden).toBe(true);
+    button('[data-az-claim-btn]').click();
+    expect(three.hidden).toBe(false);
+    expect(next.hidden).toBe(false);
+    expect(next.textContent).toContain('1問目にもどる');
+    expect(prev.hidden).toBe(false);
+    next.click();
+    expect(one.hidden).toBe(false);
+    expect(next.textContent).toContain('次の問題');
+    document.dispatchEvent(new CustomEvent('manabi:quiz-answer', { detail: { id: 'az-test', correct: true } }));
+    button('[data-az-question-id="az-detective-test"]').click();
+    expect(prev.hidden).toBe(true);
+    expect(next.textContent).toContain('2問目にもどる');
+    next.click();
+    expect(two.hidden).toBe(false);
+    button('[data-az-fact-btn]').click();
+    next.click();
+    expect(next.hidden).toBe(true);
+    expect(prev.hidden).toBe(false);
+  });
+
   it('honors links to headings on entry and on hash change', () => {
     const [one, two] = mount();
     window.history.replaceState(null, '', '#メモ');
@@ -453,17 +480,88 @@ describe('lesson navigation', () => {
   const home = '/manabi-commons/ai-zemi/';
   afterEach(() => window.history.replaceState(null, '', '/'));
 
-  function mount(path: string) {
+  function mount(path: string, lesson = '') {
     window.history.replaceState(null, '', home + path);
     document.body.innerHTML = `
       <div class="az-shell">
         <nav class="az-topbar"><a class="az-back-link" href="${home}">探検基地</a></nav>
+        ${lesson}
         <a class="az-cta" href="${home}">探検基地</a>
         <a class="az-cta az-cta--secondary" href="${home}day-2-ai-detective/">Day 2 へ →</a>
       </div>`;
     bootAiZemi();
     return document.querySelector<HTMLElement>('.az-lesson-route')!;
   }
+
+  it('returns to the first unfinished question in each step without submitting or resetting an answer', () => {
+    const route = mount('day-1-foundations/#step-2', MASTERY_CURRICULUM[0].units.slice(0, 2).map(unit => `
+      <div id="step-${unit.step}" class="az-step-section"><div class="az-practice">
+        ${unit.questionIds!.map(id => `<div class="az-problem"><div data-quiz-id="${id}"></div></div>`).join('')}
+      </div></div>`).join(''));
+    const solve = (id: string) => document.dispatchEvent(new CustomEvent('manabi:quiz-answer', {
+      detail: { id, area: 'day-1', correct: true },
+    }));
+    solve('az-d1-34-q1');
+    solve('az-d1-34-q3');
+    expect(document.querySelectorAll('.az-lesson-notice + .az-lesson-route')).toHaveLength(1);
+    expect(document.querySelector('.az-lesson-notice [role="status"]')?.textContent).toContain('ナイス発見');
+    const rows = () => route.querySelectorAll('.az-lesson-checks [role="group"]');
+    expect(rows()).toHaveLength(2);
+    expect(rows()[0].textContent).toContain('2問目へ');
+    expect(rows()[1].textContent).toContain('1問目へ');
+    const before = localStorage.getItem(STORAGE_KEYS.storeV2);
+    rows()[0].querySelector('button')!.click();
+    expect(document.activeElement).toBe(document.querySelector('[data-az-question-id="az-d1-34-q2"]'));
+    expect(document.querySelector('#step-2 [aria-current]')?.textContent).toBe('1');
+    document.querySelector<HTMLButtonElement>('#step-1 .az-practice-toggle')!.click();
+    rows()[0].querySelector('button')!.click();
+    expect(document.activeElement).toBe(document.getElementById('review-az-d1-34-q2'));
+    expect(document.querySelectorAll('#step-1 .az-problem:not([hidden])')).toHaveLength(3);
+    expect(localStorage.getItem(STORAGE_KEYS.storeV2)).toBe(before);
+    solve('az-d1-34-q2');
+    expect(rows()[0].querySelector('button')).toBeNull();
+    expect(rows()[0].textContent).toContain('マスター');
+    expect(rows()[1].querySelector('button')).toBeTruthy();
+  });
+
+  it('points to the reflection when all the questions are solved, then clears the action after stamping', () => {
+    const route = mount('day-5-future-news/', `
+      <section data-az-complete-box="day-5"><button data-az-stamp-btn="wakatta">わかった</button></section>
+      <div data-az-curriculum-map></div>
+      <div data-az-study><span data-az-study-label></span><h2></h2><p></p><a data-az-study-link><span></span></a></div>`);
+    for (const id of ['az-d5-fact-1', 'az-d5-fact-2', 'az-d5-q1']) {
+      document.dispatchEvent(new CustomEvent('manabi:quiz-answer', { detail: { id, area: 'day-5', correct: true } }));
+    }
+    const action = route.querySelector<HTMLButtonElement>('.az-lesson-checks button')!;
+    expect(action.textContent).toContain('ふり返り');
+    expect(document.querySelector('[data-az-study-label]')?.textContent).toContain('スタンプ');
+    expect(document.querySelector('#island-day-5 .az-unit-state')?.textContent).toContain('スタンプ');
+    action.click();
+    expect(document.activeElement).toBe(document.querySelector('[data-az-complete-box]'));
+    document.querySelector<HTMLButtonElement>('[data-az-stamp-btn]')!.click();
+    expect(route.querySelector('.az-lesson-checks button')).toBeNull();
+    expect(route.querySelector('.az-lesson-checks')?.textContent).toContain('マスター');
+  });
+
+  it('separates the standalone quiz from the experiment and never runs a simulation on navigation', () => {
+    const route = mount('unit-eco-power-lab/', `
+      <section data-az-lab="eco-power" data-az-bound="true"></section>
+      <div class="quiz-container" data-quiz-id="az-sim-eco-q1"></div>
+      <div data-az-curriculum-map></div>`);
+    const checks = route.querySelector('.az-lesson-checks')!;
+    const quiz = Array.from(checks.querySelectorAll('button')).find(el => el.textContent?.includes('クイズ'));
+    quiz!.click();
+    expect(document.activeElement).toBe(document.querySelector('.quiz-container'));
+    document.dispatchEvent(new CustomEvent('manabi:quiz-answer', {
+      detail: { id: 'az-sim-eco-q1', area: 'day-3', correct: true },
+    }));
+    expect(checks.querySelectorAll('button')).toHaveLength(1);
+    expect(document.querySelector('#island-day-3 .az-unit-card--in_progress .az-unit-state')?.textContent).toContain('実験');
+    const saved = localStorage.getItem(STORAGE_KEYS.storeV2);
+    checks.querySelector('button')!.click();
+    expect(document.activeElement).toBe(document.querySelector('[data-az-lab]'));
+    expect(localStorage.getItem(STORAGE_KEYS.storeV2)).toBe(saved);
+  });
 
   it('offers another lesson on the island without repeating either step on the current page', () => {
     const route = mount('day-1-foundations/#step-1');

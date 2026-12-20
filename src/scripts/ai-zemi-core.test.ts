@@ -649,6 +649,33 @@ describe('Phase 3: base level, point shop, avatar, pet abilities, and co-study t
     expect(Object.keys(r2.profile.streak.activityLog)).toHaveLength(0);
   });
 
+  it('distinguishes skipped questions from a pending experiment or reflection without saving derived state', () => {
+    let profile = createEmptyProfile();
+    const news = () => deriveCurriculumProgress(profile).categories[4].units[0];
+    const lab = () => deriveCurriculumProgress(profile).categories[2].units[2];
+    function solve(questionId: string, area: string) {
+      profile = recordAnswer(profile, {
+        questionId, area, correct: true, band: '3-4', choiceCount: 3, tags: [],
+      }).profile;
+    }
+    solve('az-d5-q1', 'day-5');
+    solve('az-d5-fact-1', 'day-5');
+    expect(news()).toMatchObject({ nextQuestionId: 'az-d5-fact-2', missionDone: false });
+    solve('az-d5-fact-2', 'day-5');
+    expect(news()).toMatchObject({ nextQuestionId: null, missionDone: false, status: 'in_progress' });
+    profile.missions['day-5'] = { completedAt: null, completedDates: [], legacyRecordedAt: '2026-12-01' };
+    expect(news()).toMatchObject({ nextQuestionId: null, missionDone: true, status: 'mastered' });
+
+    profile = recordSimulatorRun(profile, 'eco-power', false).profile;
+    expect(lab().missionDone).toBe(false);
+    profile = recordSimulatorRun(profile, 'eco-power', true).profile;
+    expect(lab()).toMatchObject({ nextQuestionId: 'az-sim-eco-q1', missionDone: true, status: 'in_progress' });
+    solve('az-sim-eco-q1', 'day-3');
+    const before = JSON.stringify(profile);
+    expect(lab()).toMatchObject({ nextQuestionId: null, missionDone: true, status: 'mastered' });
+    expect(JSON.stringify(profile)).toBe(before);
+  });
+
   it('derives mastery curriculum progress across 5 categories and advances recommendation after mastering Step 1', () => {
     const d1 = new Date(2026, 11, 7, 10, 0, 0);
     let p = createEmptyProfile();

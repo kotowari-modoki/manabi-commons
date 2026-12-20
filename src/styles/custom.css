@@ -6550,6 +6550,24 @@ main:has(.bench-memo) h1 {
   transform: translate(-50%, 0);
 }
 
+/* 得点のお知らせは、教材の末尾で次の単元へのボタンの手前に止める。 */
+.az-lesson-notice {
+  position: sticky;
+  bottom: 2rem;
+  height: .65rem;
+  pointer-events: none;
+  z-index: 9999;
+  .az-toast {
+    position: absolute;
+    bottom: -.5rem;
+    width: max-content;
+    max-width: 100%;
+    padding: .28rem .9rem;
+    font-size: .9rem;
+    line-height: 1.4;
+  }
+}
+
 .az-confetti-layer {
   position: fixed;
   inset: 0;
@@ -7520,6 +7538,50 @@ main:has(.bench-memo) h1 {
   }
 }
 
+.az-lesson-checks {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: .4rem;
+  [role="group"] {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: .25rem .55rem;
+    min-height: 2.9rem;
+    padding: .15rem .55rem;
+    background: var(--mc-paper);
+    color: var(--mc-ink);
+    border-radius: .7rem;
+    font-size: .87rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+  strong { margin-inline-end: auto; }
+  button {
+    display: inline-flex;
+    align-items: center;
+    gap: .25rem;
+    min-height: 2.75rem;
+    margin: 0;
+    padding-inline: .125rem;
+    font: inherit;
+    color: var(--az-label);
+    background: transparent;
+    border: 0;
+    border-radius: .5rem;
+    text-decoration: underline;
+    text-underline-offset: .25em;
+    cursor: pointer;
+    &::after { content: '↑'; }
+    &:is(:hover, :focus-visible) { background: var(--az-surface); }
+  }
+}
+
+.az-shell :is(.quiz-container, [data-az-complete-box], [data-az-lab], .az-section-box)[tabindex="-1"] {
+  scroll-margin-block-start: 1rem;
+  &:focus-visible { outline: 3px solid var(--az-label); outline-offset: .2rem; }
+}
+
 .az-lesson-links {
   display: flex;
   flex-wrap: wrap;
@@ -7543,7 +7605,7 @@ main:has(.bench-memo) h1 {
 }
 
 @media print {
-  .az-lesson-route { display: none; }
+  .az-lesson-route, .az-lesson-notice { display: none; }
 }
 
 /* 全単元の一覧では、各島の移動リンクの繰り返しを省く。 */
