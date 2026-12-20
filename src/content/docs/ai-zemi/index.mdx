@@ -30,7 +30,7 @@ content_status:
     - /japanese/grade-3-kanji-aquarium/
     - /math/grade-5-cosmo-quest/
     - /parent-guide/habit-tracking-sheet/
-  update_note: "AIゼミ Phase 1 基盤更新：案内ロボを「まなピコ」へ改称し、v2 学習きろく（週間リズム・お休みチケット・XP・バッジLv.1〜2・手動バックアップ）とお祝い演出を追加。まなピコの効果音と、学習で育つ5段階の姿を追加。3Dの島からも単元を選べるようにし、島のリンクにクリアと復習を表示。未レビュー教材のため保護者確認を必須としている。"
+  update_note: "AIゼミ Phase 1 基盤更新：案内ロボを「まなピコ」へ改称し、v2 学習きろく（週間リズム・お休みチケット・XP・バッジLv.1〜2・手動バックアップ）とお祝い演出を追加。まなピコの効果音と、学習で育つ5段階の姿を追加。3Dの島からも単元を選べるようにし、島のリンクにクリアと復習を表示。島の地図、ミニチャレンジ、5日分のミッションへの近道を表紙に追加。未レビュー教材のため保護者確認を必須としている。"
 ---
 
 import { MASTERY_CURRICULUM } from '../../../scripts/ai-zemi-core';
@@ -51,17 +51,28 @@ import AiZemiBoot from '../../../components/AiZemiBoot.astro';
 </details>
 
 <section class="az-hero" aria-label="AIゼミ 探検基地">
-  <figure class="az-cover-art">
-    <img
-      src="/manabi-commons/images/ai-zemi/ai-zemi-cover.webp"
-      alt="案内ロボ・まなピコと相棒ペットたちが、浮遊する探検ベースと冒険の海の前で手を振っている表紙イラスト"
-      width="1200"
-      height="800"
-      loading="eager"
-      decoding="async"
-    />
-  </figure>
-  <span class="az-hero-kicker" data-az-theme-kicker>🔭 サイエンス研究所ベース</span>
+  <div class="az-launch">
+    <div>
+      <span class="az-hero-kicker" data-az-theme-kicker>🔭 サイエンス研究所ベース</span>
+      <h2>今日はどの島に行く？</h2>
+      <p>計算やことば、AIの答えをたしかめるクイズ、お店の実験。気になるところから始めよう。</p>
+      <nav aria-label="探検基地の近道">
+        <a class="az-start" href="#az-atlas">島の地図へ →</a>
+        <a href="#az-mini">ミニクイズ</a>
+        <a href="#az-missions"><span>5日分の</span>ミッション</a>
+      </nav>
+    </div>
+    <figure class="az-cover-art">
+      <img
+        src="/manabi-commons/images/ai-zemi/ai-zemi-cover.webp"
+        alt="案内ロボ・まなピコと相棒ペットたちが、浮遊する探検ベースと冒険の海の前で手を振っている表紙イラスト"
+        width="1200"
+        height="800"
+        loading="eager"
+        decoding="async"
+      />
+    </figure>
+  </div>
   <div class="az-labot-row" id="manapiko">
     <button
       type="button"
@@ -137,7 +148,7 @@ import AiZemiBoot from '../../../components/AiZemiBoot.astro';
   </div>
 </section>
 
-<section class="az-base-map" aria-label="完全習得・単元マップ">
+<section id="az-atlas" class="az-base-map" aria-label="完全習得・単元マップ">
   <div class="az-progress-head">
     <span>🗺️ 5つの力・完全習得マップ（Step 1〜4 と特集。どの単元からでも始められるよ）</span>
     <span data-az-curriculum-summary>0 / {MASTERY_CURRICULUM.flatMap(category => category.units).filter(unit => unit.href).length} 単元マスター</span>
@@ -183,7 +194,7 @@ import AiZemiBoot from '../../../components/AiZemiBoot.astro';
   </div>
 </section>
 
-<section class="az-spark-box" data-az-spark aria-label="きょうの1分ひらめき・○×・なぞなぞ">
+<section id="az-mini" class="az-spark-box" data-az-spark aria-label="きょうの1分ひらめき・○×・なぞなぞ">
   <div class="az-spark-head">
     <strong>⚡ きょうのミニチャレンジ</strong>
     <span class="az-spark-tag" data-spark-tag>ひらめき算数（1 / 3）</span>
@@ -346,7 +357,7 @@ import AiZemiBoot from '../../../components/AiZemiBoot.astro';
 
 ## 今日のミッションをえらぶ（5日分）
 
-<div class="az-grid">
+<div id="az-missions" class="az-grid">
   <article class="az-card" data-az-mission-card="day-1">
     <span class="az-card-tag">Day 1 ・ 基礎学力（約10〜15分）</span>
     <h3>計算とことばの暗号をとけ！</h3>

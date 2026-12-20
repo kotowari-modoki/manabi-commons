@@ -371,6 +371,24 @@
   }
 }
 
+.manabi-home .home-zemi {
+  display: grid;
+  grid-template-columns: 5rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1rem 1.5rem;
+
+  h2 { font-size: 1.4rem; margin-bottom: .2rem; }
+  img { border-radius: 1.2rem; }
+  a { display: inline-flex; align-items: center; gap: .55rem; }
+
+  @media (width < 44rem) {
+    grid-template-columns: 4rem minmax(0, 1fr);
+    align-items: start;
+    gap: .8rem;
+    a { grid-column: 2; justify-self: start; }
+  }
+}
+
 main:has(.bench-memo) h1 {
   max-width: 13em;
   font-size: clamp(1.35rem, 6.5vw, 2.35rem);
@@ -4277,6 +4295,8 @@ main:has(.bench-memo) h1 {
 }
 
 .az-shell {
+  --az-border: var(--mc-rule, var(--sl-color-gray-5));
+  --az-label: var(--az-primary);
   --az-primary: #0f766e;
   --az-secondary: #1d4ed8;
   --az-surface: linear-gradient(135deg, rgba(15, 118, 110, 0.12), rgba(29, 78, 216, 0.08));
@@ -4288,6 +4308,7 @@ main:has(.bench-memo) h1 {
   max-width: 62rem;
   margin-inline: auto;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 1.5rem;
 }
 
@@ -4312,6 +4333,10 @@ main:has(.bench-memo) h1 {
     repeating-radial-gradient(circle at 90% 10%, rgba(21, 128, 61, 0.08) 0 12px, transparent 12px 24px);
   --az-hero-pattern-size: 220px 220px;
   --az-glow: rgba(21, 128, 61, 0.24);
+}
+
+[data-theme='dark'] .az-shell {
+  --az-label: var(--mc-green);
 }
 
 .az-topbar {
@@ -5043,7 +5068,7 @@ main:has(.bench-memo) h1 {
   display: block;
   font-size: 0.78rem;
   font-weight: 800;
-  color: var(--az-primary);
+  color: var(--az-label);
   margin-bottom: 0.2rem;
 }
 
@@ -5129,7 +5154,7 @@ main:has(.bench-memo) h1 {
 .az-map-day {
   font-size: 0.78rem;
   font-weight: 800;
-  color: var(--az-primary);
+  color: var(--az-label);
   letter-spacing: 0.04em;
 }
 
@@ -5300,7 +5325,7 @@ main:has(.bench-memo) h1 {
 }
 
 .az-detective-score--done {
-  color: var(--az-primary);
+  color: var(--az-label);
 }
 
 .az-detective-case--solved {
@@ -5342,7 +5367,7 @@ main:has(.bench-memo) h1 {
   margin: 0;
   font-size: 0.92rem;
   font-weight: 800;
-  color: var(--az-primary);
+  color: var(--az-label);
 }
 
 .az-howto ol {
@@ -5422,7 +5447,7 @@ main:has(.bench-memo) h1 {
   margin: 0;
   font-size: 0.9rem;
   font-weight: 700;
-  color: var(--az-primary);
+  color: var(--az-label);
 }
 
 .az-storage-warning {
@@ -5459,7 +5484,7 @@ main:has(.bench-memo) h1 {
 .az-manapiko-tap-hint {
   font-size: 0.72rem;
   font-weight: 800;
-  color: var(--az-primary);
+  color: var(--az-label);
 }
 
 .az-labot-avatar {
@@ -5583,7 +5608,7 @@ main:has(.bench-memo) h1 {
 
 .az-status-pill strong {
   font-size: 1.08rem;
-  color: var(--az-primary);
+  color: var(--az-label);
 }
 
 /* バッジ Lv.2〜4 強調 */
@@ -5606,6 +5631,135 @@ main:has(.bench-memo) h1 {
 .az-shell .az-hero {
   background-image: var(--az-hero-pattern), var(--az-surface);
   background-size: var(--az-hero-pattern-size), cover;
+}
+
+/* 探検基地の入口。表紙全体を見せ、長いページをたどらずに活動を選べるようにする。 */
+@media screen {
+  main:has(.az-shell) {
+    --sl-text-h2: clamp(1.25rem, 2.5vw, 1.6rem);
+    --sl-text-h3: clamp(1.1rem, 2vw, 1.3rem);
+    .sl-container { max-width: 62rem; margin-inline: auto; }
+    .content-panel:first-child { padding-block: 1rem; }
+    .content-panel + .content-panel { padding-top: .65rem; border: 0; }
+    .page-tts-controls { margin-bottom: .8rem; }
+    .site-breadcrumb { margin-bottom: 0; }
+    h1#_top {
+      margin-top: .5rem;
+      font: 800 clamp(1.55rem, 3.2vw, 2.1rem)/1.4 var(--mc-round);
+      word-break: auto-phrase;
+      overflow-wrap: anywhere;
+    }
+    .az-shell { gap: 1.15rem; }
+    .az-topbar, .az-section-box, .az-labot-bubble {
+      border: 1px solid var(--mc-rule);
+      box-shadow: none;
+    }
+    .az-shell :is(h2, h3) { font-family: var(--mc-round); }
+  }
+
+  .az-shell {
+    .az-review-banner {
+      padding: .25rem .9rem;
+      border: 0;
+      border-inline-start: .25rem solid #df972b;
+      border-radius: .5rem;
+      summary { min-height: 2.75rem; }
+      &[open] { padding-bottom: 1rem; }
+    }
+    .az-topbar .az-step-jump { margin-top: 0; }
+    .az-step-pill { min-height: 2.75rem; }
+    /* Day 1〜5の表紙を導入文の横に置く。文字のある教材図は本文幅を保つ。 */
+    .az-hero > p:empty { display: none; }
+    .az-hero:has(> .az-cover-art img[src$=".webp"]) {
+      @media (min-width: 60rem) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-rows: 1fr auto 1fr;
+        .az-hero-kicker { align-self: end; }
+        p { grid-column: 1; }
+        .az-cover-art {
+          grid-column: 2;
+          grid-row: 1 / -1;
+          align-self: center;
+          margin: 0;
+          box-shadow: none;
+        }
+      }
+    }
+  }
+
+  .az-shell:has(.az-launch) {
+    .az-hero {
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      box-shadow: none;
+      background: none;
+    }
+    .az-launch {
+      display: grid;
+      align-items: center;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 1.25rem;
+    }
+    .az-launch h2 {
+      margin-block: .7rem;
+      font: 800 clamp(1.5rem, 3.35vw, 2.2rem)/1.4 var(--mc-round);
+    }
+    .az-launch nav {
+      margin-top: 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: .6rem 1rem;
+      align-items: center;
+    }
+    .az-launch a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 3rem;
+      font-weight: 700;
+      text-underline-offset: .2rem;
+    }
+    .az-launch .az-start {
+      background: var(--az-primary);
+      color: white;
+      border-radius: .75rem;
+      padding: .6rem 1rem;
+      text-decoration: none;
+      &:hover { text-decoration: underline; }
+    }
+    .az-cover-art { margin: 0; box-shadow: none; }
+    .az-labot-row {
+      padding: 1rem;
+      border-radius: 1rem;
+      background-image: var(--az-hero-pattern), var(--az-surface);
+      background-size: var(--az-hero-pattern-size), cover;
+    }
+    .az-status-strip {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: .6rem;
+    }
+    .az-status-pill {
+      border: 0;
+      background: var(--mc-wash);
+      padding: .6rem .9rem;
+    }
+    .az-theme-btn:not([aria-pressed='true']) { border: 1px solid var(--mc-rule); }
+    .az-base-map { border-width: 1px; }
+
+    @media (width < 48rem) {
+      .az-launch { grid-template-columns: minmax(0, 1fr); gap: .8rem; }
+      .az-cover-art { max-width: 26rem; margin-inline: auto; }
+      .az-launch nav { gap: .4rem .8rem; }
+      .az-status-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .az-labot-row { justify-content: center; gap: .65rem; padding: .75rem; }
+      .az-labot-bubble { padding: .8rem; }
+    }
+    @media (width < 60rem) {
+      .az-launch a { font-size: .92rem; }
+      .az-launch .az-start { padding: .5rem .65rem; }
+      .az-launch a span { display: none; }
+    }
+  }
 }
 
 /* 冒険マップの航路と探検ボート */
@@ -5813,7 +5967,7 @@ main:has(.bench-memo) h1 {
 .az-mastery-lvl {
   font-size: 0.84rem;
   font-weight: 800;
-  color: var(--az-primary);
+  color: var(--az-label);
 }
 
 .az-mastery-recommend {
@@ -5916,7 +6070,7 @@ main:has(.bench-memo) h1 {
   margin: 0;
   font-size: 0.9rem;
   font-weight: 700;
-  color: var(--az-primary);
+  color: var(--az-label);
 }
 
 /* お祝いトースト & 軽量紙吹雪 */
@@ -6300,7 +6454,7 @@ main:has(.bench-memo) h1 {
   font-weight: 800;
   font-variant-numeric: tabular-nums;
   letter-spacing: 0.04em;
-  color: var(--az-primary);
+  color: var(--az-label);
   margin: 0.2rem 0 0.4rem;
 }
 
@@ -6445,7 +6599,7 @@ a.az-unit-card:hover {
 }
 
 .az-unit-state {
-  color: var(--az-primary);
+  color: var(--az-label);
 }
 
 .az-unit-card--mastered .az-unit-state {
