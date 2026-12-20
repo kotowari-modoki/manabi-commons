@@ -5830,7 +5830,13 @@ main:has(.bench-memo) h1 {
       svg { flex: none; color: var(--az-label); }
       p { margin: 0; font-size: .9rem; color: var(--mc-muted); }
       .az-status { font-size: .82rem; }
-      &.az-card--done { box-shadow: none; }
+      /* 共通の .az-card--done は四辺の枠を引くので、区切り線だけの一覧の形に戻す */
+      &.az-card--done {
+        box-shadow: none;
+        border-color: var(--mc-rule-strong);
+        border-inline: 0;
+        &:not(:last-of-type) { border-bottom: 0; }
+      }
     }
 
     .az-status-strip {
