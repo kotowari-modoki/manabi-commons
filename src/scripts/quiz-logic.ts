@@ -1,6 +1,8 @@
 // ABOUTME: Pure functions for Quiz component state management.
 // ABOUTME: Handles answer checking and localStorage-based progress persistence.
 
+import { isQuestionRecordMastered } from './ai-zemi-review';
+
 const STORAGE_KEY = 'manabi-quiz-progress';
 const AI_ZEMI_V2_KEY = 'ai-zemi:v2:state';
 
@@ -19,7 +21,8 @@ function loadAiZemiSolved(questionKey: string): boolean {
     const activeId = typeof parsed.activeProfileId === 'string' ? parsed.activeProfileId : 'default';
     const profile = profiles[activeId] ?? Object.values(profiles)[0];
     const rec = profile?.questions?.[questionKey];
-    return Boolean(rec && typeof rec.lastCorrectAt === 'string' && rec.lastCorrectAt.length > 0);
+    // Same-day retries are not shown as cleared; they come back for review on another day.
+    return Boolean(rec && typeof rec === 'object') && isQuestionRecordMastered(rec);
   } catch {
     return false;
   }

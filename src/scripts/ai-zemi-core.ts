@@ -1,6 +1,10 @@
 // ABOUTME: Pure state, progression, streak, migration, and backup logic for AI-Zemi v2.
 // ABOUTME: Keeps all storage writes fact-based and derives badges, mastery, and streak summaries deterministically.
 
+import { isQuestionRecordMastered } from './ai-zemi-review';
+
+export { isQuestionRecordMastered };
+
 export type GradeBand = '3-4' | '5-6';
 export type ThemeId = 'lab' | 'space' | 'nature';
 export type StampId = 'wakatta' | 'omoshiroi' | 'shirabetai';
@@ -1225,7 +1229,8 @@ export function deriveReviewQueue(profile: AiZemiProfileV2, now: Date = new Date
     if (rec.firstAt === todayKey) continue;
 
     const notSolvedYet = !rec.lastCorrectAt;
-    const needsResurrect = rec.firstResult === 'wrong' && rec.reviewCorrectDates.length === 0;
+    // Same-day retries are not mastered yet, so they come back on a later day.
+    const needsResurrect = !isQuestionRecordMastered(rec);
     const needsRefresh = Boolean(rec.lastCorrectAt && rec.lastCorrectAt <= refreshCutoff);
 
     if (notSolvedYet) {
@@ -2078,8 +2083,7 @@ function findQuestionRecord(profile: AiZemiProfileV2, qid: string) {
 
 export function hasSolvedQuestion(profile: AiZemiProfileV2, id: string): boolean {
   const rec = findQuestionRecord(profile, id);
-  if (!rec) return false;
-  return Boolean(rec.lastCorrectAt || (rec.firstResult === 'unknown' && rec.lifetimeRewardClaimed));
+  return isQuestionRecordMastered(rec);
 }
 
 export function deriveCurriculumProgress(profile: AiZemiProfileV2): CurriculumProgressSummary {

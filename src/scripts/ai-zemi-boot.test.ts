@@ -97,6 +97,21 @@ describe('practice navigation', () => {
     expect(review.map(p => p.hidden)).toEqual([false, true, true]);
   });
 
+  it('gently says that a same-day retry counts after a review on another day, and not after a first-try correct', () => {
+    const [one] = mount();
+    bootAiZemi();
+    const feedback = one.querySelector<HTMLElement>('.quiz-feedback')!;
+    document.dispatchEvent(new CustomEvent('manabi:quiz-answer', { detail: { id: 'az-test', correct: false } }));
+    feedback.hidden = false;
+    feedback.textContent = '正解！';
+    document.dispatchEvent(new CustomEvent('manabi:quiz-answer', { detail: { id: 'az-test', correct: true } }));
+    expect(feedback.querySelector('.az-review-later')?.textContent).toContain('べつの日の復習');
+    expect(feedback.textContent).not.toMatch(/まちがえた|ざんねん/);
+    expect(document.querySelector('.az-practice-number.is-solved')).toBeNull();
+    button('[data-az-fact-btn]').click();
+    expect(document.querySelector('[data-az-fact-result] .az-review-later')).toBeNull();
+  });
+
   it('keeps points with each answer instead of covering the next controls, including in expanded mode', () => {
     const [one, two, three] = mount();
     bootAiZemi();
@@ -737,19 +752,29 @@ describe('Manapiko conversations', () => {
   });
 
   it('matches the current island and updates the next destination when the unit is finished', () => {
-    const { link, message, topics: [next, tip] } = mount();
-    tip.click();
-    answer('az-detective-56-1', false);
-    expect(message.textContent).toContain('文');
-    expect(link.pathname).toContain('day-2-ai-detective');
-    expect(link.hash).toBe('#resume-detective-2');
-    next.click();
-    expect(link.textContent).toContain('つづき');
-    answer('az-detective-56-1', true);
-    MASTERY_CURRICULUM[1].units[1].questionIds!.slice(1).forEach(id => answer(id, true));
-    expect(link.pathname).toContain('day-1-foundations');
-    expect(link.hash).toBe('#step-1');
-    expect(link.textContent).not.toContain('つづき');
+    vi.useFakeTimers({ toFake: ['Date'] });
+    try {
+      vi.setSystemTime(new Date(2026, 11, 7, 10));
+      const { link, message, topics: [next, tip] } = mount();
+      tip.click();
+      answer('az-detective-56-1', false);
+      expect(message.textContent).toContain('文');
+      expect(link.pathname).toContain('day-2-ai-detective');
+      expect(link.hash).toBe('#resume-detective-2');
+      next.click();
+      expect(link.textContent).toContain('つづき');
+      answer('az-detective-56-1', true);
+      MASTERY_CURRICULUM[1].units[1].questionIds!.slice(1).forEach(id => answer(id, true));
+      // The question solved only after a wrong try today counts after a correct review on another day.
+      expect(link.pathname).toContain('day-2-ai-detective');
+      vi.setSystemTime(new Date(2026, 11, 8, 10));
+      answer('az-detective-56-1', true);
+      expect(link.pathname).toContain('day-1-foundations');
+      expect(link.hash).toBe('#step-1');
+      expect(link.textContent).not.toContain('つづき');
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   it('explains the remaining task when a quiz alone does not finish a unit', () => {

@@ -7510,6 +7510,14 @@ main:has(.bench-memo) h1 {
     &:focus-visible { outline: 2px solid currentColor; outline-offset: .2rem; }
   }
   .az-redo::before, .az-redo-note::before { content: '↻'; font-size: 1.3rem; }
+  .az-review-later {
+    margin: .5rem 0 0;
+    padding: .45rem .7rem;
+    border-radius: .5rem;
+    background: var(--mc-paper);
+    color: var(--az-label);
+    font: 700 .9rem/1.5 var(--mc-round);
+  }
   .az-practice:has(.az-problem:not([hidden]) .az-redo-note) .az-practice-finish {
     display: none;
   }

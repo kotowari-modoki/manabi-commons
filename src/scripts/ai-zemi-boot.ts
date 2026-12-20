@@ -2107,6 +2107,15 @@ function appendPointsBadge(feedback: HTMLElement, amount: number) {
   feedback.append(' ', points);
 }
 
+// A correct answer after a wrong try on the same day is welcome, but it counts once reviewed on another day.
+function appendReviewLaterNote(target: HTMLElement, profile: AiZemiProfileV2, questionId: string) {
+  if (hasSolvedQuestion(profile, questionId) || target.querySelector('.az-review-later')) return;
+  const note = document.createElement('p');
+  note.className = 'az-review-later';
+  note.textContent = 'よく考えたね！　この問題は、べつの日の復習でもう一度とけたら「クリア」になるよ。';
+  target.append(note);
+}
+
 function appendPracticePoints(feedback: HTMLElement, result: AnswerResult) {
   if (result.pointsAwarded <= 0) return;
   appendPointsBadge(feedback, result.pointsAwarded);
@@ -2301,11 +2310,13 @@ function initQuizEventBridge(): void {
     const feedback = document.getElementById('review-' + questionId)?.querySelector<HTMLElement>('.quiz-feedback:not([hidden])');
     if (feedback) {
       if (ok && res) appendPracticePoints(feedback, res);
+      if (ok) appendReviewLaterNote(feedback, profile, questionId);
       offerPracticeRetry(feedback);
     } else if (ok && res) {
       const answerRes = res as AnswerResult;
       const suffix = answerRes.pointsAwarded > 0 ? `（+${answerRes.pointsAwarded} XP）` : '';
-      showToast(`⭐ ナイス発見！${suffix}`, { celebrate: answerRes.isFirstTry });
+      const later = hasSolvedQuestion(profile, questionId) ? '' : '　べつの日の復習でクリアになるよ。';
+      showToast(`⭐ ナイス発見！${suffix}${later}`, { celebrate: answerRes.isFirstTry });
     }
   });
 }
@@ -2650,6 +2661,7 @@ function initDetectiveCards(): void {
           const p = document.createElement('p');
           p.textContent = reason;
           feedback.append(strong, p);
+          if (isBug && detSaved) appendReviewLaterNote(feedback, profile, `az-detective-${caseId}`);
           if (isBug) offerPracticeRetry(feedback);
         }
       });
@@ -3010,6 +3022,7 @@ function initFactCheckers(): void {
             resultEl.textContent = '○ せいかい！';
             if (saved && answerRes) appendPracticePoints(resultEl, answerRes);
             resultEl.append(' ', explanation);
+            if (saved) appendReviewLaterNote(resultEl, profile, `az-d5-${factId}`);
             offerPracticeRetry(resultEl);
           } else {
             resultEl.textContent =

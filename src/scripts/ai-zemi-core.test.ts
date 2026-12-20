@@ -20,6 +20,7 @@ import {
   encodeBackup,
   equipAvatarPart,
   getPetRemainingUses,
+  hasSolvedQuestion,
   KNOWN_LEGACY_QUIZ_QUESTIONS,
   localDateKey,
   migrateV1ToV2,
@@ -829,13 +830,19 @@ describe('Phase 3: base level, point shop, avatar, pet abilities, and co-study t
     p = recordAnswer(p, { questionId: 'az-d5-fact-2', band: '3-4', area: 'day-5', tags: ['ai-check'], correct: true, choiceCount: 2, now: d1 }).profile;
     expect(deriveCurriculumProgress(p).categories[4].units[0].status).toBe('mastered');
 
-    // 5. Mastering 2 steps on the same day upgrades Day 1 badge to Lv.2 even after retries under one band
+    // 5. Same-day retries do not master steps (T368); reviewing them correctly on another day upgrades Day 1 badge to Lv.2
+    const day1Ids = ['az-d1-34-q1', 'az-d1-34-q2', 'az-d1-34-q3', 'az-d1-56-q1', 'az-d1-56-q2', 'az-d1-56-q3'];
     let sameDay = createEmptyProfile();
-    for (const qid of ['az-d1-34-q1', 'az-d1-34-q2', 'az-d1-34-q3', 'az-d1-56-q1', 'az-d1-56-q2', 'az-d1-56-q3']) {
+    for (const qid of day1Ids) {
       sameDay = recordAnswer(sameDay, { questionId: qid, band: '3-4', area: 'day-1', tags: ['calc'], correct: false, choiceCount: 4, now: d1 }).profile;
       sameDay = recordAnswer(sameDay, { questionId: qid, band: '3-4', area: 'day-1', tags: ['calc'], correct: true, choiceCount: 4, now: d1 }).profile;
     }
     sameDay = recordMission(sameDay, { missionId: 'day-1', stamp: 'wakatta', now: d1 }).profile;
+    expect(deriveBadges(sameDay).find((b) => b.area === 'day-1')?.level).toBe(1);
+    const d2 = new Date(2026, 11, 8, 10, 0, 0);
+    for (const qid of day1Ids) {
+      sameDay = recordAnswer(sameDay, { questionId: qid, band: '3-4', area: 'day-1', tags: ['calc'], correct: true, choiceCount: 4, now: d2 }).profile;
+    }
     const day1Badge = deriveBadges(sameDay).find((b) => b.area === 'day-1');
     expect(day1Badge?.level).toBe(2);
     // 6. Mastering Day 5 Step 3 directly earns the Day 5 badge without marking Step 1 complete
@@ -975,5 +982,54 @@ describe('Manapiko growth', () => {
       p = recordAnswer(p, { ...attempt, tags: [], questionId: 'new-' + i }).profile;
     }
     expect(deriveManapikoGrowth(p)).toMatchObject({ stage: 5, next: null });
+  });
+});
+
+describe('mastery rule: first-try correct or a correct review on another day', () => {
+  const base = { band: '3-4', area: 'day-1', tags: ['calc'], choiceCount: 3 } as const;
+  const day1 = new Date(2026, 11, 7, 10, 0, 0);
+  const day2 = new Date(2026, 11, 8, 10, 0, 0);
+
+  it('does not master a question that was retried until correct on the same day', () => {
+    let p = createEmptyProfile();
+    p = recordAnswer(p, { ...base, questionId: 'az-words-3-1', correct: false, now: day1 }).profile;
+    p = recordAnswer(p, { ...base, questionId: 'az-words-3-1', correct: true, now: day1 }).profile;
+    expect(hasSolvedQuestion(p, 'az-words-3-1')).toBe(false);
+    // It is offered for review the next day, and a correct review there masters it.
+    expect(deriveReviewQueue(p, day2).some((q) => q.questionId === 'az-words-3-1')).toBe(true);
+    p = recordAnswer(p, { ...base, questionId: 'az-words-3-1', correct: true, now: day2 }).profile;
+    expect(hasSolvedQuestion(p, 'az-words-3-1')).toBe(true);
+  });
+
+  it('masters a first-try correct answer and a correct answer on a later day after a wrong one', () => {
+    let p = createEmptyProfile();
+    p = recordAnswer(p, { ...base, questionId: 'az-words-3-2', correct: true, now: day1 }).profile;
+    expect(hasSolvedQuestion(p, 'az-words-3-2')).toBe(true);
+    p = recordAnswer(p, { ...base, questionId: 'az-words-3-3', correct: false, now: day1 }).profile;
+    expect(hasSolvedQuestion(p, 'az-words-3-3')).toBe(false);
+    p = recordAnswer(p, { ...base, questionId: 'az-words-3-3', correct: true, now: day2 }).profile;
+    expect(hasSolvedQuestion(p, 'az-words-3-3')).toBe(true);
+  });
+
+  it('keeps a unit in progress until every same-day retry is reviewed on another day', () => {
+    let p = createEmptyProfile();
+    const unit = () => deriveCurriculumProgress(p).categories[0].units[0];
+    p = recordAnswer(p, { ...base, questionId: 'az-d1-34-q1', correct: true, now: day1 }).profile;
+    p = recordAnswer(p, { ...base, questionId: 'az-d1-34-q2', correct: true, now: day1 }).profile;
+    p = recordAnswer(p, { ...base, questionId: 'az-d1-34-q3', correct: false, now: day1 }).profile;
+    p = recordAnswer(p, { ...base, questionId: 'az-d1-34-q3', correct: true, now: day1 }).profile;
+    expect(unit().status).toBe('in_progress');
+    expect(unit().nextQuestionId).toBe('az-d1-34-q3');
+    p = recordAnswer(p, { ...base, questionId: 'az-d1-34-q3', correct: true, now: day2 }).profile;
+    expect(unit().status).toBe('mastered');
+  });
+
+  it('keeps legacy migrated answers counted as solved', () => {
+    const store = migrateV1ToV2({ legacyQuizProgress: { [toLegacyQuizKey(KNOWN_LEGACY_QUIZ_QUESTIONS[0])]: true } });
+    const profile = store.profiles.default;
+    const legacyIds = Object.keys(profile.questions);
+    expect(legacyIds.length).toBeGreaterThan(0);
+    expect(Object.values(profile.questions).every((q) => q.firstResult === 'unknown' && q.lifetimeRewardClaimed)).toBe(true);
+    expect(deriveCurriculumProgress(profile).categories[0].units[0].solvedCount).toBeGreaterThan(0);
   });
 });
