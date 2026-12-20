@@ -30,16 +30,22 @@ export const islands: Island[] = [
 ];
 
 export const homeView = { yaw: 0, pitch: 0.65, zoom: 1, offsetX: 0, offsetY: 0 };
+export const zoomLimits = { min: 0.8, max: 2.5 };
+
+// Keep the point under the initial pinch midpoint under the moving midpoint.
+export function zoomView(view: typeof homeView, scale: number, from: [number, number] = [0, 0], to = from) {
+  const zoom = Math.max(zoomLimits.min, Math.min(zoomLimits.max, view.zoom * scale));
+  const limit = Math.max(0, zoom - 1);
+  const offset = (axis: 0 | 1, old: number) =>
+    limit === 0 ? 0 : Math.max(-limit, Math.min(limit, to[axis] - (from[axis] - old) * zoom / view.zoom));
+  return { ...view, zoom, offsetX: offset(0, view.offsetX), offsetY: offset(1, view.offsetY) };
+}
 
 export function moveView(view: typeof homeView, yaw: number, pitch: number, scale: number, u = 0, v = 0) {
-  const zoom = Math.max(0.8, Math.min(2.5, view.zoom * scale));
-  const limit = Math.max(0, zoom - 1);
-  const offset = (at: number, old: number) =>
-    limit === 0 ? 0 : Math.max(-limit, Math.min(limit, at - (at - old) * zoom / view.zoom));
   return {
+    ...zoomView(view, scale, [u, v]),
     yaw: view.yaw + yaw,
     pitch: Math.max(0.42, Math.min(1.17, view.pitch + pitch)),
-    zoom, offsetX: offset(u, view.offsetX), offsetY: offset(v, view.offsetY),
   };
 }
 

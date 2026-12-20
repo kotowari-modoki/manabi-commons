@@ -30,7 +30,7 @@ content_status:
     - /japanese/grade-3-kanji-aquarium/
     - /math/grade-5-cosmo-quest/
     - /parent-guide/habit-tracking-sheet/
-  update_note: "AIゼミ Phase 1 基盤更新：案内ロボを「まなピコ」へ改称し、v2 学習きろく（週間リズム・お休みチケット・XP・バッジLv.1〜2・手動バックアップ）とお祝い演出を追加。まなピコの効果音と、学習で育つ5段階の姿を追加。3Dの島からも単元を選べるようにし、島のリンクにクリアと復習を表示。島の地図、ミニチャレンジ、5日分のミッションへの近道を表紙に追加。端末の記録から取り組み中の単元へ戻れるようにし、地図とミッションから単元を選びやすくした。島ごとの習得数と再開先を表示し、島の間を直接行き来できるようにした。まなピコに話題を選んで質問できるようにし、星の数と5段階の成長を図で示した。学習した曜日と習得した単元数を示し、きろくから復習する問題を直接開けるようにした。3Dの島の地図に、ごくまれに海の生きものが訪れる演出を追加。出会った生きものをそのページで拡大して観察できるようにした。未レビュー教材のため保護者確認を必須としている。"
+  update_note: "AIゼミ Phase 1 基盤更新：案内ロボを「まなピコ」へ改称し、v2 学習きろく（週間リズム・お休みチケット・XP・バッジLv.1〜2・手動バックアップ）とお祝い演出を追加。まなピコの効果音と、学習で育つ5段階の姿を追加。3Dの島からも単元を選べるようにし、島のリンクにクリアと復習を表示。島の地図、ミニチャレンジ、5日分のミッションへの近道を表紙に追加。端末の記録から取り組み中の単元へ戻れるようにし、地図とミッションから単元を選びやすくした。島ごとの習得数と再開先を表示し、島の間を直接行き来できるようにした。まなピコに話題を選んで質問できるようにし、星の数と5段階の成長を図で示した。学習した曜日と習得した単元数を示し、きろくから復習する問題を直接開けるようにした。3Dの島の地図に、ごくまれに海の生きものが訪れる演出を追加。出会った生きものをそのページで拡大して観察できるようにした。地図と観察画面に倍率を表示し、拡大した場所を指2本やキーボードで動かせるようにした。未レビュー教材のため保護者確認を必須としている。"
 ---
 
 import { Icon } from '@astrojs/starlight/components';
@@ -96,7 +96,7 @@ import AiZemiBoot from '../../../components/AiZemiBoot.astro';
   <div class="az-map-picker">
     <div class="az-map-webgl" data-az-map-webgl hidden>
       <div class="az-map-window">
-        <canvas class="az-webgl-canvas" role="img" tabindex="0" aria-label="5つの島の3Dマップ。矢印キーで回転、＋と－で大きさを変えます。島の名前からも選べます。"></canvas>
+        <canvas class="az-webgl-canvas" role="img" tabindex="0" aria-label="5つの島の3Dマップ。矢印キーで回転、＋と－で大きさを変えます。拡大中はShiftと矢印キーで地図を動かせます。島の名前からも選べます。"></canvas>
         {MASTERY_CURRICULUM.map((cat, i) => (
           <span class="az-map-pin" data-az-pin={cat.id} aria-hidden="true"><span>Day </span>{i + 1}</span>
         ))}
@@ -113,13 +113,32 @@ import AiZemiBoot from '../../../components/AiZemiBoot.astro';
         </div>
       </div>
       <div class="az-map-tools" role="group" aria-label="3Dマップの操作">
-        <button type="button" data-map-action="-" aria-label="遠ざける">－</button>
-        <button type="button" data-map-action="+" aria-label="近づける">＋</button>
-        <button type="button" data-map-action="Home">もとに戻す</button>
-        <button type="button" data-map-action="Enter">動きを止める</button>
+        <div class="az-map-zoom" role="group" aria-label="表示の大きさ">
+          <button type="button" data-map-action="-" aria-label="遠ざける">−</button>
+          <span data-az-zoom>100%</span>
+          <button type="button" data-map-action="+" aria-label="近づける">＋</button>
+        </div>
+        <button type="button" data-map-action="Home" aria-label="もとに戻す">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 4v6h6M3.5 10a9 9 0 1 1 1.6 8" />
+          </svg>
+          <span>戻す</span>
+        </button>
+        <button type="button" data-map-action="Enter" aria-label="動きを止める">止める</button>
       </div>
-      <details class="az-map-help"><summary>地図の動かし方</summary><p>島をタップしてみよう。指でなぞると地図が回るよ。2本の指を広げたり、マウスのホイールを回したりすると、近くで見られるよ。オレンジの「！」は復習の合図。</p></details>
-      <p class="az-observe-help" data-az-observe-help hidden>指でなぞって、いろいろな向きから見てみよう。</p>
+      <details class="az-map-help">
+        <summary>地図の動かし方</summary>
+        <ul>
+          <li>島をタップすると単元が開くよ。オレンジの「！」は復習の合図。</li>
+          <li>指1本で横になぞると地図が回るよ。縦になぞるとページを動かせるよ。</li>
+          <li>指2本を広げると大きくなるよ。そのまま指2本を動かして、見たい場所を真ん中に持ってこよう。</li>
+          <li>パソコンではホイールで拡大。拡大したら、Shiftキーを押しながらドラッグや矢印キーで地図を動かせるよ。</li>
+        </ul>
+      </details>
+      <p class="az-observe-help" data-az-observe-help hidden>
+        <span>指1本で横になぞると回るよ。</span>
+        <span>指2本で大きさと位置を変えられるよ。</span>
+      </p>
     </div>
     <nav class="az-map-route" aria-label="島から単元をさがす">
       {MASTERY_CURRICULUM.map((cat, i) => (

@@ -551,19 +551,91 @@ it('shows Manapiko growing after an answer and on return, without tapping to far
 
 describe('adventure map input', () => {
   function mount() {
-    document.body.innerHTML = '<div><canvas></canvas><button data-map-action="Home"></button></div>';
+    document.body.innerHTML = `<div>
+      <canvas></canvas><button data-map-action="Home"></button>
+      <button data-map-action="-"></button><span data-az-zoom></span><button data-map-action="+"></button>
+    </div>`;
     const canvas = document.querySelector('canvas')!;
     vi.spyOn(canvas, 'getBoundingClientRect').mockReturnValue(new DOMRect(20, 10, 300, 200));
     const change = vi.fn(), tap = vi.fn(), pause = vi.fn();
     const controller = new AbortController();
     const setView = bindMapControls(canvas, change, tap, pause, controller.signal);
-    function pointer(type: string, id: number, x: number, y = 60) {
-      const event = new MouseEvent(type, { clientX: x, clientY: y });
+    function pointer(type: string, id: number, x: number, y = 60, pointerType = 'touch', shiftKey = false) {
+      const event = new MouseEvent(type, { clientX: x, clientY: y, shiftKey });
       Object.defineProperty(event, 'pointerId', { value: id });
+      Object.defineProperty(event, 'pointerType', { value: pointerType });
       canvas.dispatchEvent(event);
     }
     return { canvas, change, tap, pause, pointer, controller, setView };
   }
+
+  it('leaves a vertical swipe to the page without rotating or opening an island', () => {
+    const { canvas, pointer, change, tap } = mount();
+    pointer('pointerdown', 1, 80);
+    pointer('pointermove', 1, 84, 90);
+    pointer('pointermove', 1, 90, 130);
+    pointer('pointerup', 1, 90, 130);
+    canvas.click();
+    expect(change).not.toHaveBeenCalled();
+    expect(tap).not.toHaveBeenCalled();
+    pointer('pointerdown', 2, 80, 60, 'mouse');
+    pointer('pointermove', 2, 80, 105, 'mouse');
+    expect(change.mock.lastCall![0].pitch).toBeGreaterThan(0.65);
+  });
+
+  it('follows both fingers during pan and pinch and ignores the last finger until release', () => {
+    const { canvas, pointer, change, tap } = mount();
+    const key = (key: string) => canvas.dispatchEvent(new KeyboardEvent('keydown', { key }));
+    key('+');
+    key('+');
+    pointer('pointerdown', 1, 100, 110);
+    pointer('pointerdown', 2, 240, 110);
+    pointer('pointermove', 1, 130, 130);
+    pointer('pointermove', 2, 270, 130);
+    const moved = change.mock.lastCall![0];
+    expect(moved.zoom).toBeCloseTo(1.5625);
+    expect(moved.offsetX).toBeCloseTo(0.2);
+    expect(moved.offsetY).toBeCloseTo(-0.2);
+    pointer('pointermove', 1, 102, 130);
+    pointer('pointermove', 2, 298, 130);
+    const pinched = change.mock.lastCall![0];
+    expect(pinched.zoom).toBeCloseTo(1.5625 * 1.4);
+    expect(pinched.offsetX).toBeCloseTo(0.2);
+    expect(pinched.offsetY).toBeCloseTo(-0.2);
+    pointer('pointerup', 2, 298, 130);
+    pointer('pointermove', 1, 140, 130);
+    pointer('pointerup', 1, 140, 130);
+    canvas.click();
+    expect(change.mock.lastCall![0]).toBe(pinched);
+    expect(tap).not.toHaveBeenCalled();
+  });
+
+  it('pans with Shift and keeps the zoom readout and button limits in sync', () => {
+    const { canvas, pointer, change } = mount();
+    const zoom = document.querySelector('[data-az-zoom]')!;
+    const plus = document.querySelector<HTMLButtonElement>('[data-map-action="+"]')!;
+    const minus = document.querySelector<HTMLButtonElement>('[data-map-action="-"]')!;
+    expect(zoom.textContent).toBe('100%');
+    plus.click();
+    expect(zoom.textContent).toBe('125%');
+    canvas.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', shiftKey: true }));
+    expect(change.mock.lastCall![0].offsetX).toBeGreaterThan(0);
+    expect(change.mock.lastCall![0].yaw).toBe(0);
+    pointer('pointerdown', 1, 110, 100, 'mouse', true);
+    pointer('pointermove', 1, 110, 85, 'mouse', true);
+    expect(change.mock.lastCall![0].offsetY).toBeCloseTo(0.15);
+    pointer('pointerup', 1, 110, 85, 'mouse', true);
+    for (let i = 0; i < 6; i++) plus.click();
+    expect(zoom.textContent).toBe('250%');
+    expect(plus.disabled).toBe(true);
+    for (let i = 0; i < 8; i++) minus.click();
+    expect(zoom.textContent).toBe('80%');
+    expect(minus.disabled).toBe(true);
+    expect(change.mock.lastCall![0]).toMatchObject({ offsetX: 0, offsetY: 0 });
+    document.querySelector<HTMLButtonElement>('[data-map-action="Home"]')!.click();
+    expect(zoom.textContent).toBe('100%');
+    expect(minus.disabled).toBe(false);
+  });
 
   it('restores the previous camera and discards taps from the other view', () => {
     const { canvas, change, tap, pointer, setView } = mount();

@@ -607,7 +607,9 @@ export function renderWebGLAdventureMap(
     if (request !== undefined) cancelAnimationFrame(request);
     request = last = undefined;
     pause.hidden = motion.matches;
-    pause.textContent = paused ? '動かす' : '動きを止める';
+    pause.toggleAttribute('data-paused', paused);
+    pause.textContent = paused ? '動かす' : '止める';
+    pause.setAttribute('aria-label', paused ? '動かす' : '動きを止める');
     refresh();
   }
 
@@ -695,10 +697,10 @@ export function renderWebGLAdventureMap(
       savedMap = observing ? view : undefined;
       container.toggleAttribute('data-observing', observing);
       label.textContent = observing ? '地図にもどる' : action;
-      reset.textContent = observing ? '向きを戻す' : 'もとに戻す';
+      reset.setAttribute('aria-label', observing ? '向きと大きさを戻す' : 'もとに戻す');
       caption.hidden = help.hidden = !observing;
       canvas.setAttribute('aria-label', observing
-        ? visitor + 'の観察。' + visitorClues[visitor] + ' 矢印キーで回転、＋と－で大きさを変えます。Escapeキーで地図にもどります。'
+        ? visitor + 'の観察。' + visitorClues[visitor] + ' 矢印キーで回転、＋と－で大きさを変えます。拡大中はShiftと矢印キーで移動、Escapeキーで地図にもどります。'
         : mapLabel);
       setView(previous ?? homeView);
       (observing ? canvas : observe).focus({ preventScroll: true });

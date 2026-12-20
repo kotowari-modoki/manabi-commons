@@ -6750,7 +6750,6 @@ main:has(.bench-memo) h1 {
   position: absolute;
   inset: 0;
   cursor: grab;
-  touch-action: none;
 }
 
 .az-map-window .az-webgl-canvas:active {
@@ -6817,6 +6816,9 @@ main:has(.bench-memo) h1 {
 .az-visitor-caption strong { color: #ffe989; }
 
 .az-observe-help {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   margin: 0;
   text-align: center;
   text-wrap: balance;
@@ -6843,25 +6845,86 @@ main:has(.bench-memo) h1 {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 0.4rem;
+  gap: 0.5rem;
+  font-size: clamp(0.8rem, 1.15vw, 0.925rem);
+}
+
+.az-map-zoom {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 2rem;
+  background: color-mix(in srgb, var(--az-primary) 10%, var(--sl-color-bg));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--az-primary) 40%, transparent);
+  color: var(--az-label);
+  font-variant-numeric: tabular-nums;
+  font-weight: 800;
+}
+
+.az-map-zoom [data-az-zoom] {
+  width: 3.75em;
+  text-align: center;
+  user-select: none;
 }
 
 .az-map-tools button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
   min-width: 2.75rem;
   min-height: 2.75rem;
-  padding: 0.35rem 0.75rem;
-  border-radius: 1.5rem;
-  border: 1.5px solid var(--az-primary);
+  padding: 0.35rem 0.8rem;
+  border-radius: 2rem;
+  border: 1px solid var(--az-primary);
   background: var(--sl-color-bg);
-  color: var(--sl-color-text);
+  color: var(--az-label);
   font: inherit;
   font-weight: 700;
   cursor: pointer;
 }
 
-.az-map-tools button:is(:hover, :focus-visible) {
+.az-map-zoom button {
+  padding: 0;
+  background: transparent;
+  border: 0;
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+.az-map-tools [data-map-action="Enter"]::before {
+  content: '';
+  width: 0.65rem;
+  height: 0.81rem;
+  border-inline: 0.21rem solid currentColor;
+}
+
+.az-map-tools [data-map-action="Enter"][data-paused]::before {
+  border: 0;
+  height: 0.88rem;
+  background: currentColor;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+
+.az-map-tools button:disabled {
+  opacity: 0.38;
+  cursor: default;
+}
+
+.az-map-tools button:enabled:is(:active, :focus-visible) {
   color: white;
   background: var(--az-primary);
+}
+
+@media (hover: hover) {
+  .az-map-tools button:enabled:hover {
+    background: var(--az-primary);
+    color: white;
+  }
+}
+
+.az-map-tools button:focus-visible {
+  outline: 2px solid var(--sl-color-text);
+  outline-offset: 2px;
 }
 
 .az-map-webgl:not([hidden]) ~ .az-map-route svg {
@@ -6877,9 +6940,11 @@ main:has(.bench-memo) h1 {
     padding: 0.75rem;
   }
 
-  .az-map-tools button {
-    font-size: 0.82rem;
-    padding-inline: 0.43rem;
+  .az-map-tools { gap: 0.3rem; }
+
+  .az-map-tools > button {
+    padding-inline: 0.48rem;
+    gap: 0.25rem;
   }
 
   .az-map-pin {
