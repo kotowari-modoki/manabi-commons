@@ -24,3 +24,4 @@
 - Starlight の `@layer starlight.content` が `.sl-markdown-content` 内の隣接兄弟要素へ `margin-top` を自動付与するため、grid / flex 内の1つ目の要素だけ縦に大きく見える。`custom.css` では unlayered な `:where(...)`（詳細度 0）で直下子要素の `margin-top: 0` をまとめて打ち消すと、`margin-top: auto` などの個別指定を壊さず根本解消できる。
 - `display: grid` や `display: flex` を指定した要素に HTML の `hidden` 属性を付けても、ブラウザ既定の `[hidden] { display: none; }` が上書きされて表示されたままになる。切替対象になりうるスコープには `[hidden] { display: none !important; }` を必ず入れる。
 - タッチ画面で `pointerup` の直後にページ内を移動すると、続く `click` が移動先の教材リンクに届くことがある。タップの判定は `pointerup`、移動は `click` で行い、1回のタップで目的の一覧に留まることを確かめる。
+- MDX で `<p>` の開始タグの後ろで改行し、中身を次の行から書くと、中身が Markdown の段落として `<p>` で包まれ、ブラウザが外側の `<p>` を閉じてしまう。クラスの付いた外側は空の箱として残り、border-left と角丸だけが「（」のように表示される。`<p class="...">本文…</p>` のように、開始タグの直後から本文を書く。

@@ -5377,7 +5377,7 @@ main:has(.bench-memo) h1 {
   padding: 0.65rem 0.85rem;
   border-radius: 0.65rem;
   border-left: 4px solid var(--az-primary);
-  background: var(--sl-color-bg, #ffffff);
+  background: var(--mc-wash, #f1f5f9);
   font-size: 0.9rem;
   line-height: 1.7;
 }
@@ -5435,7 +5435,7 @@ main:has(.bench-memo) h1 {
   padding: 0.95rem 1.15rem;
   border-radius: 0.85rem;
   border-left: 4px solid var(--az-secondary);
-  background: var(--sl-color-bg-sidebar, #f8fafc);
+  background: var(--mc-wash, #f1f5f9);
 }
 
 .az-reset-status {
