@@ -1,0 +1,18 @@
+<!-- ABOUTME: 社会の「地図にかいてみる」への入口を表す、折りたたんだ地図です。 -->
+<!-- ABOUTME: 架空の場所を描き、道をたどる様子を伝えます。 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 126">
+  <path fill="#d9eee4" d="M0 0h340v126H0z"/>
+  <circle cx="221" cy="104" r="95" fill="#a2d2bf"/>
+  <path d="M0 85q42-18 78 8t66 6m142-13q26-22 54-12" stroke="#32867a" stroke-width="2.5" stroke-dasharray="5 5" fill="none"/>
+  <g transform="rotate(-7 188 66)" stroke="#205764" stroke-linejoin="round" stroke-width="2.5">
+    <path d="m88 113 27-80 54-8 50 22 50-9 26 86-68 7-61-25Z" fill="#205764"/>
+    <path d="m88 104 27-80 54-8 50 22 50-9 26 86-68 7-61-25Z" fill="#fffadf"/>
+    <path d="m113 91 15-44 28-6-4 28-18 19Zm94-49 3 34-26-9-2-35Zm31 43 28-11 11 31-37 4Z" fill="#83c087" stroke="none"/>
+    <path d="m147 96 25-24 24 15 8 21 19 8 11-5-20-17-8-22-34-15-36 40Z" fill="#65b6ce" stroke="none"/>
+    <path d="m169 16-3 81m53-59 8 84"/>
+    <path d="M131 68q27-30 48-10t73 1" fill="none" stroke-dasharray="4 4"/>
+    <circle cx="130" cy="68" r="5" fill="#fdb53a"/>
+    <path d="M251 65s-20-21-20-34a20 20 0 1 1 40 0q0 12-20 34Z" fill="#f17250"/>
+    <circle cx="251" cy="31" r="8" fill="#fffadf"/>
+  </g>
+</svg>
