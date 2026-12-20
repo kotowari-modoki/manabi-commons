@@ -12,7 +12,7 @@ review:
   source_ref:
     - "外務省「世界の学校　中華人民共和国・広州」 https://www.mofa.go.jp/mofaj/kids/kuni/guangzhou_ch_2016.html"
     - "外務省「世界の学校　フィリピン共和国・マニラ編」 https://www.mofa.go.jp/mofaj/kids/kuni/ph_manila_2025.html"
-    - "外務省「世界の学校　トンガ共和国」 https://www.mofa.go.jp/mofaj/kids/kuni/tonga_2025.html"
+    - "外務省「世界の学校　トンガ王国」 https://www.mofa.go.jp/mofaj/kids/kuni/tonga_2025.html"
     - "文部科学省『小学校学習指導要領（平成29年告示）解説 社会編』第6学年 https://www.mext.go.jp/content/20230308-mxt_kyoiku02-100002607_003.pdf#page=133"
   ai_process: [structure, compare, synthesize, fact_check]
   confidence: medium
@@ -21,7 +21,7 @@ review:
   age_level_review: required
 content_status:
   claim_status: tentative
-  update_note: 新規教材。一校の取材を国全体に広げず、児童が一か国を選んで日本との交流を考えられるか確認する。
+  update_note: 2026-12-21 出典名の「トンガ共和国」を「トンガ王国」に直した（トンガは王国のため）。外務省のページの実際の題名は、通信せずに直したので確かめてほしい。新規教材としての確認事項は変わらない：一校の取材を国全体に広げず、児童が一か国を選んで日本との交流を考えられるか確認する。
 ---
 
 お昼はどこで食べますか。学校ではどんなことばを使いますか。外国の友だちに聞いてみたいことを、一つ決めましょう。ここでは、漢字の文化、日本語の学習、そろばんなどで日本とつながる国を取り上げます。
@@ -52,5 +52,5 @@ content_status:
 
 - [外務省「世界の学校　中華人民共和国・広州」](https://www.mofa.go.jp/mofaj/kids/kuni/guangzhou_ch_2016.html)
 - [外務省「世界の学校　フィリピン共和国・マニラ編」](https://www.mofa.go.jp/mofaj/kids/kuni/ph_manila_2025.html)
-- [外務省「世界の学校　トンガ共和国」](https://www.mofa.go.jp/mofaj/kids/kuni/tonga_2025.html)
+- [外務省「世界の学校　トンガ王国」](https://www.mofa.go.jp/mofaj/kids/kuni/tonga_2025.html)
 - [文部科学省『小学校学習指導要領（平成29年告示）解説 社会編』第6学年](https://www.mext.go.jp/content/20230308-mxt_kyoiku02-100002607_003.pdf#page=133)
