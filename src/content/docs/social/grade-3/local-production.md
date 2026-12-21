@@ -20,7 +20,7 @@ content_status:
   claim_status: tentative
   related_pages:
     - /social/field-trip-notebook/
-  update_note: 初版。江戸川区の農家と学校給食の資料を使った読み取りを追加。
+  update_note: 初版。江戸川区の農家と学校給食の資料を使った読み取りを追加。2026-12 に折りたたみの見出しのルビをやめてひらがなにした（T354）。
 sidebar:
   order: 20
 ---
@@ -53,7 +53,7 @@ sidebar:
 3. 「農家の工夫」と「まちの人のくらし」を一つずつ入れて、はじめの問いに答えましょう。
 
 <details>
-<summary>答えの<ruby>例<rt>れい</rt></ruby>を読む</summary>
+<summary>答えのれいを読む</summary>
 
 資料アの農家は、寒くなるころにも小松菜が育つように、まくたねをえらんでいました。資料イからは「地元の農家 → 学校の<ruby>給食室<rt>きゅうしょくしつ</rt></ruby> → 給食を食べる子ども」という道すじも分かります。江戸川区の農家が育てた野菜は、店で買う人や、学校で食べる子どもの食事をささえています。
 

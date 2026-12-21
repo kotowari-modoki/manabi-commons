@@ -18,7 +18,7 @@ review:
   age_level_review: required
 content_status:
   claim_status: tentative
-  update_note: 小学6年生向けの新規単元教材。
+  update_note: 小学6年生向けの新規単元教材。2026-12 に答えの折りたたみの見出しを「答えと考え方」にそろえた（T354）。
 sidebar:
   order: 70
 ---
@@ -53,7 +53,7 @@ sidebar:
 3. 1と底面の形が違う角柱でも、底面積が12 cm²、高さが10 cmなら、体積はどうなりますか。
 
 <details>
-<summary>答えと考え方を見る</summary>
+<summary>答えと考え方</summary>
 
 1. **120 cm³**。底面積は8 × 3 ÷ 2 = 12（cm²）。柱の高さ10 cmをかけます。
 2. **113.04 cm³**。半径は3 cmなので、底面積は3 × 3 × 3.14 = 28.26（cm²）。28.26 × 4 = 113.04です。

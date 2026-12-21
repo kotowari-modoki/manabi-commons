@@ -18,7 +18,7 @@ review:
   age_level_review: required
 content_status:
   claim_status: tentative
-  update_note: 事故・犯罪の予防と、軽いけがの手当・救急要請の場面を追加。 2026-12-21 T344 ルビ：小学校で習わない漢字の本文初出にルビを追加（説明は変えていない）。
+  update_note: 事故・犯罪の予防と、軽いけがの手当・救急要請の場面を追加。 2026-12-21 T344 ルビ：小学校で習わない漢字の本文初出にルビを追加（説明は変えていない）。2026-12 に参考の節の見出しを「参考にした資料」にそろえた（T354）。
 sidebar:
   order: 20
 ---
@@ -52,7 +52,7 @@ sidebar:
 
 **教室で試そう。** 一人は助けを呼ぶ役、一人は聞く役です。<ruby>架空<rt>かくう</rt></ruby>の校内地図で場所を選び、聞いた人がその場所を指せるように伝えてみよう。
 
-## 参考資料
+## 参考にした資料
 
 - [文部科学省『小学校学習指導要領（平成29年告示）解説 体育編』](https://www.mext.go.jp/content/20240918-mxt_kyoiku01-100002607.pdf)
 - [<ruby>横浜<rt>よこはま</rt></ruby>市「救命処置以外の応急手当」](https://www.city.yokohama.lg.jp/bousai-kyukyu-bohan/kyukyu/okyu/20130314173519.html)

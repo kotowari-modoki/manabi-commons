@@ -18,7 +18,7 @@ review:
   age_level_review: required
 content_status:
   claim_status: tentative
-  update_note: 各学年で学ぶ単位の関係を小6で振り返る新規教材。
+  update_note: 各学年で学ぶ単位の関係を小6で振り返る新規教材。2026-12 に答えの折りたたみの見出しを「答えと考え方」にそろえた（T354）。
 sidebar:
   order: 120
 ---
@@ -55,7 +55,7 @@ sidebar:
 4. 500 Lの水は何 m³ですか。
 
 <details>
-<summary>答えと考え方を見る</summary>
+<summary>答えと考え方</summary>
 
 1. **2400 m、3.5 kg**。kmからmへは1000をかけます。gからkgへは1000でわります。
 2. **20000 cm²**。1 m²の中に1 cm²が縦100こ、横100こ分あるので、2 × 100 × 100 = 20000です。

@@ -12,6 +12,8 @@ review:
   confidence: medium
   human_review: required
   age_level_review: required
+content_status:
+  update_note: 2026-12 に参考の節の見出しを「参考にした資料」にそろえた（T354）。
 ---
 
 このページは、文部科学省の学習指導要領解説 国語編と、百人一首を紹介する公開資料をもとに、むずかしい言い方をやさしくしたまとめです。
@@ -132,7 +134,7 @@ review:
 ことばのリズム、景色のえがき方、気もちの表し方に気づけます。
 まずは一首ずつ、声に出して味わってみましょう。
 
-## 参考にした情報源
+## 参考にした資料
 
 - 文部科学省「小学校学習指導要領（平成29年告示）解説 国語編」
   [https://www.mext.go.jp/content/20220606-mxt_kyoiku02-100002607_002.pdf](https://www.mext.go.jp/content/20220606-mxt_kyoiku02-100002607_002.pdf)

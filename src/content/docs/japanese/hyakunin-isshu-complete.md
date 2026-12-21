@@ -12,6 +12,8 @@ review:
   confidence: medium
   human_review: required
   age_level_review: required
+content_status:
+  update_note: 2026-12 に参考の節の見出しを「参考にした資料」にそろえた（T354）。
 ---
 
 このページは、百人一首の全100首を、読みやすい形でまとめた一覧です。
@@ -347,7 +349,7 @@ review:
 まずは好きな一首を見つけて、
 何度も声に出して読んでみると親しみやすくなります。
 
-## 参考にした情報源
+## 参考にした資料
 
 - 文部科学省「小学校学習指導要領（平成29年告示）解説 国語編」
   [https://www.mext.go.jp/content/20220606-mxt_kyoiku02-100002607_002.pdf](https://www.mext.go.jp/content/20220606-mxt_kyoiku02-100002607_002.pdf)

@@ -18,7 +18,7 @@ review:
   age_level_review: required
 content_status:
   claim_status: tentative
-  update_note: 小学6年生向けの新規単元教材。
+  update_note: 小学6年生向けの新規単元教材。2026-12 に答えの折りたたみの見出しを「答えと考え方」にそろえた（T354）。
 sidebar:
   order: 40
 ---
@@ -47,7 +47,7 @@ sidebar:
 3. 黄色と青を3：5にして、合わせて320 mL作ります。それぞれ何 mLですか。
 
 <details>
-<summary>答えと考え方を見る</summary>
+<summary>答えと考え方</summary>
 
 1. **3：4、比の値は3/4**。45と60をどちらも15でわります。
 2. **60 mL**。青の3こ分が90 mLなので、1こ分は30 mL。黄色は2こ分です。

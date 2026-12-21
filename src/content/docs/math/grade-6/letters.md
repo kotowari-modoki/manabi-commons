@@ -18,7 +18,7 @@ review:
   age_level_review: required
 content_status:
   claim_status: tentative
-  update_note: 小学6年生向けの新規単元教材。
+  update_note: 小学6年生向けの新規単元教材。2026-12 に答えの折りたたみの見出しを「答えと考え方」にそろえた（T354）。
 sidebar:
   order: 20
 ---
@@ -50,7 +50,7 @@ sidebar:
 3. 今度は式が **(30 + 20) × x = y** になりました。カードと封筒をどんな買い方に変えたと考えられますか。
 
 <details>
-<summary>答えと考え方を見る</summary>
+<summary>答えと考え方</summary>
 
 1. **230円**。x に7を当てはめると、30 × 7 + 20 = 230です。
 2. **6枚**。200円から封筒の20円を引くとカード代は180円。30 × 6 + 20 = 200です。

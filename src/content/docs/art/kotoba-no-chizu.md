@@ -31,7 +31,7 @@ content_status:
     - /art/idea-mitsu/
     - /art/iro-wo-tsukuru/
     - /art/sakuhin-furikaeri/
-  update_note: "初版。線・色・文字の三つの描き方を組み合わせる新規教材。2026-12-21 見出しに付けていた読みがな（かっこ書き）を外した（T388）。「色彩分割法」の読みは、その見出しの下の本文の初めに移した。説明の内容は変えていない。"
+  update_note: "初版。線・色・文字の三つの描き方を組み合わせる新規教材。2026-12-21 見出しに付けていた読みがな（かっこ書き）を外した（T388）。「色彩分割法」の読みは、その見出しの下の本文の初めに移した。説明の内容は変えていない。 2026-12 に参考の節の見出しを「参考にした資料」にそろえた（T354）。"
 ---
 
 <!-- ABOUTME: 三つの描き方をヒントに、ことばから思いうかべた形や色を地図のように表す教材です。 -->
@@ -125,7 +125,7 @@ content_status:
 
 ことばから表したいことを見つけ、線・色・文字の使い方を選んで絵に表す活動です。見合う時間には「どの形や色からそう感じた？」とたずねると、見方のちがいを具体的に話せます。小学3〜6年の「A表現」と「B鑑賞」に関連します。 [文部科学省『小学校学習指導要領（平成29年告示）解説 図画工作編』](https://www.mext.go.jp/component/a_menu/education/micro_detail/__icsFiles/afieldfile/2019/03/18/1387017_008.pdf)
 
-### 参考資料
+### 参考にした資料
 
 - ストリングと模様の描き方。 [Zentangle 公式「Learn」](https://zentangle.com/pages/learn)
 - 文字の形と意味を使った美術活動。 [Denver Art Museum「The Shape and Meaning of Words」](https://www.denverartmuseum.org/en/edu/lesson/shape-and-meaning-words)

@@ -18,7 +18,7 @@ content_status:
   claim_status: tentative
   related_pages:
     - /social/field-trip-notebook/
-  update_note: 初版。架空の市の同じ場所と人口を三つの時期で比較し、年表にまとめる教材を追加。
+  update_note: 初版。架空の市の同じ場所と人口を三つの時期で比較し、年表にまとめる教材を追加。2026-12 に折りたたみの見出しのルビをやめてひらがなにした（T354）。
 sidebar:
   order: 50
 ---
@@ -55,7 +55,7 @@ sidebar:
 3. 2000年の地図を見た人が「市役所の近くに住んでいたら、本をかりに行くのにべんりだね」と言いました。二つの手がかりを使って、わけを<ruby>説明<rt>せつめい</rt></ruby>しましょう。
 
 <details>
-<summary>年表と説明の<ruby>例<rt>れい</rt></ruby></summary>
+<summary>年表と説明のれい</summary>
 
 - **1970年**　川の近くには畑が広がる。市全体の人口は8,000人。
 - **2000年**　畑の一部に家がならぶ。人口は12,000人にふえた。

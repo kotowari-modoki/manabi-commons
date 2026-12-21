@@ -18,7 +18,7 @@ review:
   age_level_review: required
 content_status:
   claim_status: tentative
-  update_note: 小学6年生向けの新規単元教材。
+  update_note: 小学6年生向けの新規単元教材。2026-12 に答えの折りたたみの見出しを「答えと考え方」にそろえた（T354）。
 sidebar:
   order: 90
 ---
@@ -58,7 +58,7 @@ sidebar:
 3. はじめから水が3 L入っている水そうに、毎分2 Lずつ入れます。入れ始めてからの時間と、水そうにある水の量は比例しますか。
 
 <details>
-<summary>答えと考え方を見る</summary>
+<summary>答えと考え方</summary>
 
 1. **9 L**。2 × 4.5 = 9です。グラフでも4分と5分の間で読めます。
 2. **毎分1.5 L**。1分あたりの量と時間の積は12なので、12 ÷ 8 = 1.5です。
