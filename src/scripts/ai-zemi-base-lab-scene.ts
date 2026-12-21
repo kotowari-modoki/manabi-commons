@@ -315,9 +315,10 @@ function electroStation(b: MeshBuilder, s: LabSceneState) {
 
 export function buildLabMesh(s: LabSceneState): { mesh: MeshBuilder; bg: Color } {
   const { mesh, bg } = buildBaseMesh(s.base, 0);
-  // The lab yard around the base island.
+  // The lab yard around the base island: soil (top at y=-0.03) under a lawn whose top sits higher at
+  // y=-0.025, so the two never share a height and flicker as the camera turns.
   pushBox(mesh, 0, -0.22, 1.3, 13, 0.38, 11.4, [0.74, 0.6, 0.42]);
-  pushBox(mesh, 0, -0.06, 1.3, 12.8, 0.06, 11.2, [0.8, 0.9, 0.72]);
+  pushBox(mesh, 0, -0.055, 1.3, 12.8, 0.06, 11.2, [0.8, 0.9, 0.72]);
   const close = s.focus !== null;
   magnetStation(mesh, s, close && s.focus === 'magnet');
   lightStation(mesh, s, close && s.focus === 'light');
