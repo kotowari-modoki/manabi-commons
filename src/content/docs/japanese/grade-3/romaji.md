@@ -18,6 +18,8 @@ content_status:
   claim_status: tentative
   related_pages:
     - japanese
+    - japanese/grade-3/romaji-memo
+  update_note: 2026-12-22 ローマ字でかんさつメモを打って保存する練習ページ（T308）へのリンクを、先生・保護者の方への前に加えた。本文の説明は変えていない。
 sidebar:
   order: 20
 ---
@@ -54,6 +56,8 @@ sidebar:
 no・ri は「のり」。so・ra は「そら」、tsu・ki は「つき」です。「くさ」は ku・sa → **kusa**、「もち」は mo・chi → **mochi**。名ふだは **kasa**、**koma**、**suna** になります。読みにくいときは、音ごとに指で区切ってみましょう。
 
 </details>
+
+ローマ字でキーを打って、かんさつメモをのこす練習は、[ローマ字で打って、かんさつメモをのこそう](/manabi-commons/japanese/grade-3/romaji-memo/)でできます。
 
 ## 先生・保護者の方へ
 
