@@ -191,6 +191,10 @@ export interface IslandMapDeps {
   getGradeBand: () => string;
   /** Records a finished activity round; returns false when the record could not be saved. */
   record: (key: ActivityKey) => boolean;
+  /** Sea creatures already in the 図鑑, so a visit prefers new ones. */
+  getMetVisitors?: () => readonly string[];
+  /** Records a sea creature that came to the map or was observed up close. */
+  recordVisitor?: (name: string, event: 'seen' | 'observed') => void;
 }
 
 let renderMap: ((state: WebGLMapState) => void) | null = null;
@@ -387,6 +391,8 @@ export function initIslandMapWindow(deps: IslandMapDeps): void {
   const sideOfHill = () => mode === 'contour' && (camera?.getView().pitch ?? 1) < 0.3;
   const hooks = {
     extraMeshes: [hillMesh()],
+    metVisitors: deps.getMetVisitors?.() ?? [],
+    onVisitor: deps.recordVisitor,
     onlyExtras: sideOfHill,
     onProject(m: Float32Array | null, w: number, h: number) {
       matrix = m;

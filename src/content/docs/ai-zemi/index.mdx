@@ -36,6 +36,7 @@ content_status:
 import { Icon } from '@astrojs/starlight/components';
 import { MANAPIKO_STAGES, MASTERY_CURRICULUM } from '../../../scripts/ai-zemi-core';
 import AiZemiBoot from '../../../components/AiZemiBoot.astro';
+import AiZemiSeaZukan from '../../../components/AiZemiSeaZukan.astro';
 
 <div class="az-shell az-home">
 
@@ -172,6 +173,7 @@ import AiZemiBoot from '../../../components/AiZemiBoot.astro';
     <span>島を押すと<ruby>一覧<rt>いちらん</rt></ruby>へ、▶ の単元名を押すと学習へ進むよ。数字はマスターした数、<ruby>旗<rt>はた</rt></ruby>はクリアのしるし。</span>
     <a href="#az-all">全単元を見る <Icon name="down-arrow" /></a>
   </div>
+  <AiZemiSeaZukan />
   <div id="az-all" class="az-curriculum-map" data-az-curriculum-map tabindex="-1">
     {MASTERY_CURRICULUM.map(cat => (
       <div id={'island-' + cat.id} class="az-curriculum-cat" tabindex="-1">

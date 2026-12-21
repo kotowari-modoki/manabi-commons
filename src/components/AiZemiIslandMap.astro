@@ -3,6 +3,7 @@
 // ABOUTME: ai-zemi-map-skills-ui.ts draws the map with the shared WebGL renderer and runs the 方位・地図記号・縮尺・等高線 play.
 import { Icon } from '@astrojs/starlight/components';
 import { MASTERY_CURRICULUM } from '../scripts/ai-zemi-core';
+import AiZemiSeaZukan from './AiZemiSeaZukan.astro';
 const base = '/manabi-commons';
 ---
 <div class="az-imap" data-az-island-window>
@@ -94,4 +95,6 @@ const base = '/manabi-commons';
       </div>
     ))}
   </nav>
+
+  <AiZemiSeaZukan />
 </div>

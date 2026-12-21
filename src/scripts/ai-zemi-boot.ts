@@ -51,6 +51,7 @@ import {
   renderPhase3Shop,
 } from './ai-zemi-phase3';
 import { renderWebGLAdventureMap } from './ai-zemi-webgl';
+import { metSeaVisitors, recordSeaVisitor, SEA_VISITOR_ICONS, seaZukanEntries, type SeaVisitorEvent } from './ai-zemi-sea-log';
 
 import { mountLabScene } from './ai-zemi-lab-scenes';
 import { initDayThreeLabs } from './ai-zemi-labs';
@@ -1716,11 +1717,48 @@ function showInlineReviewResult(result: HTMLElement, question: SparkQuestion, po
   result.scrollIntoView?.({ block: 'start', behavior: 'instant' });
 }
 
+function renderSeaZukan(profile: AiZemiProfileV2): void {
+  const entries = seaZukanEntries(profile);
+  const metCount = entries.filter((e) => e.met).length;
+  document.querySelectorAll<HTMLElement>('[data-az-sea-zukan]').forEach((zukan) => {
+    // The 図鑑 itself is a discovery: it appears once the first creature has been met.
+    zukan.hidden = metCount === 0;
+    const count = zukan.querySelector<HTMLElement>('[data-az-zukan-count]');
+    if (count) count.textContent = `${metCount} / ${entries.length}`;
+    entries.forEach((entry) => {
+      const slot = zukan.querySelector<HTMLElement>(`[data-az-zukan-slot="${entry.name}"]`);
+      if (!slot) return;
+      slot.classList.toggle('az-zukan-slot--met', entry.met);
+      slot.querySelector('.az-zukan-icon')!.textContent = entry.met ? SEA_VISITOR_ICONS[entry.name] : '？';
+      slot.querySelector('.az-zukan-name')!.textContent = entry.met
+        ? entry.name + (entry.observed ? ' ★' : '')
+        : 'まだ会っていない';
+      slot.querySelector('.az-zukan-note')!.textContent = entry.met
+        ? '見るところ：' + entry.clue
+        : '';
+    });
+  });
+}
+
+// Saves a sea creature that came to the map or was observed, and says so when it is new to the 図鑑.
+function recordVisitor(name: string, event: SeaVisitorEvent): void {
+  const before = getActiveProfile(loadStore());
+  const wasMet = Boolean(before.seaLog?.[name as keyof NonNullable<typeof before.seaLog>]);
+  const { profile, ok } = updateProfile((p) => recordSeaVisitor(p, name, event));
+  if (!ok) return;
+  renderSeaZukan(profile);
+  if (!wasMet) {
+    const icon = SEA_VISITOR_ICONS[name as keyof typeof SEA_VISITOR_ICONS] ?? '';
+    showToast(`${icon} ${name}が海の生き物図鑑にのったよ！`);
+  }
+}
+
 function renderAll(profile: AiZemiProfileV2): void {
   applyTheme(profile.settings.theme);
   applyGradeBand(profile.settings.gradeBand);
   renderSound(profile);
   renderPractice(profile);
+  renderSeaZukan(profile);
 
   const badges = deriveBadges(profile);
   const badgeMap = new Map(badges.map((b) => [b.area, b]));
@@ -1817,6 +1855,7 @@ function renderAll(profile: AiZemiProfileV2): void {
       () => {
         el.hidden = true;
       },
+      { metVisitors: metSeaVisitors(profile), onVisitor: recordVisitor },
     );
     if (!ok) el.hidden = true;
   });
@@ -3596,6 +3635,8 @@ export function bootAiZemi(): void {
       renderAll(profile);
       return ok;
     },
+    getMetVisitors: () => metSeaVisitors(getActiveProfile(loadStore())),
+    recordVisitor,
   });
   initFactCheckers();
   initPhase3Widgets(() => getActiveProfile(loadStore()), updateProfile, renderAll, showToast);

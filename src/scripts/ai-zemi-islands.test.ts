@@ -101,12 +101,25 @@ describe('map camera and hit testing', () => {
 describe('rare sea visitors', () => {
   const names = ['ラッコ', 'イルカ', 'ジンベイザメ', 'クジラ', 'ウミガメ', 'タコ', 'イカ', 'アザラシ'] as const;
 
-  it('reserves one percent of rolls for visits, shared equally by all eight species', () => {
-    const draws = Array.from({ length: 800 }, (_, i) => chooseSeaVisitor((i + 0.5) / 800));
-    expect(draws.filter(Boolean)).toEqual(names);
-    expect(chooseSeaVisitor(0)).toBe(names[0]);
-    expect(chooseSeaVisitor(0.01)).toBeNull();
-  });
+it('reserves five percent of rolls for visits, shared equally by all eight species', () => {
+  const draws = Array.from({ length: 160 }, (_, i) => chooseSeaVisitor((i + 0.5) / 160));
+  expect(draws.filter(Boolean)).toEqual(names);
+  expect(chooseSeaVisitor(0)).toBe(names[0]);
+  expect(chooseSeaVisitor(0.05)).toBeNull();
+});
+
+it('sends a species not yet met when there is one, keeping the same chance of a visit', () => {
+  const met = names.filter(name => name !== 'イルカ' && name !== 'タコ');
+  const draws = Array.from({ length: 160 }, (_, i) => chooseSeaVisitor((i + 0.5) / 160, met));
+  expect(draws.filter(Boolean)).toHaveLength(8);
+  expect(new Set(draws.filter(Boolean))).toEqual(new Set(['イルカ', 'タコ']));
+  expect(chooseSeaVisitor(0.05, met)).toBeNull();
+});
+
+it('shares visits among all species again once every one has been met', () => {
+  const draws = Array.from({ length: 160 }, (_, i) => chooseSeaVisitor((i + 0.5) / 160, [...names]));
+  expect(draws.filter(Boolean)).toEqual(names);
+});
 
   it('builds a distinct finite mesh for each visitor', () => {
     const shapes = names.map(name => {

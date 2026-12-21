@@ -42,6 +42,26 @@ export interface MissionRecord {
   legacyRecordedAt?: string;
 }
 
+/** Sea creatures that can visit the adventure map, with the observation question shown for each. */
+export const SEA_VISITOR_CLUES = {
+  ラッコ: 'おなかの上に何がある？',
+  イルカ: '口の先はどんな形？',
+  ジンベイザメ: '白い点はどこにある？',
+  クジラ: '頭の上に何が見える？',
+  ウミガメ: 'こうらはどんなもよう？',
+  タコ: 'うでを数えてみよう。',
+  イカ: 'とがったところを探そう。',
+  アザラシ: '背中のもようを探そう。',
+} as const;
+export type SeaVisitor = keyof typeof SEA_VISITOR_CLUES;
+export const SEA_VISITORS = Object.keys(SEA_VISITOR_CLUES) as SeaVisitor[];
+
+/** The day a sea creature was first met on the map, and the day it was first observed up close. */
+export interface SeaLogEntry {
+  firstSeen: string;
+  observed?: string;
+}
+
 export interface AiZemiProfileV2 {
   id: string;
   icon: ProfileIconId;
@@ -95,6 +115,7 @@ export interface AiZemiProfileV2 {
   quizTracking: {
     legacyKeys: string[];
   };
+  seaLog?: Partial<Record<SeaVisitor, SeaLogEntry>>;
 }
 
 export interface AiZemiStoreV2 {
@@ -468,7 +489,17 @@ export function normalizeProfile(raw: unknown, id = 'default'): AiZemiProfileV2 
   const rawBase = isPlainObject(raw.base) ? raw.base : {};
   const rawAvatar = isPlainObject(raw.avatar) ? raw.avatar : {};
   const rawEquipped = isPlainObject(rawAvatar.equipped) ? rawAvatar.equipped : {};
-  const rawPet = isPlainObject(raw.pet) ? raw.pet : {};
+const rawPet = isPlainObject(raw.pet) ? raw.pet : {};
+const seaLog: Partial<Record<SeaVisitor, SeaLogEntry>> = {};
+if (isPlainObject(raw.seaLog)) {
+  for (const name of SEA_VISITORS) {
+    const entry = raw.seaLog[name];
+    const firstSeen = isPlainObject(entry) ? asDateKeyOrNull(entry.firstSeen) : null;
+    if (!firstSeen || !isPlainObject(entry)) continue;
+    const observed = asDateKeyOrNull(entry.observed);
+    seaLog[name] = observed ? { firstSeen, observed } : { firstSeen };
+  }
+}
   const rawTracking = isPlainObject(raw.quizTracking) ? raw.quizTracking : {};
 
   return {
@@ -518,6 +549,7 @@ export function normalizeProfile(raw: unknown, id = 'default'): AiZemiProfileV2 
     quizTracking: {
       legacyKeys: asStringArray(rawTracking.legacyKeys),
     },
+    ...(Object.keys(seaLog).length > 0 ? { seaLog } : {}),
   };
 }
 

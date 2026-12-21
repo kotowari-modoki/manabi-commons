@@ -1,6 +1,7 @@
 // ABOUTME: Draws shallow water, foam, light and small moving objects around the AI-Zemi islands.
 // ABOUTME: Uses world coordinates and shader uniforms so animation never rebuilds the landscape.
 
+import { SEA_VISITOR_CLUES, SEA_VISITORS, type SeaVisitor } from './ai-zemi-core';
 import { band, createBuilder, oval, pushBox, rgb, ring, triangle, type Vec3 } from './ai-zemi-mesh';
 
 export const mapVertex = `
@@ -129,22 +130,15 @@ export function gulls() {
   return mesh;
 }
 
-export const visitorClues = {
-  ラッコ: 'おなかの上に何がある？',
-  イルカ: '口の先はどんな形？',
-  ジンベイザメ: '白い点はどこにある？',
-  クジラ: '頭の上に何が見える？',
-  ウミガメ: 'こうらはどんなもよう？',
-  タコ: 'うでを数えてみよう。',
-  イカ: 'とがったところを探そう。',
-  アザラシ: '背中のもようを探そう。',
-};
-type SeaVisitor = keyof typeof visitorClues;
-const visitors = Object.keys(visitorClues) as SeaVisitor[];
+export const visitorClues = SEA_VISITOR_CLUES;
 
-export function chooseSeaVisitor(roll: number): SeaVisitor | null {
-  const chance = 0.01;
-  return roll >= 0 && roll < chance ? visitors[Math.floor(roll / chance * visitors.length)] : null;
+// A visit comes on 5% of map loads. Creatures not met yet come first, so the 図鑑 can be completed.
+export function chooseSeaVisitor(roll: number, met: readonly string[] = []): SeaVisitor | null {
+  const chance = 0.05;
+  if (!(roll >= 0 && roll < chance)) return null;
+  const unmet = SEA_VISITORS.filter(name => !met.includes(name));
+  const pool = unmet.length > 0 ? unmet : SEA_VISITORS;
+  return pool[Math.floor(roll / chance * pool.length)];
 }
 
 // Use visible map time so a visit never elapses while the learner is elsewhere.

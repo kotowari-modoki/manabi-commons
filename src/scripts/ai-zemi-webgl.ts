@@ -509,7 +509,7 @@ const THEME_PALETTE: Record<
 const mapControllers = new WeakMap<HTMLElement, { update: (state: WebGLMapState) => void }>();
 const failedMaps = new WeakSet<HTMLElement>();
 
-function createMapPainter(gl: WebGLRenderingContext) {
+function createMapPainter(gl: WebGLRenderingContext, metVisitors: readonly string[] = []) {
   const vs = compileShader(gl, gl.VERTEX_SHADER, mapVertex);
   const fs = compileShader(gl, gl.FRAGMENT_SHADER, mapFragment);
   const program = gl.createProgram();
@@ -546,7 +546,7 @@ function createMapPainter(gl: WebGLRenderingContext) {
   gl.uniform3fv(uniform('uCoast[0]'), islands.flatMap(i => [i.x, i.z, i.radius]));
   const ranges: Array<{ first: number; count: number }> = [];
   // Roll once per map, independent of changes to progress, camera and theme.
-  const visitor = chooseSeaVisitor(Math.random());
+  const visitor = chooseSeaVisitor(Math.random(), metVisitors);
   const swimmer = visitor && seaVisitorMesh(visitor);
   const location = uniform('uVisitor');
   if (visitor) gl.uniform3fv(uniform('uStroke'), visitorStroke(visitor));
@@ -618,6 +618,10 @@ export interface AdventureMapHooks {
   onlyExtras?: () => boolean;
   /** Return true to handle a tap yourself instead of opening the tapped island. */
   onTap?: (u: number, v: number, island: string | undefined) => boolean;
+  /** Sea creatures the learner has already met; a visit prefers the others. */
+  metVisitors?: readonly string[];
+  /** Called when a sea creature arrives on the map and when the learner observes it up close. */
+  onVisitor?: (name: string, event: 'seen' | 'observed') => void;
   /** Receives camera control once the map is ready. */
   onReady?: (camera: { setView: (view: typeof homeView) => void; getView: () => typeof homeView }) => void;
 }
@@ -637,7 +641,7 @@ export function renderWebGLAdventureMap(
   const canvas = container.querySelector('canvas');
   if (!canvas) return false;
   const gl = getWebGL(canvas);
-  const painter = gl && createMapPainter(gl);
+  const painter = gl && createMapPainter(gl, hooks.metVisitors);
   if (!gl || !painter) {
     failedMaps.add(container);
     return false;
@@ -716,6 +720,7 @@ export function renderWebGLAdventureMap(
       if (swimmer && observe?.hidden) {
         observe.hidden = false;
         if (status) status.textContent = painter.visitor + 'が来たよ！';
+        hooks.onVisitor?.(painter.visitor, 'seen');
       }
       dirty = false;
     }
@@ -818,6 +823,7 @@ export function renderWebGLAdventureMap(
       const previous = savedMap;
       const observing = !previous;
       savedMap = observing ? view : undefined;
+      if (observing) hooks.onVisitor?.(visitor, 'observed');
       container.toggleAttribute('data-observing', observing);
       label.textContent = observing ? '地図にもどる' : action;
       reset.setAttribute('aria-label', observing ? '向きと大きさを戻す' : 'もとに戻す');
