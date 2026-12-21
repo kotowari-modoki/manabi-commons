@@ -682,9 +682,9 @@ describe('Phase 3: base level, point shop, avatar, pet abilities, and co-study t
     let p = createEmptyProfile();
     const initial = deriveCurriculumProgress(p);
     expect(initial.categories).toHaveLength(5);
-    expect(initial.totalCount).toBe(34);
-    expect(initial.availableCount).toBe(34);
-    expect(initial.categories.map((category) => category.availableCount)).toEqual([10, 5, 8, 5, 6]);
+    expect(initial.totalCount).toBe(36);
+    expect(initial.availableCount).toBe(36);
+    expect(initial.categories.map((category) => category.availableCount)).toEqual([12, 5, 8, 5, 6]);
     expect(initial.masteredCount).toBe(0);
     expect(initial.categories[0].units[0].isRecommended).toBe(true);
     expect(initial.categories[0].units[1].isRecommended).toBe(false);
@@ -746,7 +746,7 @@ describe('Phase 3: base level, point shop, avatar, pet abilities, and co-study t
     let profile = createEmptyProfile();
     const units = () => deriveCurriculumProgress(profile).categories[0].units;
     expect(units().slice(0, 4).map(unit => unit.step)).toEqual([1, 2, 3, 4]);
-    const sets = units().filter(unit => unit.step === 'special');
+    const sets = units().filter(unit => unit.step === 'special' && unit.id.startsWith('words-'));
     expect(sets.map(unit => unit.id)).toEqual(['words-3', 'words-4', 'words-5', 'words-5-speed', 'words-6', 'words-6-fraction']);
     expect(sets.map(unit => unit.totalQuestions)).toEqual([10, 10, 3, 10, 3, 10]);
     expect(new Set(sets.flatMap(unit => unit.questionIds)).size).toBe(46);
@@ -756,6 +756,25 @@ describe('Phase 3: base level, point shop, avatar, pet abilities, and co-study t
           questionId, area: 'day-1', band: '3-4', tags: ['calc'], correct: true, choiceCount: 3,
         }).profile;
         expect(units().find(u => u.id === unit.id)?.status).toBe(i === unit.totalQuestions - 1 ? 'mastered' : 'in_progress');
+      }
+      expect(deriveCurriculumProgress(profile).masteredCount).toBe(index + 1);
+    }
+  });
+
+  it('lists the reading features after the word problems and masters each one only after all nine questions', () => {
+    let profile = createEmptyProfile();
+    const units = () => deriveCurriculumProgress(profile).categories[0].units;
+    const specials = units().filter(unit => unit.step === 'special').map(unit => unit.id);
+    expect(specials.slice(-2)).toEqual(['reading-story', 'reading-explain']);
+    for (const [index, id] of ['reading-story', 'reading-explain'].entries()) {
+      const unit = () => units().find(u => u.id === id)!;
+      expect(unit().href).toBe(`/manabi-commons/ai-zemi/unit-${id}/`);
+      expect(unit().questionIds).toEqual(Array.from({ length: 9 }, (_, i) => `az-${id}-${i + 1}`));
+      for (const [i, questionId] of unit().questionIds!.entries()) {
+        profile = recordAnswer(profile, {
+          questionId, area: 'day-1', band: index === 0 ? '3-4' : '5-6', tags: ['reading'], correct: true, choiceCount: 3,
+        }).profile;
+        expect(unit().status).toBe(i === 8 ? 'mastered' : 'in_progress');
       }
       expect(deriveCurriculumProgress(profile).masteredCount).toBe(index + 1);
     }

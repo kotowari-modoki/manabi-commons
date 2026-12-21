@@ -1851,6 +1851,24 @@ export const MASTERY_CURRICULUM: CurriculumCategory[] = [
           'az-words-6-fraction-6', 'az-words-6-fraction-7', 'az-words-6-fraction-8', 'az-words-6-fraction-9', 'az-words-6-fraction-10',
         ],
       },
+      {
+        id: 'reading-story', categoryId: 'day-1', step: 'special',
+        title: '小3・4 物語の読解・気持ちの根拠', shortDesc: '人物の言葉や行動から、気持ちとその根拠を読もう',
+        href: '/manabi-commons/ai-zemi/unit-reading-story/',
+        questionIds: [
+          'az-reading-story-1', 'az-reading-story-2', 'az-reading-story-3', 'az-reading-story-4', 'az-reading-story-5',
+          'az-reading-story-6', 'az-reading-story-7', 'az-reading-story-8', 'az-reading-story-9',
+        ],
+      },
+      {
+        id: 'reading-explain', categoryId: 'day-1', step: 'special',
+        title: '小5・6 説明文の読解・要約と要旨', shortDesc: '段落の役割を読み、筆者の主張と例を見分けよう',
+        href: '/manabi-commons/ai-zemi/unit-reading-explain/',
+        questionIds: [
+          'az-reading-explain-1', 'az-reading-explain-2', 'az-reading-explain-3', 'az-reading-explain-4', 'az-reading-explain-5',
+          'az-reading-explain-6', 'az-reading-explain-7', 'az-reading-explain-8', 'az-reading-explain-9',
+        ],
+      },
     ],
   },
   {

@@ -156,6 +156,8 @@ export default defineConfig({
             "ai-zemi/unit-words-5-speed",
             "ai-zemi/unit-words-6",
             "ai-zemi/unit-words-6-fraction",
+            "ai-zemi/unit-reading-story",
+            "ai-zemi/unit-reading-explain",
             "ai-zemi/day-2-ai-detective",
             "ai-zemi/unit-graph-detective",
             "ai-zemi/unit-source-check",
