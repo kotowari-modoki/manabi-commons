@@ -5422,11 +5422,11 @@ main:has(.bench-memo) h1 {
   letter-spacing: 0.02em;
 }
 
+/* 文はわくの幅いっぱいに流す（1行をしぼると右がぽっかり空く）。字を少し大きくして1行の字数をおさえる */
 .az-news-article p,
 .az-news-article li {
   margin: 0;
-  max-width: 44rem;
-  font-size: 1.08rem;
+  font-size: 1.15rem;
   line-height: 2;
   letter-spacing: 0.03em;
 }
