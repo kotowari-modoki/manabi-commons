@@ -344,14 +344,6 @@ import AiZemiSeaZukan from '../../../components/AiZemiSeaZukan.astro';
       <p>はじめて答える問題は、まちがえても星が1こ。単元をマスターすると、さらに2こ！　お休みしても星はへらないよ。</p>
     </div>
   </div>
-  <div class="az-controls-stack">
-    <div class="az-theme-bar" role="group" aria-label="基地のテーマカラー">
-      <span class="az-grade-label" data-az-theme-kicker>基地のテーマ</span>
-      <button type="button" class="az-theme-btn" data-az-theme-btn="lab" aria-pressed="true">🔭 サイエンス</button>
-      <button type="button" class="az-theme-btn" data-az-theme-btn="space" aria-pressed="false">🌌 うちゅう</button>
-      <button type="button" class="az-theme-btn" data-az-theme-btn="nature" aria-pressed="false">🌿 しぜん</button>
-    </div>
-  </div>
   <details class="az-drawer">
     <summary><Icon name="puzzle" />クイズ対決・教える・タイマー</summary>
     <div class="az-drawer-content">
@@ -474,41 +466,27 @@ import AiZemiSeaZukan from '../../../components/AiZemiSeaZukan.astro';
       </div>
     </div>
   </div>
-  <section class="az-record-review" aria-labelledby="az-review-title">
-    <h3 id="az-review-title" data-az-review-heading tabindex="-1">つぎの一歩</h3>
-    <div class="az-review-result" data-az-review-result tabindex="-1" hidden></div>
-    <details class="az-drawer az-review-recap" data-az-review-recap hidden>
-      <summary><span aria-hidden="true">✓</span>きょう復習できた問題<strong></strong></summary>
-      <ul></ul>
-    </details>
-    <ul class="az-log-list" data-az-review-list>
-      <li><a href="#az-atlas">島の地図からえらぶ →</a></li>
-    </ul>
-  </section>
-  <details class="az-drawer">
-    <summary><Icon name="analytics" />4週間のきろくと5つのちから</summary>
-    <div class="az-drawer-content">
+  <section class="az-record-analytics" aria-labelledby="az-analytics-title">
+    <h3 id="az-analytics-title">4週間のきろくと5つのちから</h3>
       <div class="az-analytics-grid">
         <section class="az-section-box" aria-label="4週間のとりくみグラフ">
-          <h3>とりくんだ日数</h3>
+          <h4>とりくんだ日数</h4>
           <div class="az-chart-bars" data-az-weekly-chart></div>
           <p>★ 目標クリア　🎫 チケットでお休み</p>
         </section>
         <section class="az-section-box" aria-label="分野別のきろく">
-          <h3>5つのちから</h3>
+          <h4>5つのちから</h4>
           <div class="az-mastery-grid" data-az-mastery-grid></div>
           <p class="az-mastery-recommend" data-az-mastery-recommend>気になるミッションから1つ挑戦してみよう！</p>
         </section>
       </div>
-    </div>
-  </details>
-  <details class="az-drawer">
-    <summary><span class="az-map-boat" data-az-map-boat aria-hidden="true">⛵</span>研究バッジと探検ボート</summary>
-    <div class="az-drawer-content">
+  </section>
+  <section class="az-record-badges" aria-labelledby="az-badges-title">
+    <h3 id="az-badges-title"><span class="az-map-boat" data-az-map-boat aria-hidden="true">⛵</span>研究バッジと探検ボート</h3>
       <div class="az-voyage-banner" data-az-boat-banner>
         1〜3の島のうち2つクリアすると探検ボートが出航！（いまも全エリア自由に入れるよ）
       </div>
-
+  
       <div class="az-badge-shelf" aria-label="研究バッジコレクション">
         <div class="az-badge" data-az-badge="day-1" data-unlocked="false">
           <span class="az-badge-emblem" aria-hidden="true">🔐</span>
@@ -536,53 +514,22 @@ import AiZemiSeaZukan from '../../../components/AiZemiSeaZukan.astro';
           <span class="az-badge-state" data-az-badge-state>○ 未獲得</span>
         </div>
       </div>
-    </div>
-  </details>
-  <details class="az-drawer">
-    <summary><Icon name="notes" />きろくの印刷・バックアップ</summary>
-    <div class="az-drawer-content">
-      <section class="az-section-box" aria-label="完了したミッション一覧">
-        <ul class="az-log-list" data-az-log-list>
-          <li class="az-log-empty">まだ<ruby>記録<rt>きろく</rt></ruby>はありません。気になったミッションから1つひらいてみよう！</li>
-        </ul>
-        <p style="margin:0; font-size:0.85rem;">※ この記録はこのiPad/ブラウザの中だけ（<code>localStorage</code>）に<ruby>保存<rt>ほぞん</rt></ruby>され、外部には送られません。Safari で 7日<ruby>以上<rt>いじょう</rt></ruby>開かないと消える場合があるため、下のバックアップや「ホーム画面に<ruby>追加<rt>ついか</rt></ruby>」も活用できます。</p>
-        <section class="az-discovery-card" aria-label="今月の発見カード（印刷対応）">
-          <strong>🏅 今月の発見カード（おうちの人とふり返ろう）</strong>
-          <p style="margin:0;" data-az-discovery-summary>クリア済みエリア：0 / 5</p>
-          <div>
-            <button type="button" class="az-reset-btn" data-az-print-card>🖨️ この記録を印刷する</button>
-          </div>
-        </section>
-        <details class="az-backup-panel">
-          <summary>💾 きろくのバックアップ・復元（端末の引きつぎ用）</summary>
-          <div class="az-backup-body">
-            <div class="az-reset-row">
-              <button type="button" class="az-reset-btn" data-az-backup-export>バックアップコードを作る</button>
-              <button type="button" class="az-reset-btn" data-az-backup-copy>コピーする</button>
-              <button type="button" class="az-reset-btn" data-az-backup-import>貼り付けたコードから復元する</button>
-            </div>
-            <textarea
-              class="az-backup-textarea"
-              data-az-backup-code
-              placeholder="AZ2: ではじまるバックアップコードがここに出ます（復元するときはここに貼り付けてください）"
-              aria-label="バックアップコード"
-            ></textarea>
-            <p class="az-reset-status" data-az-backup-status hidden aria-live="polite"></p>
-          </div>
-        </details>
-        <div class="az-reset-row">
-          <button type="button" class="az-reset-btn" data-az-reset-btn>きろくをリセットする</button>
-          <a class="az-reset-btn" style="text-decoration:none; display:inline-flex; align-items:center;" href="/manabi-commons/ai-zemi/parent-guide/">おうちの方へ（運用・追加ガイド）</a>
-        </div>
-        <div data-az-reset-confirm hidden class="az-reset-row">
-          <span>ほんとうにリセットする？（クリア記録・XP・バッジ・まなピコの<ruby>成長<rt>せいちょう</rt></ruby>・AIゼミのクイズ記録が消えます。学年コース・テーマ・音の<ruby>設定<rt>せってい</rt></ruby>はそのまま<ruby>残<rt>のこ</rt></ruby>ります）</span>
-          <button type="button" class="az-reset-btn" data-az-reset-yes>はい、リセットする</button>
-          <button type="button" class="az-reset-btn" data-az-reset-no>やめる</button>
-        </div>
-        <p class="az-reset-status" data-az-reset-status hidden aria-live="polite"></p>
-      </section>
-    </div>
-  </details>
+  </section>
+  <a class="az-records-more" href="/manabi-commons/ai-zemi/records/">
+    <span class="az-records-more__icon" aria-hidden="true">⚙️</span>
+    <span><strong>きろくとせってい</strong><small>印刷・バックアップ・リセット・基地のテーマ</small></span>
+  </a>
+  <section class="az-record-review" aria-labelledby="az-review-title">
+    <h3 id="az-review-title" data-az-review-heading tabindex="-1">つぎの一歩</h3>
+    <div class="az-review-result" data-az-review-result tabindex="-1" hidden></div>
+    <details class="az-drawer az-review-recap" data-az-review-recap hidden>
+      <summary><span aria-hidden="true">✓</span>きょう復習できた問題<strong></strong></summary>
+      <ul></ul>
+    </details>
+    <ul class="az-log-list" data-az-review-list>
+      <li><a href="#az-atlas">島の地図からえらぶ →</a></li>
+    </ul>
+  </section>
   <details class="az-drawer">
     <summary><Icon name="open-book" />教科書やドリルでもっと学ぶ</summary>
     <div class="az-drawer-content">

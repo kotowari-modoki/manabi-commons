@@ -1509,3 +1509,17 @@ describe('adventure map input', () => {
     expect(pause).toHaveBeenCalledTimes(1);
   });
 });
+
+describe('record printing', () => {
+  it('prints from a page that has the print button but no mini challenge', () => {
+    document.body.innerHTML = `
+      <div class="az-shell az-records-page">
+        <button type="button" data-az-print-card>この記録を印刷する</button>
+      </div>`;
+    const print = vi.fn();
+    vi.stubGlobal('print', print);
+    bootAiZemi();
+    document.querySelector<HTMLButtonElement>('[data-az-print-card]')!.click();
+    expect(print).toHaveBeenCalledTimes(1);
+  });
+});

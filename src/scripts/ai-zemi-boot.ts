@@ -3143,13 +3143,16 @@ function initSparkWidget(): void {
     });
   });
 
+  render();
+}
+
+// The print card lives on the records page, which has no mini challenge, so it is bound on its own.
+function initPrintButtons(): void {
   document.querySelectorAll<HTMLButtonElement>('[data-az-print-card]').forEach((btn) => {
     if (btn.dataset.azBound === 'true') return;
     btn.dataset.azBound = 'true';
     btn.addEventListener('click', () => window.print());
   });
-
-  render();
 }
 
 function initDetectiveCards(): void {
@@ -3617,6 +3620,7 @@ export function bootAiZemi(): void {
   initPracticeQuizzes();
   initQuizEventBridge();
   initSparkWidget();
+  initPrintButtons();
   initDetectiveCards();
   initJuiceSimulator();
   initDayThreeLabs((lab, cleared) => {

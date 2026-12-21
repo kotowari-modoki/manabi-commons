@@ -1,0 +1,93 @@
+---
+# ABOUTME: AIゼミの「きろくとせってい」ページです。記録の印刷とバックアップ、基地のテーマをまとめて置きます。
+# ABOUTME: トップの「冒険のきろく」から開きます。表示と操作は ai-zemi-boot.ts が data 属性を見て行います。
+title: きろくとせってい
+description: AIゼミのきろくを印刷・バックアップしたり、基地のテーマを変えたりできます。
+template: splash
+sidebar:
+  hidden: true
+learning_context:
+  grade: 小学3〜6年
+  subject: 学習のきろく
+  unit: AIゼミ きろくとせってい
+  curriculum_ref: "学習指導要領の特定の単元には対応しない（学習のきろくと設定の画面）"
+review:
+  source_ref:
+    - "AIゼミのトップページ（/ai-zemi/）にあった、印刷とバックアップ・基地のテーマの画面をこのページに移した"
+  ai_process: [structure]
+  confidence: medium
+  human_review: required
+  safety_review: required
+  age_level_review: required
+content_status:
+  claim_status: tentative
+  related_pages: [/ai-zemi/, /ai-zemi/parent-guide/]
+  update_note: "2026-12-22：トップページの「きろくの印刷・バックアップ」「基地のテーマ」を、毎回使うものではないため、このページにまとめた。説明の文は変えていない。"
+---
+
+import AiZemiBoot from '../../../components/AiZemiBoot.astro';
+
+<div class="az-shell az-records-page">
+<nav class="az-topbar" aria-label="AIゼミ ナビゲーション">
+  <a class="az-back-link" href="/manabi-commons/ai-zemi/#az-records">← 探検基地にもどる</a>
+</nav>
+
+<section class="az-section-box" aria-labelledby="az-records-print">
+  <h2 id="az-records-print">きろくの印刷・バックアップ</h2>
+    <section class="az-section-box" aria-label="完了したミッション一覧">
+      <ul class="az-log-list" data-az-log-list>
+        <li class="az-log-empty">まだ<ruby>記録<rt>きろく</rt></ruby>はありません。気になったミッションから1つひらいてみよう！</li>
+      </ul>
+      <p style="margin:0; font-size:0.85rem;">※ この記録はこのiPad/ブラウザの中だけ（<code>localStorage</code>）に<ruby>保存<rt>ほぞん</rt></ruby>され、外部には送られません。Safari で 7日<ruby>以上<rt>いじょう</rt></ruby>開かないと消える場合があるため、下のバックアップや「ホーム画面に<ruby>追加<rt>ついか</rt></ruby>」も活用できます。</p>
+      <section class="az-discovery-card" aria-label="今月の発見カード（印刷対応）">
+        <strong>🏅 今月の発見カード（おうちの人とふり返ろう）</strong>
+        <p style="margin:0;" data-az-discovery-summary>クリア済みエリア：0 / 5</p>
+        <div>
+          <button type="button" class="az-reset-btn" data-az-print-card>🖨️ この記録を印刷する</button>
+        </div>
+      </section>
+      <details class="az-backup-panel">
+        <summary>💾 きろくのバックアップ・復元（端末の引きつぎ用）</summary>
+        <div class="az-backup-body">
+          <div class="az-reset-row">
+            <button type="button" class="az-reset-btn" data-az-backup-export>バックアップコードを作る</button>
+            <button type="button" class="az-reset-btn" data-az-backup-copy>コピーする</button>
+            <button type="button" class="az-reset-btn" data-az-backup-import>貼り付けたコードから復元する</button>
+          </div>
+          <textarea
+            class="az-backup-textarea"
+            data-az-backup-code
+            placeholder="AZ2: ではじまるバックアップコードがここに出ます（復元するときはここに貼り付けてください）"
+            aria-label="バックアップコード"
+          ></textarea>
+          <p class="az-reset-status" data-az-backup-status hidden aria-live="polite"></p>
+        </div>
+      </details>
+      <div class="az-reset-row">
+        <button type="button" class="az-reset-btn" data-az-reset-btn>きろくをリセットする</button>
+        <a class="az-reset-btn" style="text-decoration:none; display:inline-flex; align-items:center;" href="/manabi-commons/ai-zemi/parent-guide/">おうちの方へ（運用・追加ガイド）</a>
+      </div>
+      <div data-az-reset-confirm hidden class="az-reset-row">
+        <span>ほんとうにリセットする？（クリア記録・XP・バッジ・まなピコの<ruby>成長<rt>せいちょう</rt></ruby>・AIゼミのクイズ記録が消えます。学年コース・テーマ・音の<ruby>設定<rt>せってい</rt></ruby>はそのまま<ruby>残<rt>のこ</rt></ruby>ります）</span>
+        <button type="button" class="az-reset-btn" data-az-reset-yes>はい、リセットする</button>
+        <button type="button" class="az-reset-btn" data-az-reset-no>やめる</button>
+      </div>
+      <p class="az-reset-status" data-az-reset-status hidden aria-live="polite"></p>
+    </section>
+</section>
+
+<section class="az-section-box" aria-labelledby="az-records-theme">
+  <h2 id="az-records-theme">基地のテーマ</h2>
+  <p>探検基地の色とかざりを、すきなテーマにかえられるよ。</p>
+<div class="az-controls-stack">
+  <div class="az-theme-bar" role="group" aria-label="基地のテーマカラー">
+    <span class="az-grade-label" data-az-theme-kicker>基地のテーマ</span>
+    <button type="button" class="az-theme-btn" data-az-theme-btn="lab" aria-pressed="true">🔭 サイエンス</button>
+    <button type="button" class="az-theme-btn" data-az-theme-btn="space" aria-pressed="false">🌌 うちゅう</button>
+    <button type="button" class="az-theme-btn" data-az-theme-btn="nature" aria-pressed="false">🌿 しぜん</button>
+  </div>
+</div>
+</section>
+</div>
+
+<AiZemiBoot />

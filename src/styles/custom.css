@@ -4600,7 +4600,8 @@ main:has(.bench-memo) h1 {
 }
 
 .az-section-box h2,
-.az-section-box h3 {
+.az-section-box h3,
+.az-section-box h4 {
   margin-top: 0;
 }
 
@@ -6173,7 +6174,7 @@ main:has(.bench-memo) h1 {
   display: grid;
   grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
   gap: 1rem;
-  align-items: start;
+  align-items: stretch;
   @media (max-width: 48rem) { grid-template-columns: minmax(0, 1fr); }
 }
 
@@ -6904,7 +6905,15 @@ main:has(.bench-memo) h1 {
       p { margin: 0; color: var(--mc-muted); font-size: .86rem; }
       .az-chart-track { background: var(--mc-wash); }
       .az-chart-label { color: var(--mc-muted); }
-      .az-mastery-grid { grid-template-columns: minmax(0, 1fr); }
+      .az-mastery-grid {
+        grid-template-columns: minmax(0, 1fr);
+        @media (width >= 48rem) { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 1.25rem; }
+      }
+      /* 左の「とりくんだ日数」は、となりの箱と同じ高さまでグラフをのばす */
+      .az-section-box:has(> .az-chart-bars) { grid-template-rows: auto 1fr auto; }
+      .az-chart-bars { align-items: stretch; }
+      .az-chart-col { grid-template-rows: auto 1fr auto; }
+      .az-chart-track { height: auto; min-height: 5.5rem; }
       .az-mastery-card {
         grid-template-columns: 1fr auto;
         align-items: center;
@@ -8364,12 +8373,24 @@ a.az-unit-card:hover {
     margin-top: 0;
   }
 
+  /* 左の図のわくは右の列の終わりまで伸ばし、左右の下の端をそろえる */
   :is([data-az-lab], [data-az-simulator]):has(> .az-sim-stage) > .az-sim-stage {
     grid-column: 1;
     grid-row: 2 / span 14;
+    align-self: stretch;
+    align-content: start;
+  }
+
+  /* ジューススタンドは右の列がとても長いので、図は画面の上に止めて見えるままにする */
+  [data-az-simulator]:has(> .az-sim-stage) > .az-sim-stage {
     align-self: start;
     position: sticky;
     top: calc(var(--sl-nav-height, 4rem) + 1rem);
+  }
+
+  /* グラフのような広い結果は、左右2列の下に全幅で置く */
+  :is([data-az-lab], [data-az-simulator]):has(> .az-sim-stage) > :is(.az-meadow-chart, .az-pattern-find) {
+    grid-column: 1 / -1;
   }
 }
 
@@ -10210,7 +10231,7 @@ button.az-space-label:hover {
   color: var(--mc-muted);
 }
 .az-step-pill span { line-height: 1.4; }
-.az-step-pill:not([href^="#"]) {
+a.az-step-pill[href]:not([href^="#"], :hover, :focus-visible) {
   background: color-mix(in srgb, var(--az-primary) 9%, var(--sl-color-bg, #fff));
 }
 .az-step-pill:is(:hover, :focus-visible) small { color: inherit; }
@@ -10230,4 +10251,80 @@ button.az-space-label:hover {
   border-radius: 0.75rem;
   padding: 0.6rem 1rem;
   background: var(--mc-wash);
+}
+
+/* 冒険のきろく：研究バッジと、くわしいきろくページへの入口 */
+#az-records .az-record-badges {
+  display: grid;
+  gap: .6rem;
+  margin-block: 1rem;
+  h3 { display: flex; align-items: center; gap: .4rem; margin: 0; font-size: 1.05rem; }
+}
+.az-records-more {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  min-height: 2.75rem;
+  margin-block: .25rem 1rem;
+  padding: .4rem .9rem;
+  border: 1px solid var(--az-border);
+  border-radius: .75rem;
+  color: var(--az-label);
+  font-size: .9rem;
+  font-weight: 700;
+  text-decoration: none;
+  &::after { content: '→'; }
+  &:is(:hover, :focus-visible) { background: var(--mc-wash); }
+}
+.az-shell.az-records-page > .az-section-box {
+  border: 0;
+  padding: 0;
+  background: none;
+  box-shadow: none;
+  > h2 { margin-top: .5rem; }
+}
+#az-records .az-record-analytics {
+  display: grid;
+  gap: .6rem;
+  margin-block: 1rem;
+  > h3 { margin: 0; font-size: 1.05rem; }
+}
+/* まなピコの欄のすぐ下の引き出し：テーマの行を移したあとも、欄のわくと引き出しの線がくっつかないようにあける */
+#manapiko > .az-labot-row + .az-drawer { margin-top: 1rem; }
+
+/* きろくとせってい：印刷するのは、きろくの一覧と今月の発見カードだけ */
+@media print {
+  .az-records-page {
+    > .az-topbar,
+    > section[aria-labelledby="az-records-theme"],
+    .az-backup-panel,
+    .az-reset-row,
+    [data-az-reset-status],
+    [data-az-print-card] { display: none !important; }
+  }
+}
+
+/* 冒険のきろく：ボートの案内は1行の小さなお知らせに、きろくとせっていへの入口ははっきりしたボタンに */
+#az-records .az-voyage-banner {
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: .85rem;
+  font-weight: 600;
+  color: var(--mc-muted);
+}
+#az-records .az-records-more {
+  justify-content: flex-start;
+  gap: .8rem;
+  min-height: 3.5rem;
+  padding: .6rem 1rem;
+  border: 1.5px solid var(--az-label);
+  background: var(--sl-color-bg, #fff);
+  color: var(--mc-ink);
+  &::after { margin-inline-start: auto; color: var(--az-label); font-size: 1.2rem; }
+  .az-records-more__icon { font-size: 1.4rem; }
+  > span:not([class]) { display: grid; }
+  strong { font-size: 1rem; color: var(--az-label); }
+  small { font-size: .8rem; font-weight: 600; color: var(--mc-muted); }
 }

@@ -7,7 +7,7 @@ import { describe, expect, it } from 'vitest';
 
 const DOCS = join(process.cwd(), 'src/content/docs');
 const AI_ZEMI = join(DOCS, 'ai-zemi');
-const NOT_UNIT_PAGES = new Set(['index.mdx', 'parent-guide.mdx']);
+const NOT_UNIT_PAGES = new Set(['index.mdx', 'parent-guide.mdx', 'records.mdx']);
 
 function pageExists(path: string): boolean {
   const clean = path.replace(/#.*$/, '').replace(/^\/|\/$/g, '');
