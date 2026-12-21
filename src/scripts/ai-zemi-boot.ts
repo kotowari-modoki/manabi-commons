@@ -62,6 +62,7 @@ import { initDayThreeLabs } from './ai-zemi-labs';
 import { dailyRotationStart } from './ai-zemi-rotation';
 import { initBaseLab } from './ai-zemi-base-lab';
 import { initIslandMapPopout, initIslandMapWindow, renderIslandMapWindow } from './ai-zemi-map-skills-ui';
+import { initSpaceTrip, initSpaceTripPopout } from './ai-zemi-space-trip';
 
 type ManapikoMood = 'normal' | 'happy' | 'spark' | 'surprised' | 'cheer';
 
@@ -3648,6 +3649,20 @@ export function bootAiZemi(): void {
     },
     getMetVisitors: () => metSeaVisitors(getActiveProfile(loadStore())),
     recordVisitor,
+  });
+  // 宇宙旅行（space-trip）: the avatar's rocket trip with the Moon phase, night sky and planet activities.
+  initSpaceTripPopout();
+  initSpaceTrip({
+    getCrew: () => {
+      const current = getActiveProfile(loadStore());
+      return { equipped: current.avatar.equipped, petId: current.pet.activePetId };
+    },
+    isCleared: (activity) => Boolean(getActiveProfile(loadStore()).missions[`sim:space-${activity}`]?.completedAt),
+    record: (activity) => {
+      const { profile, ok } = updateProfile(p => recordSimulatorRun(p, `space-${activity}`, true).profile);
+      renderAll(profile);
+      return ok;
+    },
   });
   initFactCheckers();
   initPhase3Widgets(() => getActiveProfile(loadStore()), updateProfile, renderAll, showToast);

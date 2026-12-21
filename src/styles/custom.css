@@ -9614,4 +9614,564 @@ a.az-unit-card:hover {
     &:active { translate: 0 .2rem; box-shadow: 0 .1rem 0 color-mix(in srgb, var(--az-primary) 60%, #000); }
   }
   .az-lesson-links { font-size: .82rem; }
+
+/* ===== AI-Zemi space trip (宇宙旅行) WebGL window ===== */
+.az-space [hidden] {
+  display: none !important;
+}
+
+.az-space-open {
+  align-self: flex-start;
+  margin-top: 0.4rem;
+}
+
+.az-space {
+  display: grid;
+  gap: 0.8rem;
+}
+
+.az-space :where(.az-space-head, .az-space-pane, .az-space-card, .az-space-scale, .az-space-question, .az-space-takeaway, .az-space-quiz) > * {
+  margin: 0;
+}
+
+.az-space-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+}
+
+.az-space-crew {
+  width: 104px;
+  flex: none;
+}
+
+.az-space-crew svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.az-space-head-text {
+  flex: 1 1 260px;
+}
+
+.az-space-head-text p {
+  margin: 0;
+}
+
+.az-space-title {
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+
+.az-space-note {
+  font-size: 0.92rem;
+}
+
+.az-space-world {
+  position: relative;
+  display: grid;
+  gap: 0.8rem;
+}
+
+.az-space-view {
+  position: relative;
+  height: max(72vh, 440px);
+  border-radius: 18px;
+  overflow: hidden;
+  background: radial-gradient(circle at 30% 40%, #1e1b4b, #020617 70%);
+  box-shadow: inset 0 0 0 2px var(--sl-color-gray-5);
+}
+
+.az-space-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: grab;
+  outline-offset: -4px;
+}
+
+.az-space-canvas:active,
+.az-space-canvas--grab-moon {
+  cursor: grabbing;
+}
+
+.az-space-view > p {
+  margin: 0;
+}
+
+.az-space-labels {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.az-space-label {
+  position: absolute;
+  left: 0;
+  top: 0;
+  margin: 0;
+  padding: 0.12rem 0.5rem;
+  border: none;
+  border-radius: 999px;
+  background: rgb(15 23 42 / 0.6);
+  color: #f8fafc;
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1.4;
+  white-space: nowrap;
+  will-change: transform;
+}
+
+button.az-space-label {
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+button.az-space-label:hover {
+  background: rgb(79 70 229 / 0.85);
+}
+
+.az-space-label--star {
+  background: transparent;
+  font-size: 0.78rem;
+  text-shadow: 0 1px 3px #000;
+}
+
+.az-space-label--betelgeuse {
+  color: #fdba74;
+}
+
+.az-space-label--rigel,
+.az-space-label--sirius {
+  color: #bfdbfe;
+}
+
+.az-space-label--polaris {
+  color: #fef08a;
+}
+
+.az-space-label--con {
+  background: transparent;
+  color: #93c5fd;
+  font-size: 0.75rem;
+  text-shadow: 0 1px 3px #000;
+}
+
+.az-space-label--dir {
+  background: rgb(120 53 15 / 0.75);
+  color: #fde68a;
+  font-size: 0.95rem;
+}
+
+.az-space-label--sunlight {
+  background: transparent;
+  color: #fde047;
+  text-shadow: 0 1px 3px #000;
+}
+
+.az-space-inset {
+  position: absolute;
+  left: 0.6rem;
+  bottom: 4.3rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: min(210px, 42%);
+  aspect-ratio: 1;
+  padding: 0.3rem;
+  border: 2px solid rgb(255 255 255 / 0.75);
+  border-radius: 14px;
+  box-shadow: 0 6px 18px rgb(0 0 0 / 0.45);
+  color: #f8fafc;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-align: center;
+  pointer-events: none;
+}
+
+.az-space-inset span {
+  padding: 0.1rem 0.4rem;
+  border-radius: 8px;
+  background: rgb(15 23 42 / 0.7);
+}
+
+.az-space-hint,
+.az-space-still {
+  position: absolute;
+  left: 0.6rem;
+  top: 0.6rem;
+  max-width: min(30rem, calc(100% - 1.2rem));
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.88);
+  color: #0f172a;
+  font-size: 0.85rem;
+  font-weight: 700;
+  pointer-events: none;
+}
+
+.az-space-still {
+  top: auto;
+  bottom: 4.2rem;
+  border-radius: 12px;
+  background: #fef3c7;
+}
+
+.az-space-cam {
+  position: absolute;
+  left: 0.6rem;
+  bottom: 0.6rem;
+  display: flex;
+  gap: 0.35rem;
+}
+
+.az-space-cam button {
+  width: 48px;
+  height: 48px;
+  margin: 0;
+  border: none;
+  border-radius: 14px;
+  background: rgb(255 255 255 / 0.92);
+  color: #0f172a;
+  font-size: 1.3rem;
+  font-weight: 800;
+  box-shadow: 0 2px 6px rgb(15 23 42 / 0.25);
+  cursor: pointer;
+}
+
+.az-space-panel {
+  display: grid;
+  align-content: start;
+  gap: 0.6rem;
+  padding: 0.9rem 1rem;
+  border: 2px solid var(--sl-color-gray-5);
+  border-radius: 16px;
+  background: var(--sl-color-bg);
+}
+
+.az-space-panel > * {
+  margin: 0;
+}
+
+@media (min-width: 900px) {
+  .az-space-panel {
+    position: absolute;
+    top: 0.8rem;
+    right: 0.8rem;
+    width: min(390px, 36%);
+    max-height: calc(100% - 1.6rem);
+    overflow-y: auto;
+    box-shadow: 0 8px 24px rgb(15 23 42 / 0.35);
+    background: color-mix(in srgb, var(--sl-color-bg) 94%, transparent);
+  }
+
+  /* The Earth-view window sits under the Sun, beside the panel, so the Moon's whole orbit stays visible. */
+  .az-space-inset {
+    left: auto;
+    right: calc(min(390px, 36%) + 1.6rem);
+    width: 180px;
+  }
+}
+
+/* On narrow screens the panel is below the view: keep the view stuck under the site header so every button's effect stays in sight. */
+@media (max-width: 899px) {
+  .az-space-view {
+    position: sticky;
+    top: var(--sl-nav-height, 3.5rem);
+    z-index: 2;
+    height: max(46vh, 300px);
+  }
+
+  /* The Moon's orbit fills the left and middle, so the Earth-view window moves to the top right. */
+  .az-space-inset {
+    top: 0.6rem;
+    right: 0.6rem;
+    bottom: auto;
+    left: auto;
+    width: min(150px, 36%);
+  }
+}
+
+.az-space-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.35rem;
+}
+
+.az-space-tabs button {
+  min-height: 48px;
+  margin: 0;
+  padding: 0.3rem 0.4rem;
+  border: 2px solid var(--sl-color-gray-5);
+  border-radius: 12px;
+  background: var(--sl-color-gray-7, var(--sl-color-bg));
+  color: inherit;
+  font-size: 0.88rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.az-space-tabs button[aria-pressed='true'] {
+  border-color: #4f46e5;
+  background: #4f46e5;
+  color: #fff;
+}
+
+.az-space-live {
+  min-height: 2.6em;
+  padding: 0.4rem 0.6rem;
+  border-left: 4px solid #4f46e5;
+  border-radius: 8px;
+  background: color-mix(in srgb, #4f46e5 10%, var(--sl-color-bg));
+  font-size: 0.88rem;
+}
+
+.az-space-pane {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.az-space-pane h2,
+.az-space-pane h3 {
+  font-size: 1.15rem;
+}
+
+.az-space-pane h2:focus {
+  outline: none;
+}
+
+.az-space-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.az-space-row > * {
+  margin: 0;
+}
+
+.az-space-row .az-reset-btn {
+  min-height: 44px;
+}
+
+.az-space-row .az-reset-btn[aria-pressed='true'] {
+  border-color: #4f46e5;
+  background: color-mix(in srgb, #4f46e5 16%, var(--sl-color-bg));
+}
+
+.az-space-dests {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(7.2rem, 1fr));
+  gap: 0.35rem;
+}
+
+.az-space-dest {
+  min-height: 44px;
+  margin: 0;
+  padding: 0.3rem 0.5rem;
+  border: 2px solid var(--sl-color-gray-5);
+  border-radius: 12px;
+  background: var(--sl-color-gray-7, var(--sl-color-bg));
+  color: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+}
+
+.az-space-dest[aria-current='true'] {
+  border-color: #f59e0b;
+  background: color-mix(in srgb, #f59e0b 18%, var(--sl-color-bg));
+}
+
+.az-space-dest--visited::after {
+  content: ' ✓';
+  color: #16a34a;
+}
+
+.az-space-dest:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.az-space-card {
+  display: grid;
+  gap: 0.4rem;
+  padding: 0.7rem 0.8rem;
+  border: 2px solid var(--sl-color-gray-5);
+  border-radius: 14px;
+}
+
+.az-space-card h3 {
+  font-size: 1.05rem;
+}
+
+.az-space-card dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.2rem 0.6rem;
+  font-size: 0.9rem;
+}
+
+.az-space-card dt {
+  font-weight: 800;
+}
+
+.az-space-card :where(dt, dd, li) {
+  margin: 0;
+}
+
+.az-space-card ul {
+  padding-left: 1.2rem;
+  font-size: 0.92rem;
+}
+
+.az-space-toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  font-weight: 700;
+}
+
+.az-space-toggle input {
+  width: 1.3rem;
+  height: 1.3rem;
+}
+
+.az-space-scale {
+  display: grid;
+  gap: 0.35rem;
+  font-size: 0.85rem;
+}
+
+.az-space-scale-title {
+  font-weight: 800;
+}
+
+.az-space-scale-bar {
+  position: relative;
+  height: 2.6rem;
+  margin: 0 0.8rem;
+  border-bottom: 3px solid var(--sl-color-gray-4);
+}
+
+.az-space-scale-bar::before {
+  content: '☀';
+  position: absolute;
+  left: -0.8rem;
+  bottom: -0.6rem;
+  color: #f59e0b;
+  font-size: 1rem;
+}
+
+.az-space-scale-dot {
+  position: absolute;
+  bottom: -0.35rem;
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  background: var(--sl-color-gray-3);
+  transform: translateX(-50%);
+}
+
+.az-space-scale-dot span {
+  position: absolute;
+  bottom: 0.9rem;
+  left: 50%;
+  font-size: 0.72rem;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+.az-space-scale-dot--here {
+  width: 0.8rem;
+  height: 0.8rem;
+  bottom: -0.45rem;
+  background: #f59e0b;
+}
+
+.az-space-scale-dot--here span {
+  font-weight: 800;
+}
+
+.az-space-range {
+  display: grid;
+  gap: 0.2rem;
+  font-weight: 700;
+}
+
+.az-space-range input {
+  width: 100%;
+  min-height: 32px;
+}
+
+.az-space-status {
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.az-space-targets {
+  padding-left: 1.3rem;
+  font-size: 0.92rem;
+}
+
+.az-space-targets li {
+  margin: 0;
+}
+
+.az-space-target--now {
+  font-weight: 800;
+  color: #4f46e5;
+}
+
+.az-space-question {
+  display: grid;
+  gap: 0.45rem;
+  margin: 0;
+  padding: 0.6rem 0.7rem;
+  border: 2px dashed var(--sl-color-gray-5);
+  border-radius: 12px;
+}
+
+.az-space-question legend {
+  padding: 0 0.3rem;
+  font-weight: 800;
+}
+
+.az-space-quiz {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.az-space-quiz-q {
+  font-weight: 800;
+}
+
+.az-space-result {
+  font-size: 0.9rem;
+}
+
+.az-space-takeaway {
+  display: grid;
+  gap: 0.4rem;
+  padding: 0.7rem 0.8rem;
+  border-radius: 12px;
+  background: color-mix(in srgb, #16a34a 14%, var(--sl-color-bg));
+}
+
+.az-space-safety {
+  font-size: 0.82rem;
+  opacity: 0.9;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .az-space-label {
+    will-change: auto;
+  }
 }
