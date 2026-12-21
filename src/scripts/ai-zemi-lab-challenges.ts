@@ -61,6 +61,11 @@ export function checkEcoPowerAllWeather(plan: Omit<TownPlan, 'weather'>) {
   return { days, cost, cleared: cost <= TOWN_BUDGET && days.every(day => day.unmet === 0) };
 }
 
+// The shown run is 20 turns; a longer hidden run makes sure a slowly shrinking island cannot clear.
+export const ECOSYSTEM_LONG_RUN_TURNS = 60;
+
 export function checkEcosystemDryDays(plan: MeadowPopulation) {
-  return simulateEcosystemCycles({ ...plan, rain: 'dry' });
+  const run = simulateEcosystemCycles({ ...plan, rain: 'dry' });
+  const lastsLongRun = simulateEcosystemCycles({ ...plan, rain: 'dry' }, ECOSYSTEM_LONG_RUN_TURNS).survived;
+  return { ...run, lastsLongRun, cleared: run.cleared && lastsLongRun };
 }

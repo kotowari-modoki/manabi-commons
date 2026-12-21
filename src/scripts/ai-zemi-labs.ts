@@ -2,9 +2,9 @@
 // ABOUTME: Only an explicit experiment run records progress on the active local profile.
 
 import {
-  POWER_PERIODS, TOWN_BUDGET, simulateEcoPowerTown, simulateEcosystemCycles,
+  ECOSYSTEM_TURNS, MEADOW_RULES, POWER_PERIODS, TOWN_BUDGET, simulateEcoPowerTown, simulateEcosystemCycles,
   simulateLever,
-  type TownPlan, type MeadowPopulation,
+  type TownPlan, type MeadowPopulation, type MeadowTurn,
 } from './ai-zemi-core';
 import { mountLabScene } from './ai-zemi-lab-scenes';
 import {
@@ -13,19 +13,60 @@ import {
   TOWN_GOAL_YEARS, TOWN_LANDFILL_LONGEST_YEARS, simulateTownSystems, type TownSeason,
 } from './ai-zemi-lab-models';
 import {
-  GARDEN_FENCES, checkEcoPowerAllWeather, checkEcosystemDryDays, checkLeverTwoHooks, gardenHeightRange, gardenWithFence, labMissionId,
+  ECOSYSTEM_LONG_RUN_TURNS, GARDEN_FENCES, checkEcoPowerAllWeather, checkEcosystemDryDays, checkLeverTwoHooks, gardenHeightRange, gardenWithFence, labMissionId,
   type LabChallenge,
 } from './ai-zemi-lab-challenges';
 
 const WEATHER_NAMES = { sunny: '晴れ', windy: '風の強い日', cloudy: 'くもり' } as const;
 
+// Chart geometry shared with the SVG in AiZemiLab.astro: grass on its own 0–40 panel,
+// rabbits and foxes together on a second panel whose scale follows the run.
+const CHART = { left: 40, width: 266, grassTop: 22, grassBottom: 82, animalTop: 114, animalBottom: 204 };
+const chartX = (turn: number) => CHART.left + turn * CHART.width / ECOSYSTEM_TURNS;
+
 function drawChart(root: HTMLElement, history: MeadowPopulation[]) {
-  const max = Math.max(10, ...history.flatMap(s => [s.grass, s.rabbits, s.foxes]));
-  root.querySelector('[data-chart-max]')!.textContent = String(max);
+  const animalMax = Math.ceil(Math.max(10, ...history.flatMap(s => [s.rabbits, s.foxes])) / 5) * 5;
+  root.querySelector('[data-chart-max="animals"]')!.textContent = String(animalMax);
+  const scales = {
+    grass: { max: MEADOW_RULES.maxGrass, top: CHART.grassTop, bottom: CHART.grassBottom },
+    rabbits: { max: animalMax, top: CHART.animalTop, bottom: CHART.animalBottom },
+    foxes: { max: animalMax, top: CHART.animalTop, bottom: CHART.animalBottom },
+  };
   for (const key of ['grass', 'rabbits', 'foxes'] as const) {
-    const points = history.map((s, i) => [32 + i * 31, 102 - 90 * s[key] / max].join(','));
+    const { max, top, bottom } = scales[key];
+    const points = history.map((s, i) => [chartX(i), bottom - (bottom - top) * s[key] / max].join(','));
     root.querySelector(`[data-series="${key}"]`)!.setAttribute('points', points.join(' '));
   }
+}
+
+const MEADOW_NAMES = { grass: '草', rabbits: 'ウサギ', foxes: 'キツネ' } as const;
+
+function describeMeadowTurn(turn: MeadowTurn) {
+  return [
+    `草 +${turn.grown} 区画`,
+    `ウサギが食べた草 ${turn.eatenGrass} 区画`,
+    ...(turn.hungryRabbits ? [`草を食べられずいなくなったウサギ ${turn.hungryRabbits} 匹`] : []),
+    `つかまったウサギ ${turn.caught} 匹`,
+    `生まれたウサギ ${turn.rabbitBabies} 匹`,
+    ...(turn.hungryFoxes ? [`ウサギを食べられずいなくなったキツネ ${turn.hungryFoxes} 匹`] : []),
+    `生まれたキツネ ${turn.foxBabies} 匹`,
+  ].join(' ／ ');
+}
+
+function meadowOutcome(run: ReturnType<typeof simulateEcosystemCycles>, challenge: LabChallenge, lastsLongRun: boolean) {
+  if (run.firstZero) {
+    const name = MEADOW_NAMES[run.firstZero.kind];
+    return run.firstZero.turn === 0
+      ? `はじめから${name}が0だよ。`
+      : `${run.firstZero.turn} ターン目に${name}が0になったよ。その前のターンで、ほかの生き物の数はどうなっていたかな？ つまみとグラフでたどろう。`;
+  }
+  if (!run.changed) return '3種類とも残ったけれど、ウサギかキツネの数がふえたりへったりしなかったよ。はじめの数を変えてみよう。';
+  if (challenge === 2 && !lastsLongRun) {
+    return `20ターンは残ったけれど、そのまま ${ECOSYSTEM_LONG_RUN_TURNS} ターンまで計算すると、どれかが0になったよ。もっと長く続く組み合わせをさがそう。`;
+  }
+  return challenge === 2
+    ? `クリア！ 雨が少ない20ターンのあいだ、3種類とも0にならず、ウサギもキツネもふえたりへったりしたよ。${ECOSYSTEM_LONG_RUN_TURNS} ターンまで計算しても、3種類とも残っていたよ。`
+    : 'クリア！ 20ターンのあいだ、3種類とも0にならず、ウサギもキツネもふえたりへったりしたよ。ウサギの山のあとに、キツネの山が来ているかな？';
 }
 
 export function initDayThreeLabs(record: (lab: string, cleared: boolean) => boolean) {
@@ -40,13 +81,20 @@ export function initDayThreeLabs(record: (lab: string, cleared: boolean) => bool
   const challengeSelect = root.querySelector<HTMLSelectElement>('[name="challenge"]');
   const challenge = (): LabChallenge => (challengeSelect?.value === '2' ? 2 : 1);
   const rain = root.querySelector<HTMLSelectElement>('[name="rain"]');
+  let rainBeforeSecond = rain?.value ?? 'regular';
   const applyChallenge = () => {
     root.querySelectorAll<HTMLElement>('[data-challenge-only]').forEach(el => {
       el.hidden = el.dataset.challengeOnly !== String(challenge());
     });
-    // The second ecosystem challenge is always a run of days with little rain.
+    // The second ecosystem challenge is always a run of days with little rain;
+    // going back to the first challenge restores the rain the learner had chosen.
     if (rain) {
-      if (challenge() === 2) rain.value = 'dry';
+      if (challenge() === 2 && !rain.disabled) {
+        rainBeforeSecond = rain.value;
+        rain.value = 'dry';
+      } else if (challenge() === 1 && rain.disabled) {
+        rain.value = rainBeforeSecond;
+      }
       rain.disabled = challenge() === 2;
     }
     root.querySelector('[data-trials] ol')?.replaceChildren();
@@ -179,24 +227,23 @@ export function initDayThreeLabs(record: (lab: string, cleared: boolean) => bool
 
   const prepareMeadow = () => {
     const start = { grass: count('grass'), rabbits: count('rabbits'), foxes: count('foxes') };
-    const run = challenge() === 2
-      ? checkEcosystemDryDays(start)
-      : simulateEcosystemCycles({ ...start, rain: field('rain').value === 'dry' ? 'dry' : 'regular' });
+    const dryCheck = challenge() === 2 ? checkEcosystemDryDays(start) : null;
+    const run = dryCheck ?? simulateEcosystemCycles({ ...start, rain: field('rain').value === 'dry' ? 'dry' : 'regular' });
     const last = run.history[run.history.length - 1];
-    const outcome = run.cleared
-      ? (challenge() === 2 ? 'クリア！ 雨が少なくても、3種類とも残ったよ。' : 'クリア！ 3種類とも残ったよ。')
-      : 'どれが先に0になったかな？ グラフをたどろう。';
     drawChart(root, run.history);
     const marker = root.querySelector('[data-chart-time]')!;
+    const events = root.querySelector<HTMLElement>('[data-lab-events]');
     return {
       cleared: run.cleared,
-      message: `10ターン後は草 ${last.grass} 区画、ウサギ ${last.rabbits} 匹、キツネ ${last.foxes} 匹。${outcome}`,
+      message: `${ECOSYSTEM_TURNS}ターン後は草 ${last.grass} 区画、ウサギ ${last.rabbits} 匹、キツネ ${last.foxes} 匹。`
+        + meadowOutcome(run, challenge(), dryCheck?.lastsLongRun ?? true),
       show(index: number) {
         const s = run.history[index];
         label.textContent = `${index} ターン`;
         readout.textContent = `草 ${s.grass} 区画 ／ ウサギ ${s.rabbits} 匹 ／ キツネ ${s.foxes} 匹`;
-        marker.setAttribute('x1', String(32 + index * 31));
-        marker.setAttribute('x2', String(32 + index * 31));
+        if (events) events.textContent = index === 0 ? 'はじめの様子' : `このターン：${describeMeadowTurn(run.steps[index - 1])}`;
+        marker.setAttribute('x1', String(chartX(index)));
+        marker.setAttribute('x2', String(chartX(index)));
         scene({ kind: 'meadow', ...s });
       },
     };
@@ -237,7 +284,7 @@ export function initDayThreeLabs(record: (lab: string, cleared: boolean) => bool
       if (!root.isConnected) return window.clearInterval(timer);
       show(time.valueAsNumber + 1);
       if (time.valueAsNumber === end) window.clearInterval(timer);
-    }, 700);
+    }, lab === 'ecosystem' ? 450 : 700);
   });
   show(0);
 }

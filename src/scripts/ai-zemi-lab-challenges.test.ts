@@ -3,7 +3,7 @@
 
 import { describe, expect, it } from 'vitest';
 import {
-  GARDEN_SECOND_FENCE, checkEcoPowerAllWeather, gardenHeightRange, gardenWithFence, checkEcosystemDryDays, checkGardenSecond, checkLeverTwoHooks, labMissionId,
+  ECOSYSTEM_LONG_RUN_TURNS, GARDEN_SECOND_FENCE, checkEcoPowerAllWeather, gardenHeightRange, gardenWithFence, checkEcosystemDryDays, checkGardenSecond, checkLeverTwoHooks, labMissionId,
 } from './ai-zemi-lab-challenges';
 
 const range = (from: number, to: number) => Array.from({ length: to - from + 1 }, (_, i) => from + i);
@@ -101,11 +101,21 @@ describe('eco-power second challenge (one plan for three kinds of weather)', () 
 });
 
 describe('ecosystem second challenge (days with little rain)', () => {
-  it('always uses the dry rain setting and clears when all three kinds remain', () => {
+  it('always uses the dry rain setting and clears only when the island lasts and keeps changing', () => {
     expect(checkEcosystemDryDays({ grass: 30, rabbits: 6, foxes: 2 }).cleared).toBe(false);
-    const run = checkEcosystemDryDays({ grass: 30, rabbits: 3, foxes: 1 });
-    expect(run.cleared).toBe(true);
-    const last = run.history[10];
-    expect(last.grass > 0 && last.rabbits > 0 && last.foxes > 0).toBe(true);
+    // Clears with ordinary rain, but with little rain the grass runs out and the foxes disappear.
+    expect(checkEcosystemDryDays({ grass: 30, rabbits: 10, foxes: 3 })).toMatchObject({ cleared: false, firstZero: { kind: 'grass' } });
+    const run = checkEcosystemDryDays({ grass: 30, rabbits: 16, foxes: 8 });
+    expect(run).toMatchObject({ cleared: true, survived: true, changed: true, lastsLongRun: true });
+    expect(run.history).toHaveLength(21);
+  });
+
+  it('checks a longer run so a slow extinction cannot clear', () => {
+    expect(ECOSYSTEM_LONG_RUN_TURNS).toBeGreaterThanOrEqual(60);
+    for (const grass of range(0, 40)) for (const rabbits of range(0, 16)) for (const foxes of range(0, 8)) {
+      const run = checkEcosystemDryDays({ grass, rabbits, foxes });
+      if (run.cleared) expect(run.lastsLongRun).toBe(true);
+      expect(run.cleared).toBe(run.cleared && run.survived && run.changed && run.lastsLongRun);
+    }
   });
 });

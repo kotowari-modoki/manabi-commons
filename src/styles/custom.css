@@ -8242,21 +8242,41 @@ a.az-unit-card:hover {
   display: none;
 }
 
-.az-meadow-chart svg {
+.az-meadow-chart > svg {
   display: block;
   width: 100%;
-  max-width: 36rem;
+  max-width: 30rem;
   margin-inline: auto;
 }
 
 .az-meadow-chart text {
   fill: currentColor;
-  font-size: 12px;
+  font-size: 13px;
 }
 
-.az-meadow-chart figcaption span {
-  display: block;
+.az-meadow-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  margin-top: 0.25rem;
   font-size: 0.9rem;
+}
+
+.az-meadow-legend > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.az-meadow-legend svg {
+  width: 1.75rem;
+  height: 0.5rem;
+  flex: none;
+}
+
+.az-lab-events {
+  font-size: 0.9rem;
+  line-height: 1.6;
 }
 
 .az-trial {

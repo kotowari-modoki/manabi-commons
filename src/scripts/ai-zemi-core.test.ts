@@ -33,6 +33,7 @@ import {
   selectActivePet,
   settleWeeks,
   simulateEcoPowerTown,
+  ECOSYSTEM_TURNS,
   simulateEcosystemCycles,
   simulateGarden,
   simulateLever,
@@ -930,22 +931,101 @@ it('shows where every unit of electricity came from and went in each period', ()
   });
 
   const meadow = { grass: 30, rabbits: 6, foxes: 2, rain: 'regular' } as const;
+  const range = (from: number, to: number) => Array.from({ length: to - from + 1 }, (_, i) => from + i);
+  const everyStart = range(0, 40).flatMap(grass => range(0, 16).flatMap(rabbits => range(0, 8).map(foxes => ({ grass, rabbits, foxes }))));
 
-  it('keeps the initial state and ten feeding cycles with a reproducible balanced outcome', () => {
+  it('keeps the initial state and twenty reproducible turns, and the default island does not clear', () => {
     const run = simulateEcosystemCycles(meadow);
     expect(run).toEqual(simulateEcosystemCycles(meadow));
-    expect(run.history).toHaveLength(11);
+    expect(ECOSYSTEM_TURNS).toBe(20);
+    expect(run.history).toHaveLength(21);
     expect(run.history[0]).toEqual({ grass: 30, rabbits: 6, foxes: 2 });
-    expect(run.history[1]).toEqual({ grass: 32, rabbits: 6, foxes: 2 });
-    expect(run.cleared).toBe(true);
-    expect(simulateEcosystemCycles({ ...meadow, rain: 'dry' }).cleared).toBe(false);
+    // Two foxes find none of the three rabbits outside the burrow, so they leave; the rabbits then eat the grass bare.
+    expect(run.history.slice(1, 7)).toEqual([
+      { grass: 34, rabbits: 12, foxes: 0 },
+      { grass: 28, rabbits: 24, foxes: 0 },
+      { grass: 16, rabbits: 24, foxes: 0 },
+      { grass: 6, rabbits: 24, foxes: 0 },
+      { grass: 0, rabbits: 20, foxes: 0 },
+      { grass: 0, rabbits: 14, foxes: 0 },
+    ]);
+    expect(run).toMatchObject({ cleared: false, survived: false, firstZero: { kind: 'foxes', turn: 1 } });
   });
 
-  it('never creates food or animals from an extinct population', () => {
-    const run = simulateEcosystemCycles({ ...meadow, grass: 0 });
-    expect(run.history.slice(1)).toEqual(Array(10).fill({ grass: 0, rabbits: 0, foxes: 0 }));
-    expect(run.cleared).toBe(false);
+  it('records what happened in each turn so the rules can be followed with whole numbers', () => {
+    const run = simulateEcosystemCycles({ ...meadow, rabbits: 10, foxes: 3 });
+    expect(run.history.slice(0, 6)).toEqual([
+      { grass: 30, rabbits: 10, foxes: 3 },
+      { grass: 30, rabbits: 16, foxes: 4 },
+      { grass: 24, rabbits: 20, foxes: 8 },
+      { grass: 18, rabbits: 8, foxes: 16 },
+      { grass: 24, rabbits: 6, foxes: 10 },
+      { grass: 32, rabbits: 6, foxes: 6 },
+    ]);
+    expect(run.steps).toHaveLength(20);
+    // Turn 1: grass grows to the 40-plot limit, 10 rabbits eat 10 plots, 3 foxes × 7 rabbits outside ÷ 8 = 2 caught.
+    expect(run.steps[0]).toEqual({ grown: 10, eatenGrass: 10, hungryRabbits: 0, caught: 2, rabbitBabies: 8, hungryFoxes: 1, foxBabies: 2 });
+    expect(run).toMatchObject({ cleared: true, survived: true, changed: true, firstZero: null });
+  });
+
+  it('regrows grass from roots and seeds even after it was eaten bare, up to 40 plots', () => {
+    const empty = { grass: 0, rabbits: 0, foxes: 0 };
+    expect(simulateEcosystemCycles({ ...empty, rain: 'regular' }).history.slice(1, 5).map(s => s.grass)).toEqual([14, 28, 40, 40]);
+    expect(simulateEcosystemCycles({ ...empty, rain: 'dry' }).history.slice(1, 6).map(s => s.grass)).toEqual([8, 16, 24, 32, 40]);
+  });
+
+  it('never creates animals from an extinct population', () => {
     expect(simulateEcosystemCycles({ ...meadow, foxes: 0 }).history.every(s => s.foxes === 0)).toBe(true);
+    expect(simulateEcosystemCycles({ ...meadow, rabbits: 0 }).history.slice(1).every(s => s.rabbits === 0 && s.foxes === 0)).toBe(true);
+  });
+
+  it('lets too many foxes for the rabbits starve out', () => {
+    const run = simulateEcosystemCycles({ grass: 30, rabbits: 4, foxes: 8, rain: 'regular' });
+    expect(run.cleared).toBe(false);
+    expect(run.firstZero?.kind).toBe('foxes');
+  });
+
+  it('shows the food chain under little rain: grass runs out first, then the foxes disappear', () => {
+    const start = { grass: 30, rabbits: 10, foxes: 3 };
+    expect(simulateEcosystemCycles({ ...start, rain: 'regular' }).cleared).toBe(true);
+    const dry = simulateEcosystemCycles({ ...start, rain: 'dry' });
+    expect(dry.history[9]).toEqual({ grass: 0, rabbits: 3, foxes: 16 });
+    expect(dry.history[10]).toEqual({ grass: 5, rabbits: 6, foxes: 0 });
+    expect(dry).toMatchObject({ cleared: false, firstZero: { kind: 'grass', turn: 9 } });
+  });
+
+  it('clears only runs where all three last and both animals rise and fall, and never a slow extinction', () => {
+    for (const rain of ['regular', 'dry'] as const) {
+      let clearedCount = 0;
+      for (const start of everyStart) {
+        const run = simulateEcosystemCycles({ ...start, rain });
+        if (!run.cleared) continue;
+        clearedCount++;
+        const rabbits = run.history.map(s => s.rabbits);
+        const foxes = run.history.map(s => s.foxes);
+        expect(new Set(rabbits).size).toBeGreaterThan(1);
+        expect(new Set(foxes).size).toBeGreaterThan(1);
+        expect(simulateEcosystemCycles({ ...start, rain }, 200).survived).toBe(true);
+      }
+      expect(clearedCount).toBeGreaterThan(everyStart.length / 10);
+    }
+  });
+
+  it('always shows foxes increasing the turn after the rabbits are at their highest in a cleared run', () => {
+    // The reflection quiz az-sim-eco-balance-q2 relies on this.
+    for (const rain of ['regular', 'dry'] as const) {
+      for (const start of everyStart) {
+        const run = simulateEcosystemCycles({ ...start, rain });
+        if (!run.cleared) continue;
+        const rabbits = run.history.map(s => s.rabbits);
+        const most = Math.max(...rabbits);
+        rabbits.forEach((count, turn) => {
+          if (count === most && turn < ECOSYSTEM_TURNS) {
+            expect(run.history[turn + 1].foxes).toBeGreaterThan(run.history[turn].foxes);
+          }
+        });
+      }
+    }
   });
 
   it.each([

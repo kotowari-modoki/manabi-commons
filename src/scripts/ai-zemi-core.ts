@@ -1997,7 +1997,7 @@ export const MASTERY_CURRICULUM: CurriculumCategory[] = [
         categoryId: 'day-3',
         step: 4,
         title: '生態系バランス実験室',
-        shortDesc: '草・ウサギ・キツネの10ターンをたどろう',
+        shortDesc: '草・ウサギ・キツネの20ターンをたどろう',
         href: '/manabi-commons/ai-zemi/unit-ecosystem-lab/',
         missionId: 'sim:ecosystem',
         questionIds: ['az-sim-eco-balance-q1'],
@@ -2394,19 +2394,71 @@ export interface MeadowPopulation {
   foxes: number;
 }
 
-export function simulateEcosystemCycles(plan: MeadowPopulation & { rain: 'regular' | 'dry' }) {
+export type MeadowRain = 'regular' | 'dry';
+export type MeadowKind = keyof MeadowPopulation;
+
+/** What happened during one turn, so each rule can be followed with whole numbers. */
+export interface MeadowTurn {
+  grown: number;
+  eatenGrass: number;
+  hungryRabbits: number;
+  caught: number;
+  rabbitBabies: number;
+  hungryFoxes: number;
+  foxBabies: number;
+}
+
+export const ECOSYSTEM_TURNS = 20;
+export const MEADOW_RULES = {
+  maxGrass: 40,
+  grassGrowth: { regular: 14, dry: 8 },
+  burrowRabbits: 3,
+  foxCatchDivisor: 8,
+  maxCatchPerFox: 2,
+} as const;
+
+// One turn: grass grows from roots and seeds; each rabbit eats one plot or leaves; foxes catch rabbits
+// outside the burrow (more foxes and more rabbits mean more meetings); fed foxes stay and have one baby each;
+// rabbits have one baby each only while enough grass is left for every remaining rabbit.
+function stepMeadow(state: MeadowPopulation, rain: MeadowRain): { next: MeadowPopulation; turn: MeadowTurn } {
+  const grown = Math.min(MEADOW_RULES.maxGrass, state.grass + MEADOW_RULES.grassGrowth[rain]) - state.grass;
+  const fedRabbits = Math.min(state.rabbits, state.grass + grown);
+  const grass = state.grass + grown - fedRabbits;
+  const outside = Math.max(0, fedRabbits - MEADOW_RULES.burrowRabbits);
+  const caught = Math.min(
+    outside,
+    state.foxes * MEADOW_RULES.maxCatchPerFox,
+    Math.floor(state.foxes * outside / MEADOW_RULES.foxCatchDivisor),
+  );
+  const rabbitsLeft = fedRabbits - caught;
+  const rabbitBabies = grass >= rabbitsLeft ? rabbitsLeft : 0;
+  const fedFoxes = Math.min(state.foxes, caught);
+  return {
+    next: { grass, rabbits: rabbitsLeft + rabbitBabies, foxes: fedFoxes * 2 },
+    turn: {
+      grown, eatenGrass: fedRabbits, hungryRabbits: state.rabbits - fedRabbits, caught,
+      rabbitBabies, hungryFoxes: state.foxes - fedFoxes, foxBabies: fedFoxes,
+    },
+  };
+}
+
+const risesAndFalls = (counts: number[]) =>
+  counts.some((n, i) => i > 0 && n > counts[i - 1]) && counts.some((n, i) => i > 0 && n < counts[i - 1]);
+
+export function simulateEcosystemCycles(plan: MeadowPopulation & { rain: MeadowRain }, turns = ECOSYSTEM_TURNS) {
   const history: MeadowPopulation[] = [{ grass: plan.grass, rabbits: plan.rabbits, foxes: plan.foxes }];
-  for (let turn = 1; turn <= 10; turn++) {
-    const last = history[turn - 1];
-    const grown = last.grass > 0 ? Math.min(40, last.grass + (plan.rain === 'dry' ? 2 : 8)) : 0;
-    const fedRabbits = Math.min(grown, last.rabbits);
-    const caught = Math.min(fedRabbits, last.foxes);
-    history.push({
-      grass: grown - fedRabbits,
-      rabbits: fedRabbits - caught + Math.floor(fedRabbits / 3),
-      foxes: caught + Math.floor(caught / 3),
-    });
+  const steps: MeadowTurn[] = [];
+  for (let turn = 1; turn <= turns; turn++) {
+    const { next, turn: happened } = stepMeadow(history[turn - 1], plan.rain);
+    history.push(next);
+    steps.push(happened);
   }
-  const last = history[10];
-  return { history, cleared: last.grass > 0 && last.rabbits > 0 && last.foxes > 0 };
+  let firstZero: { kind: MeadowKind; turn: number } | null = null;
+  for (let turn = 0; turn < history.length && !firstZero; turn++) {
+    const kind = (['grass', 'rabbits', 'foxes'] as const).find(k => history[turn][k] === 0);
+    if (kind) firstZero = { kind, turn };
+  }
+  const survived = firstZero === null;
+  const changed = risesAndFalls(history.map(s => s.rabbits)) && risesAndFalls(history.map(s => s.foxes));
+  return { history, steps, firstZero, survived, changed, cleared: survived && changed };
 }
