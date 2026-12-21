@@ -2047,7 +2047,7 @@ export const MASTERY_CURRICULUM: CurriculumCategory[] = [
         id: 'real-2',
         categoryId: 'day-4',
         step: 2,
-        title: '家族インタビューとまとめ',
+        title: 'インタビューとまとめ',
         shortDesc: '質問と「どうして？」の深掘りメモ',
         href: '/manabi-commons/ai-zemi/day-4-real-world/#step-2',
         missionId: 'day-4-step-2',

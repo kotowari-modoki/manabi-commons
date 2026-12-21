@@ -18,7 +18,7 @@ review:
   age_level_review: required
 content_status:
   claim_status: tentative
-  update_note: 特定の地域を前提にせず、観察から問い直しまでをたどる単元を追加。
+  update_note: "特定の地域を前提にせず、観察から問い直しまでをたどる単元を追加。2026-12-22（T323）：まとめ方の案内のあとに、AIゼミ Day 4 の「子どものころの1日」インタビュー（学校の人に聞く・作り話の聞き取りカードを読む）への案内を足した。本文の説明と活動は変えていない。"
   related_pages:
     - /school-guide/self-study-notebook-guide/
     - /ai-zemi/day-4-real-world/
@@ -58,6 +58,8 @@ content_status:
 もう一度調べるなら、先生と相談して、同じベンチを別の時間に見ます。二枚の地図で丸の場所は変わったでしょうか。天気など、時間のほかに変わったことも書いておきます。最後に、最初の発表を一文だけ書き直してみましょう。
 
 記録のまとめ方に迷ったら、[自学ノートをおもしろくする調べ方・まとめ方](/manabi-commons/school-guide/self-study-notebook-guide/)も使えます。
+
+地域に出る前に、聞き取りを練習したいときは、AIゼミの[「インタビュー『子どものころの1日』」](/manabi-commons/ai-zemi/day-4-real-world/#interview-routes)も使えます。先生と相談して学校の人に聞く方法と、作り話の聞き取りカードを読む方法があり、どちらも同じふり返りに進みます。
 
 ## 参考にした資料
 

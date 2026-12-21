@@ -2,7 +2,7 @@
 # ABOUTME: AIゼミ Day 4 のリアルワールドミッション（iPadをとじて実世界で学ぶ課題）です。
 # ABOUTME: 三つの調査と、架空の子の言葉と行動を比べる紙上の探究を案内します。
 title: "Day 4：iPadをとじて、身近な「ふしぎ」を調査せよ！"
-description: iPadを閉じて紙とえんぴつで取り組む実世界ミッション。買い物調べ・道具の観察スケッチ・家族インタビューから選べます。
+description: iPadを閉じて紙とえんぴつで取り組む実世界ミッション。ねだん・量しらべ・道具の観察スケッチ・インタビュー（学校の人、聞き取りカード、おうちの人から選べる）があります。
 template: splash
 sidebar:
   order: 5
@@ -36,7 +36,7 @@ content_status:
     - /integrated-studies/grade-3-6/local-inquiry/
     - /japanese/grade-3-4/interview/
     - /home-economics/grade-5-6/shopping/
-  update_note: "三つの調査とスタンプはそのままに、宿題の声かけと始め方を比べる任意の紙上活動を追加。気持ちや家族を採点せず、観察と推測を分けて考える。ふり返りのあとに、同じ島の単元と島の地図を選べるようにした。2026-12-21：画面上部の「保護者確認用（未レビュー PoC 教材）」の表示は AIゼミのトップページの「おうちの方へ」にまとめ、このページからは外した。未レビューであることは変わらない。"
+  update_note: "三つの調査とスタンプはそのままに、宿題の声かけと始め方を比べる任意の紙上活動を追加。気持ちや家族を採点せず、観察と推測を分けて考える。ふり返りのあとに、同じ島の単元と島の地図を選べるようにした。2026-12-21：画面上部の「保護者確認用（未レビュー PoC 教材）」の表示は AIゼミのトップページの「おうちの方へ」にまとめ、このページからは外した。未レビューであることは変わらない。2026-12-22（T323）：Step 2 を家族へのインタビュー前提から、学校の人に許可を得て聞く・作り話の二世代の聞き取りカードを読む・おうちの人に聞くの3つから同じ重みで選べる形にした（スタンプの mission ID day-4-step-2 と進み具合は変えていない）。どれを選んでも同じふり返り（ちがうところ・同じところ・「どうして？」）に進むよう、本文・チェック・完了の案内の条件をそろえた。断ってよいこと、話したくないことを聞かない・書かないこと、録音・写真・名前・レシートが要らないことを明記した。Step 1 ミッションA は、家の買い物のレシートを使う案をやめ、お店のねだんの表示か書き方例の数字で考える形にした。チェックの4番は「おうちの人に報告」から「だれかに話すか、紙にまとめる」にした。聞き取りカードの二人（70さい・40さい）の答えは作り話で、時代の様子として妥当かは人間レビューが必要。"
 ---
 
 import AiZemiBoot from '../../../components/AiZemiBoot.astro';
@@ -70,12 +70,12 @@ import AiZemiTextbookLinks from '../../../components/AiZemiTextbookLinks.astro';
   <article class="az-card">
     <span class="az-card-tag">Step 1 ・ ミッションA（算数×生活）</span>
     <h3>スーパー・おうちの「ねだん・量」しらべ</h3>
-    <p>おうちにあるお菓子や飲みもの、または買い物のレシートを見て、<strong>量（g・mL）とねだん</strong>を2つ比べてみよう。</p>
+    <p>お店のたなや、身近にあるお菓子・飲みものを見て、<strong>量（g・mL）とねだん</strong>を2つ比べてみよう。下の書き方<ruby>例<rt>れい</rt></ruby>の数字を使って、紙の上だけで考えてもいいよ。</p>
     <div class="az-howto">
       <p class="az-howto-title">📋 やり方（約10〜15分）</p>
       <ol>
-        <li><strong>用意するもの：</strong>ノート、えんぴつ、お菓子や飲みもの2つ（またはレシート）。</li>
-        <li><strong>調べる：</strong>パッケージの裏にある「内容量（〇g・〇mL）」と、レシートの「ねだん（〇円）」をノートに書き写す。</li>
+        <li><strong>用意するもの：</strong>ノート、えんぴつ、比べるお菓子や飲みもの2つ（お店のねだんの<ruby>表示<rt>ひょうじ</rt></ruby>でもOK）。</li>
+        <li><strong>調べる：</strong>パッケージの裏にある「内容量（〇g・〇mL）」と、ねだんの表示の「〇円」をノートに書き写す。</li>
         <li><strong>くらべる：</strong>どちらが多いか・高いかを見て、「どうしてこのねだんなのかな？」を1つ書く。</li>
       </ol>
       <p class="az-howto-example"><strong>ノートの書き方例：</strong><br />
@@ -109,34 +109,79 @@ import AiZemiTextbookLinks from '../../../components/AiZemiTextbookLinks.astro';
 
   <article class="az-card" id="step-2">
     <span class="az-card-tag">Step 2 ・ ミッションC（国語×社会）</span>
-    <h3>家族インタビュー「子どものころの1日」</h3>
-    <p>おうちの人（親・祖父母など）に3つ質問して、いまの自分の1日とちがうところ・同じところを見つけよう。</p>
+    <h3>インタビュー「子どものころの1日」</h3>
+    <p>大人が子どものころの1日について3つの質問の答えを集め、いまの自分の1日とちがうところ・同じところを見つけよう。</p>
     <div class="az-howto">
       <p class="az-howto-title">📋 やり方（約10〜15分）</p>
       <ol>
-        <li><strong>約束する：</strong>「5分だけインタビューしてもいい？」とおうちの人に聞いて、ノートとえんぴつを持つ。</li>
-        <li><strong>聞いてメモする：</strong>下の3つの質問を順番に聞いて、キーワードだけ短くメモする（全部書かなくてOK）。</li>
-        <li><strong>くらべてまとめる：</strong>おうちの人と自分のちがいを1つ、おどろいたことを1つ書く。</li>
+        <li><strong>えらぶ：</strong><a href="#interview-routes">下の3つの聞き方</a>（学校の人に聞く・聞き取りカードを読む・おうちの人に聞く）から1つえらび、ノートとえんぴつを持つ。</li>
+        <li><strong>聞いてメモする：</strong>下の3つの質問の答えを、キーワードだけ短くメモする（全部書かなくてOK）。</li>
+        <li><strong>くらべてまとめる：</strong>自分とちがうところを1つ、同じところを1つ書き、「どうして？」と次に聞きたいことを1つ書く。</li>
       </ol>
-      <p class="az-howto-example"><strong>質問の例＆ノートメモ：</strong><br />
+      <p class="az-howto-example"><strong>質問の例＆ノートメモ（けんじさんのカードから）：</strong><br />
         ①子どものころ好きだった遊びは？ →「外でけいどろ」<br />
         ②よく見ていたテレビや本は？ →「図鑑と夕方のアニメ」<br />
         ③いま便利になった道具は？ →「スマホの地図」<br />
         ★自分の発見：昔は紙の地図で調べていたんだ！</p>
     </div>
-    <p><strong>🌱 はじめのヒント：</strong>聞きとれなかったら「もう一回おしえて」と聞いて大丈夫。最後に「ありがとう」を伝えよう。</p>
-    <p><strong>🚀 もう一歩チャレンジ：</strong>答えを聞いて気になったことを、もう1つだけ「どうして？」と追加質問してみよう。</p>
+    <p><strong>🌱 はじめのヒント：</strong>聞きとれなかったら「もう一回おしえて」と聞いて大丈夫。最後に「ありがとう」を伝えよう。カードなら、ゆっくり2回読もう。</p>
+    <p><strong>🚀 もう一歩チャレンジ：</strong>答えを聞いて気になったことを、もう1つだけ「どうして？」と追加質問してみよう。カードの人には聞けないので、答えを予想して「かも」とつけて書こう。</p>
   </article>
 </div>
+
+<section class="az-section-box" id="interview-routes">
+  <h2>Step 2の聞き方を1つえらぼう</h2>
+  <p>どの聞き方をえらんでも、同じふり返りに進めて、スタンプも同じだよ。とちゅうで<ruby>別<rt>べつ</rt></ruby>の聞き方にかえてもいいよ。</p>
+  <div class="az-grid">
+    <article class="az-card">
+      <h3>学校の人に聞く</h3>
+      <p>先生に「<ruby>授業<rt>じゅぎょう</rt></ruby>でインタビューをしたい」と相談して、聞いてもよい人（先生や、学校ではたらく人）を決めよう。会ったら「子どものころのことを3つ聞いて、メモしてもいいですか」とたずねてね。</p>
+    </article>
+    <article class="az-card">
+      <h3>聞き取りカードを読む</h3>
+      <p>下のカードに、二人の大人の答えがのっているよ。ひとりで、紙とえんぴつだけで進められるよ。一人をえらんでも、二人をくらべてもいいよ。</p>
+    </article>
+    <article class="az-card">
+      <h3>おうちの人に聞く</h3>
+      <p>話してくれる人がいて、きみも聞いてみたいときにえらべるよ。「5分だけインタビューしてもいい？」と先にたずねよう。</p>
+    </article>
+  </div>
+  <p><strong>どの聞き方でも同じ<ruby>約束<rt>やくそく</rt></ruby>：</strong>聞く人も、聞かれる人も、ことわっていいよ。ことわられたら「ありがとう」と言って、別の聞き方にかえよう。家のお金や体のことなど、人に話したくないことは聞かないし、書かないよ。<ruby>録音<rt>ろくおん</rt></ruby>や写真、名前、レシートはいらないよ。</p>
+
+  <h3>聞き取りカード（作り話）</h3>
+  <p>二人とも作り話の人だよ。同じ年ごろの人が、みんなこうだったわけではないよ。</p>
+  <div class="az-grid">
+    <article class="az-card">
+      <h3>はるこさん（70さい）</h3>
+      <p>①子どものころ好きだった遊びは？ →「近所の空き地で、なわとびとかくれんぼ」<br />
+        ②よく見ていたテレビや本は？ →「ラジオと、友だちと回し読みしたまんが」<br />
+        ③いま<ruby>便利<rt>べんり</rt></ruby>になった道具は？ →「電話。子どものころは、家の電話を家族みんなで使っていた」</p>
+    </article>
+    <article class="az-card">
+      <h3>けんじさん（40さい）</h3>
+      <p>①子どものころ好きだった遊びは？ →「外でけいどろ。雨の日はテレビゲーム」<br />
+        ②よく見ていたテレビや本は？ →「<ruby>図鑑<rt>ずかん</rt></ruby>と夕方のアニメ」<br />
+        ③いま便利になった道具は？ →「スマホの地図。前は紙の地図で道を調べていた」</p>
+    </article>
+  </div>
+
+  <h3>どの聞き方でも同じふり返り</h3>
+  <ol>
+    <li>3つの答えのキーワードを紙に書く。</li>
+    <li>いまの自分の1日と<strong>ちがうところ</strong>を1つ、<strong>同じところ</strong>を1つ書く。</li>
+    <li>「どうして？」と次に聞きたいことを1つ書く。カードの人のように聞けないときは、答えの予想に「かも」とつけて書く。</li>
+  </ol>
+  <p>次のしつもんの作り方は<a href="/manabi-commons/japanese/grade-3-4/interview/">「聞いた言葉から、次のしつもんを作ろう」</a>で、聞き取りの前のたずね方は<a href="/manabi-commons/integrated-studies/grade-3-6/local-inquiry/#見たことと聞いたことを集めよう">「地域の『どうして？』を調べよう」</a>でも練習できるよ。</p>
+</section>
 
 <section class="az-section-box">
   <h2>📝 調査の進め方チェック（紙のノートを使おう）</h2>
   <p style="margin:0; font-size:0.9rem;">※ チェックはこの画面を見るあいだの目安です（入力内容は外部に送られません）。</p>
   <div class="az-checklist">
     <label><input type="checkbox" /> 1. テーマを1つえらんで、紙のノートとえんぴつを用意した</label>
-    <label><input type="checkbox" /> 2. iPadをいったんとじて、実物を観察したり話を聞いたりした</label>
+    <label><input type="checkbox" /> 2. iPadをいったんとじて、実物を観察したり、話を聞いたり、カードを読んだりした</label>
     <label><input type="checkbox" /> 3. 「気づいたこと」と「新しくうまれたギモン（なぜ？）」を1つずつ紙に書いた</label>
-    <label><input type="checkbox" /> 4. おうちの人に1分だけ報告してみた（話すと頭が整理されるよ！）</label>
+    <label><input type="checkbox" /> 4. だれかに1分だけ話すか、紙に3行でまとめた（話したり書いたりすると頭が整理されるよ！）</label>
   </div>
 </section>
 
@@ -191,8 +236,8 @@ import AiZemiTextbookLinks from '../../../components/AiZemiTextbookLinks.astro';
 </section>
 
 <section class="az-complete-box" data-az-complete-box="day-4-step-2" data-az-parent-mission="day-4">
-  <h2 style="margin:0;">🏁 Step 2（家族インタビュー）のふり返りスタンプ</h2>
-  <p class="az-complete-status" data-az-complete-status>家族へのインタビューと「どうして？」メモがおわったら、スタンプを1つえらんで残そう！</p>
+  <h2 style="margin:0;">🏁 Step 2（インタビュー）のふり返りスタンプ</h2>
+  <p class="az-complete-status" data-az-complete-status>えらんだ聞き方で、ちがうところ・同じところと「どうして？」メモが書けたら、スタンプを1つえらんで残そう！</p>
   <div class="az-stamp-row">
     <button type="button" class="az-stamp-btn" data-az-stamp-btn="wakatta" aria-pressed="false">💡 わかった！</button>
     <button type="button" class="az-stamp-btn" data-az-stamp-btn="omoshiroi" aria-pressed="false">✨ おもしろかった！</button>
