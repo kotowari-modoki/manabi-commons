@@ -37,7 +37,7 @@ content_status:
     - /social/grade-5/information-industry/
     - /social/grade-5/media/
     - /japanese/grade-5-6/online-sources/
-  update_note: "AIの仕組みと事実・意見の区別に続き、架空の答えを図書室の記録と計算で検証し、自分の言葉とヒントの利用箇所を分ける紙の練習を追加。1問ずつの表示と一覧を切り替えられるようにし、2段階のヒントを追加。ふり返りのあとに、同じ島の単元と島の地図を選べるようにした。クイズ全問正解後の再開先を、AIの答えをたしかめる紙の活動に設定。2026-12-21：クイズの選択肢を見直し、正解だけが長くならないように長さをそろえ、誤答を「たくさん学んだAIだからそのまま使う」「もう一度聞いて同じなら正しい」に変えた。正解の位置をBからCに変え、説明に「同じAIに何度聞いても同じまちがいをくり返すことがある」を足した。"
+  update_note: "AIの仕組みと事実・意見の区別に続き、架空の答えを図書室の記録と計算で検証し、自分の言葉とヒントの利用箇所を分ける紙の練習を追加。1問ずつの表示と一覧を切り替えられるようにし、2段階のヒントを追加。ふり返りのあとに、同じ島の単元と島の地図を選べるようにした。クイズ全問正解後の再開先を、AIの答えをたしかめる紙の活動に設定。2026-12-21：クイズの選択肢を見直し、正解だけが長くならないように長さをそろえ、誤答を「たくさん学んだAIだからそのまま使う」「もう一度聞いて同じなら正しい」に変えた。正解の位置をBからCに変え、説明に「同じAIに何度聞いても同じまちがいをくり返すことがある」を足した。2026-12-21：画面上部の「保護者確認用（未レビュー PoC 教材）」の表示は AIゼミのトップページの「おうちの方へ」にまとめ、このページからは外した。未レビューであることは変わらない。"
 ---
 
 import Quiz from '../../../components/Quiz.astro';
@@ -53,15 +53,6 @@ import AiZemiTextbookLinks from '../../../components/AiZemiTextbookLinks.astro';
     <a class="az-step-pill" href="/manabi-commons/ai-zemi/unit-real-news-1/">Step 2（科学ニュース）</a>
   </div>
 </nav>
-
-<details class="az-review-banner">
-  <summary>⚠️ 保護者確認用（未レビュー PoC 教材）</summary>
-  <ul>
-    <li>文部科学省「初等中等教育段階における生成AIの利活用に関するガイドライン」（Ver.2.0）を参考に、実際に入力せず架空の回答を検証します。小学生の直接利用には発達段階に応じた慎重な判断が必要です。</li>
-    <li>AIの能力を誇張せず、事実（仕組み）と推測（未来の予想）を明示的に分けて記述しています。</li>
-    <li>レビュー状態：<code>human_review: required</code> / <code>safety_review: required</code> / <code>age_level_review: required</code></li>
-  </ul>
-</details>
 
 <section class="az-hero">
   <span class="az-hero-kicker">📰 Day 5 ・ こども未来新聞 ミニ号</span>

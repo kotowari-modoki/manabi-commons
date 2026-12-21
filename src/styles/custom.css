@@ -4799,8 +4799,8 @@ main:has(.bench-memo) h1 {
 .az-sim-insight {
   padding: 0.9rem 1rem;
   border-radius: 0.85rem;
-  border-left: 5px solid #1d4ed8;
-  background: var(--sl-color-bg-sidebar, #f1f5f9);
+  border: 1px solid color-mix(in srgb, #1d4ed8 30%, transparent);
+  background: color-mix(in srgb, #1d4ed8 6%, var(--sl-color-bg, #fff));
   font-weight: 600;
 }
 
@@ -5383,7 +5383,7 @@ main:has(.bench-memo) h1 {
   margin: 0;
   padding: 0.65rem 0.85rem;
   border-radius: 0.65rem;
-  border-left: 4px solid var(--az-primary);
+  border: 1px solid color-mix(in srgb, var(--az-primary) 30%, transparent);
   background: var(--mc-wash, #f1f5f9);
   font-size: 0.9rem;
   line-height: 1.7;
@@ -5441,7 +5441,7 @@ main:has(.bench-memo) h1 {
 .az-news-note {
   padding: 0.95rem 1.15rem;
   border-radius: 0.85rem;
-  border-left: 4px solid var(--az-secondary);
+  border: 1px solid color-mix(in srgb, var(--az-secondary) 35%, transparent);
   background: var(--mc-wash, #f1f5f9);
 }
 
@@ -5639,9 +5639,8 @@ main:has(.bench-memo) h1 {
   .az-shell {
     .az-review-banner {
       padding: .25rem .9rem;
-      border: 0;
-      border-inline-start: .25rem solid #df972b;
-      border-radius: .5rem;
+      border: 1px solid color-mix(in srgb, #df972b 45%, transparent);
+      border-radius: .75rem;
       summary { min-height: 2.75rem; }
       &[open] { padding-bottom: 1rem; }
     }
@@ -7659,8 +7658,8 @@ main:has(.bench-memo) h1 {
   }
   .az-shell .az-hint {
     background: color-mix(in srgb, #ffba47 13%, var(--mc-paper));
-    border-inline-start: .25rem solid #de9422;
-    border-radius: .55rem;
+    border: 1px solid color-mix(in srgb, #de9422 45%, transparent);
+    border-radius: .75rem;
     summary {
       font-weight: 750;
       min-height: 2.75rem;
@@ -7670,6 +7669,7 @@ main:has(.bench-memo) h1 {
     p { margin: 0 .9rem .75rem; }
     details {
       margin: 0;
+      border: 0;
       border-top: 1px dashed color-mix(in srgb, #de9422 65%, transparent);
     }
   }
@@ -9405,8 +9405,10 @@ a.az-unit-card:hover {
 }
 
 .az-mlearned {
-  padding-left: 0.6rem;
-  border-left: 4px solid #f59e0b;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid color-mix(in srgb, #f59e0b 45%, transparent);
+  border-radius: 0.65rem;
+  background: color-mix(in srgb, #f59e0b 8%, transparent);
 }
 
 .az-mclear {
@@ -9444,12 +9446,14 @@ a.az-unit-card:hover {
   font-size: 0.55em;
 }
 
-/* AIゼミ：単元から教科書のページへ戻るリンク */
+/* AIゼミ：単元から教科書のページへ戻るリンク（おまけの案内なので、わくを付けず小さく控えめに出す） */
 .az-textbook-links {
-  border: 2px solid rgba(37, 99, 235, 0.35);
-  border-radius: 0.9rem;
-  padding: 0.75rem 1rem;
-  background: rgba(37, 99, 235, 0.06);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.15rem 0.75rem;
+  font-size: 0.85rem;
+  color: var(--mc-muted);
 }
 
 .az-textbook-links > :where(*) {
@@ -9457,19 +9461,23 @@ a.az-unit-card:hover {
 }
 
 .az-textbook-links__title {
-  margin: 0 0 0.4rem;
+  margin: 0;
   font-weight: 700;
 }
 
 .az-textbook-links ul {
-  margin: 0;
-  padding-inline-start: 1.2rem;
+  display: contents;
 }
 
 .az-textbook-links li {
   margin: 0;
-  padding-block: 0.35rem;
+  list-style: none;
   line-height: 1.6;
+}
+
+.az-textbook-links a {
+  color: inherit;
+  text-underline-offset: 0.2em;
 }
 
 /* AIゼミ：シミュレーターの課題えらび */
@@ -9572,4 +9580,38 @@ a.az-unit-card:hover {
   :is([data-az-lab=lever], [data-az-lab=garden], [data-az-lab=pattern]) > .az-sim-stage .az-trial {
     max-height: 32vh;
   }
+}
+
+/* ===== このあとの学習：いちばん大事な「つぎへ進む」ボタンを大きく、ほかは控えめに ===== */
+.az-lesson-route {
+  .az-lesson-heading {
+    svg { width: 2.6rem; }
+    strong { font-size: 1rem; }
+    span { font-size: .82rem; }
+  }
+  .az-lesson-checks [role="group"] {
+    min-height: 2.75rem;
+    background: transparent;
+    border: 1px solid var(--az-border);
+    font-size: .82rem;
+    color: var(--mc-muted);
+  }
+  .az-island-goal {
+    min-height: 4rem;
+    padding: .9rem 1.25rem;
+    border-radius: 1rem;
+    font-size: 1.2rem;
+    box-shadow: 0 .3rem 0 color-mix(in srgb, var(--az-primary) 60%, #000);
+    strong {
+      padding: .15rem .6rem;
+      border-radius: 999px;
+      background: rgb(255 255 255 / .2);
+      font-size: .85rem;
+      justify-self: start;
+    }
+    &::after { font-size: 1.5rem; }
+    &:is(:hover, :focus-visible) { filter: brightness(1.08); }
+    &:active { translate: 0 .2rem; box-shadow: 0 .1rem 0 color-mix(in srgb, var(--az-primary) 60%, #000); }
+  }
+  .az-lesson-links { font-size: .82rem; }
 }
