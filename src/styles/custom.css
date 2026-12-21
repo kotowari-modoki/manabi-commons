@@ -4605,6 +4605,82 @@ main:has(.bench-memo) h1 {
   margin-top: 0;
 }
 
+/* グラフ探偵：同じ表を、たての目もりだけ変えた2つの折れ線グラフ。せまい画面ではたてにならべ、文字は縮めない。 */
+.az-scale-table {
+  width: auto;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+.az-scale-table :is(th, td) {
+  padding: 0.35rem 0.4rem;
+  text-align: center;
+}
+.az-scale-table :is(th[scope="col"], td) {
+  white-space: nowrap;
+}
+.az-scale-table th[scope="row"] {
+  text-align: start;
+}
+.az-scale-graphs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: 1rem;
+}
+.az-scale-graphs > *,
+.az-scale-graphs figure > * {
+  margin: 0;
+}
+.az-scale-graphs figure {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: 0.35rem;
+  width: 100%;
+  max-width: 26rem;
+  justify-self: center;
+}
+.az-scale-graphs figcaption {
+  font-weight: 700;
+  line-height: 1.5;
+}
+.az-scale-graphs svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  font-family: var(--mc-round);
+  font-size: 14px;
+  fill: currentColor;
+}
+.az-scale-grid path {
+  stroke: color-mix(in srgb, currentColor 22%, transparent);
+}
+.az-scale-axis,
+.az-scale-wave,
+.az-scale-line,
+.az-scale-rise {
+  fill: none;
+}
+.az-scale-axis {
+  stroke: currentColor;
+  stroke-width: 2;
+}
+.az-scale-wave {
+  stroke: currentColor;
+  stroke-width: 1.6;
+}
+.az-scale-line {
+  stroke: var(--az-primary);
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+.az-scale-rise {
+  stroke: #c2410c;
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+.az-scale-dot circle {
+  fill: var(--az-primary);
+}
+
 .az-detective-case {
   border: 2px solid var(--sl-color-gray-5, #cbd5e1);
   border-radius: 1rem;

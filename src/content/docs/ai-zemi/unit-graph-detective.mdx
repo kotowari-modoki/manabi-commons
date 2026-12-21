@@ -25,9 +25,10 @@ content_status:
   related_pages:
     - /ai-zemi/day-2-ai-detective/
     - /math/grade-3/bar-graphs/
+    - /math/grade-4/line-graphs/
     - /math/grade-5/ratio-and-percent/
     - /math/grade-6/distribution/
-  update_note: "② 見ぬく力 Step 3 の新規教材。1問ずつの表示と一覧を切り替えられるようにし、2段階のヒントを追加。2026-12-21：手がかり①の誤答「火曜は月曜の2倍！」を「火曜は月曜の2倍も借りられた！」にして、正解だけが長くならないようにした。2026-12-21（T376）：ルビの方針（どの学年のページでも中学で習う漢字と、対象のいちばん下の学年より上で習う漢字には、見出し・ボタン・リンクを除く本文の初出にルビ）に合わせ、本文の初出にルビを付けた。文の中身は変えていない。2026-12-21：画面上部の「保護者の方へ（レビュー前の教材）」の表示を外した。未レビューであることの案内は AIゼミのトップページの「おうちの方へ」と保護者ガイドにまとめた。教材の中身は変えていない。"
+  update_note: "② 見ぬく力 Step 3 の新規教材。1問ずつの表示と一覧を切り替えられるようにし、2段階のヒントを追加。2026-12-21：手がかり①の誤答「火曜は月曜の2倍！」を「火曜は月曜の2倍も借りられた！」にして、正解だけが長くならないようにした。2026-12-21（T376）：ルビの方針（どの学年のページでも中学で習う漢字と、対象のいちばん下の学年より上で習う漢字には、見出し・ボタン・リンクを除く本文の初出にルビ）に合わせ、本文の初出にルビを付けた。文の中身は変えていない。2026-12-21：画面上部の「保護者の方へ（レビュー前の教材）」の表示を外した。未レビューであることの案内は AIゼミのトップページの「おうちの方へ」と保護者ガイドにまとめた。教材の中身は変えていない。2026-12-22（T321）：3問の練習のあとに、任意のちょうせん「同じ気温なのに、ちがって見える？」（az-graph-scale）を足した。小4「折れ線グラフで変わり方を読み表そう」と同じ気温の表（9時12℃〜13時16℃）を、たての目もりだけを変えた2つの折れ線グラフ（ア：0〜20℃で1目もり2℃、イ：波線で0〜10℃を省き1目もり1℃）にし、上がった温度の数と線の急さのちがいを説明させる。表だけでも答えが出せる。目もりを省くこと自体はまちがいとせず、波線と目もりを読んでから数でくらべることを伝える。単元の達成条件（3問）は変えておらず、この問題は達成の条件に入れていない。手がかり②の中央値の問題のあとに、小6「代表値・度数分布と集団の比較」で6人のときの中央値を調べる案内を足し、教科書リンクに小4の折れ線グラフを加えた。既存の3問の問い・答え・順番は変えていない。手がかり①の棒グラフについての一文（目もりを読まずに棒の長さだけで2倍と言ったのが問題）と、波線で省く扱いが小4の教科書の扱いと合うかは人間レビューが必要。"
 ---
 
 import AiZemiBoot from '../../../components/AiZemiBoot.astro';
@@ -115,6 +116,8 @@ import AiZemiTextbookLinks from '../../../components/AiZemiTextbookLinks.astro';
   explanation="並べ直すと1、2、2、3、17。真ん中の3人目はやっぱり2冊だよ。合計は25冊になるから、平均のほうは5冊に変わるね。"
 />
 
+6人だと、真ん中の人が2人になるね。そのときの中央値はどう決める？　[小6「代表値・度数分布と集団の比較」で調べよう](/manabi-commons/math/grade-6/distribution/#真ん中といちばん多い記録を探す)
+
 </div>
 
 <div class="az-problem">
@@ -150,8 +153,119 @@ import AiZemiTextbookLinks from '../../../components/AiZemiTextbookLinks.astro';
 
 </div>
 
+{/* 任意のちょうせん。単元の達成条件（MASTERY_CURRICULUM の detective-3）には入れない。id は 1問ずつの練習と同じ「review-問題のid」にして、答えたあとの「もう一度とく」を出す。 */}
+<div class="az-practice" id="line-scale">
+
+<div class="az-problem" id="review-az-graph-scale">
+
+## ちょうせん　同じ気温なのに、ちがって見える？
+
+ある日の気温を1時間ごとにはかった表だよ。ゆいさんとそうたさんが、この同じ表から<ruby>折<rt>お</rt></ruby>れ線グラフをかいたよ。ちがうのは、たての目もりのつけ方だけ。そうたさんは「ぼくのグラフのほうが、10時から11時に気温が大きく上がっているよ」と言っているよ。ほんとうかな？
+
+<table class="az-scale-table">
+  <tr><th scope="row">時こく</th><th scope="col">9時</th><th scope="col">10時</th><th scope="col">11時</th><th scope="col">12時</th><th scope="col">13時</th></tr>
+  <tr><th scope="row">気温（℃）</th><td>12</td><td>14</td><td>18</td><td>18</td><td>16</td></tr>
+</table>
+
+<div class="az-scale-graphs">
+  <figure>
+    <svg viewBox="0 0 320 256" role="img" aria-label="ア：たての目もりは0℃から20℃まで。9時12℃、10時14℃、11時18℃、12時18℃、13時16℃を結んだ折れ線グラフ。">
+      <text x="8" y="22">（℃）</text>
+      <g class="az-scale-grid"><path d="M52 220H306" /><path d="M52 202H306" /><path d="M52 184H306" /><path d="M52 166H306" /><path d="M52 148H306" /><path d="M52 130H306" /><path d="M52 112H306" /><path d="M52 94H306" /><path d="M52 76H306" /><path d="M52 58H306" /><path d="M52 40H306" /></g>
+      <g text-anchor="end">
+      <text x="44" y="225">0</text>
+      <text x="44" y="207">2</text>
+      <text x="44" y="189">4</text>
+      <text x="44" y="171">6</text>
+      <text x="44" y="153">8</text>
+      <text x="44" y="135">10</text>
+      <text x="44" y="117">12</text>
+      <text x="44" y="99">14</text>
+      <text x="44" y="81">16</text>
+      <text x="44" y="63">18</text>
+      <text x="44" y="45">20</text>
+      </g>
+      <path class="az-scale-axis" d="M52 40V220H306" />
+      <polyline class="az-scale-line" points="76,112 130,94 184,58 238,58 292,76" />
+      <path class="az-scale-rise" d="M130 94 L184 58" />
+      <g class="az-scale-dot"><circle cx="76" cy="112" r="5" /><circle cx="130" cy="94" r="5" /><circle cx="184" cy="58" r="5" /><circle cx="238" cy="58" r="5" /><circle cx="292" cy="76" r="5" /></g>
+      <g text-anchor="middle">
+        <text x="76" y="244">9時</text>
+        <text x="130" y="244">10時</text>
+        <text x="184" y="244">11時</text>
+        <text x="238" y="244">12時</text>
+        <text x="292" y="244">13時</text>
+      </g>
+    </svg>
+    <figcaption>ア　ゆいさんのグラフ</figcaption>
+  </figure>
+  <figure>
+    <svg viewBox="0 0 320 256" role="img" aria-label="イ：たての目もりは、0℃の上を波線で省いて、10℃から20℃まで。アと同じ気温を結んだ折れ線グラフで、10時から11時の線がアより急に見える。">
+      <text x="8" y="22">（℃）</text>
+      <g class="az-scale-grid"><path d="M52 190H306" /><path d="M52 175H306" /><path d="M52 160H306" /><path d="M52 145H306" /><path d="M52 130H306" /><path d="M52 115H306" /><path d="M52 100H306" /><path d="M52 85H306" /><path d="M52 70H306" /><path d="M52 55H306" /><path d="M52 40H306" /></g>
+      <g text-anchor="end">
+      <text x="44" y="225">0</text>
+      <text x="44" y="195">10</text>
+      <text x="44" y="165">12</text>
+      <text x="44" y="135">14</text>
+      <text x="44" y="105">16</text>
+      <text x="44" y="75">18</text>
+      <text x="44" y="45">20</text>
+      </g>
+      <path class="az-scale-axis" d="M52 40V201M52 209V220H306" />
+      <path class="az-scale-wave" d="M45 201q3.5 -4 7 0t7 0M45 209q3.5 -4 7 0t7 0" />
+      <polyline class="az-scale-line" points="76,160 130,130 184,70 238,70 292,100" />
+      <path class="az-scale-rise" d="M130 130 L184 70" />
+      <g class="az-scale-dot"><circle cx="76" cy="160" r="5" /><circle cx="130" cy="130" r="5" /><circle cx="184" cy="70" r="5" /><circle cx="238" cy="70" r="5" /><circle cx="292" cy="100" r="5" /></g>
+      <g text-anchor="middle">
+        <text x="76" y="244">9時</text>
+        <text x="130" y="244">10時</text>
+        <text x="184" y="244">11時</text>
+        <text x="238" y="244">12時</text>
+        <text x="292" y="244">13時</text>
+      </g>
+    </svg>
+
+    <figcaption>イ　そうたさんのグラフ（0℃から10℃までを、波線のところで<ruby>省<rt>はぶ</rt></ruby>いた）</figcaption>
+  </figure>
+</div>
+
+**<ruby>説明<rt>せつめい</rt></ruby>しよう**　10時から11時の線は、イのほうが急に見えるね。表の数と、たての目もり1つ分が何℃かを使って、どうしてそう見えるのかをノートに書いてみよう。
+
+<details class="az-hint">
+  <summary>ヒントを見る</summary>
+  <p>まず表で、10時と11時の気温を読もう。</p>
+  <details>
+    <summary>もう一つのヒント</summary>
+    <p>アとイで、たての目もりの線1つ分は何℃かな。となりどうしの数字を読んで、そのあいだの線を数えよう。</p>
+  </details>
+</details>
+
+<Quiz
+  id="az-graph-scale"
+  area="day-2"
+  tags={['calc', 'ai-check']}
+  question="10時から11時までに上がった気温について、正しいのはどれ？"
+  choices={['イのほうが多く上がった', 'アは2℃、イは4℃上がった', 'どちらも4℃上がった']}
+  answer={2}
+  explanation="表を見ると、10時は14℃、11時は18℃。18−14＝4で、アでもイでも4℃上がったよ。アは1目もりが2℃なので2目もり分、イは1目もりが1℃なので4目もり分上がる。だから、イの線のほうが急に見えるんだね。"
+/>
+
+<details>
+  <summary>目もりを省くのは、ずるいこと？</summary>
+  <p>そうとはかぎらないよ。この日の気温は12℃から18℃のあいだなので、0℃から10℃までの目もりは使わないね。イのように波線で省いて目もりを細かくすると、小さな変わり方も読みとりやすくなるよ。波線と目もりの数字があれば、省いたことがわかるね。</p>
+  <p>気をつけたいのは、線のかたむきだけを見て「大きく上がった」と決めてしまうこと。目もりを読んで、何℃から何℃になったかを数でくらべよう。手がかり①の棒グラフも、目もりを読まずに棒の長さだけで「2倍」と言ったところが問題だったね。</p>
+</details>
+
+教科書の[小4「折れ線グラフで変わり方を読み表そう」](/manabi-commons/math/grade-4/line-graphs/)には、アと同じ目もりのグラフがのっているよ。
+
+</div>
+
+</div>
+
 <AiZemiTextbookLinks links={[
   { href: '/math/grade-3/bar-graphs/', label: '小3 算数：調べたことを表とぼうグラフにしよう' },
+  { href: '/math/grade-4/line-graphs/', label: '小4 算数：折れ線グラフで変わり方を読み表そう' },
   { href: '/math/grade-5/ratio-and-percent/', label: '小5 算数：簡単な比例・割合と百分率' },
   { href: '/math/grade-6/distribution/', label: '小6 算数：代表値・度数分布と集団の比較' },
 ]} />
