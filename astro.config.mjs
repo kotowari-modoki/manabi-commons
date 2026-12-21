@@ -175,6 +175,8 @@ export default defineConfig({
             "ai-zemi/unit-real-news-1",
             "ai-zemi/unit-real-news-2",
             "ai-zemi/unit-future-report",
+            "ai-zemi/unit-real-news-3",
+            "ai-zemi/unit-real-news-4",
             "ai-zemi/parent-guide",
           ],
         },

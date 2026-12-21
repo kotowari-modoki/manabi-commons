@@ -682,9 +682,9 @@ describe('Phase 3: base level, point shop, avatar, pet abilities, and co-study t
     let p = createEmptyProfile();
     const initial = deriveCurriculumProgress(p);
     expect(initial.categories).toHaveLength(5);
-    expect(initial.totalCount).toBe(32);
-    expect(initial.availableCount).toBe(32);
-    expect(initial.categories.map((category) => category.availableCount)).toEqual([10, 5, 8, 5, 4]);
+    expect(initial.totalCount).toBe(34);
+    expect(initial.availableCount).toBe(34);
+    expect(initial.categories.map((category) => category.availableCount)).toEqual([10, 5, 8, 5, 6]);
     expect(initial.masteredCount).toBe(0);
     expect(initial.categories[0].units[0].isRecommended).toBe(true);
     expect(initial.categories[0].units[1].isRecommended).toBe(false);
@@ -715,6 +715,12 @@ describe('Phase 3: base level, point shop, avatar, pet abilities, and co-study t
     ['day-5', 'news-2', ['az-d5-news1-fact-1', 'az-d5-news1-fact-2', 'az-news1-source'], 'day-5-step-2'],
     ['day-5', 'news-3', ['az-d5-news2-fact-1', 'az-d5-news2-fact-2', 'az-news2-design'], 'day-5-step-3'],
     ['day-5', 'news-4', ['az-report-claim', 'az-report-other-view'], 'day-5-step-4'],
+    ['day-5', 'news-real-3', [
+      'az-d5-news3-fact-1', 'az-d5-news3-fact-2', 'az-news3-chance', 'az-news3-warning', 'az-news3-hazard', 'az-news3-rumor',
+    ], 'day-5-real-news-3'],
+    ['day-5', 'news-real-4', [
+      'az-d5-news4-fact-1', 'az-d5-news4-fact-2', 'az-news4-rice', 'az-news4-graph', 'az-news4-headline',
+    ], 'day-5-real-news-4'],
   ] as const)('tracks the questions of %s unit %s independently', (area, unitId, ids, requiredMissionId) => {
     let profile = createEmptyProfile();
     const unit = () => deriveCurriculumProgress(profile).categories
@@ -769,6 +775,15 @@ describe('Phase 3: base level, point shop, avatar, pet abilities, and co-study t
     expect(unit()?.status).toBe('in_progress');
     profile = recordMission(profile, { missionId: 'day-2-research-skills', stamp: 'wakatta' }).profile;
     expect(unit()?.status).toBe('mastered');
+  });
+
+  it('keeps the four world-and-future steps and adds the disaster and food news as features after them', () => {
+    const units = deriveCurriculumProgress(createEmptyProfile()).categories[4].units;
+    expect(units.map(unit => unit.step)).toEqual([1, 2, 3, 4, 'special', 'special']);
+    expect(units.slice(4).map(unit => unit.href)).toEqual([
+      '/manabi-commons/ai-zemi/unit-real-news-3/',
+      '/manabi-commons/ai-zemi/unit-real-news-4/',
+    ]);
   });
 
   it('masters the adult-mistake inquiry only after its three questions and the paper check note', () => {

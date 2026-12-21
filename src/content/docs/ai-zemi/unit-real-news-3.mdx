@@ -1,0 +1,253 @@
+---
+# ABOUTME: AIゼミ「⑤ 世界と未来」の特集「ほんとうのニュース③：防災と天気」です。
+# ABOUTME: 作り話の町の天気予報と防災のお知らせで、降水確率・注意報と警報・ハザードマップの読み方と、うわさのたしかめ方を練習します。
+title: "ほんとうのニュース③：防災と天気"
+description: 作り話の町の天気予報と防災のお知らせを読み、降水確率・注意報と警報・ハザードマップの読み方と、災害のときのうわさのたしかめ方を学びます。
+template: splash
+sidebar:
+  label: "特集：ほんとうのニュース③：防災と天気"
+learning_context:
+  grade: 小学5年
+  subject: 理科・社会・国語
+  unit: 天気予報と防災の情報を、事実・意見・予想に分けて読む
+  curriculum_ref: "小学校学習指導要領（平成29年告示）理科 第5学年 B (4) 天気の変化、社会 第5学年 内容 (5) ア（ア）自然災害、国語 第5学年及び第6学年 C 読むこと（事実と感想、意見などとの関係）に関連"
+  prerequisite: 事実と意見を分けて読める（ほんとうのニュース①・②）
+review:
+  source_ref:
+    - "文部科学省 小学校学習指導要領（平成29年告示）解説 理科編・社会編・国語編"
+    - "気象庁「降水確率について」（降水確率の意味）"
+    - "気象庁「警報・注意報」「特別警報について」"
+    - "国土交通省・国土地理院 ハザードマップポータルサイト"
+    - "既存の教科書ページ science/grade-5/forecasts、social/grade-5/national-disasters"
+  ai_process: [structure, synthesize, critique]
+  confidence: medium
+  human_review: required
+  safety_review: required
+  age_level_review: required
+content_status:
+  claim_status: tentative
+  related_pages:
+    - /ai-zemi/unit-real-news-2/
+    - /ai-zemi/unit-real-news-4/
+    - /science/grade-5/forecasts/
+    - /social/grade-5/national-disasters/
+  update_note: "⑤ 世界と未来の特集として新規作成（T372）。町・天気予報の数字・投稿はすべて作り話。外部の資料はこの作成時に読み直していないため、次の説明は人の確認が必要：降水確率は「その時間に1mm以上の雨や雪がふる確率」で「80%の予報が100回出たら約80回は1mm以上ふる」という意味であること、降水確率が6時間ごとに出ること、注意報は「災害が起こるおそれ」、警報は「重大な災害が起こるおそれ」、特別警報はそれよりさらに危険が大きいときに出ること（防災気象情報の名前やレベルは見直しが進んでいるので、公開前に気象庁の最新の説明と合っているかを確認する）、ハザードマップは市区町村が決められた大きさの大雨などを考えて作る予想の地図で、色のない場所も安全とはかぎらないこと。気象庁とハザードマップポータルサイトのURLも公開前に確認する。子どもをこわがらせない表現か、災害時に家の人・先生・公式の発表にたよるよう伝えられているかの確認も必要。"
+---
+
+import AiZemiBoot from '../../../components/AiZemiBoot.astro';
+import Quiz from '../../../components/Quiz.astro';
+import AiZemiTextbookLinks from '../../../components/AiZemiTextbookLinks.astro';
+
+<div class="az-shell">
+
+<nav class="az-topbar" aria-label="AIゼミ ナビゲーション">
+  <a class="az-back-link" href="/manabi-commons/ai-zemi/">← 探検基地にもどる</a>
+  <a class="az-step-pill" href="/manabi-commons/ai-zemi/unit-real-news-2/">⑤ 世界と未来の Step 3 へ</a>
+</nav>
+
+<details class="az-review-banner">
+  <summary>保護者の方へ（レビュー前の教材）</summary>
+  <p>対象は小学5年です。町の名前、天気予報の数字、SNSの書きこみはすべて練習用の作り話です。災害をこわがらせるのではなく、天気や防災の情報を落ち着いて読み、公式の発表と家の人・先生にたよることを練習します。実際に大雨や台風が近づいたときは、気象庁やお住まいの市区町村の情報と、学校からのお知らせにしたがってください。内容・安全性・学年に合った表現について、人による確認を予定しています。</p>
+</details>
+
+<section class="az-hero">
+  <span class="az-hero-kicker">⑤ 世界と未来 ・ 特集</span>
+  <p>台風が近づくと、天気予報やお知らせ、SNSの<ruby>投稿<rt>とうこう</rt></ruby>がいっぺんにふえるよ。どれが「たしかめられる事実」で、どれが「だれかの考え」や「予想」かな？　こども新聞の記者になって読み分けよう。</p>
+  <figure class="az-cover-art">
+    <img src="/manabi-commons/images/ai-zemi/rain-chance-card.svg" alt="作り話のみどり町の、明日の降水確率の棒グラフ。0時から6時は30%、6時から12時は50%、12時から18時は80%、18時から24時は60%。数字は練習用の例。" width="480" height="280" />
+  </figure>
+</section>
+
+<article class="az-news-article">
+  <h2>台風が近づく みどり町　「明るいうちに準備を」</h2>
+  <p class="az-news-note">これは練習のために作ったお話だよ。みどり町も、出てくる数字や投稿も作り話だよ。</p>
+  <p>みどり町のある地方の気象台は、台風が近づいているため、みどり町に大雨注意報を出したよ。気象台は「明日の昼すぎから雨が強まるおそれがあり、夕方までに大雨警報に切りかえる可能性がある」と発表したよ。</p>
+  <h3>天気予報　明日の降水確率</h3>
+  <table>
+    <thead>
+      <tr><th>時間</th><th>0〜6時</th><th>6〜12時</th><th>12〜18時</th><th>18〜24時</th></tr>
+    </thead>
+    <tbody>
+      <tr><th>降水確率</th><td>30%</td><td>50%</td><td>80%</td><td>60%</td></tr>
+    </tbody>
+  </table>
+  <p>降水確率は、その時間に1mm以上の雨や雪がふる確率だよ。「80%」は、80%という予報が100回出たら、そのうち80回ぐらいは1mm以上ふる、という意味なんだ。雨の強さや、雨がふる時間の長さを表す数字ではないよ。</p>
+  <h3>注意報と警報　どうちがう？</h3>
+  <p>注意報は「災害が起こるおそれがある」とき、警報は「重大な災害が起こるおそれがある」ときに、気象台が出すお知らせだよ。どちらも「おそれ」、つまり「これから起こるかもしれない」という予想を知らせているんだ。もっと危険が大きいときには、特別警報が出るよ。名前や段階の示し方は見直されることがあるから、いちばん新しい説明は気象庁のページで、家の人といっしょにたしかめよう。</p>
+  <h3>町のハザードマップ</h3>
+  <p>町が作ったハザードマップでは、みどり川ぞいの低い土地に、「大雨のとき水につかるおそれがある場所」として色がぬられているよ。ハザードマップは、決められた大きさの大雨などを考えて、災害が起こるかもしれない場所を予想した地図なんだ。色がぬられていない場所も、ぜったいに安全とはかぎらないよ。</p>
+  <h3>夜のSNSで広がった投稿</h3>
+  <p>夜になると、SNSで写真つきの投稿が広がったよ。「みどり川の橋がこわれたらしい！　拡散して！」。町は「そのような<ruby>被害<rt>ひがい</rt></ruby>は確認していません」と発表したよ。あとで、写真はずっと前に、ちがう場所でとられたものだとわかったんだ。</p>
+  <p>こんな投稿もあったよ。「去年の台風もへいきだったから、今度もぜったいだいじょうぶ。」</p>
+  <p><strong>記者のひとこと</strong>　わたしは、雨が強くなる前の明るいうちに、家の人と<ruby>避難先<rt>ひなんさき</rt></ruby>を話しておくといいと思うよ。きみなら、家の人とどんなことを話しておきたい？</p>
+  <p>ほんものの天気や災害の情報は、<a href="https://www.jma.go.jp/">気象庁のページ</a>や、住んでいる市区町村のページ、テレビやラジオで知らせているよ。自分の町のハザードマップは、市区町村のページや<a href="https://disaportal.gsi.go.jp/">ハザードマップポータルサイト</a>で見られるよ。読んでいて心配になったら、家の人や先生に話してね。前もって知っておくと、あわてずに動けるよ。</p>
+</article>
+
+## 編集会議　事実かな、意見かな？
+
+<div class="az-practice">
+
+<div class="az-fact-item az-problem" data-az-fact-item data-az-fact-id="news3-fact-1" data-az-fact-answer="fact" data-az-fact-explain="気象台が注意報を出したことは、気象台や町の発表でだれでもたしかめられるね。注意報が「出た」ことは事実。注意報の中身は「災害が起こるおそれ」という予想だよ。">
+  <p>「気象台が、みどり町に大雨注意報を出した。」</p>
+  <details class="az-hint">
+    <summary>ヒントを見る</summary>
+    <p>だれが、何を発表したと書いてあるかな？</p>
+    <details>
+      <summary>もう一つのヒント</summary>
+      <p>気象台や町の発表を見たら、同じことがたしかめられるかな？</p>
+    </details>
+  </details>
+  <div class="az-fact-buttons">
+    <button type="button" class="az-fact-btn" data-az-fact-btn="fact" aria-pressed="false">📌 事実</button>
+    <button type="button" class="az-fact-btn" data-az-fact-btn="opinion" aria-pressed="false">💭 意見</button>
+  </div>
+  <div class="az-fact-result" data-az-fact-result hidden aria-live="polite"></div>
+</div>
+
+<div class="az-fact-item az-problem" data-az-fact-item data-az-fact-id="news3-fact-2" data-az-fact-answer="opinion" data-az-fact-explain="「ぜったいだいじょうぶ」は、書いた人の考えだね。強く言い切っていても、事実とはかぎらないよ。台風ごとに進み方も雨の量もちがうから、予報やお知らせは「おそれ」「かもしれない」と書くんだ。">
+  <p>「去年の台風もへいきだったから、今度もぜったいだいじょうぶ。」</p>
+  <details class="az-hint">
+    <summary>ヒントを見る</summary>
+    <p>「ぜったい」と言い切っているね。これはだれの考えかな？</p>
+    <details>
+      <summary>もう一つのヒント</summary>
+      <p>去年の台風と今年の台風は、同じ道を通って、同じだけ雨をふらせるかな？</p>
+    </details>
+  </details>
+  <div class="az-fact-buttons">
+    <button type="button" class="az-fact-btn" data-az-fact-btn="fact" aria-pressed="false">📌 事実</button>
+    <button type="button" class="az-fact-btn" data-az-fact-btn="opinion" aria-pressed="false">💭 意見</button>
+  </div>
+  <div class="az-fact-result" data-az-fact-result hidden aria-live="polite"></div>
+</div>
+
+<div class="az-problem">
+
+<details class="az-hint">
+  <summary>ヒントを見る</summary>
+  <p>記事の「降水確率」の説明を読み返そう。</p>
+  <details>
+    <summary>もう一つのヒント</summary>
+    <p>80%は、雨の強さかな？　ふる時間の長さかな？　それとも、ふるかどうかの見こみかな？</p>
+  </details>
+</details>
+
+<Quiz
+  id="az-news3-chance"
+  area="day-5"
+  tags={['reading', 'calc']}
+  question="明日の12〜18時の降水確率は80%。この数字の正しい読み方はどれ？"
+  choices={[
+    '12時から18時までの6時間のうち、8割ぐらいの時間は雨がふり続ける',
+    '80%の予報が出た日の、10回に8回ぐらいは、1mm以上の雨がふる',
+    '80%は雨の強さを表していて、50%の時間よりはげしい雨がふる',
+  ]}
+  answer={1}
+  explanation="降水確率は、その時間に1mm以上の雨や雪がふるかどうかの見こみだよ。80%の予報が100回出たら、80回ぐらいは1mm以上ふる、という意味。ふる時間の長さや雨の強さではないから、雨の強さは、注意報や警報、予報の文でたしかめよう。"
+/>
+
+</div>
+
+<div class="az-problem">
+
+<details class="az-hint">
+  <summary>ヒントを見る</summary>
+  <p>記事の「注意報と警報」のところを読み返そう。</p>
+  <details>
+    <summary>もう一つのヒント</summary>
+    <p>「おそれ」は、もう起きたことかな？　これから起こるかもしれないことかな？</p>
+  </details>
+</details>
+
+<Quiz
+  id="az-news3-warning"
+  area="day-5"
+  tags={['reading']}
+  question="夕方、大雨注意報が大雨警報に切りかわったよ。どんなお知らせかな？"
+  choices={[
+    '重大な災害が起こるおそれがある、というお知らせ',
+    '注意報と同じ強さで、よび名だけが変わったお知らせ',
+    'もう町のどこかで川があふれた、というお知らせ',
+  ]}
+  answer={0}
+  explanation="警報は、注意報より重い「重大な災害が起こるおそれ」を知らせるよ。「おそれ」だから、まだ被害が出ていなくても出されるんだ。警報が出たら、町（市区町村）からの避難の情報も見て、家の人といっしょに早めに動こう。"
+/>
+
+</div>
+
+<div class="az-problem">
+
+<details class="az-hint">
+  <summary>ヒントを見る</summary>
+  <p>ハザードマップは、何を考えて作った地図だったかな？</p>
+  <details>
+    <summary>もう一つのヒント</summary>
+    <p>「かならず」と「ぜったいない」のあいだの言い方をさがそう。</p>
+  </details>
+</details>
+
+<Quiz
+  id="az-news3-hazard"
+  area="day-5"
+  tags={['reading', 'ai-check']}
+  question="ハザードマップで、みどり川ぞいの低い土地に色がぬられていたよ。正しい読み方はどれ？"
+  choices={[
+    '大雨がふるたびに、この場所はかならず水につかってしまう',
+    '「おそれ」と書いてあるので、本当に水につかることはまずない',
+    '大きな大雨のときに、水につかるかもしれないと考えられている',
+  ]}
+  answer={2}
+  explanation="ハザードマップは、決められた大きさの大雨などを考えて、水につかるかもしれない場所を予想した地図だよ。「かならず」でも「まずない」でもないね。色がぬられていない場所も、ぜったいに安全とはかぎらないよ。"
+/>
+
+</div>
+
+<div class="az-problem">
+
+<details class="az-hint">
+  <summary>ヒントを見る</summary>
+  <p>記事の、夜のSNSの投稿はどうなったかな？</p>
+  <details>
+    <summary>もう一つのヒント</summary>
+    <p>広めた人の数や写真があれば、本当だと決められるかな？</p>
+  </details>
+</details>
+
+<Quiz
+  id="az-news3-rumor"
+  area="day-5"
+  tags={['ai-check', 'reading']}
+  question="「みどり川の橋がこわれたらしい！かくさんして！」という写真つきの投稿が、まわってきたよ。どうする？"
+  choices={[
+    'たくさんの人が広めているので、本当だと考えて友だちに送る',
+    '広めないで、家の人といっしょに町や気象台の発表を見る',
+    '写真がついているのでしょうこになると考えて、家族に送る',
+  ]}
+  answer={1}
+  explanation="災害のときは、まちがった情報やうわさも広まりやすいよ。写真は、ちがう日やちがう場所でとったものかもしれないし、広めた人が多くても本当とはかぎらないね。広める前に、家の人といっしょに町（市区町村）や気象庁などの発表をたしかめよう。広めないことも、みんなを守る行動だよ。"
+/>
+
+</div>
+
+</div>
+
+<section class="az-complete-box" data-az-complete-box="day-5-real-news-3">
+  <h2 style="margin:0;">🏁 防災ニュースのふり返りスタンプ</h2>
+  <p class="az-complete-status" data-az-complete-status>降水確率、注意報と警報、ハザードマップ、うわさのたしかめ方から1つ思い出してから、スタンプをえらぼう。家の人といっしょに、住んでいる町のハザードマップで家や学校のまわりと避難先を見てみるのもおすすめだよ。</p>
+  <div class="az-stamp-row">
+    <button type="button" class="az-stamp-btn" data-az-stamp-btn="wakatta" aria-pressed="false">💡 わかった！</button>
+    <button type="button" class="az-stamp-btn" data-az-stamp-btn="omoshiroi" aria-pressed="false">✨ おもしろかった！</button>
+    <button type="button" class="az-stamp-btn" data-az-stamp-btn="shirabetai" aria-pressed="false">🔎 もっと調べたい</button>
+  </div>
+</section>
+
+<AiZemiTextbookLinks links={[
+  { href: '/science/grade-5/forecasts/', label: '小5 理科：雲の動きと天気の予想・台風への備え' },
+  { href: '/social/grade-5/national-disasters/', label: '小5 社会：国土の自然災害と防災・復旧' },
+]} />
+
+<a class="az-cta" href="/manabi-commons/ai-zemi/unit-real-news-4/">つぎの特集：ほんとうのニュース④へ →</a>
+
+</div>
+
+<AiZemiBoot />

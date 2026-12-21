@@ -1,0 +1,223 @@
+---
+# ABOUTME: AIゼミ「⑤ 世界と未来」の特集「ほんとうのニュース④：食べ物と自給率」です。
+# ABOUTME: 二つの見出しと食べ物ごとのグラフで、カロリーと金額で変わる自給率の読み方と、事実と意見の区別を練習します。
+title: "ほんとうのニュース④：食べ物と自給率"
+description: 同じ自給率から、ちがう見出しが生まれるのはなぜ？　カロリーと金額で変わる食料自給率と、食べ物ごとのグラフの読み方を学びます。
+template: splash
+sidebar:
+  label: "特集：ほんとうのニュース④：食べ物と自給率"
+learning_context:
+  grade: 小学5年
+  subject: 社会・国語・算数（グラフの読み取り）
+  unit: 食料自給率のデータを、何で計算したかに気をつけて読む
+  curriculum_ref: "小学校学習指導要領（平成29年告示）社会 第5学年 内容 (2) 我が国の農業や水産業における食料生産（国民の食料を確保する役割）、国語 第5学年及び第6学年 C 読むこと（事実と感想、意見などとの関係）、算数 第5学年 C 変化と関係（割合）・D データの活用（グラフ）に関連"
+  prerequisite: 割合と百分率（%）を知っている。事実と意見を分けて読める（ほんとうのニュース①〜③）
+review:
+  source_ref:
+    - "文部科学省 小学校学習指導要領（平成29年告示）解説 社会編・国語編・算数編"
+    - "農林水産省「食料自給率とは」「日本の食料自給率」（カロリーベース・生産額ベース・品目別自給率の考え方）"
+    - "既存の教科書ページ social/grade-5/agriculture"
+  ai_process: [structure, synthesize, critique]
+  confidence: medium
+  human_review: required
+  age_level_review: required
+content_status:
+  claim_status: tentative
+  related_pages:
+    - /ai-zemi/unit-real-news-3/
+    - /ai-zemi/unit-graph-detective/
+    - /social/grade-5/agriculture/
+  update_note: "⑤ 世界と未来の特集として新規作成（T372）。二つの新聞と見出し、読者の声は作り話。食べ物ごとのグラフの数字（米95%・野菜80%・肉55%・果物40%・小麦15%・大豆5%）は、傾向をつかむために丸めた例で、正確な値ではないと本文とグラフに書いた。外部の資料はこの作成時に読み直していないため、次の説明は人の確認が必要：カロリーで計算した日本の食料自給率が近年38%ぐらいで40%に少し足りないこと（2023年度は38%）、金額（生産額）で計算すると60%前後になる年が多いこと、ちがいが出るおもな理由として、野菜のようにカロリーは低いがねだんが高めで国内生産の多いものが金額の計算で大きく数えられること、食べ物ごとの自給率は重さで計算していること、米は国内でほとんどまかなえていて小麦や大豆は多くを輸入していること。最新の年度の数字と、農林水産省のページのURLも公開前に確認する。"
+---
+
+import AiZemiBoot from '../../../components/AiZemiBoot.astro';
+import Quiz from '../../../components/Quiz.astro';
+import AiZemiTextbookLinks from '../../../components/AiZemiTextbookLinks.astro';
+
+<div class="az-shell">
+
+<nav class="az-topbar" aria-label="AIゼミ ナビゲーション">
+  <a class="az-back-link" href="/manabi-commons/ai-zemi/">← 探検基地にもどる</a>
+  <a class="az-step-pill" href="/manabi-commons/ai-zemi/unit-real-news-3/">ほんとうのニュース③へ</a>
+</nav>
+
+<details class="az-review-banner">
+  <summary>保護者の方へ（レビュー前の教材）</summary>
+  <p>対象は小学5年です。新聞と見出し、読者の声は練習用の作り話です。食べ物ごとのグラフの数字はようすをつかむために丸めた例で、正確な値ではありません。最新の数字は農林水産省の発表でご確認ください。内容・学年に合った表現について、人による確認を予定しています。</p>
+</details>
+
+<section class="az-hero">
+  <span class="az-hero-kicker">⑤ 世界と未来 ・ 特集</span>
+  <p>同じ日に、二つの新聞がまるで反対に見える見出しを出したよ。「6割は外国から!?」と「6割は国内で！」。どちらかがうそをついているのかな？　データ記者になって、数字のもとをたどろう。</p>
+  <figure class="az-cover-art">
+    <img src="/manabi-commons/images/ai-zemi/food-self-sufficiency.svg" alt="食べ物ごとの自給率を重さで計算した横向きの棒グラフ。米95%、野菜80%、肉55%、果物40%、小麦15%、大豆5%。数字は練習のために丸めた例。" width="480" height="300" />
+  </figure>
+</section>
+
+<article class="az-news-article">
+  <h2>日本の食べ物、どれだけ国内で作っている？</h2>
+  <p class="az-news-note">二つの新聞と見出し、読者の声は、練習のために作ったお話だよ。グラフの数字は、ようすをつかむために丸めた例の数字だよ。</p>
+  <p>ある日、二つの新聞に、こんな見出しがのったよ。</p>
+  <ul>
+    <li>さくら新聞「日本の食べ物、6割は外国から!?」</li>
+    <li>もみじ新聞「日本の食べ物、6割は国内で作っている！」</li>
+  </ul>
+  <p>どちらも、国（農林水産省）が毎年発表している「食料自給率」をもとにしているよ。食料自給率は、日本で食べている食べ物のうち、国内で作られたものがどれくらいかを表す割合だよ。</p>
+  <h3>カロリーで計算するか、金額で計算するか</h3>
+  <p>食料自給率には、計算のしかたがいくつかあるよ。食べ物のエネルギー（カロリー）で計算すると、国の発表では近年は38%ぐらいで、40%に少し足りない年が続いているよ。食べ物の金額で計算すると、60%前後になる年が多いんだ。</p>
+  <p>どうしてちがうのかな？　たとえば野菜は、カロリーは少ないけれど、国内でたくさん作っていて、ねだんは高めのものが多いよ。だから金額で計算すると、国内の分が大きく数えられるんだ。反対に、外国から多く買っている小麦や大豆などはカロリーが高いので、カロリーで計算すると、外国の分が大きく数えられるよ。</p>
+  <h3>食べ物ごとの自給率</h3>
+  <p>上のグラフは、食べ物ごとの自給率を、重さで計算したものだよ。ただし数字は、ようすをつかむために丸めた例で、正確な値ではないよ。米はほとんどを国内で作っていて、小麦や大豆は多くを外国から買っていることが読み取れるね。</p>
+  <p>グラフを読むときは、次の四つをたしかめよう。</p>
+  <ul>
+    <li>タイトルと単位（何の割合か、何で計算したか）</li>
+    <li>いつの数字か、だれが調べた数字か</li>
+    <li>目もりが0から始まっているか</li>
+    <li>グラフに書いていないこと（たとえば「なぜ低いのか」）は、べつの資料で調べる</li>
+  </ul>
+  <h3>読者の声</h3>
+  <p>「自給率が低いのは心配だから、給食の食材はぜんぶ国産にするべきだ。」</p>
+  <p><strong>記者のひとこと</strong>　わたしは、見出しを読んだら「この数字は何で計算したの？」と聞くくせをつけたいと思ったよ。きみなら、数字を見たとき何をたしかめる？</p>
+  <p>本当の数字は、<a href="https://www.maff.go.jp/j/zyukyu/zikyu_ritu/">農林水産省の食料自給率のページ</a>で、毎年発表されているよ。家の人や先生といっしょに、いちばん新しい年の数字を見てみよう。</p>
+</article>
+
+## 編集会議　事実かな、意見かな？
+
+<div class="az-practice">
+
+<div class="az-fact-item az-problem" data-az-fact-item data-az-fact-id="news4-fact-1" data-az-fact-answer="fact" data-az-fact-explain="農林水産省が毎年発表している数字で、だれでもたしかめられるね。「カロリーで計算した」と、何で計算したかも書いてあるのがよいところだよ。">
+  <p>「国の発表では、カロリーで計算した日本の食料自給率は、近年40%に少し足りない。」</p>
+  <details class="az-hint">
+    <summary>ヒントを見る</summary>
+    <p>この数字は、だれが発表したものかな？</p>
+    <details>
+      <summary>もう一つのヒント</summary>
+      <p>国の発表を見たら、同じ数字がたしかめられるかな？</p>
+    </details>
+  </details>
+  <div class="az-fact-buttons">
+    <button type="button" class="az-fact-btn" data-az-fact-btn="fact" aria-pressed="false">📌 事実</button>
+    <button type="button" class="az-fact-btn" data-az-fact-btn="opinion" aria-pressed="false">💭 意見</button>
+  </div>
+  <div class="az-fact-result" data-az-fact-result hidden aria-live="polite"></div>
+</div>
+
+<div class="az-fact-item az-problem" data-az-fact-item data-az-fact-id="news4-fact-2" data-az-fact-answer="opinion" data-az-fact-explain="「〜するべきだ」は、書いた人の考えだね。同じ数字を見ても、「国産をふやしたい」と考える人も、「いろいろな国から買えるようにしておくことも大切」と考える人もいるよ。意見を言う前に、もとになる数字をたしかめよう。">
+  <p>「自給率が低いのは心配だから、給食の食材はぜんぶ国産にするべきだ。」</p>
+  <details class="az-hint">
+    <summary>ヒントを見る</summary>
+    <p>文の終わりの「するべきだ」に注目しよう。</p>
+    <details>
+      <summary>もう一つのヒント</summary>
+      <p>同じ数字を見て、ちがう考えを持つ人はいるかな？</p>
+    </details>
+  </details>
+  <div class="az-fact-buttons">
+    <button type="button" class="az-fact-btn" data-az-fact-btn="fact" aria-pressed="false">📌 事実</button>
+    <button type="button" class="az-fact-btn" data-az-fact-btn="opinion" aria-pressed="false">💭 意見</button>
+  </div>
+  <div class="az-fact-result" data-az-fact-result hidden aria-live="polite"></div>
+</div>
+
+<div class="az-problem">
+
+<details class="az-hint">
+  <summary>ヒントを見る</summary>
+  <p>自給率は、何の中で、国内で作った分がどれくらいかを表す割合だったかな？</p>
+  <details>
+    <summary>もう一つのヒント</summary>
+    <p>米の95%は、「世界の中の日本」かな？　「日本で食べる米の中の国内の分」かな？</p>
+  </details>
+</details>
+
+<Quiz
+  id="az-news4-rice"
+  area="day-5"
+  tags={['reading', 'calc']}
+  question="グラフで、米の自給率は95%（例の数字）。この数字の正しい読み方はどれ？"
+  choices={[
+    '日本でとれる米の量は、世界の国の中でいちばん多い',
+    '日本で食べている米の、ほとんどを国内で作っている',
+    '日本の人が食べる食べ物の、ほとんどが米になっている',
+  ]}
+  answer={1}
+  explanation="自給率は「日本で食べている分のうち、国内で作った分の割合」だよ。米が95%なら、日本で食べる米のほとんどが国産ということ。世界でいちばん多くとれるかや、食べ物の中で米がどれくらいをしめるかは、この数字からはわからないね。"
+/>
+
+</div>
+
+<div class="az-problem">
+
+<details class="az-hint">
+  <summary>ヒントを見る</summary>
+  <p>グラフに書いてあることと、書いていないことを分けよう。</p>
+  <details>
+    <summary>もう一つのヒント</summary>
+    <p>このグラフに「なぜ」の答えはのっているかな？</p>
+  </details>
+</details>
+
+<Quiz
+  id="az-news4-graph"
+  area="day-5"
+  tags={['reading', 'ai-check']}
+  question="食べ物ごとのグラフ（例の数字）から言えることはどれ？"
+  choices={[
+    '小麦や大豆は、米よりも自給率がずっと低い',
+    'どの食べ物も、半分より多くを外国から買っている',
+    '小麦の自給率が低いのは、小麦が人気ではないから',
+  ]}
+  answer={0}
+  explanation="グラフからわかるのは、食べ物ごとの自給率のちがいだよ。米や野菜は高く、小麦や大豆は低いね。米や野菜は半分より多くを国内で作っているから、「どの食べ物も」は言いすぎ。「なぜ低いのか」はこのグラフには書いていないから、気候や、ねだん、食べ方の変わり方などを、べつの資料で調べよう。"
+/>
+
+</div>
+
+<div class="az-problem">
+
+<details class="az-hint">
+  <summary>ヒントを見る</summary>
+  <p>記事の「カロリーで計算するか、金額で計算するか」を読み返そう。</p>
+  <details>
+    <summary>もう一つのヒント</summary>
+    <p>約4割が国内なら、外国の分はどれくらいかな？　金額で計算すると何%前後だったかな？</p>
+  </details>
+</details>
+
+<Quiz
+  id="az-news4-headline"
+  area="day-5"
+  tags={['reading', 'calc']}
+  question="「6割は外国から!?」と「6割は国内で！」。どちらも国の発表をもとにしているのに、見出しがちがうのはなぜ？"
+  choices={[
+    'どちらかの新聞が、計算をまちがえて書いているから',
+    '米だけで計算したか、全部の食べ物で計算したかのちがい',
+    'カロリーで計算したか、金額で計算したかがちがうから',
+  ]}
+  answer={2}
+  explanation="カロリーで計算すると国内の分は約4割なので、外国の分は約6割。金額で計算すると国内の分は約6割になるよ。どちらの見出しも、発表された数字の一つを使っているんだ。数字を見たら「何で計算したの？」とたしかめよう。"
+/>
+
+</div>
+
+</div>
+
+<section class="az-complete-box" data-az-complete-box="day-5-real-news-4">
+  <h2 style="margin:0;">🏁 データ記者のふり返りスタンプ</h2>
+  <p class="az-complete-status" data-az-complete-status>家の人といっしょに、野菜や肉のパック、お店のねふだを見て、とれた場所（国産か、どこの国か）を1つ見つけて紙にメモしよう。できたらスタンプをえらぼう。</p>
+  <div class="az-stamp-row">
+    <button type="button" class="az-stamp-btn" data-az-stamp-btn="wakatta" aria-pressed="false">💡 わかった！</button>
+    <button type="button" class="az-stamp-btn" data-az-stamp-btn="omoshiroi" aria-pressed="false">✨ おもしろかった！</button>
+    <button type="button" class="az-stamp-btn" data-az-stamp-btn="shirabetai" aria-pressed="false">🔎 もっと調べたい</button>
+  </div>
+</section>
+
+<AiZemiTextbookLinks links={[
+  { href: '/social/grade-5/agriculture/', label: '小5 社会：米作りなどの農業と食料の流通・確保' },
+]} />
+
+<a class="az-cta" href="/manabi-commons/ai-zemi/">探検基地で単元マップを見る →</a>
+
+</div>
+
+<AiZemiBoot />

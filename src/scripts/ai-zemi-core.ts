@@ -2075,6 +2075,26 @@ export const MASTERY_CURRICULUM: CurriculumCategory[] = [
         questionIds: ['az-report-claim', 'az-report-other-view'],
         missionId: 'day-5-step-4',
       },
+      {
+        id: 'news-real-3', categoryId: 'day-5', step: 'special',
+        title: 'ほんとうのニュース③：防災と天気', shortDesc: '降水確率・警報・ハザードマップと、災害のときのうわさ',
+        href: '/manabi-commons/ai-zemi/unit-real-news-3/',
+        questionIds: [
+          'az-d5-news3-fact-1', 'az-d5-news3-fact-2',
+          'az-news3-chance', 'az-news3-warning', 'az-news3-hazard', 'az-news3-rumor',
+        ],
+        missionId: 'day-5-real-news-3',
+      },
+      {
+        id: 'news-real-4', categoryId: 'day-5', step: 'special',
+        title: 'ほんとうのニュース④：食べ物と自給率', shortDesc: 'カロリーと金額で変わる自給率と、グラフの読み方',
+        href: '/manabi-commons/ai-zemi/unit-real-news-4/',
+        questionIds: [
+          'az-d5-news4-fact-1', 'az-d5-news4-fact-2',
+          'az-news4-rice', 'az-news4-graph', 'az-news4-headline',
+        ],
+        missionId: 'day-5-real-news-4',
+      },
     ],
   },
 ];
