@@ -10,7 +10,7 @@ import { mountLabScene } from './ai-zemi-lab-scenes';
 import {
   PATTERN_SCENES, checkPatternRule, patternValue,
   type PatternRuleId, type PatternScene,
-  TOWN_FAMILIES, TOWN_GOAL_YEARS, TOWN_LANDFILL_CAPACITY, simulateTownSystems, type TownSeason,
+  TOWN_GOAL_YEARS, TOWN_LANDFILL_LONGEST_YEARS, simulateTownSystems, type TownSeason,
 } from './ai-zemi-lab-models';
 import {
   GARDEN_SECOND_FENCE, checkEcoPowerAllWeather, checkEcosystemDryDays, checkGardenSecond, checkLeverTwoHooks, labMissionId,
@@ -279,9 +279,9 @@ function townTrial(root: HTMLElement, savers: number, sorters: number, season: T
   text('burned', `燃やす ${waste.burned}ふくろ`);
   text('recycled', `資源 ${waste.recycled}ふくろ`);
   text('years', `あと約${waste.landfillYears}年`);
-  const longest = TOWN_LANDFILL_CAPACITY / TOWN_FAMILIES;
-  const left = Math.min(1, waste.landfillYears / longest);
-  root.querySelector('[data-landfill]')!.setAttribute('width', String(Math.round(58 * left)));
+  const bar = root.querySelector('[data-landfill]')!;
+  const left = Math.min(1, waste.landfillYears / TOWN_LANDFILL_LONGEST_YEARS);
+  bar.setAttribute('width', String(Math.round(Number(bar.getAttribute('data-landfill-full')) * left)));
 
   const day = season === 'dry' ? '雨が少ない夏' : '雨がふつうの日';
   const waterLine = water.short > 0

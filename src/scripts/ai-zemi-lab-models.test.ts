@@ -3,7 +3,7 @@
 
 import { describe, expect, it } from 'vitest';
 import {
-  PATTERN_SCENES, checkPatternRule, patternValue, ruleValue, simulateTownSystems,
+  PATTERN_SCENES, TOWN_LANDFILL_LONGEST_YEARS, checkPatternRule, patternValue, ruleValue, simulateTownSystems,
 } from './ai-zemi-lab-models';
 
 describe('town systems lab', () => {
@@ -21,11 +21,19 @@ describe('town systems lab', () => {
 
   it('turns sorted waste into resources and makes the landfill last longer', () => {
     expect(simulateTownSystems({ savers: 0, sorters: 0, season: 'usual' }).waste)
-      .toEqual({ burned: 100, recycled: 0, landfillPerYear: 30, landfillYears: 8 });
+      .toEqual({ burned: 100, recycled: 0, landfillPerYear: 50, landfillYears: 10 });
     expect(simulateTownSystems({ savers: 0, sorters: 10, season: 'usual' }).waste)
-      .toEqual({ burned: 60, recycled: 40, landfillPerYear: 10, landfillYears: 24 });
-    expect(simulateTownSystems({ savers: 0, sorters: 6, season: 'usual' }).waste.landfillYears).toBe(13);
+      .toEqual({ burned: 60, recycled: 40, landfillPerYear: 30, landfillYears: 18 });
+    expect(simulateTownSystems({ savers: 0, sorters: 6, season: 'usual' }).waste.landfillYears).toBe(14);
     expect(simulateTownSystems({ savers: 0, sorters: 7, season: 'usual' }).waste.landfillYears).toBe(15);
+    expect(TOWN_LANDFILL_LONGEST_YEARS).toBe(18);
+  });
+
+  it('fills the landfill in step with the burned bags, so sorting cuts both by the same share', () => {
+    for (let sorters = 0; sorters <= 10; sorters++) {
+      const { waste } = simulateTownSystems({ savers: 0, sorters, season: 'usual' });
+      expect(waste.landfillPerYear * 2).toBe(waste.burned);
+    }
   });
 
   it('clears only when a dry summer has no shortage and the landfill lasts 15 years', () => {

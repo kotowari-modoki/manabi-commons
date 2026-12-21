@@ -2,12 +2,18 @@
 // ABOUTME: Numbers are abstract units for learning, not measurements of a real town.
 
 export const TOWN_FAMILIES = 10;
-export const TOWN_LANDFILL_CAPACITY = 240;
+export const TOWN_LANDFILL_CAPACITY = 540;
 export const TOWN_GOAL_YEARS = 15;
 const WATER_SUPPLY = { usual: 100, dry: 80 } as const;
 const WATER_USE = { usual: 10, saving: 7 };
 const WASTE_BAGS = { burned: 10, sortedBurned: 6 };
-const LANDFILL_PER_FAMILY = { unsorted: 3, sorted: 1 };
+// Ash from burned bags fills the landfill: every 2 burned bags fill 1 unit a year.
+const BURNED_BAGS_PER_LANDFILL_UNIT = 2;
+
+/** Years the landfill lasts when every family sorts its waste. */
+export const TOWN_LANDFILL_LONGEST_YEARS = Math.floor(
+  TOWN_LANDFILL_CAPACITY / (TOWN_FAMILIES * WASTE_BAGS.sortedBurned / BURNED_BAGS_PER_LANDFILL_UNIT),
+);
 
 export type TownSeason = keyof typeof WATER_SUPPLY;
 
@@ -28,8 +34,7 @@ export function simulateTownSystems(plan: TownSystemsPlan) {
   const water = { supply, used, short, cleanedToRiver: used - short };
 
   const burned = sorters * WASTE_BAGS.sortedBurned + (TOWN_FAMILIES - sorters) * WASTE_BAGS.burned;
-  const landfillPerYear = sorters * LANDFILL_PER_FAMILY.sorted
-    + (TOWN_FAMILIES - sorters) * LANDFILL_PER_FAMILY.unsorted;
+  const landfillPerYear = burned / BURNED_BAGS_PER_LANDFILL_UNIT;
   const waste = {
     burned,
     recycled: TOWN_FAMILIES * WASTE_BAGS.burned - burned,
