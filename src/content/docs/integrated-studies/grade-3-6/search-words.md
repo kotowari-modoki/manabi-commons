@@ -23,10 +23,11 @@ review:
   age_level_review: required
 content_status:
   claim_status: tentative
-  update_note: 自学ノート第6節の調べ方を、架空の検索結果を比べて選び直す小4向けの練習にした。
+  update_note: 自学ノート第6節の調べ方を、架空の検索結果を比べて選び直す小4向けの練習にした。2026-12-22 T317 発表した日と対象の年を見分ける例として、食品ロスの探究へのリンクを追加（説明は変えていない）。
   related_pages:
     - /school-guide/self-study-notebook-guide/
     - /integrated-studies/grade-3-6/local-inquiry/
+    - /integrated-studies/grade-3-6/food-loss/
 ---
 
 <!-- ABOUTME: 小学4年生が検索語を試し直し、目的に合う情報を選ぶ総合的な学習の教材です。 -->
@@ -87,6 +88,8 @@ content_status:
 では、「6月14日の実験ショーは何時から？」と聞かれたらどうでしょう。開館時間だけで分かるかな？　次に試す検索語を二つか三つ組み合わせてみましょう。
 
 本当のページを使うときのメモには、ページの住所（URL）も残します。[自学ノートの「6　インターネットで調べる」](/manabi-commons/school-guide/self-study-notebook-guide/)も見てみましょう。
+
+国の発表する数字でも、「発表した日」と「何年度の数字か」を分けて見ます。[給食の「あまり」と食品ロス　学校・国・世界の資料をくらべよう](/manabi-commons/integrated-studies/grade-3-6/food-loss/)で、5・6年生向けにためせます。
 
 ## 参考にした資料
 
