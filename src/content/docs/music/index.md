@@ -4,7 +4,7 @@ description: 音符やリズムの読み方を、実際に音を聴いたり曲�
 sidebar:
   order: 1
 learning_context:
-  grade: 小学生
+  grade: 小学3〜6年
   subject: 音楽
 review:
   ai_process: [structure]

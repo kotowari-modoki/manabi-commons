@@ -4,7 +4,7 @@ description: 作ってかざったり遊んだりできる工作教材、家で�
 sidebar:
   order: 1
 learning_context:
-  grade: 小学生
+  grade: 小学3〜6年
   subject: 図画工作
 review:
   ai_process: [structure]

@@ -4,7 +4,7 @@ description: 小学生向けに、体を安全に動かすためのコツをま�
 sidebar:
   order: 1
 learning_context:
-  grade: 小学生
+  grade: 小学3〜6年
   subject: 体育
 review:
   ai_process: [structure]
