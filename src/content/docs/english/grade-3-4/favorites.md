@@ -22,7 +22,7 @@ content_status:
   claim_status: tentative
   related_pages:
     - /english/elementary-foreign-language-summary/
-  update_note: 初版。小学校外国語の概説にある表現を使い、音を聞く練習と二人でカードをかき合う活動を追加。
+  update_note: "初版。小学校外国語の概説にある表現を使い、音を聞く練習と二人でカードをかき合う活動を追加。2026-12-21 聞き返す言い方「Once more, please.」を「One more time, please.」に直した（T355）。小5・6のページと同じ言い方にそろえるため。意味（もう一度おねがい）は変えていない。"
 ---
 
 <!-- ABOUTME: 英語で聞いた数・色・形を、指や身近なもので表す教材です。 -->
@@ -47,7 +47,7 @@ content_status:
 - **Two red circles.** → 赤いまるが二つ。
 - **Three blue squares.** → 青い正方形が三つ。
 
-読む人に絵を見せて、数・色・形が合っているか、いっしょにたしかめよう。聞きとれなかったら、耳に手をそえて **Once more, please.**（もう一度おねがい）とたのめるよ。
+読む人に絵を見せて、数・色・形が合っているか、いっしょにたしかめよう。聞きとれなかったら、耳に手をそえて **One more time, please.**（もう一度おねがい）とたのめるよ。
 
 ## 友だちの「すき」を聞いて、カードをかこう
 
