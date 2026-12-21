@@ -3,6 +3,16 @@ title: 音楽
 description: 音符やリズムの読み方を、実際に音を聴いたり曲を弾いたりしながら学びます。
 sidebar:
   order: 1
+learning_context:
+  grade: 小学生
+  subject: 音楽
+review:
+  ai_process: [structure]
+  confidence: high
+  human_review: required
+  age_level_review: required
+content_status:
+  update_note: 2026-12-21 学年ごとの単元ページへのリンク一覧（単元の一覧）を追加。リンクの文字は各ページのタイトル、並び順はサイドバーと同じ。中学で習う漢字にはリスト内の初出でルビを付けた。それまでの説明文は変えていない。
 ---
 
 # 音楽
@@ -27,6 +37,24 @@ sidebar:
 - [拍子と小節](hyoushi-to-shousetsu/) — 拍と小節、4分の4拍子と3拍子、弱起
 - [楽譜の練習方法](gakufu-no-renshuu/) — 難しい部分を見つけて区切る練習の進め方と、印刷できる練習作戦シート
 - [おとづくりスタジオ（サウンドパッド）](otozukuri-studio/) — クリック・タップで鳴らせる鍵盤・ドラムパッド・ループシーケンサーと音楽づくりミニチャレンジ
+
+## 単元の一覧
+
+学年ごとに、学ぶ順にならべています。
+
+### 3・4年生の単元
+
+- [春の風をどんな声で歌おう](grade-3-4/singing/)
+- [リコーダーの<ruby>旋律<rt>せんりつ</rt></ruby>と<ruby>手拍子<rt>てびょうし</rt></ruby>で合奏しよう](grade-3-4/instruments/)
+- [同じふしがもどってきた？　音を<ruby>聴<rt>き</rt></ruby>いて伝えよう](grade-3-4/listening/)
+- [<ruby>音符<rt>おんぷ</rt></ruby>と<ruby>休符<rt>きゅうふ</rt></ruby>を見て、歌って、<ruby>拍子<rt>ひょうし</rt></ruby>を感じよう](grade-3-4/notation/)
+
+### 5・6年生の単元
+
+- [呼吸・発音と声部の役割を意識して合唱する](grade-5-6/chorus/)
+- [<ruby>互<rt>たが</rt></ruby>いの<ruby>響<rt>ひび</rt></ruby>きを聴き、旋律と<ruby>伴奏<rt>ばんそう</rt></ruby>を合わせて合奏する](grade-5-6/ensemble/)
+- [音楽の仕組みを選び、まとまりのある音楽に組み直す](grade-5-6/composition/)
+- [日本の音楽と諸外国の音楽を響き・構成・背景から聴き比べる](grade-5-6/listening/)
 
 ## 読むときのやくそく
 

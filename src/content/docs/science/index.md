@@ -3,6 +3,16 @@ title: 小学校理科で学ぶこと
 description: 小学校の理科で3年生から6年生までに学ぶ内容を、やさしい言葉でまとめたページです。
 sidebar:
   order: 1
+learning_context:
+  grade: 小学3〜6年生
+  subject: 理科
+review:
+  ai_process: [structure]
+  confidence: high
+  human_review: required
+  age_level_review: required
+content_status:
+  update_note: 2026-12-21 学年ごとの単元ページへのリンク一覧（単元の一覧）を追加。リンクの文字は各ページのタイトル、並び順はサイドバーと同じ。中学で習う漢字にはリスト内の初出でルビを付けた。それまでの説明文は変えていない。
 ---
 
 小学校の理科は、3年生からはじまります。
@@ -82,6 +92,62 @@ sidebar:
 - 予想して、たしかめる力
 - きまりやしくみを考える力
 - 命や自然を大切にする気もち
+
+## 単元の一覧
+
+学年ごとに、学ぶ順にならべています。
+
+### 3年生の単元
+
+- [植物の育ち方と根・<ruby>茎<rt>くき</rt></ruby>・葉の観察](grade-3/plants/)
+- [<ruby>昆虫<rt>こんちゅう</rt></ruby>の体・育ち方と生き物がすむ場所](grade-3/insects/)
+- [風やゴムで物が動く<ruby>距離<rt>きょり</rt></ruby>を比べる](grade-3/wind-rubber/)
+- [<ruby>影<rt>かげ</rt></ruby>の向きと日なた・日かげの地面](grade-3/shadows/)
+- [光の進み方と明るさ・暖かさ](grade-3/light/)
+- [音と物の<ruby>震<rt>ふる</rt></ruby>え・伝わり方](grade-3/sound/)
+- [豆電球がつく回路と電気を通す物](grade-3/circuits/)
+- [磁石に付く物と磁極のはたらき](grade-3/magnets/)
+- [形・材質と物の重さ](grade-3/mass/)
+
+### 4年生の単元
+
+- [季節を追って動物の活動と植物の成長を比べる](grade-4/seasons/)
+- [天気と一日の気温・水の蒸発と<ruby>結露<rt>けつろ</rt></ruby>](grade-4/weather/)
+- [<ruby>乾電池<rt>かんでんち</rt></ruby>の数・つなぎ方と電流の向き・大きさ](grade-4/current/)
+- [雨水の流れ方と土へのしみこみ方](grade-4/rainwater/)
+- [月と星の位置の変化・星の色と明るさ](grade-4/night-sky/)
+- [閉じこめた空気と水を<ruby>押<rt>お</rt></ruby>し比べる](grade-4/air-water/)
+- [骨・筋肉・関節と体の動き](grade-4/movement/)
+- [温度と体積・物の温まり方](grade-4/heat/)
+- [温度による水の状態変化](grade-4/states-of-water/)
+
+### 5年生の単元
+
+- [雲の動きと天気の予想・台風への備え](grade-5/forecasts/)
+- [種子の発芽と植物の成長に必要な条件](grade-5/germination/)
+- [魚の卵の中での成長](grade-5/fish-eggs/)
+- [花のつくり・受粉と結実](grade-5/pollination/)
+- [<ruby>侵食<rt>しんしょく</rt></ruby>・<ruby>運搬<rt>うんぱん</rt></ruby>・<ruby>堆積<rt>たいせき</rt></ruby>と川の増水](grade-5/rivers/)
+- [物が<ruby>溶<rt>と</rt></ruby>ける量と重さ・溶けた物の取り出し方](grade-5/dissolving/)
+- [母体内での人の子どもの成長](grade-5/human-development/)
+- [<ruby>振<rt>ふ</rt></ruby>り子の周期と条件のそろえ方](grade-5/pendulum/)
+- [電磁石の極と強さ](grade-5/electromagnet/)
+
+### 6年生の単元
+
+- [燃焼と空気の変化](grade-6/combustion/)
+- [<ruby>水溶液<rt>すいようえき</rt></ruby>の分類と性質](grade-6/solutions/)
+- [てこのつり合いと道具の工夫](grade-6/levers/)
+- [発電・<ruby>蓄電<rt>ちくでん</rt></ruby>・<ruby>変換<rt>へんかん</rt></ruby>と電気の効率的な利用](grade-6/electricity/)
+- [呼吸・消化吸収・血液の<ruby>循環<rt>じゅんかん</rt></ruby>と臓器のつながり](grade-6/body-systems/)
+- [葉でできるでんぷん・根から吸った水の行方](grade-6/plant-transport/)
+- [食べ物・空気・水を通した生物と<ruby>環境<rt>かんきょう</rt></ruby>の関わり](grade-6/ecosystems/)
+- [地層のでき方と火山・<ruby>地震<rt>じしん</rt></ruby>による大地の変化](grade-6/geology/)
+- [月の形の見え方と太陽との位置関係](grade-6/moon-phases/)
+
+### そのほかのページ
+
+- [青虫を育てて、チョウの羽化を見守ろう](caterpillar-butterfly-observation/)
 
 ## このページについて
 
