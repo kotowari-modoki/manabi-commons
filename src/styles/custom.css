@@ -6539,6 +6539,66 @@ main:has(.bench-memo) h1 {
   color: var(--az-label);
 }
 
+/* 予想と結果を横にならべてくらべる（せまい画面では縦） */
+.az-predict-result:not([hidden]) {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: 0.5rem;
+}
+
+.az-predict-result > * {
+  margin: 0;
+}
+
+.az-predict-cell {
+  padding: 0.6rem 0.75rem;
+  border-radius: 0.65rem;
+  border: 1px solid var(--sl-color-gray-5, #cbd5e1);
+  background: var(--sl-color-bg, #ffffff);
+}
+
+.az-predict-cell > span {
+  font-size: 0.82rem;
+  color: var(--sl-color-gray-2, #475569);
+}
+
+.az-predict-cell ul {
+  margin: 0.25rem 0 0;
+  padding-inline-start: 1.1rem;
+}
+
+.az-predict-cell li {
+  margin: 0;
+}
+
+.az-predict-verdict {
+  grid-column: 1 / -1;
+}
+
+/* ジュース：5日間の仕入れ計画 */
+.az-sim-week-plan {
+  margin: 0;
+  padding: 0.75rem 0.85rem 0.85rem;
+  border-radius: 0.85rem;
+  border: 1px solid var(--sl-color-gray-5, #cbd5e1);
+}
+
+.az-sim-week-plan legend {
+  padding-inline: 0.35rem;
+  font-weight: 700;
+}
+
+.az-sim-week-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 7.5rem), 1fr));
+  gap: 0.6rem;
+}
+
+.az-sim-week-grid > .az-sim-field {
+  margin: 0;
+  padding: 0.6rem;
+}
+
 /* お祝いトースト & 軽量紙吹雪 */
 .az-toast {
   position: fixed;

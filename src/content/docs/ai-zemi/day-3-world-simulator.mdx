@@ -31,12 +31,15 @@ content_status:
     - /social/grade-3/shops/
     - /math/grade-4/changing-quantities/
     - /math/grade-5/ratio-and-percent/
-  update_note: "天気・容器を比べるプリセットと3D表示に続き、花だんとてこの実験へのリンクを追加。ふり返りの問題に2段階のヒントを追加。ふり返りのあとに、同じ島の単元と島の地図を選べるようにした。2026-12-21：ふり返りの問題の選択肢から冗談の誤答（「雨がかならず降るから」「ねだんが自動で0円になるから」）と説明のない「固定費」を外し、子どもがしやすい誤解（材料費が数で高くなる、お店をひらく費用が仕入れ数でふえる、仕入れが多いと買いたくなくなる）に置きかえた。正解の位置をAからCに変えた。正解の意味は変えていない。2026-12-21（T376）：ルビの方針（どの学年のページでも中学で習う漢字と、対象のいちばん下の学年より上で習う漢字には、見出し・ボタン・リンクを除く本文の初出にルビ）に合わせ、本文の初出にルビを付けた。文の中身は変えていない。あわせて、保護者向けの確認欄の「固定費」に読みと「売れた数に関係なく毎日かかる費用」という説明を足し、ラベルの中の「環境」「容器」「応援」「試せる」にもルビを付けた。"
+  update_note: "天気・容器を比べるプリセットと3D表示に続き、花だんとてこの実験へのリンクを追加。ふり返りの問題に2段階のヒントを追加。ふり返りのあとに、同じ島の単元と島の地図を選べるようにした。2026-12-21：ふり返りの問題の選択肢から冗談の誤答（「雨がかならず降るから」「ねだんが自動で0円になるから」）と説明のない「固定費」を外し、子どもがしやすい誤解（材料費が数で高くなる、お店をひらく費用が仕入れ数でふえる、仕入れが多いと買いたくなくなる）に置きかえた。正解の位置をAからCに変えた。正解の意味は変えていない。2026-12-21（T376）：ルビの方針（どの学年のページでも中学で習う漢字と、対象のいちばん下の学年より上で習う漢字には、見出し・ボタン・リンクを除く本文の初出にルビ）に合わせ、本文の初出にルビを付けた。文の中身は変えていない。あわせて、保護者向けの確認欄の「固定費」に読みと「売れた数に関係なく毎日かかる費用」という説明を足し、ラベルの中の「環境」「容器」「応援」「試せる」にもルビを付けた。2026-12-21（しくみ実験の品質見直し）：はじめの値（150円・30杯）のまま押すだけで Step 1 と Step 2 がクリアになっていたため、はじめの仕入れ数を50杯にした（どちらの課題もそのままではクリアにならない）。うごかす前に売上と買いたい人の数が見えていて予想の意味がなかったため、うごかすまで「？」にし、予想と結果を横にならべてくらべるようにした。5日間実験で、ロス20%以下を達成しても1日用の「売れ残り5杯より多い」で判定して「売れ残りが出た」と出ていた矛盾を直し、5日間は「ロス20%」の基準で結果を書くようにした。ヒントが雨の日の仕入れ数の調整をたずねるのに毎日同じ数しか選べなかったため、5日間の仕入れ数を日ごとに決められるようにした。プリセットは天気と容器だけを変え、ねだんと仕入れ数は子どもが決めた値のままにした（「天気だけを変えたら」という説明と合わせるため）。計算のきまり（需要・材料費・お店の費用）は変えていない。"
 ---
 
 import Quiz from '../../../components/Quiz.astro';
 import AiZemiBoot from '../../../components/AiZemiBoot.astro';
 import AiZemiTextbookLinks from '../../../components/AiZemiTextbookLinks.astro';
+import { JUICE_START, JUICE_WEEK } from '../../../scripts/ai-zemi-juice-model';
+
+export const stockChoices = Array.from({ length: 11 }, (_, i) => 10 + i * 5);
 
 <div class="az-shell">
 
@@ -77,7 +80,7 @@ import AiZemiTextbookLinks from '../../../components/AiZemiTextbookLinks.astro';
 
 <section id="step-2" class="az-section-box">
   <h2 style="margin:0;">🎯 Step 2（基礎）：5日間実験で食品ロスをおさえよう</h2>
-  <p style="margin:0;">つぎは天気が変わる<strong>「5日間まとめて実験」</strong>で、合計利益をプラスにしつつ、売れ残り（食品ロス<ruby>率<rt>りつ</rt></ruby>）を<strong>20%以下</strong>にしてみよう！</p>
+  <p style="margin:0;">つぎは天気が変わる<strong>「5日間まとめて実験」</strong>で、日ごとの仕入れ数を決めて、合計利益をプラスにしつつ、売れ残り（食品ロス<ruby>率<rt>りつ</rt></ruby>）を<strong>20%以下</strong>にしてみよう！</p>
 </section>
 
 <section class="az-section-box" data-az-simulator="juice" aria-label="ジューススタンド シミュレーター">
@@ -96,18 +99,18 @@ import AiZemiTextbookLinks from '../../../components/AiZemiTextbookLinks.astro';
       <path data-sim-sky-icon="rain" display="none" d="m35 51-4 8m16-8-4 8m16-8-4 8" stroke="#1e40af" stroke-width="3" />
     </svg>
     <div class="az-sim-stage-meta">
-      <strong data-sim-stage-revenue></strong>
+      <strong data-sim-stage-revenue>開店前：売上とお客さんの数は、うごかすまでひみつ</strong>
       <span data-sim-stage-weather>☀️ 晴れ</span>
       <span>ねだん：<strong data-sim-stage-price>150円</strong></span>
       <span data-sim-stage-eco>🥤 ふつう容器</span>
-      <span data-sim-stage-crowd>🧍🧍🧍🧍🧍</span>
+      <span data-sim-stage-crowd>買いたい人 ？人</span>
     </div>
   </div>
   <p style="margin:0; font-size:0.92rem;">きほんの<ruby>費用<rt>ひよう</rt></ruby>：<ruby>材料費<rt>ざいりょうひ</rt></ruby> <strong>80円 / 1<ruby>杯<rt>ぱい</rt></ruby></strong> ＋ お店をひらく費用 <strong>400円 / 1日</strong></p>
 
   <div>
     <h3>実験プリセット</h3>
-    <p>どれも150円、仕入れは30杯。「晴れの日」と「雨の<ruby>週末<rt>しゅうまつ</rt></ruby>」で、天気だけを変えたら何<ruby>杯<rt>ばい</rt></ruby>売れるかな？</p>
+    <p>ねだんと仕入れ数はそのままで、天気と<ruby>容器<rt>ようき</rt></ruby>だけが変わるよ。「晴れの日」と「雨の<ruby>週末<rt>しゅうまつ</rt></ruby>」で、天気だけを変えたら何<ruby>杯<rt>ばい</rt></ruby>売れるかな？</p>
     <div class="az-sim-actions">
       <button type="button" class="az-step-pill" data-sim-preset="sunny">☀️ 晴れの日</button>
       <button type="button" class="az-step-pill" data-sim-preset="rainy">☔ 雨の週末</button>
@@ -117,14 +120,14 @@ import AiZemiTextbookLinks from '../../../components/AiZemiTextbookLinks.astro';
   </div>
   <div class="az-sim-controls">
     <label class="az-sim-field">
-      <span>1杯のねだん：<strong data-sim-price-val>150円</strong></span>
-      <input type="range" min="100" max="260" step="10" value="150" data-sim-price-input />
+      <span>1杯のねだん：<strong data-sim-price-val>{JUICE_START.price}円</strong></span>
+      <input type="range" min="100" max="260" step="10" value={JUICE_START.price} data-sim-price-input />
       <small>安いほど買いたい人がふえるけれど、1杯のもうけは減るよ。</small>
     </label>
 
     <label class="az-sim-field">
-      <span>1日の仕入れ数：<strong data-sim-stock-val>30杯</strong></span>
-      <input type="range" min="10" max="60" step="5" value="30" data-sim-stock-input />
+      <span>1日テストの仕入れ数：<strong data-sim-stock-val>{JUICE_START.stock}杯</strong></span>
+      <input type="range" min="10" max="60" step="5" value={JUICE_START.stock} data-sim-stock-input />
       <small>多すぎると売れ残り（ロス）になり、材料費だけかかるよ。</small>
     </label>
 
@@ -135,7 +138,7 @@ import AiZemiTextbookLinks from '../../../components/AiZemiTextbookLinks.astro';
         <option value="cloudy">くもり ☁️（ふつう）</option>
         <option value="rainy">雨 ☔（お客さん少なめ）</option>
       </select>
-      <small>5日間実験では、晴れ・くもり・雨をまとめて<ruby>試<rt>ため</rt></ruby>せるよ。</small>
+      <small>5日間実験では、下の天気<ruby>予報<rt>よほう</rt></ruby>の順に、晴れ・くもり・雨をまとめて<ruby>試<rt>ため</rt></ruby>せるよ。</small>
     </label>
 
     <label class="az-sim-field">
@@ -147,14 +150,27 @@ import AiZemiTextbookLinks from '../../../components/AiZemiTextbookLinks.astro';
     </label>
   </div>
 
+  <fieldset class="az-sim-week-plan">
+    <legend>📅 5日間実験の仕入れ計画（天気予報を見て、日ごとに決めよう）</legend>
+    <div class="az-sim-week-grid">
+      {JUICE_WEEK.map((w, i) => <label class="az-sim-field">
+        <span>{w.day}日目 {w.label}</span>
+        <select data-sim-week-stock={i}>
+          {stockChoices.map(n => <option value={n} selected={n === JUICE_START.stock}>{n}杯</option>)}
+        </select>
+      </label>)}
+    </div>
+  </fieldset>
+
   <div class="az-predict-box">
     <strong>🔬 実験の前に予想してみよう（点数には<ruby>関係<rt>かんけい</rt></ruby>ないよ・すきなものをタップ）</strong>
+    <small>予想をえらんでから▶をおすと、予想と結果をならべてくらべられるよ。</small>
     <div class="az-predict-row" role="group" aria-label="実験の予想">
       <button type="button" class="az-predict-btn" data-sim-predict="profit" aria-pressed="false">📈 黒字でうまくいく</button>
       <button type="button" class="az-predict-btn" data-sim-predict="leftover" aria-pressed="false">🥤 売れ残りがふえる</button>
       <button type="button" class="az-predict-btn" data-sim-predict="soldout" aria-pressed="false">🏃 売り切れになる</button>
     </div>
-    <p class="az-predict-result" data-sim-predict-result hidden aria-live="polite"></p>
+    <div class="az-predict-result" data-sim-predict-result hidden aria-live="polite"></div>
   </div>
 
   <div class="az-sim-actions">

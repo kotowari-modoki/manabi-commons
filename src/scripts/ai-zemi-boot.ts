@@ -54,6 +54,10 @@ import { renderWebGLAdventureMap } from './ai-zemi-webgl';
 import { metSeaVisitors, recordSeaVisitor, SEA_VISITOR_ICONS, seaZukanEntries, type SeaVisitorEvent } from './ai-zemi-sea-log';
 
 import { mountLabScene } from './ai-zemi-lab-scenes';
+import {
+  JUICE_DAY_MAX_LEFTOVER, JUICE_START, JUICE_WEATHER, JUICE_WEEK, JUICE_WEEK_MAX_LOSS_RATE,
+  describeJuiceOutcome, simulateJuiceDay, simulateJuiceWeek, type JuiceDay, type JuicePrediction,
+} from './ai-zemi-juice-model';
 import { initDayThreeLabs } from './ai-zemi-labs';
 import { dailyRotationStart } from './ai-zemi-rotation';
 import { initBaseLab } from './ai-zemi-base-lab';
@@ -3238,28 +3242,20 @@ function initJuiceSimulator(): void {
   if (!root || root.dataset.azBound === 'true') return;
   root.dataset.azBound = 'true';
 
-  const UNIT_COST = 80;
-  const FIXED_COST = 400;
-  const WEATHER_DAYS = [
-    { day: 1, label: '晴れ ☀️', demandBonus: 1.2 },
-    { day: 2, label: 'くもり ☁️', demandBonus: 1.0 },
-    { day: 3, label: 'あつい晴れ ☀️🔥', demandBonus: 1.4 },
-    { day: 4, label: '雨 ☔', demandBonus: 0.65 },
-    { day: 5, label: '晴れ ☀️', demandBonus: 1.15 },
-  ];
-
   const state = {
-    price: 150,
-    stock: 30,
-    weatherMode: 'sunny',
+    price: JUICE_START.price as number,
+    stock: JUICE_START.stock as number,
+    weekStocks: JUICE_WEEK.map(() => JUICE_START.stock as number),
+    weatherMode: 'sunny' as keyof typeof JUICE_WEATHER,
     ecoCup: false,
-    prediction: '' as '' | 'profit' | 'leftover' | 'soldout',
+    prediction: '' as '' | JuicePrediction,
   };
 
   const priceVal = root.querySelector<HTMLElement>('[data-sim-price-val]');
   const stockVal = root.querySelector<HTMLElement>('[data-sim-stock-val]');
   const priceInput = root.querySelector<HTMLInputElement>('[data-sim-price-input]');
   const stockInput = root.querySelector<HTMLInputElement>('[data-sim-stock-input]');
+  const weekStockSelects = root.querySelectorAll<HTMLSelectElement>('[data-sim-week-stock]');
   const weatherSelect = root.querySelector<HTMLSelectElement>('[data-sim-weather]');
   const ecoCheckbox = root.querySelector<HTMLInputElement>('[data-sim-eco]');
   const runDayBtn = root.querySelector<HTMLButtonElement>('[data-sim-run-day]');
@@ -3275,35 +3271,16 @@ function initJuiceSimulator(): void {
   const stageEco = root.querySelector<SVGElement>('[data-sim-stage-eco]');
   const stageCrowd = root.querySelector<SVGElement>('[data-sim-stage-crowd]');
 
-  function calcDemand(price: number, weatherMultiplier: number, ecoCup: boolean): number {
-    const baseDemand = Math.max(0, Math.round((310 - price) / 5));
-    const ecoBonus = ecoCup ? 3 : 0;
-    return Math.max(0, Math.round((baseDemand + ecoBonus) * weatherMultiplier));
-  }
-
-  function simulateSingleDay(price: number, stock: number, weatherMultiplier: number, ecoCup: boolean) {
-    const demand = calcDemand(price, weatherMultiplier, ecoCup);
-    const sold = Math.min(stock, demand);
-    const leftover = stock - sold;
-    const missed = Math.max(0, demand - stock);
-    const effectiveCost = ecoCup ? UNIT_COST + 10 : UNIT_COST;
-    const revenue = sold * price;
-    const totalCost = stock * effectiveCost + FIXED_COST;
-    const profit = revenue - totalCost;
-    const lossRate = stock > 0 ? Math.round((leftover / stock) * 100) : 0;
-    return { demand, sold, leftover, missed, revenue, totalCost, profit, lossRate };
-  }
-
   const skyIcons = root.querySelectorAll<SVGElement>('[data-sim-sky-icon]');
   const scene = mountLabScene(root);
   const revenueLabel = root.querySelector<HTMLElement>('[data-sim-stage-revenue]')!;
-  const multipliers: Record<string, number> = { sunny: 1.2, cloudy: 1, rainy: 0.65 };
-  const weatherLabels: Record<string, string> = { sunny: '☀️ 晴れ', cloudy: '☁️ くもり', rainy: '☔ 雨' };
 
+  // Before a run the stand shows only the chosen conditions; customers and sales stay hidden
+  // so the prediction above the run buttons still means something.
   function updateStageVisual(
-    weather = state.weatherMode,
-    sales = simulateSingleDay(state.price, state.stock, multipliers[weather], state.ecoCup),
-    caption = '1日テストの予想',
+    weather: keyof typeof JUICE_WEATHER = state.weatherMode,
+    sales: { demand: number; revenue: number } | null = null,
+    caption = '',
   ): void {
     const skyMap: Record<string, string> = { sunny: '#bae6fd', cloudy: '#cbd5e1', rainy: '#94a3b8' };
     if (stageSky) stageSky.setAttribute('fill', skyMap[weather]);
@@ -3314,41 +3291,69 @@ function initJuiceSimulator(): void {
         || (type === 'rain' && weather === 'rainy');
       icon.style.display = visible ? 'inline' : 'none';
     }
-    if (stageWeather) stageWeather.textContent = weatherLabels[weather];
+    if (stageWeather) stageWeather.textContent = JUICE_WEATHER[weather].label;
     if (stagePrice) stagePrice.textContent = `${state.price}円`;
     if (stageEco) stageEco.textContent = state.ecoCup ? '🌱 エコ容器' : '🥤 ふつう容器';
-    if (stageCrowd) stageCrowd.textContent = `買いたい人 ${sales.demand}人`;
-    revenueLabel.textContent = `${caption}・売上 ${sales.revenue}円`;
-    scene({ kind: 'juice', weather, people: sales.demand, revenue: sales.revenue, eco: state.ecoCup });
+    if (stageCrowd) stageCrowd.textContent = sales ? `買いたい人 ${sales.demand}人` : '買いたい人 ？人';
+    revenueLabel.textContent = sales ? `${caption}・売上 ${sales.revenue}円` : '開店前：売上とお客さんの数は、うごかすまでひみつ';
+    scene({ kind: 'juice', weather, people: sales?.demand ?? 0, revenue: sales?.revenue ?? 0, eco: state.ecoCup });
+  }
+
+  function hidePrediction(): void {
+    if (predictResultBox) {
+      predictResultBox.hidden = true;
+      predictResultBox.replaceChildren();
+    }
   }
 
   function syncLabels(): void {
     if (priceVal) priceVal.textContent = `${state.price}円`;
     if (stockVal) stockVal.textContent = `${state.stock}杯`;
+    hidePrediction();
     updateStageVisual();
   }
 
-  function renderPredictionFeedback(summary: { profit: number; leftover: number; missed: number }): void {
+  const predictionLabels: Record<JuicePrediction, string> = {
+    profit: '📈 黒字でうまくいく',
+    leftover: '🥤 売れ残りがふえる',
+    soldout: '🏃 売り切れになる',
+  };
+
+  function renderPredictionFeedback(outcome: ReturnType<typeof describeJuiceOutcome>): void {
     if (!predictResultBox) return;
     if (!state.prediction) {
-      predictResultBox.hidden = true;
+      hidePrediction();
       return;
     }
-    const labels: Record<string, string> = {
-      profit: '黒字でうまくいく',
-      leftover: '売れ残りがふえる',
-      soldout: '売り切れになる',
+    const hit = outcome.facts[state.prediction];
+    const cell = (title: string, lines: string[]) => {
+      const box = document.createElement('div');
+      box.className = 'az-predict-cell';
+      const head = document.createElement('span');
+      head.textContent = title;
+      const list = document.createElement('ul');
+      for (const line of lines) {
+        const item = document.createElement('li');
+        item.textContent = line;
+        list.append(item);
+      }
+      box.append(head, list);
+      return box;
     };
-    let actual = '黒字でバランスよく売れた';
-    if (summary.leftover > 5) actual = `売れ残りが ${summary.leftover}杯 出た`;
-    else if (summary.missed > 0) actual = `売り切れて ${summary.missed}人が買えなかった`;
-    else if (summary.profit < 0) actual = `赤字（${summary.profit}円）になった`;
-
+    const verdict = document.createElement('p');
+    verdict.className = 'az-predict-verdict';
+    verdict.textContent = hit
+      ? '○ 予想どおり！ なぜそうなったか、言葉で説明してみよう。'
+      : '△ 予想とちがったね。条件を1つだけ変えて、もう一度くらべてみよう。';
+    predictResultBox.replaceChildren(
+      cell('あなたの予想', [predictionLabels[state.prediction]]),
+      cell('じっけん結果', outcome.lines),
+      verdict,
+    );
     predictResultBox.hidden = false;
-    predictResultBox.textContent = `🧪 あなたの予想「${labels[state.prediction]}」→ じっけん結果：${actual}！（なぜそうなったか条件を1つだけ変えて比べてみよう）`;
   }
 
-  function renderBars(rows: Array<ReturnType<typeof simulateSingleDay> & { label: string }>): void {
+  function renderBars(rows: Array<JuiceDay & { label: string }>): void {
     if (!barsBox) return;
     const maxVal = Math.max(1000, ...rows.map((r) => Math.max(r.revenue, r.totalCost)));
     barsBox.innerHTML = rows
@@ -3361,7 +3366,7 @@ function initJuiceSimulator(): void {
           <div class="az-sim-row">
             <div class="az-sim-row-head">
               <strong>${r.label}</strong>
-              <span>売れた：${r.sold}杯 / 売れ残り：${r.leftover}杯 / 利益：<strong>${profitSign}円（${profitStatus}）</strong></span>
+              <span>買いたい人：${r.demand}人 / 売れた：${r.sold}杯 / 売れ残り：${r.leftover}杯 / 利益：<strong>${profitSign}円（${profitStatus}）</strong></span>
             </div>
             <div class="az-sim-bar-track">
               <span class="az-sim-bar-label">売上 ${r.revenue}円</span>
@@ -3378,37 +3383,38 @@ function initJuiceSimulator(): void {
   }
 
   function runSingle(): void {
-    const res = simulateSingleDay(state.price, state.stock, multipliers[state.weatherMode] ?? 1.0, state.ecoCup);
+    const weather = JUICE_WEATHER[state.weatherMode];
+    const res = simulateJuiceDay({ price: state.price, stock: state.stock, weather: weather.demand, eco: state.ecoCup });
 
     if (resultBox) {
       resultBox.hidden = false;
       resultBox.innerHTML = `
-        <strong>1日テストの結果（${weatherLabels[state.weatherMode]}・${state.price}円・仕入れ${state.stock}杯・${state.ecoCup ? 'エコ容器' : 'ふつう容器'}）</strong>
+        <strong>1日テストの結果（${weather.label}・${state.price}円・仕入れ${state.stock}杯・${state.ecoCup ? 'エコ容器' : 'ふつう容器'}）</strong>
         <div class="az-sim-kpis">
           <div class="az-sim-kpi"><span>買いたい人</span><strong>${res.demand}人</strong></div>
           <div class="az-sim-kpi"><span>売れた数</span><strong>${res.sold}杯</strong></div>
           <div class="az-sim-kpi"><span>売れ残り（ロス）</span><strong>${res.leftover}杯 (${res.lossRate}%)</strong></div>
           <div class="az-sim-kpi"><span>利益（売上 − 費用）</span><strong>${res.profit >= 0 ? '+' : ''}${res.profit}円</strong></div>
+          <div class="az-sim-kpi"><span>Step 1（黒字・売れ残り${JUICE_DAY_MAX_LEFTOVER}杯以下）</span><strong>${res.achieved ? '★ たっせい！' : '○ もう一工夫！'}</strong></div>
         </div>
       `;
     }
-    renderBars([{ ...res, label: `1日テスト（${weatherLabels[state.weatherMode]}）` }]);
-    renderPredictionFeedback(res);
+    renderBars([{ ...res, label: `1日テスト（${weather.label}）` }]);
+    renderPredictionFeedback(describeJuiceOutcome(res, 'day'));
     updateStageVisual(state.weatherMode, res, '1日テストの結果');
 
-    const achievedSingle = res.profit > 0 && res.leftover <= 5;
-    const { ok: simSaved, profile } = updateProfile((p) => recordSimulatorRun(p, 'juice-1day', achievedSingle).profile);
+    const { ok: simSaved, profile } = updateProfile((p) => recordSimulatorRun(p, 'juice-1day', res.achieved).profile);
     renderAll(profile);
-    if (simSaved && achievedSingle) {
+    if (simSaved && res.achieved) {
       showToast('🍋 1日テスト目標クリア！売れ残り5杯以下で黒字だよ！', { celebrate: true });
     }
 
     if (insightBox) {
       let tip = '';
-      if (res.profit < 0) {
-        tip = 'ヒント：費用（材料費＋お店代400円）が売上を上回ったよ。ねだんを少し上げるか、売れ残りをへらしてもう一度ためそう！';
-      } else if (res.leftover > 5) {
-        tip = 'ヒント：黒字になったけれど、売れ残りが多いよ。仕入れの数をお客さんの数に近づけると、利益もふえて食品ロスもへるよ！';
+      if (res.profit <= 0) {
+        tip = 'ヒント：費用（材料費＋お店代400円）が売上より多かったよ。ねだんを少し上げるか、売れ残りをへらしてもう一度ためそう！';
+      } else if (res.leftover > JUICE_DAY_MAX_LEFTOVER) {
+        tip = `ヒント：黒字になったけれど、売れ残りが${res.leftover}杯あるよ。買いたい人は${res.demand}人だったね。仕入れの数を買いたい人の数に近づけると、利益もふえて食品ロスもへるよ！`;
       } else if (res.missed >= 8) {
         tip = `ヒント：売り切れで${res.missed}人が買えなかったよ！もう少し仕入れをふやすとどうなるかな？`;
       } else {
@@ -3420,51 +3426,48 @@ function initJuiceSimulator(): void {
   }
 
   function runFiveDays(): void {
-    const rows = WEATHER_DAYS.map((w) => ({
-      ...simulateSingleDay(state.price, state.stock, w.demandBonus, state.ecoCup),
-      label: `${w.day}日目（${w.label}）`,
+    const week = simulateJuiceWeek({ price: state.price, stocks: state.weekStocks, eco: state.ecoCup });
+    const rows = week.days.map((d, i) => ({
+      ...d,
+      label: `${JUICE_WEEK[i].day}日目（${JUICE_WEEK[i].label}・仕入れ${state.weekStocks[i]}杯）`,
     }));
-    const totalProfit = rows.reduce((acc, r) => acc + r.profit, 0);
-    const totalSold = rows.reduce((acc, r) => acc + r.sold, 0);
-    const totalLeftover = rows.reduce((acc, r) => acc + r.leftover, 0);
-    const totalMissed = rows.reduce((acc, r) => acc + r.missed, 0);
-    const totalStock = state.stock * rows.length;
-    const lossRate = totalStock > 0 ? Math.round((totalLeftover / totalStock) * 100) : 0;
-    const achieved = lossRate <= 20 && totalProfit > 0;
 
     if (resultBox) {
       resultBox.hidden = false;
       resultBox.innerHTML = `
-        <strong>5日間実験の結果（${state.price}円・毎日${state.stock}杯・${state.ecoCup ? 'エコ容器' : 'ふつう容器'}）</strong>
+        <strong>5日間実験の結果（${state.price}円・仕入れ 合計${week.totalStock}杯・${state.ecoCup ? 'エコ容器' : 'ふつう容器'}）</strong>
         <div class="az-sim-kpis">
-          <div class="az-sim-kpi"><span>5日間の合計販売</span><strong>${totalSold}杯</strong></div>
-          <div class="az-sim-kpi"><span>5日間の売れ残り</span><strong>${totalLeftover}杯 (${lossRate}%)</strong></div>
-          <div class="az-sim-kpi"><span>5日間の合計利益</span><strong>${totalProfit >= 0 ? '+' : ''}${totalProfit}円</strong></div>
-          <div class="az-sim-kpi"><span>ロス20%以下チャレンジ</span><strong>${achieved ? '★ たっせい！' : '○ もう一工夫！'}</strong></div>
+          <div class="az-sim-kpi"><span>5日間の合計販売</span><strong>${week.totalSold}杯</strong></div>
+          <div class="az-sim-kpi"><span>5日間の売れ残り</span><strong>${week.totalLeftover}杯 (${week.lossRate}%)</strong></div>
+          <div class="az-sim-kpi"><span>5日間の合計利益</span><strong>${week.totalProfit >= 0 ? '+' : ''}${week.totalProfit}円</strong></div>
+          <div class="az-sim-kpi"><span>Step 2（黒字・ロス${JUICE_WEEK_MAX_LOSS_RATE}%以下）</span><strong>${week.achieved ? '★ たっせい！' : '○ もう一工夫！'}</strong></div>
         </div>
       `;
     }
     renderBars(rows);
     updateStageVisual('sunny', rows[4], '5日間実験の最終日');
-    renderPredictionFeedback({ profit: totalProfit, leftover: totalLeftover, missed: totalMissed });
+    renderPredictionFeedback(describeJuiceOutcome(week, 'week'));
 
     let simRes: ReturnType<typeof recordSimulatorRun> | null = null;
     const { ok, profile } = updateProfile((p) => {
-      simRes = recordSimulatorRun(p, 'juice-5day', achieved);
+      simRes = recordSimulatorRun(p, 'juice-5day', week.achieved);
       return simRes.profile;
     });
     renderAll(profile);
-    if (ok && achieved && simRes && (simRes as ReturnType<typeof recordSimulatorRun>).pointsAwarded > 0) {
+    if (ok && week.achieved && simRes && (simRes as ReturnType<typeof recordSimulatorRun>).pointsAwarded > 0) {
       showToast(`🎉 5日間チャレンジたっせい！（+${(simRes as ReturnType<typeof recordSimulatorRun>).pointsAwarded} XP）`, {
         celebrate: true,
       });
     }
 
     if (insightBox) {
+      const worst = rows.reduce((a, b) => (b.leftover > a.leftover ? b : a));
       insightBox.hidden = false;
-      insightBox.textContent = achieved
-        ? 'おみごと！天気のへんかがある5日間でも、利益を出しつつ食品ロスを20%以下におさえられたね。「なぜこの数字がうまくいったか」を言葉にしてみよう！'
-        : '天気によって買いたい人の数が大きく変わるね。雨の日の売れ残りをへらすには、仕入れ数やねだんをどう調整するとよいかな？';
+      insightBox.textContent = week.achieved
+        ? `おみごと！天気のへんかがある5日間でも、利益を出しつつ食品ロスを${JUICE_WEEK_MAX_LOSS_RATE}%以下におさえられたね。「なぜこの数字がうまくいったか」を言葉にしてみよう！`
+        : week.totalProfit <= 0
+        ? '5日間の合計が赤字だよ。ねだんと、日ごとの仕入れ数のどちらを先に見直すとよいかな？'
+        : `売れ残りがいちばん多かったのは${worst.label.replace(/（.*/, '')}（${worst.leftover}杯）。下の日ごとの「買いたい人」を見て、その日の仕入れ数を近づけてみよう。`;
     }
   }
 
@@ -3480,23 +3483,18 @@ function initJuiceSimulator(): void {
     });
   });
 
+  // Presets change only the weather and the cup, so price and stock stay as the learner set them.
   const presets = {
     sunny: { weatherMode: 'sunny', ecoCup: false },
     rainy: { weatherMode: 'rainy', ecoCup: false },
     festival: { weatherMode: 'sunny', ecoCup: true },
-  };
+  } as const;
   root.querySelectorAll<HTMLButtonElement>('[data-sim-preset]').forEach(btn => {
     btn.addEventListener('click', () => {
       const preset = presets[btn.dataset.simPreset as keyof typeof presets];
-      Object.assign(state, preset, { price: 150, stock: 30 });
-      if (priceInput) priceInput.value = String(state.price);
-      if (stockInput) stockInput.value = String(state.stock);
+      Object.assign(state, preset);
       if (weatherSelect) weatherSelect.value = state.weatherMode;
       if (ecoCheckbox) ecoCheckbox.checked = state.ecoCup;
-      if (predictResultBox) {
-        predictResultBox.hidden = true;
-        predictResultBox.textContent = '';
-      }
       if (insightBox) {
         insightBox.hidden = true;
         insightBox.textContent = '';
@@ -3505,32 +3503,45 @@ function initJuiceSimulator(): void {
         resultBox.hidden = true;
         resultBox.innerHTML = '';
       }
+      if (barsBox) barsBox.replaceChildren();
       syncLabels();
     });
   });
 
   if (priceInput) {
+    priceInput.value = String(state.price);
     priceInput.addEventListener('input', () => {
       state.price = Number(priceInput.value);
       syncLabels();
     });
   }
   if (stockInput) {
+    stockInput.value = String(state.stock);
     stockInput.addEventListener('input', () => {
       state.stock = Number(stockInput.value);
       syncLabels();
     });
   }
+  weekStockSelects.forEach((select) => {
+    const index = Number(select.dataset.simWeekStock);
+    select.value = String(state.weekStocks[index]);
+    select.addEventListener('change', () => {
+      state.weekStocks[index] = Number(select.value);
+      hidePrediction();
+    });
+  });
   if (weatherSelect) {
+    weatherSelect.value = state.weatherMode;
     weatherSelect.addEventListener('change', () => {
-      state.weatherMode = weatherSelect.value;
-      updateStageVisual();
+      state.weatherMode = weatherSelect.value as keyof typeof JUICE_WEATHER;
+      syncLabels();
     });
   }
   if (ecoCheckbox) {
+    ecoCheckbox.checked = state.ecoCup;
     ecoCheckbox.addEventListener('change', () => {
       state.ecoCup = ecoCheckbox.checked;
-      updateStageVisual();
+      syncLabels();
     });
   }
   if (runDayBtn) runDayBtn.addEventListener('click', runSingle);
