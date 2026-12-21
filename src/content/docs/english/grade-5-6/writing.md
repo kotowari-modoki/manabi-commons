@@ -18,7 +18,9 @@ review:
   age_level_review: required
 content_status:
   claim_status: tentative
-  update_note: "語順を確かめる書き写しと、例からことばを選んで相手に届ける活動を追加。2026-12-21 振り返りの観点と記述例（答えのある問いには答えと考え方）を折りたたみで加えた（T389）。本文の説明は変えていない。"
+  related_pages:
+    - /english/grade-5-6/translation-check/
+  update_note: "語順を確かめる書き写しと、例からことばを選んで相手に届ける活動を追加。2026-12-21 振り返りの観点と記述例（答えのある問いには答えと考え方）を折りたたみで加えた（T389）。本文の説明は変えていない。2026-12-22 終わりに、翻訳の候補を招待状の絵カードとくらべるページへのリンクを足した（T320）。本文の説明は変えていない。"
 sidebar:
   order: 50
 ---
@@ -84,3 +86,5 @@ sidebar:
 - 「**Ilikedogs.** と続けて書いていたので、語と語の間をあけて **I like dogs.** と書き直した」
 
 </details>
+
+英語で話す友だちに招待状を送るとき、<ruby>翻訳<rt>ほんやく</rt></ruby>の道具が出した英語は、伝えたいことと合っているでしょうか。[伝えたいことが届くかな？ ほんやくの候補をくらべよう](/manabi-commons/english/grade-5-6/translation-check/)で、会・曜日・場所をくらべて確かめる練習ができます。
