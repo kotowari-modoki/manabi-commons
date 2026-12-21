@@ -97,6 +97,9 @@ export function initDayThreeLabs(record: (lab: string, cleared: boolean) => bool
         const second = root.querySelector<SVGGElement>('[data-hook="right2"]')!;
         second.style.display = challenge() === 2 ? '' : 'none';
         second.setAttribute('transform', `translate(${170 + count('arm2') * 24} 0)`);
+        // Weights on the same mark hang from one hook, so the purple ones go under the blue ones.
+        const below = count('arm2') === count('arm') ? count('weights') * 13 : 0;
+        second.querySelector('[data-stack]')!.setAttribute('transform', `translate(0 ${below})`);
         second.querySelectorAll('rect').forEach((weight, index) => {
           weight.style.display = index < count('weights2') ? '' : 'none';
         });

@@ -169,7 +169,7 @@ const landfillBar = { x: 110, width: 170, goalX: Math.round(110 + 170 * TOWN_GOA
     <span>1マスは 1 m²。茶色の線がさくだよ。</span>
   </div>}
   {lab === 'lever' && <div class="az-sim-stage">
-    <svg class="az-trial" viewBox="0 0 340 172" aria-hidden="true">
+    <svg class="az-trial" viewBox="0 0 340 192" aria-hidden="true">
       <path d="M170 58 145 149H195Z" fill="#7297B5" />
       <path d="M170 58 170 149H195Z" fill="#425f83" />
       <path d="M15 58H325" stroke="currentColor" stroke-dasharray="4 4" />
@@ -189,9 +189,11 @@ const landfillBar = { x: 110, width: 170, goalX: Math.round(110 + 170 * TOWN_GOA
         <g data-hook="right2" style="display:none">
           <g class="az-hanger">
             <path d="M0 58V75" stroke="currentColor" stroke-width="2" />
-            {Array.from({ length: 4 }, (_, i) => (
-              <rect x="-9" y={74 + i * 13} width="18" height="11" rx="5" fill="#7c4dcc" />
-            ))}
+            <g data-stack>
+              {Array.from({ length: 4 }, (_, i) => (
+                <rect x="-9" y={74 + i * 13} width="18" height="11" rx="5" fill="#7c4dcc" />
+              ))}
+            </g>
           </g>
         </g>
       </g>
