@@ -27,7 +27,7 @@ content_status:
     - /math/grade-3/bar-graphs/
     - /math/grade-5/ratio-and-percent/
     - /math/grade-6/distribution/
-  update_note: "② 見ぬく力 Step 3 の新規教材。1問ずつの表示と一覧を切り替えられるようにし、2段階のヒントを追加。2026-12-21：手がかり①の誤答「火曜は月曜の2倍！」を「火曜は月曜の2倍も借りられた！」にして、正解だけが長くならないようにした。"
+  update_note: "② 見ぬく力 Step 3 の新規教材。1問ずつの表示と一覧を切り替えられるようにし、2段階のヒントを追加。2026-12-21：手がかり①の誤答「火曜は月曜の2倍！」を「火曜は月曜の2倍も借りられた！」にして、正解だけが長くならないようにした。2026-12-21（T376）：ルビの方針（どの学年のページでも中学で習う漢字と、対象のいちばん下の学年より上で習う漢字には、見出し・ボタン・リンクを除く本文の初出にルビ）に合わせ、本文の初出にルビを付けた。文の中身は変えていない。"
 ---
 
 import AiZemiBoot from '../../../components/AiZemiBoot.astro';
@@ -48,7 +48,7 @@ import AiZemiTextbookLinks from '../../../components/AiZemiTextbookLinks.astro';
 
 <section class="az-hero">
   <span class="az-hero-kicker">② 見ぬく力 ・ Step 3</span>
-  <p>図書室で「火曜は月曜の2倍も本が借りられた！」という見出しを見つけたよ。棒の足もとの数字に注目して、ほんとうか調べよう。</p>
+  <p>図書室で「火曜は月曜の2倍も本が<ruby>借<rt>か</rt></ruby>りられた！」という見出しを見つけたよ。<ruby>棒<rt>ぼう</rt></ruby>の足もとの数字に注目して、ほんとうか調べよう。</p>
   <figure class="az-cover-art">
     <img src="/manabi-commons/images/ai-zemi/graph-axis-cut.svg" alt="縦の目もりが30冊から始まる棒グラフ。月曜40冊、火曜50冊で、火曜の棒が2倍の長さに見える。" width="480" height="280" />
   </figure>
@@ -60,14 +60,14 @@ import AiZemiTextbookLinks from '../../../components/AiZemiTextbookLinks.astro';
 
 ## 手がかり①　縦の目もりはどこから？
 
-上の棒は、月曜も火曜も30冊のところからのびているよ。月曜の棒に見えているのは40 − 30 ＝ 10冊分。火曜は50 − 30 ＝ 20冊分だよ。かくれている30冊分も見えるようにしてみよう。
+上の棒は、月曜も火曜も30<ruby>冊<rt>さつ</rt></ruby>のところからのびているよ。月曜の棒に見えているのは40 − 30 ＝ 10冊分。火曜は50 − 30 ＝ 20冊分だよ。かくれている30冊分も見えるようにしてみよう。
 
 <details>
   <summary>目もりを0冊からにして、棒を見くらべる</summary>
   <figure class="az-cover-art">
     <img src="/manabi-commons/images/ai-zemi/graph-axis-zero.svg" alt="0冊から始めると月曜は40冊分、火曜は50冊分の長さ。差は同じ10冊。" width="480" height="280" />
   </figure>
-  <p>棒の見え方は変わったね。上に書いてある冊数はどちらの図でも同じだよ。</p>
+  <p>棒の見え方は<ruby>変<rt>か</rt></ruby>わったね。上に書いてある<ruby>冊数<rt>さっすう</rt></ruby>はどちらの図でも同じだよ。</p>
 </details>
 
 <details class="az-hint">
@@ -95,7 +95,7 @@ import AiZemiTextbookLinks from '../../../components/AiZemiTextbookLinks.astro';
 
 ## 手がかり②　「平均」と「真ん中」はどうちがう？
 
-5人が先月読んだ本は、少ない順に1、2、2、3、12冊。全部の冊数を同じ数ずつ分けたと考えると、1人あたり4冊。これが**平均（へいきん）**だよ。小さい順に並べたときの真ん中の値を**中央値（ちゅうおうち）**と呼ぶよ。
+5人が先月読んだ本は、少ない<ruby>順<rt>じゅん</rt></ruby>に1、2、2、3、12冊。全部の冊数を同じ数ずつ分けたと考えると、1人あたり4冊。これが**平均（へいきん）**だよ。小さい順に<ruby>並<rt>なら</rt></ruby>べたときの真ん中の<ruby>値<rt>あたい</rt></ruby>を**中央値（ちゅうおうち）**と<ruby>呼<rt>よ</rt></ruby>ぶよ。
 
 <figure class="az-cover-art">
   <img src="/manabi-commons/images/ai-zemi/graph-median.svg" alt="1、2、2、3、12冊のうち、真ん中の3人目は2冊。全部で20冊なので平均は4冊。" width="480" height="214" />
@@ -126,7 +126,7 @@ import AiZemiTextbookLinks from '../../../components/AiZemiTextbookLinks.astro';
 
 ## 手がかり③　「何人中」の賛成？
 
-図書委員が「本をしょうかいする会を開く？」と聞いたよ。青組では答えた5人のうち4人、白組では答えた10人のうち6人が賛成。**もとの人数（母数）**がちがうときは、同じ人数あたりに直すとくらべられるよ。
+図書委員が「本をしょうかいする会を開く？」と聞いたよ。青組では答えた5人のうち4人、白組では答えた10人のうち6人が<ruby>賛成<rt>さんせい</rt></ruby>。**もとの人数（母数）**がちがうときは、同じ人数あたりに直すとくらべられるよ。
 
 <figure class="az-cover-art">
   <img src="/manabi-commons/images/ai-zemi/graph-groups.svg" alt="青組は丸5個のうち4個、白組は丸10個のうち6個がぬられている。丸1個は答えた1人。" width="480" height="210" />

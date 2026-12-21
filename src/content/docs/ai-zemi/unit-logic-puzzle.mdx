@@ -26,7 +26,7 @@ content_status:
     - /ai-zemi/day-1-foundations/
     - /math/grade-4/two-way-tables/
     - /math/grade-6/counting/
-  update_note: "① 考える力 Step 3 の新規教材。1問ずつの表示と一覧を切り替えられるようにし、2段階のヒントを追加。"
+  update_note: "① 考える力 Step 3 の新規教材。1問ずつの表示と一覧を切り替えられるようにし、2段階のヒントを追加。2026-12-21（T376）：ルビの方針（どの学年のページでも中学で習う漢字と、対象のいちばん下の学年より上で習う漢字には、見出し・ボタン・リンクを除く本文の初出にルビ）に合わせ、本文の初出にルビを付けた。文の中身は変えていない。"
 ---
 
 import AiZemiBoot from '../../../components/AiZemiBoot.astro';
@@ -47,7 +47,7 @@ import AiZemiTextbookLinks from '../../../components/AiZemiTextbookLinks.astro';
 
 <section class="az-hero">
   <span class="az-hero-kicker">① 考える力 ・ Step 3</span>
-  <p>図書室の係から、本を分けるための輪が二つ届いたよ。二つとも当てはまる本はどこかな？　ほかの手がかりも、書く場所を決めると考えやすいよ。</p>
+  <p>図書室の係から、本を分けるための<ruby>輪<rt>わ</rt></ruby>が二つ<ruby>届<rt>とど</rt></ruby>いたよ。二つとも当てはまる本はどこかな？　ほかの手がかりも、書く場所を決めると考えやすいよ。</p>
   <figure class="az-cover-art">
     <img src="/manabi-commons/images/ai-zemi/logic-venn.svg" alt="海が出てくる本の輪と、動物が出てくる本の輪。重なりに両方に当てはまる本を置く。" width="480" height="240" />
   </figure>
@@ -59,7 +59,7 @@ import AiZemiTextbookLinks from '../../../components/AiZemiTextbookLinks.astro';
 
 ## 手がかり①　表の空きをうめよう
 
-あお、りん、そらの3人が、詩・図かん・物語を1冊ずつ借りたよ。同じ本を借りた人はいないよ。あおは図かんを借りたよ。りんが借りたのは、詩以外の本だよ。
+あお、りん、そらの3人が、詩・図かん・物語を1<ruby>冊<rt>さつ</rt></ruby>ずつ<ruby>借<rt>か</rt></ruby>りたよ。同じ本を借りた人はいないよ。あおは図かんを借りたよ。りんが借りたのは、詩<ruby>以外<rt>いがい</rt></ruby>の本だよ。
 
 | 人 | 詩 | 図かん | 物語 |
 | --- | --- | --- | --- |
@@ -67,7 +67,7 @@ import AiZemiTextbookLinks from '../../../components/AiZemiTextbookLinks.astro';
 | りん | × | × | ？ |
 | そら | ？ | × | ？ |
 
-○は「借りた」、×は「借りていない」、？は「これから考える」だよ。りんの図かんに×をつけられた理由を、あおの行から説明できるかな？
+○は「借りた」、×は「借りていない」、？は「これから考える」だよ。りんの図かんに×をつけられた理由を、あおの行から<ruby>説明<rt>せつめい</rt></ruby>できるかな？
 
 <details class="az-hint">
   <summary>ヒントを見る</summary>
@@ -94,7 +94,7 @@ import AiZemiTextbookLinks from '../../../components/AiZemiTextbookLinks.astro';
 
 ## 手がかり②　早いほうから矢印でつなごう
 
-本のしょうかいをするのは3人。順番のメモは「りんはあおより後」「そらはあおより前」の2まいだけ。**先 → 後**の向きに書き直すと、1まい目は「あお → りん」、2まい目は「そら → あお」になるよ。同じ名前を重ねて、1本の矢印の列にしよう。
+本のしょうかいをするのは3人。<ruby>順番<rt>じゅんばん</rt></ruby>のメモは「りんはあおより後」「そらはあおより前」の2まいだけ。**先 → 後**の向きに書き直すと、1まい目は「あお → りん」、2まい目は「そら → あお」になるよ。同じ名前を重ねて、1本の<ruby>矢印<rt>やじるし</rt></ruby>の列にしよう。
 
 <details class="az-hint">
   <summary>ヒントを見る</summary>
@@ -121,14 +121,14 @@ import AiZemiTextbookLinks from '../../../components/AiZemiTextbookLinks.astro';
 
 ## 手がかり③　二つの輪の重なりを使おう
 
-いちばん上の図のように、なかまを輪で分けた図を**ベン図**というよ。図書係は「海が出てくる」「動物が出てくる」の二つの条件で分けることにしたよ。どちらにも当てはまらない本は、二つの輪の外に置こう。
+いちばん上の図のように、なかまを輪で分けた図を**ベン図**というよ。図書係は「海が出てくる」「動物が出てくる」の二つの<ruby>条件<rt>じょうけん</rt></ruby>で分けることにしたよ。どちらにも当てはまらない本は、二つの輪の外に<ruby>置<rt>お</rt></ruby>こう。
 
 <details class="az-hint">
   <summary>ヒントを見る</summary>
   <p>一つ目の輪には、どんなお話が入るかな？</p>
   <details>
     <summary>もう一つのヒント</summary>
-    <p>海が出てくるお話だけを残して、その中から動物も出てくるものをさがそう。</p>
+    <p>海が出てくるお話だけを<ruby>残<rt>のこ</rt></ruby>して、その中から動物も出てくるものをさがそう。</p>
   </details>
 </details>
 

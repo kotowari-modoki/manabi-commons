@@ -30,7 +30,7 @@ content_status:
     - /japanese/grade-3-kanji-aquarium/
     - /math/grade-5-cosmo-quest/
     - /parent-guide/habit-tracking-sheet/
-  update_note: "AIゼミ Phase 1 基盤更新：案内ロボを「まなピコ」へ改称し、v2 学習きろく（週間リズム・お休みチケット・XP・バッジLv.1〜2・手動バックアップ）とお祝い演出を追加。まなピコの効果音と、学習で育つ5段階の姿を追加。3Dの島からも単元を選べるようにし、島のリンクにクリアと復習を表示。島の地図、ミニチャレンジ、5日分のミッションへの近道を表紙に追加。端末の記録から取り組み中の単元へ戻れるようにし、地図とミッションから単元を選びやすくした。島ごとの習得数と再開先を表示し、島の間を直接行き来できるようにした。まなピコに話題を選んで質問できるようにし、星の数と5段階の成長を図で示した。学習した曜日と習得した単元数を示し、きろくから復習する問題を直接開けるようにした。3Dの島の地図に、ごくまれに海の生きものが訪れる演出を追加。出会った生きものをそのページで拡大して観察できるようにした。地図と観察画面に倍率を表示し、拡大した場所を指2本やキーボードで動かせるようにした。島ごとに次の単元名を表示し、地図から直接始められるようにした。教材からその島の一覧に戻り、まだマスターしていない単元だけを表示できるようにした。「つづきから」で、端末の記録に合わせて問題や実験、ふり返りに直接戻れるようにした。未レビュー教材のため保護者確認を必須としている。"
+  update_note: "AIゼミ Phase 1 基盤更新：案内ロボを「まなピコ」へ改称し、v2 学習きろく（週間リズム・お休みチケット・XP・バッジLv.1〜2・手動バックアップ）とお祝い演出を追加。まなピコの効果音と、学習で育つ5段階の姿を追加。3Dの島からも単元を選べるようにし、島のリンクにクリアと復習を表示。島の地図、ミニチャレンジ、5日分のミッションへの近道を表紙に追加。端末の記録から取り組み中の単元へ戻れるようにし、地図とミッションから単元を選びやすくした。島ごとの習得数と再開先を表示し、島の間を直接行き来できるようにした。まなピコに話題を選んで質問できるようにし、星の数と5段階の成長を図で示した。学習した曜日と習得した単元数を示し、きろくから復習する問題を直接開けるようにした。3Dの島の地図に、ごくまれに海の生きものが訪れる演出を追加。出会った生きものをそのページで拡大して観察できるようにした。地図と観察画面に倍率を表示し、拡大した場所を指2本やキーボードで動かせるようにした。島ごとに次の単元名を表示し、地図から直接始められるようにした。教材からその島の一覧に戻り、まだマスターしていない単元だけを表示できるようにした。「つづきから」で、端末の記録に合わせて問題や実験、ふり返りに直接戻れるようにした。未レビュー教材のため保護者確認を必須としている。2026-12-21（T376）：ルビの方針（どの学年のページでも中学で習う漢字と、対象のいちばん下の学年より上で習う漢字には、見出し・ボタン・リンクを除く本文の初出にルビ）に合わせ、本文の初出にルビを付けた。文の中身は変えていない。"
 ---
 
 import { Icon } from '@astrojs/starlight/components';
@@ -56,7 +56,7 @@ import AiZemiBoot from '../../../components/AiZemiBoot.astro';
     <div data-az-study>
       <div class="az-today"><Icon name="sun" /><span data-az-study-label>きょうのおすすめ</span></div>
       <h2>今日はどの島に行く？</h2>
-      <p>計算やことば、AIのクイズ、お店の実験。気になる島から始めよう。</p>
+      <p>計算やことば、AIのクイズ、お店の<ruby>実験<rt>じっけん</rt></ruby>。気になる島から始めよう。</p>
       <nav aria-label="きょうの学びを始める">
         <a class="az-start" data-az-study-link href="#az-atlas"><span>島の地図へ</span><Icon name="right-arrow" /></a>
         <a href="#az-mini"><Icon name="clock" />1分クイズ</a>
@@ -130,14 +130,14 @@ import AiZemiBoot from '../../../components/AiZemiBoot.astro';
       <details class="az-map-help">
         <summary>地図の動かし方</summary>
         <ul>
-          <li>島をタップすると単元が開くよ。オレンジの「！」は復習の合図。</li>
-          <li>指1本で横になぞると地図が回るよ。縦になぞるとページを動かせるよ。</li>
+          <li>島をタップすると<ruby>単元<rt>たんげん</rt></ruby>が開くよ。オレンジの「！」は<ruby>復習<rt>ふくしゅう</rt></ruby>の合図。</li>
+          <li>指1本で横になぞると地図が回るよ。<ruby>縦<rt>たて</rt></ruby>になぞるとページを動かせるよ。</li>
           <li>指2本を広げると大きくなるよ。そのまま指2本を動かして、見たい場所を真ん中に持ってこよう。</li>
-          <li>パソコンではホイールで拡大。拡大したら、Shiftキーを押しながらドラッグや矢印キーで地図を動かせるよ。</li>
+          <li>パソコンではホイールで<ruby>拡大<rt>かくだい</rt></ruby>。拡大したら、Shiftキーを<ruby>押<rt>お</rt></ruby>しながらドラッグや<ruby>矢印<rt>やじるし</rt></ruby>キーで地図を動かせるよ。</li>
         </ul>
       </details>
       <p class="az-observe-help" data-az-observe-help hidden><span>指1本で横になぞると回るよ。</span>
-        <span>指2本で大きさと位置を変えられるよ。</span></p>
+        <span>指2本で大きさと<ruby>位置<rt>いち</rt></ruby>を<ruby>変<rt>か</rt></ruby>えられるよ。</span></p>
     </div>
     <nav class="az-map-route" aria-label="島から単元をさがす">
       {MASTERY_CURRICULUM.map((cat, i) => (
@@ -169,7 +169,7 @@ import AiZemiBoot from '../../../components/AiZemiBoot.astro';
     </nav>
   </div>
   <div class="az-map-actions">
-    <span>島を押すと一覧へ、▶ の単元名を押すと学習へ進むよ。数字はマスターした数、旗はクリアのしるし。</span>
+    <span>島を押すと<ruby>一覧<rt>いちらん</rt></ruby>へ、▶ の単元名を押すと学習へ進むよ。数字はマスターした数、<ruby>旗<rt>はた</rt></ruby>はクリアのしるし。</span>
     <a href="#az-all">全単元を見る <Icon name="down-arrow" /></a>
   </div>
   <div id="az-all" class="az-curriculum-map" data-az-curriculum-map tabindex="-1">
@@ -212,9 +212,9 @@ import AiZemiBoot from '../../../components/AiZemiBoot.astro';
   <article class="az-mission" data-az-mission-card="day-1">
     <img alt="" loading="lazy" width="120" height="80" src="/manabi-commons/images/ai-zemi/day-1-cipher.webp" />
     <div>
-      <span class="az-mission-day">Day 1 ・ 基礎学力（約10〜15分）</span>
+      <span class="az-mission-day">Day 1 ・ <ruby>基礎学力<rt>きそがくりょく</rt></ruby>（<ruby>約<rt>やく</rt></ruby>10〜15分）</span>
       <h3><a href="/manabi-commons/ai-zemi/day-1-foundations/">計算とことばの暗号をとけ！ <Icon name="right-arrow" /></a></h3>
-      <p>たし算・かけ算・割合と、文章から根拠をさがす力で、研究所のロックをひらこう。</p>
+      <p>たし算・かけ算・<ruby>割合<rt>わりあい</rt></ruby>と、文章から<ruby>根拠<rt>こんきょ</rt></ruby>をさがす力で、研究所のロックをひらこう。</p>
     </div>
     <span class="az-status" data-az-mission-status>○ これから</span>
   </article>
@@ -222,9 +222,9 @@ import AiZemiBoot from '../../../components/AiZemiBoot.astro';
   <article class="az-mission" data-az-mission-card="day-2">
     <img alt="" loading="lazy" width="120" height="80" src="/manabi-commons/images/ai-zemi/day-2-detective.webp" />
     <div>
-      <span class="az-mission-day">Day 2 ・ AI探偵団（1ステップ約10〜15分）</span>
+      <span class="az-mission-day">Day 2 ・ AI<ruby>探偵団<rt>たんていだん</rt></ruby>（1ステップ約10〜15分）</span>
       <h3><a href="/manabi-commons/ai-zemi/day-2-ai-detective/">AIのレポートのまちがいをさがせ！ <Icon name="right-arrow" /></a></h3>
-      <p>AIがもっともそうに書いた文章に、計算ミスや「事実と意見のまざり」、写真や広告のトリックがかくれてるよ。</p>
+      <p>AIがもっともそうに書いた文章に、計算ミスや「事実と意見のまざり」、写真や<ruby>広告<rt>こうこく</rt></ruby>のトリックがかくれてるよ。</p>
     </div>
     <span class="az-status" data-az-mission-status>○ これから</span>
   </article>
@@ -234,7 +234,7 @@ import AiZemiBoot from '../../../components/AiZemiBoot.astro';
     <div>
       <span class="az-mission-day">Day 3 ・ しくみ実験（約15分）</span>
       <h3><a href="/manabi-commons/ai-zemi/day-3-world-simulator/">ミニ商店街・ジューススタンド経営ラボ <Icon name="right-arrow" /></a></h3>
-      <p>ねだん・仕入れ・天気を変えて実験！利益と食品ロスのバランスを見つけよう。</p>
+      <p>ねだん・仕入れ・天気を変えて実験！<ruby>利益<rt>りえき</rt></ruby>と食品ロスのバランスを見つけよう。</p>
     </div>
     <span class="az-status" data-az-mission-status>○ これから</span>
   </article>
@@ -242,9 +242,9 @@ import AiZemiBoot from '../../../components/AiZemiBoot.astro';
   <article class="az-mission" data-az-mission-card="day-4">
     <img alt="" loading="lazy" width="120" height="80" src="/manabi-commons/images/ai-zemi/day-4-field-mission.webp" />
     <div>
-      <span class="az-mission-day">Day 4 ・ リアル探究（紙とえんぴつ）</span>
+      <span class="az-mission-day">Day 4 ・ リアル<ruby>探究<rt>たんきゅう</rt></ruby>（紙とえんぴつ）</span>
       <h3><a href="/manabi-commons/ai-zemi/day-4-real-world/">身近な「ふしぎ」を調査せよ！ <Icon name="right-arrow" /></a></h3>
-      <p>iPadをとじて紙とえんぴつで出かけよう。ねだん調べ・観察スケッチ・家族インタビュー。</p>
+      <p>iPadをとじて紙とえんぴつで出かけよう。ねだん調べ・<ruby>観察<rt>かんさつ</rt></ruby>スケッチ・家族インタビュー。</p>
     </div>
     <span class="az-status" data-az-mission-status>○ これから</span>
   </article>
@@ -252,7 +252,7 @@ import AiZemiBoot from '../../../components/AiZemiBoot.astro';
   <article class="az-mission" data-az-mission-card="day-5">
     <img alt="" loading="lazy" width="120" height="80" src="/manabi-commons/images/ai-zemi/day-5-future-news.webp" />
     <div>
-      <span class="az-mission-day">Day 5 ・ 未来新聞（約10分）</span>
+      <span class="az-mission-day">Day 5 ・ <ruby>未来<rt>みらい</rt></ruby>新聞（約10分）</span>
       <h3><a href="/manabi-commons/ai-zemi/day-5-future-news/">AIってどうやって絵や文章を作るの？ <Icon name="right-arrow" /></a></h3>
       <p>「わかっている事実」と「これからの予想」を分けながら、AIとのつきあい方を考えよう。</p>
     </div>
@@ -312,7 +312,7 @@ import AiZemiBoot from '../../../components/AiZemiBoot.astro';
       <span class="az-manapiko-tap-hint">話しかける</span>
     </button>
     <div id="az-reply" class="az-labot-bubble" aria-live="polite" aria-atomic="true">
-      <span class="az-labot-name">案内ロボ・まなピコ</span>
+      <span class="az-labot-name"><ruby>案内<rt>あんない</rt></ruby>ロボ・まなピコ</span>
       <span data-az-labot-msg>まなピコだよ。きょうはどの島を探検しようか？</span>
     </div>
     <div class="az-talk-actions">
@@ -361,7 +361,7 @@ import AiZemiBoot from '../../../components/AiZemiBoot.astro';
         </div>
 
         <div data-az-costudy-panel="battle">
-          <p style="margin:0.3rem 0;">まなピコと3問勝負！（外部通信なし・この端末だけであそべるよ）</p>
+          <p style="margin:0.3rem 0;">まなピコと3問勝負！（<ruby>外部通信<rt>がいぶつうしん</rt></ruby>なし・この<ruby>端末<rt>たんまつ</rt></ruby>だけであそべるよ）</p>
           <div style="display:flex; flex-wrap:wrap; gap:0.5rem; align-items:center; margin-bottom:0.6rem;">
             <label for="az-battle-diff" style="font-size:0.86rem; font-weight:700;">つよさ：</label>
             <select id="az-battle-diff" class="az-costudy-select" data-az-battle-diff>
@@ -375,7 +375,7 @@ import AiZemiBoot from '../../../components/AiZemiBoot.astro';
         </div>
 
         <div data-az-costudy-panel="teach" hidden>
-          <p style="margin:0.3rem 0; font-size:0.86rem;">まなピコのギモンに、わかりやすく教えてあげよう！（説明すると頭がスッキリするよ）</p>
+          <p style="margin:0.3rem 0; font-size:0.86rem;">まなピコのギモンに、わかりやすく教えてあげよう！（<ruby>説明<rt>せつめい</rt></ruby>すると頭がスッキリするよ）</p>
           <p class="az-spark-q" data-az-teach-q></p>
           <div class="az-spark-choices" data-az-teach-choices></div>
           <p class="az-spark-feedback" data-az-teach-fb hidden aria-live="polite"></p>
@@ -383,7 +383,7 @@ import AiZemiBoot from '../../../components/AiZemiBoot.astro';
         </div>
 
         <div data-az-costudy-panel="timer" hidden>
-          <p style="margin:0.3rem 0; font-size:0.86rem;">タイマーが動くあいだ、まなピコも横でいっしょに勉強するよ！完了すると1日2回まで +15 XP。</p>
+          <p style="margin:0.3rem 0; font-size:0.86rem;">タイマーが動くあいだ、まなピコも横でいっしょに勉強するよ！<ruby>完了<rt>かんりょう</rt></ruby>すると1日2回まで +15 XP。</p>
           <div class="az-timer-controls">
             <button type="button" class="az-reset-btn" data-az-timer-min="5" aria-pressed="true">5分</button>
             <button type="button" class="az-reset-btn" data-az-timer-min="10" aria-pressed="false">10分</button>
@@ -402,7 +402,7 @@ import AiZemiBoot from '../../../components/AiZemiBoot.astro';
   <details class="az-drawer">
     <summary><Icon name="heart" />基地・きせかえ・ペットとショップ</summary>
     <div class="az-drawer-content">
-      <p>ポイントをためて基地を大きくしたり、アバターのきせかえや「相棒ペット」を仲間にしよう！（ポイントを使っても基地レベルや累計XPは下がらないよ）</p>
+      <p>ポイントをためて<ruby>基地<rt>きち</rt></ruby>を大きくしたり、アバターのきせかえや「<ruby>相棒<rt>あいぼう</rt></ruby>ペット」を<ruby>仲間<rt>なかま</rt></ruby>にしよう！（ポイントを使っても基地レベルや<ruby>累計<rt>るいけい</rt></ruby>XPは下がらないよ）</p>
 
       <div class="az-base-avatar-grid">
         <section class="az-section-box" aria-label="探検ベース（5段階で成長）">
@@ -420,7 +420,7 @@ import AiZemiBoot from '../../../components/AiZemiBoot.astro';
           <h3 style="margin:0;">🧑‍🚀 じぶんのアバター ＆ 相棒</h3>
           <div class="az-avatar-stage" data-az-avatar-preview></div>
           <p style="margin:0; font-weight:700; font-size:0.88rem;" data-az-pet-status>🐾 相棒ペット：まだいません</p>
-          <p style="margin:0; font-size:0.82rem; opacity:0.88;">相棒ペットをえらぶと、ミニチャレンジで1日2回まで特技が使えるよ！</p>
+          <p style="margin:0; font-size:0.82rem; opacity:0.88;">相棒ペットをえらぶと、ミニチャレンジで1日2回まで<ruby>特技<rt>とくぎ</rt></ruby>が使えるよ！</p>
           <div class="az-base-placed" data-az-avatar-equip></div>
         </section>
       </div>
@@ -450,7 +450,7 @@ import AiZemiBoot from '../../../components/AiZemiBoot.astro';
         <span data-az-week-goal></span>
       </div>
       <ol class="az-week-calendar" data-az-week-calendar aria-label="今週のとりくみ"></ol>
-      <p>✓ は学んだ日。お休みしても大丈夫だよ。</p>
+      <p>✓ は学んだ日。お休みしても<ruby>大丈夫<rt>だいじょうぶ</rt></ruby>だよ。</p>
     </div>
     <div class="az-status-strip" role="group" aria-label="これまでのきろく">
       <div class="az-status-pill">
@@ -462,7 +462,7 @@ import AiZemiBoot from '../../../components/AiZemiBoot.astro';
         <strong data-az-xp-total>0 XP</strong>
       </div>
       <div class="az-status-pill">
-        <span>目標の連続達成</span>
+        <span><ruby>目標<rt>もくひょう</rt></ruby>の<ruby>連続達成<rt>れんぞくたっせい</rt></ruby></span>
         <strong data-az-week-streak>0週</strong>
       </div>
       <div class="az-status-pill">
@@ -514,7 +514,7 @@ import AiZemiBoot from '../../../components/AiZemiBoot.astro';
         </div>
         <div class="az-badge" data-az-badge="day-2" data-unlocked="false">
           <span class="az-badge-emblem" aria-hidden="true">🕵️</span>
-          <span class="az-badge-name">AI名探偵</span>
+          <span class="az-badge-name">AI<ruby>名探偵<rt>めいたんてい</rt></ruby></span>
           <span class="az-badge-state" data-az-badge-state>○ 未獲得</span>
         </div>
         <div class="az-badge" data-az-badge="day-3" data-unlocked="false">
@@ -540,9 +540,9 @@ import AiZemiBoot from '../../../components/AiZemiBoot.astro';
     <div class="az-drawer-content">
       <section class="az-section-box" aria-label="完了したミッション一覧">
         <ul class="az-log-list" data-az-log-list>
-          <li class="az-log-empty">まだ記録はありません。気になったミッションから1つひらいてみよう！</li>
+          <li class="az-log-empty">まだ<ruby>記録<rt>きろく</rt></ruby>はありません。気になったミッションから1つひらいてみよう！</li>
         </ul>
-        <p style="margin:0; font-size:0.85rem;">※ この記録はこのiPad/ブラウザの中だけ（<code>localStorage</code>）に保存され、外部には送られません。Safari で 7日以上開かないと消える場合があるため、下のバックアップや「ホーム画面に追加」も活用できます。</p>
+        <p style="margin:0; font-size:0.85rem;">※ この記録はこのiPad/ブラウザの中だけ（<code>localStorage</code>）に<ruby>保存<rt>ほぞん</rt></ruby>され、外部には送られません。Safari で 7日<ruby>以上<rt>いじょう</rt></ruby>開かないと消える場合があるため、下のバックアップや「ホーム画面に<ruby>追加<rt>ついか</rt></ruby>」も活用できます。</p>
         <section class="az-discovery-card" aria-label="今月の発見カード（印刷対応）">
           <strong>🏅 今月の発見カード（おうちの人とふり返ろう）</strong>
           <p style="margin:0;" data-az-discovery-summary>クリア済みエリア：0 / 5</p>
@@ -572,7 +572,7 @@ import AiZemiBoot from '../../../components/AiZemiBoot.astro';
           <a class="az-reset-btn" style="text-decoration:none; display:inline-flex; align-items:center;" href="/manabi-commons/ai-zemi/parent-guide/">おうちの方へ（運用・追加ガイド）</a>
         </div>
         <div data-az-reset-confirm hidden class="az-reset-row">
-          <span>ほんとうにリセットする？（クリア記録・XP・バッジ・まなピコの成長・AIゼミのクイズ記録が消えます。学年コース・テーマ・音の設定はそのまま残ります）</span>
+          <span>ほんとうにリセットする？（クリア記録・XP・バッジ・まなピコの<ruby>成長<rt>せいちょう</rt></ruby>・AIゼミのクイズ記録が消えます。学年コース・テーマ・音の<ruby>設定<rt>せってい</rt></ruby>はそのまま<ruby>残<rt>のこ</rt></ruby>ります）</span>
           <button type="button" class="az-reset-btn" data-az-reset-yes>はい、リセットする</button>
           <button type="button" class="az-reset-btn" data-az-reset-no>やめる</button>
         </div>
@@ -583,11 +583,11 @@ import AiZemiBoot from '../../../components/AiZemiBoot.astro';
   <details class="az-drawer">
     <summary><Icon name="open-book" />教科書やドリルでもっと学ぶ</summary>
     <div class="az-drawer-content">
-      <p>すでに公開されている教材をそのまま使って、紙やドリルでじっくり力をのばせます。</p>
+      <p>すでに公開されている<ruby>教材<rt>きょうざい</rt></ruby>をそのまま使って、紙やドリルでじっくり力をのばせます。</p>
 
       <div class="az-grid">
         <article class="az-card">
-          <span class="az-card-tag">国語・3年生（印刷対応）</span>
+          <span class="az-card-tag">国語・3年生（<ruby>印刷対応<rt>いんさつたいおう</rt></ruby>）</span>
           <h3>3年生の漢字 水族館ドリル</h3>
           <p>見習い館長になって、3年生の漢字200字を40ミッションで練習できるよ。</p>
           <a class="az-cta az-cta--secondary" href="/manabi-commons/japanese/grade-3-kanji-aquarium/">水族館へ行く →</a>
@@ -603,28 +603,28 @@ import AiZemiBoot from '../../../components/AiZemiBoot.astro';
         <article class="az-card">
           <span class="az-card-tag">算数・5年生（印刷対応）</span>
           <h3>5年生の算数 コスモクエスト</h3>
-          <p>宇宙調査船《ステラ》で20の惑星をめぐり、5年生の算数をまるごと復習しよう。</p>
+          <p><ruby>宇宙調査船<rt>うちゅうちょうさせん</rt></ruby>《ステラ》で20の<ruby>惑星<rt>わくせい</rt></ruby>をめぐり、5年生の算数をまるごと復習しよう。</p>
           <a class="az-cta az-cta--secondary" href="/manabi-commons/math/grade-5-cosmo-quest/">宇宙へ出発する →</a>
         </article>
 
         <article class="az-card">
           <span class="az-card-tag">学び方・高学年にもおすすめ</span>
           <h3>自学ノートをおもしろくする調べ方</h3>
-          <p>「なぜ？」を自分の言葉でまとめるノート術。自由研究や日々の発見ノートに使えるよ。</p>
+          <p>「なぜ？」を自分の言葉でまとめるノート<ruby>術<rt>じゅつ</rt></ruby>。自由研究や日々の発見ノートに使えるよ。</p>
           <a class="az-cta az-cta--secondary" href="/manabi-commons/school-guide/self-study-notebook-guide/">まとめ方を見る →</a>
         </article>
 
         <article class="az-card" data-az-band="all">
           <span class="az-card-tag">図工・アート（つくる）</span>
           <h3>おうちで楽しむ図工・アート</h3>
-          <p>観察してかく、色をつくる、材料実験ノートなど、手を動かしてアイデアを形にしよう。</p>
+          <p>観察してかく、色をつくる、<ruby>材料<rt>ざいりょう</rt></ruby>実験ノートなど、手を動かしてアイデアを形にしよう。</p>
           <a class="az-cta az-cta--secondary" href="/manabi-commons/art/">アトリエをひらく →</a>
         </article>
 
         <article class="az-card" data-az-band="all">
           <span class="az-card-tag">紙のきろくシート（印刷）</span>
           <h3>できた日を見つける 1か月記録シート</h3>
-          <p>iPadの記録が消えても安心。○△いの印で、おうちでの取り組みを紙に残せるよ。</p>
+          <p>iPadの記録が消えても安心。○△いの<ruby>印<rt>しるし</rt></ruby>で、おうちでの取り組みを紙に残せるよ。</p>
           <a class="az-cta az-cta--secondary" href="/manabi-commons/parent-guide/habit-tracking-sheet/">記録シートを見る →</a>
         </article>
       </div>
