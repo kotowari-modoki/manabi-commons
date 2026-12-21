@@ -3,7 +3,7 @@
 
 import { describe, expect, it } from 'vitest';
 import {
-  GARDEN_SECOND_FENCE, checkEcoPowerAllWeather, checkEcosystemDryDays, checkGardenSecond, checkLeverTwoHooks, labMissionId,
+  GARDEN_SECOND_FENCE, checkEcoPowerAllWeather, gardenHeightRange, gardenWithFence, checkEcosystemDryDays, checkGardenSecond, checkLeverTwoHooks, labMissionId,
 } from './ai-zemi-lab-challenges';
 
 const range = (from: number, to: number) => Array.from({ length: to - from + 1 }, (_, i) => from + i);
@@ -24,6 +24,35 @@ describe('garden second challenge (fence 24 m)', () => {
     expect(cleared).toEqual([[6, 6]]);
     expect(checkGardenSecond(6, 6)).toMatchObject({ perimeter: 24, area: 36 });
     expect(checkGardenSecond(5, 7)).toMatchObject({ perimeter: 24, area: 35, cleared: false });
+  });
+});
+
+describe('garden with a fixed fence', () => {
+  it('keeps the fence length fixed, so only the shape can change', () => {
+    expect(gardenHeightRange(1)).toEqual({ min: 1, max: 9 });
+    expect(gardenHeightRange(2)).toEqual({ min: 3, max: 9 });
+    for (const challenge of [1, 2] as const) {
+      const { min, max } = gardenHeightRange(challenge);
+      for (const height of range(min, max)) {
+        expect(gardenWithFence(challenge, height).perimeter).toBe(challenge === 2 ? 24 : 20);
+      }
+    }
+    expect(gardenWithFence(1, 2)).toMatchObject({ height: 2, width: 8, area: 16, cleared: false });
+  });
+
+  it('clears only with the square, which has the largest area for the fence', () => {
+    for (const challenge of [1, 2] as const) {
+      const { min, max } = gardenHeightRange(challenge);
+      const runs = range(min, max).map(h => gardenWithFence(challenge, h));
+      const best = Math.max(...runs.map(r => r.area));
+      expect(runs.filter(r => r.cleared)).toEqual(runs.filter(r => r.area === best));
+      expect(runs.filter(r => r.cleared).map(r => [r.height, r.width])).toEqual(challenge === 1 ? [[5, 5]] : [[6, 6]]);
+    }
+  });
+
+  it('keeps a height outside the range inside it', () => {
+    expect(gardenWithFence(2, 1)).toMatchObject({ height: 3, width: 9 });
+    expect(gardenWithFence(1, 12)).toMatchObject({ height: 9, width: 1 });
   });
 });
 

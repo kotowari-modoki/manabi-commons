@@ -3,7 +3,7 @@
 
 import {
   POWER_PERIODS, TOWN_BUDGET, simulateEcoPowerTown, simulateEcosystemCycles,
-  simulateGarden, simulateLever,
+  simulateLever,
   type TownPlan, type MeadowPopulation,
 } from './ai-zemi-core';
 import { mountLabScene } from './ai-zemi-lab-scenes';
@@ -13,7 +13,7 @@ import {
   TOWN_GOAL_YEARS, TOWN_LANDFILL_LONGEST_YEARS, simulateTownSystems, type TownSeason,
 } from './ai-zemi-lab-models';
 import {
-  GARDEN_SECOND_FENCE, checkEcoPowerAllWeather, checkEcosystemDryDays, checkGardenSecond, checkLeverTwoHooks, labMissionId,
+  GARDEN_FENCES, checkEcoPowerAllWeather, checkEcosystemDryDays, checkLeverTwoHooks, gardenHeightRange, gardenWithFence, labMissionId,
   type LabChallenge,
 } from './ai-zemi-lab-challenges';
 
@@ -74,7 +74,17 @@ export function initDayThreeLabs(record: (lab: string, cleared: boolean) => bool
       if (lab === 'town-systems') {
         previewTown(root, count('savers'), count('sorters'));
       } else if (lab === 'garden') {
-        const height = count('height'), width = count('width');
+        // The fence length is fixed, so the height slider alone decides the shape.
+        const slider = field('height') as HTMLInputElement;
+        const { min, max } = gardenHeightRange(challenge());
+        slider.min = String(min);
+        slider.max = String(max);
+        const { height, width } = gardenWithFence(challenge(), count('height'));
+        slider.value = String(height);
+        root.querySelector('[data-reading="height"]')!.textContent = String(height);
+        root.querySelector('[data-garden-width]')!.textContent = String(width);
+        root.querySelector('[data-garden-fence]')!.textContent = String(GARDEN_FENCES[challenge()]);
+        root.querySelector('[data-garden-half]')!.textContent = String(GARDEN_FENCES[challenge()] / 2);
         root.querySelector('[data-garden]')!.setAttribute('transform', `translate(${159 - width * 11} ${114 - height * 11})`);
         const plot = root.querySelector('[data-plot]')!;
         plot.setAttribute('height', String(height * 22));
@@ -111,7 +121,7 @@ export function initDayThreeLabs(record: (lab: string, cleared: boolean) => bool
       const trial = lab === 'town-systems'
         ? townTrial(root, count('savers'), count('sorters'), field('season').value as TownSeason)
         : lab === 'garden'
-        ? gardenTrial(count('height'), count('width'), challenge())
+        ? gardenTrial(count('height'), challenge())
         : challenge() === 2
         ? leverTwoHookTrial(root, count('weights'), count('arm'), count('weights2'), count('arm2'))
         : leverTrial(root, count('weights'), count('arm'));
@@ -232,14 +242,12 @@ export function initDayThreeLabs(record: (lab: string, cleared: boolean) => bool
   show(0);
 }
 
-function gardenTrial(height: number, width: number, challenge: LabChallenge) {
-  const fence = challenge === 2 ? GARDEN_SECOND_FENCE : 20;
-  const { perimeter, area, cleared } = challenge === 2 ? checkGardenSecond(height, width) : simulateGarden(height, width);
-  const summary = `さく${fence} m・たて${height} m、横${width} m。周り${perimeter} m、面積${area} m²。`;
-  const tip = perimeter > fence ? `さくが${perimeter - fence} m足りないよ。`
-    : perimeter < fence ? `さくが${fence - perimeter} mあまるよ。`
-    : cleared ? 'クリア！ 正方形でいちばん広くなったよ。'
-    : 'さくはぴったり！ 長い辺を1 m短く、短い辺を1 m長くしたらどうなる？';
+function gardenTrial(requestedHeight: number, challenge: LabChallenge) {
+  const fence = GARDEN_FENCES[challenge];
+  const { height, width, perimeter, area, cleared } = gardenWithFence(challenge, requestedHeight);
+  const summary = `さく${fence} m・たて${height} m、横${width} m。面積${area} m²。`;
+  const tip = cleared ? 'クリア！ 正方形でいちばん広くなったよ。'
+    : `さくは${fence} mのまま。たてを1 mずつ変えて、面積がふえるほうをさがそう。`;
   return { cleared, summary, message: `周りは（${height}＋${width}）×2＝${perimeter} m。面積は${height}×${width}＝${area} m²。${tip}` };
 }
 

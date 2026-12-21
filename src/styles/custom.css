@@ -9539,3 +9539,7 @@ a.az-unit-card:hover {
 [data-az-lab] > .az-sim-stage {
   scroll-margin-top: calc(var(--sl-nav-height, 3.5rem) + 0.5rem);
 }
+
+.az-garden-width {
+  margin: 0;
+}

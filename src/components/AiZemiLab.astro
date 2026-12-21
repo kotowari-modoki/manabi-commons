@@ -29,7 +29,6 @@ const fields = pattern ? [] : townSystems ? [
   { key: 'sorters', name: 'ごみを分別する家', unit: 'けん', max: 10, value: 3, min: 0 },
 ] : lab === 'garden' ? [
   { key: 'height', name: 'たて', unit: 'm', max: 9, value: 2 },
-  { key: 'width', name: '横', unit: 'm', max: 9, value: 8 },
 ] : lab === 'lever' ? [
   { key: 'weights', name: '右のおもり', unit: 'こ', max: 4, value: 2 },
   { key: 'arm', name: 'まん中から右へ', unit: '目もり', max: 6, value: 2 },
@@ -61,6 +60,7 @@ const landfillBar = { x: 110, width: 170, goalX: Math.round(110 + 170 * TOWN_GOA
       <span>{field.name}　<strong data-reading={field.key}>{field.value}</strong> {field.unit}</span>
       <input type="range" name={field.key} min={'min' in field ? field.min : timeline ? 0 : 1} max={field.max} value={field.value} />
     </label>)}
+    {lab === 'garden' && <p class="az-sim-field az-garden-width" aria-live="polite"><span>横　<strong data-garden-width>8</strong> m</span><small>さくは <span data-garden-fence>20</span> m。たて＋横＝<span data-garden-half>10</span> m になるように、横は自動で決まるよ。</small></p>}
     {timeline && <label class="az-sim-field">{town ? 'この日の天気' : '雨のふり方'}
       {town ? <select name="weather">
         <option value="sunny">晴れ</option><option value="windy">風の強い日</option><option value="cloudy">くもり</option>
