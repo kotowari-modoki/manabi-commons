@@ -2359,20 +2359,33 @@ export interface TownPlan {
   weather: keyof typeof POWER_WEATHER;
 }
 
+/**
+ * Each period: the town first uses what it generates, charges the battery with the surplus
+ * (any surplus beyond the free space is wasted), then takes the rest it needs from the battery.
+ * Per period, generated + fromBattery = used + toBattery + wasted, and used + unmet = demand.
+ */
 export function simulateEcoPowerTown(plan: TownPlan) {
   const sky = POWER_WEATHER[plan.weather];
   let stored = 0;
   const periods = TOWN_DEMAND.map((demand, i) => {
     const generated = plan.panels * sky.solar[i] + plan.turbines * sky.wind;
-    const balance = generated + stored - demand;
-    stored = Math.min(plan.capacity, Math.max(0, balance));
-    return { generated, demand, stored, unmet: Math.max(0, -balance) };
+    const direct = Math.min(generated, demand);
+    const surplus = generated - direct;
+    const toBattery = Math.min(surplus, Math.max(0, plan.capacity - stored));
+    const wasted = surplus - toBattery;
+    const fromBattery = Math.min(demand - direct, stored);
+    const used = direct + fromBattery;
+    stored += toBattery - fromBattery;
+    return { generated, demand, fromBattery, toBattery, wasted, used, stored, unmet: demand - used };
   });
-  const generated = periods.reduce((sum, period) => sum + period.generated, 0);
-  const demand = periods.reduce((sum, period) => sum + period.demand, 0);
-  const unmet = periods.reduce((sum, period) => sum + period.unmet, 0);
+  const total = (key: 'generated' | 'demand' | 'unmet' | 'wasted') => periods.reduce((sum, period) => sum + period[key], 0);
+  const unmet = total('unmet');
+  const demand = total('demand');
   const cost = plan.panels * 4 + plan.turbines * 7 + plan.capacity;
-  return { periods, generated, demand, unmet, co2Saved: demand - unmet, cost, cleared: unmet === 0 && cost <= TOWN_BUDGET };
+  return {
+    periods, generated: total('generated'), demand, unmet, wasted: total('wasted'),
+    co2Saved: demand - unmet, cost, cleared: unmet === 0 && cost <= TOWN_BUDGET,
+  };
 }
 
 export interface MeadowPopulation {

@@ -149,12 +149,16 @@ export function initDayThreeLabs(record: (lab: string, cleared: boolean) => bool
         : '足りない天気がある。「この日の天気」をその天気にして、足りなくなる時間を見よう。'));
     return {
       cleared: allWeather ? allWeather.cleared : run.cleared,
-      message: allWeatherMessage ?? `1日の発電 ${run.generated}、必要 ${run.demand}、実際に使えた電気 ${run.demand - run.unmet}（目もり）。`
+      message: allWeatherMessage ?? `1日の発電 ${run.generated}、必要 ${run.demand}、家で使えた電気 ${run.demand - run.unmet}、ためきれず余った電気 ${run.wasted}（目もり）。`
         + `減らせたCO₂は ${run.co2Saved} ポイント。費用は ${run.cost} / ${TOWN_BUDGET} コイン。${outcome}`,
       show(index: number) {
         const period = run.periods[index];
         label.textContent = POWER_PERIODS[index];
-        readout.textContent = `発電 ${period.generated} ／ 必要 ${period.demand} ／ 電池の残り ${period.stored} ／ 足りない電気 ${period.unmet}（目もり）`;
+        readout.textContent = [
+          `入ってきた電気：パネルと風車 ${period.generated} ＋ 電池から ${period.fromBattery} ＝ ${period.generated + period.fromBattery}`,
+          `行き先：家で使った ${period.used} ＋ 電池にためた ${period.toBattery} ＋ ためきれず余った ${period.wasted}`,
+          `家に必要 ${period.demand} → 足りない ${period.unmet} ／ この時間のあとの電池の残り ${period.stored}（目もり）`,
+        ].join("\n");
         scene({ kind: 'town', ...plan, stored: period.stored, unmet: period.unmet, period: index });
       },
     };

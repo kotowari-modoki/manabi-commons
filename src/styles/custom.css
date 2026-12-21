@@ -9446,3 +9446,11 @@ a.az-unit-card:hover {
   .az-zukan-note { font-size: .85rem; }
   .az-zukan-note:empty { display: none; }
 }
+
+/* エコ発電：時間ごとの電気の出入り（入ってきた量＝行き先の合計） */
+.az-power-readout {
+  margin: 0;
+  white-space: pre-line;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.7;
+}

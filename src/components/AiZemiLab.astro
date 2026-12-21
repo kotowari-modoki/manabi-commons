@@ -228,7 +228,7 @@ const stageName = town ? '発電するまち' : '草・ウサギ・キツネの�
       <span>{town ? '見たい時間' : '見たいターン'}　<strong data-lab-time></strong></span>
       <input name="time" type="range" min="0" max={town ? 3 : 10} value="0" />
     </label>
-    <p data-lab-readout></p>
+    <p data-lab-readout class={town ? 'az-power-readout' : undefined}></p>
   </div>}
   {lab === 'ecosystem' && <figure class="az-meadow-chart">
     <figcaption>島の変化　<span>草（実線・区画）／ウサギ（破線・匹）／キツネ（点線・匹）</span></figcaption>

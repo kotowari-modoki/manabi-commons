@@ -906,6 +906,21 @@ describe('Day 3 lab models', () => {
     expect(empty).toMatchObject({ unmet: 6, co2Saved: 14, cleared: false });
   });
 
+it('shows where every unit of electricity came from and went in each period', () => {
+  const run = simulateEcoPowerTown({ ...town, capacity: 6 });
+  expect(run.periods.map(p => p.fromBattery)).toEqual([0, 0, 2, 4]);
+  expect(run.periods.map(p => p.toBattery)).toEqual([3, 3, 0, 0]);
+  expect(run.periods.map(p => p.wasted)).toEqual([0, 5, 0, 0]);
+  expect(run.periods[3]).toMatchObject({ generated: 1, demand: 5, fromBattery: 4, used: 5, unmet: 0, stored: 0 });
+  expect(run.wasted).toBe(5);
+  for (const plan of [town, { ...town, capacity: 0 }, { ...town, weather: 'cloudy' as const }, { panels: 6, turbines: 4, capacity: 12, weather: 'windy' as const }]) {
+    for (const p of simulateEcoPowerTown(plan).periods) {
+      expect(p.generated + p.fromBattery).toBe(p.used + p.toBattery + p.wasted);
+      expect(p.used + p.unmet).toBe(p.demand);
+    }
+  }
+});
+
   it('requires both a reliable supply and an affordable town, including on windy and cloudy days', () => {
     expect(simulateEcoPowerTown({ ...town, weather: 'cloudy' }).unmet).toBeGreaterThan(0);
     expect(simulateEcoPowerTown({ panels: 2, turbines: 2, capacity: 3, weather: 'cloudy' }).cleared).toBe(true);
