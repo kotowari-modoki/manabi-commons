@@ -9543,3 +9543,33 @@ a.az-unit-card:hover {
 .az-garden-width {
   margin: 0;
 }
+
+/* ===== しくみ実験の見やすさ：枠は外側と図の2つだけにし、つまみは線で区切る ===== */
+:is([data-az-lab], [data-az-simulator]) {
+  .az-sim-controls { gap: 0; }
+  .az-sim-field {
+    padding: 0.7rem 0.1rem;
+    border: 0;
+    border-bottom: 1px solid color-mix(in srgb, var(--mc-rule-strong) 45%, transparent);
+    border-radius: 0;
+    background: none;
+  }
+  .az-sim-stage {
+    border-width: 1px;
+    background: var(--sl-color-bg, #fff);
+    padding: 0.75rem;
+    .az-sim-field { border-bottom: 0; padding-bottom: 0; }
+  }
+}
+:is(.az-section-box[data-az-lab], .az-section-box:has([data-az-simulator]), .az-section-box[data-az-simulator]) {
+  border-width: 1px;
+}
+@media (max-width: 899.98px) {
+  :is(.az-section-box[data-az-lab], .az-section-box[data-az-simulator]) {
+    padding: 0.85rem;
+  }
+  /* 画面の上に止める図は、残りのつまみが見えるよう高さをおさえる */
+  :is([data-az-lab=lever], [data-az-lab=garden], [data-az-lab=pattern]) > .az-sim-stage .az-trial {
+    max-height: 32vh;
+  }
+}
