@@ -2,7 +2,7 @@
 title: 辺と角で調べる三角形
 description: 辺の長さを調べて三角形を作り、紙を折って角の開きぐあいをくらべよう。
 learning_context:
-  grade: 小学3年生
+  grade: 小学3年
   subject: 算数
   unit: 二等辺三角形・正三角形と角の大きさの比較
   curriculum_ref: 小学校学習指導要領（平成29年告示）算数 第3学年 B(1) 二等辺三角形、正三角形などの図形

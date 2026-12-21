@@ -19,7 +19,7 @@ review:
 content_status:
   claim_status: tentative
   related_pages:
-    - japanese/grade-3-4/grammar
+    - /japanese/grade-3-4/grammar/
   update_note: 新規教材。「どの言葉につながる？」の「そこ」の例を広げ、こ・そ・あ・どの使い分けと、文章中の指す内容のさがし方を練習する。会話での「あ」と文章での「そ」「こ」の説明が対象学年に合うか、人間レビューで確認が必要。
 sidebar:
   order: 112

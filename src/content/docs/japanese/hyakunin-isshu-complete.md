@@ -3,6 +3,15 @@ title: 百人一首100首まとめ
 description: 百人一首の全100首を、歌人名つきで1ページにまとめました。
 sidebar:
   order: 4
+review:
+  source_ref:
+    - "文部科学省「小学校学習指導要領（平成29年告示）解説 国語編」 https://www.mext.go.jp/content/20220606-mxt_kyoiku02-100002607_002.pdf"
+    - "文部科学省「中学校学習指導要領（平成29年告示）解説 国語編」 https://www.mext.go.jp/component/a_menu/education/micro_detail/__icsFiles/afieldfile/2019/03/18/1387018_002.pdf"
+    - "Wikisource「小倉百人一首」 https://ja.wikisource.org/wiki/%E5%B0%8F%E5%80%89%E7%99%BE%E4%BA%BA%E4%B8%80%E9%A6%96"
+  ai_process: [extract, structure]
+  confidence: medium
+  human_review: required
+  age_level_review: required
 ---
 
 このページは、百人一首の全100首を、読みやすい形でまとめた一覧です。

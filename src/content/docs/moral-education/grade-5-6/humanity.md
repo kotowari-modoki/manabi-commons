@@ -4,7 +4,7 @@ description: 劇のあと、一人で拍手を受けた子が、うれしさと�
 sidebar:
   order: 15
 learning_context:
-  grade: 小5〜6
+  grade: 小学5〜6年
   subject: 特別の教科 道徳
   unit: 人の弱さと強さを見つめ、よりよく生きる喜びを考える
   curriculum_ref: 小学校学習指導要領（平成29年告示）第3章 第2　D　よりよく生きる喜び

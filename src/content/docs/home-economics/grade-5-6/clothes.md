@@ -4,7 +4,7 @@ description: 活動に合わせて重ね着を工夫し、衣服の表示を手�
 sidebar:
   order: 8
 learning_context:
-  grade: 小学5・6年生
+  grade: 小学5〜6年
   subject: 家庭科
   unit: 目的に応じた着方と洗濯・手入れ
   curriculum_ref: 小学校学習指導要領（平成29年告示）第2章第8節 家庭 B(4) 衣服の着用と手入れ

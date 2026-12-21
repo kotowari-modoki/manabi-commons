@@ -4,7 +4,7 @@
 title: 三角形・四角形の面積と直方体・立方体の体積
 description: 形を組みかえて面積を求めたり、1 cmの立方体を積んで体積を求めたりします。
 learning_context:
-  grade: 小学5年生
+  grade: 小学5年
   subject: 算数
   unit: 三角形・四角形の面積と直方体・立方体の体積
   curriculum_ref: 小学校学習指導要領（平成29年告示）算数 第5学年 B(3) 平面図形の面積、B(4) 立体図形の体積

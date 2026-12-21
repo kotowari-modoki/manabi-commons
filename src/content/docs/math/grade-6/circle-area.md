@@ -4,7 +4,7 @@
 title: 円の面積と公式の考え方
 description: 円を等分して並べ替え、円周の半分と半径から面積の公式を組み立てよう。
 learning_context:
-  grade: 小学6年生
+  grade: 小学6年
   subject: 算数
   unit: 円の面積と公式の考え方
   curriculum_ref: 小学校学習指導要領（平成29年告示）算数 第6学年 B(3) 円の面積

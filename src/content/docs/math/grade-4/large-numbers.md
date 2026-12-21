@@ -2,7 +2,7 @@
 title: 億・兆と整数の十進法
 description: 右から4けたずつ区切って、大きな数を読んだり書いたりしよう。
 learning_context:
-  grade: 小学4年生
+  grade: 小学4年
   subject: 算数
   unit: 億・兆と整数の十進法
   curriculum_ref: 小学校学習指導要領（平成29年告示）算数 第4学年 A(1) 整数の表し方
@@ -16,7 +16,7 @@ review:
   age_level_review: required
 content_status:
   claim_status: tentative
-  update_note: 右から4けたずつ区切って、大きな数を読んだり書いたりしよう。
+  update_note: 「億・兆と整数の十進法」を扱う小学4年向けの新規教材。
 sidebar:
   order: 10
 ---

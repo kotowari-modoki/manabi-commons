@@ -3,6 +3,13 @@ title: 中学校の学びのやくそく
 description: 中学校でどんなことを大切にして学ぶのかを、中学生にもわかりやすくまとめたページです。
 sidebar:
   order: 2
+review:
+  source_ref:
+    - "文部科学省「中学校学習指導要領（平成29年告示）解説 総則編」付録2 第1章 総則 https://www.mext.go.jp/content/20251029-mxt_kyoiku01-100002608.pdf"
+  ai_process: [summarize, rewrite]
+  confidence: medium
+  human_review: required
+  age_level_review: required
 ---
 
 > このページは、先生たちが学校づくりに使う「中学校学習指導要領 総則」を、中学生にもわかりやすいことばでまとめたものです。

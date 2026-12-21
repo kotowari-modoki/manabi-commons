@@ -4,7 +4,7 @@ description: 紙を使う前と使った後にできる工夫を比べ、身近�
 sidebar:
   order: 13
 learning_context:
-  grade: 小学5・6年生
+  grade: 小学5〜6年
   subject: 家庭科
   unit: 物の使い方を見直して環境への負担を減らす
   curriculum_ref: 小学校学習指導要領（平成29年告示）第2章第8節 家庭 C(2) 環境に配慮した生活

@@ -22,8 +22,8 @@ review:
 content_status:
   claim_status: tentative
   related_pages:
-    - japanese/grade-5-6/register
-    - japanese/grade-5-6/grammar
+    - /japanese/grade-5-6/register/
+    - /japanese/grade-5-6/grammar/
   update_note: 新規教材。和語・漢語・外来語の区別と、場面に応じた使い分けを扱う。語の由来（「たばこ」「かるた」「パン」がポルトガル語由来、「野球」が日本で作られた漢語など）と、語感の説明が断定的すぎないか、人間レビューで確認が必要。
 ---
 

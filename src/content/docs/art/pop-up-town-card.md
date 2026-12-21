@@ -4,7 +4,7 @@ description: 紙に2本切りこみを入れて、開くと家やお店が立ち
 sidebar:
   order: 1.2
 learning_context:
-  grade: 小学3〜4年が中心（1〜2年・5〜6年向けの進め方あり）
+  grade: 小学3〜4年
   subject: 図画工作
   unit: 紙の形と動きを生かした工作
   curriculum_ref: "小学校学習指導要領（平成29年告示）図画工作 第3学年及び第4学年 A表現 (1)イ・(2)イ"

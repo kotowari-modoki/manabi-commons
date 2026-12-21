@@ -4,7 +4,7 @@ description: 教室で育ててきたカブトムシの動きが、だんだん�
 sidebar:
   order: 13
 learning_context:
-  grade: 小3〜6
+  grade: 小学3〜6年
   subject: 特別の教科 道徳
   unit: かけがえのない命を大切にする
   curriculum_ref: 小学校学習指導要領（平成29年告示）第3章 第2　D　生命の尊さ（第3・4学年(18)、第5・6学年(19)）

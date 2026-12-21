@@ -4,7 +4,7 @@ description: 一年生と折り紙をする時間。なかなか折れない子�
 sidebar:
   order: 5
 learning_context:
-  grade: 小3〜6
+  grade: 小学3〜6年
   subject: 特別の教科 道徳
   unit: 相手の立場に立って親切にする
   curriculum_ref: 小学校学習指導要領（平成29年告示）第3章 第2　B　親切、思いやり（第3・4学年(6)、第5・6学年(7)）

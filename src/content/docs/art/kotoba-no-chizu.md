@@ -5,7 +5,7 @@ sidebar:
   label: ことばの地図
   order: 1.3
 learning_context:
-  grade: 小学3〜6年（1・2年生向けのアレンジあり）
+  grade: 小学3〜6年
   subject: 図画工作
   unit: 線・色・文字を組み合わせて絵に表す活動
   curriculum_ref: "小学校学習指導要領（平成29年告示）図画工作 第3学年及び第4学年、第5学年及び第6学年 A表現 (1)イ・(2)イ、B鑑賞 (1)ア"

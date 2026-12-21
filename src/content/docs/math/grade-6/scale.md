@@ -4,7 +4,7 @@
 title: 拡大図・縮図と縮尺の利用
 description: 三角形を方眼にかいて形の保ち方を調べ、縮尺から地図と実際の長さを求めよう。
 learning_context:
-  grade: 小学6年生
+  grade: 小学6年
   subject: 算数
   unit: 拡大図・縮図と縮尺の利用
   curriculum_ref: 小学校学習指導要領（平成29年告示）算数 第6学年 B(1) 縮図や拡大図、対称な図形

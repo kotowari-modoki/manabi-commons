@@ -21,8 +21,8 @@ review:
 content_status:
   claim_status: tentative
   related_pages:
-    - japanese/grade-3-4/dictionaries
-    - japanese/grade-3-4/koji-seigo
+    - /japanese/grade-3-4/dictionaries/
+    - /japanese/grade-3-4/koji-seigo/
   update_note: 新規教材。「送り仮名の付け方」通則1〜5の本則と主な例外を、文化庁掲載の告示本文と照合して児童向けに言いかえた。「起る」「終る」などの許容は児童向け本文では扱わず、先生・保護者向けに注記した。言いかえの正確さと、許容の扱いについて人間レビューで確認が必要。
 sidebar:
   order: 115

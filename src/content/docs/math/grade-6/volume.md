@@ -4,7 +4,7 @@
 title: 角柱・円柱の体積と底面積
 description: 底面と同じ形の1 cm分の層を重ねて、三角柱と円柱の体積を求めよう。
 learning_context:
-  grade: 小学6年生
+  grade: 小学6年
   subject: 算数
   unit: 角柱・円柱の体積と底面積
   curriculum_ref: 小学校学習指導要領（平成29年告示）算数 第6学年 B(4) 角柱及び円柱の体積

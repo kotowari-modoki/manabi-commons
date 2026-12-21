@@ -4,7 +4,7 @@
 title: 偶数と奇数・倍数と約数
 description: カードを2枚ずつ組にしたり、同じ枚数の束に分けたりして、整数のきまりを探します。
 learning_context:
-  grade: 小学5年生
+  grade: 小学5年
   subject: 算数
   unit: 偶数と奇数・倍数と約数
   curriculum_ref: 小学校学習指導要領（平成29年告示）算数 第5学年 A(1) 整数の性質

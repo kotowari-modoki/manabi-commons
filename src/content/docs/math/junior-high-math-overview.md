@@ -3,6 +3,13 @@ title: 中学校数学で学ぶこと
 description: 文部科学省の中学校学習指導要領解説 数学編をもとに、中学1年生から3年生までの数学の学びをわかりやすくまとめたページです。
 sidebar:
   order: 5
+review:
+  source_ref:
+    - "文部科学省「中学校学習指導要領（平成29年告示）解説 数学編」 https://www.mext.go.jp/component/a_menu/education/micro_detail/__icsFiles/afieldfile/2019/03/18/1387018_004.pdf"
+  ai_process: [summarize, rewrite]
+  confidence: medium
+  human_review: required
+  age_level_review: required
 ---
 
 中学校の数学は、小学校の算数を土台にして、「なぜそうなるのか」を筋道立てて考える勉強です。

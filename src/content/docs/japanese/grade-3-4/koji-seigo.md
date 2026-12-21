@@ -20,8 +20,8 @@ review:
 content_status:
   claim_status: tentative
   related_pages:
-    - japanese/grade-3-4/dictionaries
-    - japanese/grade-3-4/classical-reading
+    - /japanese/grade-3-4/dictionaries/
+    - /japanese/grade-3-4/classical-reading/
   update_note: 新規教材。故事成語4語の由来を原典の筋に沿って児童向けに要約した。蛇足の話のごほうびが酒である点は原典どおり残している。要約の細部と使い方の例が適切か、人間レビューで確認が必要。
 sidebar:
   order: 125

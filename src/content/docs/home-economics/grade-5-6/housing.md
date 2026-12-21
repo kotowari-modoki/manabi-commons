@@ -4,7 +4,7 @@ description: 夏の日差し、冬の冷気、机に落ちる影を手がかり�
 sidebar:
   order: 11
 learning_context:
-  grade: 小学5・6年生
+  grade: 小学5〜6年
   subject: 家庭科
   unit: 暑さ・寒さや明るさに合わせた住まい方
   curriculum_ref: 小学校学習指導要領（平成29年告示）第2章第8節 家庭 B(6) 快適な住まい方

@@ -3,6 +3,14 @@ title: まちがいを言われたときの受け止め方
 description: まちがいを指摘されると反論したくなるときに、気持ちを落ち着けて学びにつなげるコツを子ども向けにまとめたページです。
 sidebar:
   order: 5
+review:
+  ai_process: [structure, synthesize]
+  confidence: medium
+  human_review: required
+  age_level_review: required
+content_status:
+  claim_status: tentative
+  update_note: 2026-12 に review を付けた。本文の参考の節は観点の説明だけで、資料名と該当箇所をたどれないため source_ref は空のまま。出典の確認が必要（T353）。
 ---
 
 > このページは、まちがいを言われるとくやしくなったり、すぐ言い返したくなったりする子が、少しずつ受け止め方を練習するためのガイドです。

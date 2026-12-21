@@ -2,7 +2,7 @@
 title: わり算で何がわかる？
 description: 同じ数ずつ分けるとき、知りたいのは1人分かな、それとも何人分かな。九九で余りまで調べよう。
 learning_context:
-  grade: 小学3年生
+  grade: 小学3年
   subject: 算数
   unit: わり算の意味・九九を使う除法と余り
   curriculum_ref: 小学校学習指導要領（平成29年告示）算数 第3学年 A(4) 除法

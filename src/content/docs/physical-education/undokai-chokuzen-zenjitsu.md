@@ -4,7 +4,7 @@ description: 小学生が運動会の前日と当日に、安全と体調を大�
 sidebar:
   order: 4
 learning_context:
-  grade: 小学校1年生から6年生ごろ
+  grade: 小学1〜6年
   subject: 体育
   unit: 運動会前後の安全と体調管理
   curriculum_ref: "小学校体育における安全に運動すること、健康・安全に関わる指導との関連"

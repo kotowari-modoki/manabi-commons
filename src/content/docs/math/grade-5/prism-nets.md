@@ -4,7 +4,7 @@
 title: 角柱・円柱の見取図と展開図
 description: 三角柱の辺を指でたどり、開く前と後で同じ辺を見つけます。円柱のラベルを開いたときの長さも調べます。
 learning_context:
-  grade: 小学5年生
+  grade: 小学5年
   subject: 算数
   unit: 角柱・円柱の見取図と展開図
   curriculum_ref: 小学校学習指導要領（平成29年告示）算数 第5学年 B(2) 立体図形の性質

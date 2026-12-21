@@ -4,7 +4,7 @@ description: すごろくにさそったけれど、返事が聞こえません�
 sidebar:
   order: 7.1
 learning_context:
-  grade: 小3〜6
+  grade: 小学3〜6年
   subject: 特別の教科 道徳
   unit: 友だちの返事がないときの気持ちと早合点
   curriculum_ref: 小学校学習指導要領（平成29年告示）第3章 第2 B 友情、信頼・相互理解、寛容（第3・4学年、第5・6学年）

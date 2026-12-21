@@ -2,7 +2,7 @@
 title: 長方形・正方形の面積と広さの単位
 description: 正方形が何こ並ぶかを考えて、ノートの広さから土地の広さまで表そう。
 learning_context:
-  grade: 小学4年生
+  grade: 小学4年
   subject: 算数
   unit: 長方形・正方形の面積と広さの単位
   curriculum_ref: 小学校学習指導要領（平成29年告示）算数 第4学年 B(4) 平面図形の面積
@@ -16,7 +16,7 @@ review:
   age_level_review: required
 content_status:
   claim_status: tentative
-  update_note: 正方形が何こ並ぶかを考えて、ノートの広さから土地の広さまで表そう。
+  update_note: 「長方形・正方形の面積と広さの単位」を扱う小学4年向けの新規教材。
 sidebar:
   order: 130
 ---

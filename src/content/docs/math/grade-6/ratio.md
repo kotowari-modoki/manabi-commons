@@ -4,7 +4,7 @@
 title: 比と比の値・等しい比の利用
 description: 色水を混ぜる場面で、比の順番と比の値を確かめ、全体の量からそれぞれの量を求めよう。
 learning_context:
-  grade: 小学6年生
+  grade: 小学6年
   subject: 算数
   unit: 比と比の値・等しい比の利用
   curriculum_ref: 小学校学習指導要領（平成29年告示）算数 第6学年 C(2) 比

@@ -18,7 +18,8 @@ review:
   age_level_review: required
 content_status:
   claim_status: tentative
-  related_pages: [/social/field-trip-notebook/]
+  related_pages:
+    - /social/field-trip-notebook/
   update_note: 初版。江戸川区の農家と学校給食の資料を使った読み取りを追加。
 sidebar:
   order: 20

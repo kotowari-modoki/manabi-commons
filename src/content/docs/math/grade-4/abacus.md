@@ -2,7 +2,7 @@
 title: そろばんで大きな数と小数を表そう
 description: 一の位を決めて、同じ珠の動きで億の計算と小数の計算をしよう。
 learning_context:
-  grade: 小学4年生
+  grade: 小学4年
   subject: 算数
   unit: そろばんで大きな数と小数を表そう
   curriculum_ref: 小学校学習指導要領（平成29年告示）算数 第4学年 A(8) そろばん
@@ -16,7 +16,7 @@ review:
   age_level_review: required
 content_status:
   claim_status: tentative
-  update_note: 一の位を決めて、同じ珠の動きで億の計算と小数の計算をしよう。
+  update_note: 「そろばんで大きな数と小数を表そう」を扱う小学4年向けの新規教材。
 sidebar:
   order: 150
 ---

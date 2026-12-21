@@ -17,8 +17,8 @@ review:
 content_status:
   claim_status: tentative
   related_pages:
-    - japanese
-    - japanese/grade-3/romaji-memo
+    - /japanese/
+    - /japanese/grade-3/romaji-memo/
   update_note: 2026-12-22 ローマ字でかんさつメモを打って保存する練習ページ（T308）へのリンクを、先生・保護者の方への前に加えた。本文の説明は変えていない。
 sidebar:
   order: 20

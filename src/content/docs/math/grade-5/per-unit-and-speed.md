@@ -4,7 +4,7 @@
 title: 平均・単位量あたりの大きさ・速さ
 description: 読書の時間、畑のこみ具合、歩く速さを比べるとき、何を1とするか考えます。
 learning_context:
-  grade: 小学5年生
+  grade: 小学5年
   subject: 算数
   unit: 平均・単位量あたりの大きさ・速さ
   curriculum_ref: 小学校学習指導要領（平成29年告示）算数 第5学年 C(2) 異種の二つの量の割合、D(2) 測定値の平均

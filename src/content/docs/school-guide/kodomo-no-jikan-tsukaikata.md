@@ -3,11 +3,16 @@ title: 子どもの時間のつかい方
 description: 宿題、遊び、休けいのバランスをとりながら、自分で時間をつかうコツを子ども向けにまとめたページです。
 sidebar:
   order: 4
+review:
+  ai_process: [structure, synthesize]
+  confidence: medium
+  human_review: required
+  age_level_review: required
 content_status:
   related_pages:
     - /school-guide/how-to-tackle-hard-tasks/
     - /school-guide/shogakko-manabi-no-yakusoku/
-  update_note: "複数の予定を整える方法と、一つの難しい課題を小さくする方法の使い分けが分かるよう、作戦ノートへの案内と関連ページを追加。"
+  update_note: "複数の予定を整える方法と、一つの難しい課題を小さくする方法の使い分けが分かるよう、作戦ノートへの案内と関連ページを追加。2026-12 に review を付けた。本文の参考の節は観点の説明だけで、資料名と該当箇所をたどれないため source_ref は空のまま。出典の確認が必要（T353）。"
 ---
 
 > このページは、小学校中学年から高学年の子どもが、毎日の宿題、遊び、休けいの時間を少しずつ自分で整えられるようにするためのガイドです。

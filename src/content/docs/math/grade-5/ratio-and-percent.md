@@ -4,7 +4,7 @@
 title: 簡単な比例・割合と百分率
 description: 本の冊数と代金の表からきまりを探し、貸し出した冊数の割合を百分率で表します。
 learning_context:
-  grade: 小学5年生
+  grade: 小学5年
   subject: 算数
   unit: 簡単な比例・割合と百分率
   curriculum_ref: 小学校学習指導要領（平成29年告示）算数 第5学年 C(1) 伴って変わる二つの数量の関係、C(3) 割合

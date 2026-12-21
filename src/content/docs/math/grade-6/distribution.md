@@ -4,7 +4,7 @@
 title: 代表値・度数分布と集団の比較
 description: 平均が同じ二組の記録を、中央値・最頻値・ドットプロット・度数分布表・柱状グラフでくらべよう。
 learning_context:
-  grade: 小学6年生
+  grade: 小学6年
   subject: 算数
   unit: 代表値・度数分布と集団の比較
   curriculum_ref: 小学校学習指導要領（平成29年告示）算数 第6学年 D(1) データの考察
@@ -18,7 +18,8 @@ review:
   age_level_review: required
 content_status:
   claim_status: tentative
-  related_pages: [/ai-zemi/unit-graph-detective/]
+  related_pages:
+    - /ai-zemi/unit-graph-detective/
   update_note: 小学6年生向けの新規単元教材。2026-12 に、指導要領の第6学年で扱う柱状グラフ（ヒストグラム）の説明と図、練習1問を追加した（T343）。
 sidebar:
   order: 110

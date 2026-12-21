@@ -2,7 +2,7 @@
 title: 垂直・平行と四角形のかき方
 description: 辺の向きと長さを調べて四角形を見分け、平行な線を使って平行四辺形をかこう。
 learning_context:
-  grade: 小学4年生
+  grade: 小学4年
   subject: 算数
   unit: 垂直・平行と四角形のかき方
   curriculum_ref: 小学校学習指導要領（平成29年告示）算数 第4学年 B(1) 平行四辺形、ひし形、台形などの平面図形
@@ -16,7 +16,7 @@ review:
   age_level_review: required
 content_status:
   claim_status: tentative
-  update_note: 辺の向きと長さを調べて四角形を見分け、平行な線を使って平行四辺形をかこう。
+  update_note: 「垂直・平行と四角形のかき方」を扱う小学4年向けの新規教材。
 sidebar:
   order: 100
 ---

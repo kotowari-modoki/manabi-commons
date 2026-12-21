@@ -16,7 +16,7 @@ review:
 content_status:
   claim_status: tentative
   related_pages:
-    - japanese
+    - /japanese/
     - /school-guide/source-memo-repair/
   update_note: "2026-12-22 終わりに、次の日もメモから本へもどれるかをたしかめる練習ページへのリンクを足した（T309）。本文の説明は変えていない。"
 sidebar:

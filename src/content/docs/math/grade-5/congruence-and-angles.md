@@ -4,7 +4,7 @@
 title: 合同な図形と作図・多角形の角
 description: 三つの辺を写して同じ三角形を作り、三角形を手がかりに五角形の角の和を求めます。
 learning_context:
-  grade: 小学5年生
+  grade: 小学5年
   subject: 算数
   unit: 合同な図形と作図・多角形の角
   curriculum_ref: 小学校学習指導要領（平成29年告示）算数 第5学年 B(1) 平面図形の性質

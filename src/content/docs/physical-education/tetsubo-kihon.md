@@ -4,7 +4,7 @@ description: 小学生向けに、鉄棒のにぎり方と下り方から、前�
 sidebar:
   order: 5
 learning_context:
-  grade: 小学校1〜6年生（1・2年は運動遊び、3〜6年は先生と技を選ぶ）
+  grade: 小学1〜6年
   subject: 体育
   unit: 鉄棒を使った運動遊び・鉄棒運動
   curriculum_ref: 小学校学習指導要領解説 体育編 第1・2学年 B 器械・器具を使っての運動遊び、第3〜6学年 B 器械運動

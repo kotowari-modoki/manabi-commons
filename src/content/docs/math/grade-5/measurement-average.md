@@ -4,7 +4,7 @@
 title: 繰り返し測った値を平均して測定結果を見積もる
 description: 同じ机の長さを何度か測った記録から、長さをどのくらいと伝えればよいか考えます。
 learning_context:
-  grade: 小学5年生
+  grade: 小学5年
   subject: 算数
   unit: 繰り返し測った値を平均して測定結果を見積もる
   curriculum_ref: 小学校学習指導要領（平成29年告示）算数 第5学年 D(2) 測定値の平均

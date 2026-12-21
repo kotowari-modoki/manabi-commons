@@ -4,7 +4,7 @@
 title: 分数の乗法・除法と計算の意味
 description: リボン1 mの重さを手がかりに、分数をかける場面と分数でわる場面を行き来しよう。
 learning_context:
-  grade: 小学6年生
+  grade: 小学6年
   subject: 算数
   unit: 分数の乗法・除法と計算の意味
   curriculum_ref: 小学校学習指導要領（平成29年告示）算数 第6学年 A(1) 分数の乗法、除法

@@ -16,8 +16,8 @@ review:
 content_status:
   claim_status: tentative
   related_pages:
-    - japanese
-    - japanese/grade-3-4/encyclopedia
+    - /japanese/
+    - /japanese/grade-3-4/encyclopedia/
   update_note: 2026-12-22 百科事典の目次とさくいんを使い分ける練習ページ（T307）へのリンクを本文の最後に加えた。本文の説明は変えていない。
 sidebar:
   order: 100

@@ -4,7 +4,7 @@ description: 小学生向けに、前転、後転、かえるの足打ち、壁�
 sidebar:
   order: 6
 learning_context:
-  grade: 小学校1〜6年生（学年や経験に応じて先生と練習を選ぶ）
+  grade: 小学1〜6年
   subject: 体育
   unit: マットを使った運動遊び・マット運動
   curriculum_ref: 小学校学習指導要領解説 体育編 第1・2学年 B 器械・器具を使っての運動遊び、第3〜6学年 B 器械運動

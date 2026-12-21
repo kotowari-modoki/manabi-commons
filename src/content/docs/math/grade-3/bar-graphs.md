@@ -2,7 +2,7 @@
 title: 調べたことを表とぼうグラフにしよう
 description: クラスで遊びを一つ選ぶなら？ 答えを整理して、人数をくらべられるぼうグラフをかこう。
 learning_context:
-  grade: 小学3年生
+  grade: 小学3年
   subject: 算数
   unit: 調査を表と棒グラフに表す
   curriculum_ref: 小学校学習指導要領（平成29年告示）算数 第3学年 D(1) 表と棒グラフ

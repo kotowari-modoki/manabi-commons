@@ -2,7 +2,7 @@
 title: □に入る数を見つけよう
 description: わからない数を□にしてお話を式にしよう。かけ算とわり算を行き来すると、□の数が見えてくるよ。
 learning_context:
-  grade: 小学3年生
+  grade: 小学3年
   subject: 算数
   unit: □を使った式と乗除の関係
   curriculum_ref: 小学校学習指導要領（平成29年告示）算数 第3学年 A(7) 数量の関係を表す式、A(4) 除法

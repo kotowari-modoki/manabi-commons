@@ -4,7 +4,7 @@
 title: 文字を使った式と数量の関係
 description: カードの枚数と代金を文字で表し、一つの式から買い方を読み取ろう。
 learning_context:
-  grade: 小学6年生
+  grade: 小学6年
   subject: 算数
   unit: 文字を使った式と数量の関係
   curriculum_ref: 小学校学習指導要領（平成29年告示）算数 第6学年 A(2) 文字を用いた式

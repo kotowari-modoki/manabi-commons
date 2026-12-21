@@ -4,7 +4,7 @@ description: 二つ折りの画用紙をはさみで切って、色の重なり�
 sidebar:
   order: 1.1
 learning_context:
-  grade: 小学3〜4年が中心（1〜2年・5〜6年向けの進め方あり）
+  grade: 小学3〜4年
   subject: 図画工作
   unit: 光を通す材料の形と色を生かした工作
   curriculum_ref: "小学校学習指導要領（平成29年告示）図画工作 第3学年及び第4学年 A表現 (1)イ・(2)イ"

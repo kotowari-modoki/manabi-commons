@@ -4,7 +4,7 @@ description: キャベツの葉を二通りの方法で調理して、道具、�
 sidebar:
   order: 5
 learning_context:
-  grade: 小学5・6年生
+  grade: 小学5〜6年
   subject: 家庭科
   unit: 調理の計画・用具の扱いとゆでる・いためる調理
   curriculum_ref: 小学校学習指導要領（平成29年告示）第2章第8節 家庭 B(2) 調理の基礎 ア(ア)〜(エ)、イ

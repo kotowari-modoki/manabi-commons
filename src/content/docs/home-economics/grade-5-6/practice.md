@@ -4,7 +4,7 @@ description: 探し物の記録を手がかりに、くらしの困りごとを�
 sidebar:
   order: 3
 learning_context:
-  grade: 小学5・6年生
+  grade: 小学5〜6年
   subject: 家庭科
   unit: 生活の課題を選び、計画・実践・振り返りをする
   curriculum_ref: 小学校学習指導要領（平成29年告示）第2章第8節 家庭 A(4) 家族・家庭生活についての課題と実践

@@ -4,7 +4,7 @@ description: なかよしの二人が、昼の放送について別々の案を�
 sidebar:
   order: 7
 learning_context:
-  grade: 小3〜6
+  grade: 小学3〜6年
   subject: 特別の教科 道徳
   unit: 友達と意見が違うときの信頼と相互理解
   curriculum_ref: 小学校学習指導要領（平成29年告示）第3章 第2　B　相互理解、寛容（第3・4学年(10)、第5・6学年(11)）・友情、信頼（第3・4学年(9)、第5・6学年(10)）

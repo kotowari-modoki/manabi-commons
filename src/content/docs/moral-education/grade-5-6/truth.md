@@ -4,7 +4,7 @@ description: 図書室の利用を調べた二人が、予想と合わないメ�
 sidebar:
   order: 4
 learning_context:
-  grade: 小5〜6
+  grade: 小学5〜6年
   subject: 特別の教科 道徳
   unit: 疑問を大切にし、よりよい考えを求める
   curriculum_ref: 小学校学習指導要領（平成29年告示）第3章 第2　A　真理の探究

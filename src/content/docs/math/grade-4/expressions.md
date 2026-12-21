@@ -2,7 +2,7 @@
 title: 計算のじゅんじょと式の読み方
 description: 買い物の式を読んで、何をひとまとまりにして計算したのか説明しよう。
 learning_context:
-  grade: 小学4年生
+  grade: 小学4年
   subject: 算数
   unit: 計算のじゅんじょと式の読み方
   curriculum_ref: 小学校学習指導要領（平成29年告示）算数 第4学年 A(6) 数量の関係を表す式・A(7) 四則に関して成り立つ性質
@@ -16,7 +16,7 @@ review:
   age_level_review: required
 content_status:
   claim_status: tentative
-  update_note: 買い物の式を読んで、何をひとまとまりにして計算したのか説明しよう。
+  update_note: 「計算のじゅんじょと式の読み方」を扱う小学4年向けの新規教材。
 sidebar:
   order: 90
 ---

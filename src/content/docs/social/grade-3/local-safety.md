@@ -18,7 +18,8 @@ review:
   age_level_review: required
 content_status:
   claim_status: tentative
-  related_pages: [/social/field-trip-notebook/]
+  related_pages:
+    - /social/field-trip-notebook/
   update_note: 初版。緊急時の連絡と、ふだんの防火・交通安全・見守りの協力を扱う。2026-12-21 タイトルの「連携」は3年生には難しく、見出しにはルビを付けられないため「協力」に言いかえた。見出しの「資料イ」を「しりょうア」と同じひらがなにそろえ、本文の「資料」の初出にルビを付けた。 2026-12-21 学年より上の漢字の本文の初出にルビを付けた（T382 ルビ）。本文の説明は変えていない。
 sidebar:
   order: 40

@@ -4,7 +4,7 @@ description: 朝の支度を時間表にして、できるようになったこ�
 sidebar:
   order: 1
 learning_context:
-  grade: 小学5・6年生
+  grade: 小学5〜6年
   subject: 家庭科
   unit: 自分の成長と家庭を支える仕事・生活時間
   curriculum_ref: 小学校学習指導要領（平成29年告示）第2章第8節 家庭 A(1) 自分の成長と家族・家庭生活、A(2) 家庭生活と仕事

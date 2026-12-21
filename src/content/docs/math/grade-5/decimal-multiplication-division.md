@@ -4,7 +4,7 @@
 title: 小数のかけ算・わり算の意味と計算
 description: 1 mの重さから0.6 mの重さを考え、小数をかける式と小数でわる式をつなぎます。
 learning_context:
-  grade: 小学5年生
+  grade: 小学5年
   subject: 算数
   unit: 小数のかけ算・わり算の意味と計算
   curriculum_ref: 小学校学習指導要領（平成29年告示）算数 第5学年 A(3) 小数の乗法、除法

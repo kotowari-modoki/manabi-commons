@@ -4,7 +4,7 @@
 title: 比例・反比例の表・式・グラフ
 description: 水を入れる速さ・時間・水の量のうち一つを固定し、残りの二つの関係を表、式、グラフで調べよう。
 learning_context:
-  grade: 小学6年生
+  grade: 小学6年
   subject: 算数
   unit: 比例・反比例の表・式・グラフ
   curriculum_ref: 小学校学習指導要領（平成29年告示）算数 第6学年 C(1) 比例（反比例を含む）

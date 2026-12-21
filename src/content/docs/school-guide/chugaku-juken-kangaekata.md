@@ -3,6 +3,14 @@ title: 中学受験を考えるときに大切なこと
 description: 小学4年生から6年生の子どもと保護者に向けて、中学受験を合否だけでなく、学び方・生活・気持ちの整え方から考えるためのページです。
 sidebar:
   order: 3
+review:
+  ai_process: [structure, synthesize]
+  confidence: medium
+  human_review: required
+  age_level_review: required
+content_status:
+  claim_status: tentative
+  update_note: 2026-12 に review を付けた。本文の参考の節は観点の説明だけで、資料名と該当箇所をたどれないため source_ref は空のまま。出典の確認が必要（T353）。
 ---
 
 > このページは、小学4年生から6年生の子どもと保護者が、中学受験との向き合い方を落ち着いて考えるための読みものです。

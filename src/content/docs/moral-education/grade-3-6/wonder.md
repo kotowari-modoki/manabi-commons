@@ -4,7 +4,7 @@ description: 自然教室の夜、雲から月が出てきた一しゅん。写�
 sidebar:
   order: 14
 learning_context:
-  grade: 小3〜6
+  grade: 小学3〜6年
   subject: 特別の教科 道徳
   unit: 美しさや人の力を超えるものに心を動かされた経験
   curriculum_ref: 小学校学習指導要領（平成29年告示）第3章 第2　D　感動、畏敬の念（第3・4学年(20)、第5・6学年(21)）

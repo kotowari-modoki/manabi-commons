@@ -4,7 +4,7 @@
 title: 分数と整数・小数の関係と商の表し方
 description: 3 mのリボンを4人で分けて、わり算・分数・小数が同じ長さを表すことを確かめます。
 learning_context:
-  grade: 小学5年生
+  grade: 小学5年
   subject: 算数
   unit: 分数と整数・小数の関係と商の表し方
   curriculum_ref: 小学校学習指導要領（平成29年告示）算数 第5学年 A(4) 分数の意味と表し方

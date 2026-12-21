@@ -18,7 +18,7 @@ review:
 content_status:
   claim_status: tentative
   related_pages:
-    - japanese
+    - /japanese/
   update_note: 2026-12-21 「つつ」「やうやう」の問いに答えと考え方を加えた（折りたたみ、T385）。本文の説明は変えていない。
 sidebar:
   order: 130

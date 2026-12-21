@@ -4,10 +4,12 @@ description: 中学校の国語で大切にすることを、中学生にもわ�
 sidebar:
   order: 5
 review:
-  ai_process:
-    - rewrite
+  source_ref:
+    - "文部科学省「中学校学習指導要領（平成29年告示）解説 国語編」 https://www.mext.go.jp/component/a_menu/education/micro_detail/__icsFiles/afieldfile/2019/03/18/1387018_002.pdf"
+  ai_process: [summarize, rewrite]
   confidence: high
   human_review: required
+  age_level_review: required
 content_status:
   claim_status: tentative
   update_note: "2026-12-21: 「3つの柱」を「話すこと・聞くこと」「書くこと」「読むこと」の意味で使っていたため、見出しと説明を「3つの領域」に直した。学習指導要領の「3つの柱」は資質・能力（知識及び技能／思考力、判断力、表現力等／学びに向かう力、人間性等）を指すことを書き足した。サイドバーの順番が百人一首のページと重なっていたため、order を 3 から 5 にした。"

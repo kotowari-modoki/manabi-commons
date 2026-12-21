@@ -4,7 +4,7 @@ description: 絵をよく見るのが得意な子が、一年生に絵本を読�
 sidebar:
   order: 3
 learning_context:
-  grade: 小3〜6
+  grade: 小学3〜6年
   subject: 特別の教科 道徳
   unit: 自分のよさを伸ばし、目標に向かう
   curriculum_ref: 小学校学習指導要領（平成29年告示）第3章 第2　A　個性の伸長（第3・4学年(4)、第5・6学年(4)）・希望と勇気、努力と強い意志（第3・4学年(5)、第5・6学年(5)）
