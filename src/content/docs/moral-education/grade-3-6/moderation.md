@@ -4,7 +4,7 @@ description: 作りかけの積み木の町を前に、遊びを続けたい気�
 sidebar:
   order: 2
 learning_context:
-  grade: 小3〜6
+  grade: 小学3〜6年
   subject: 特別の教科 道徳
   unit: 自分の生活を見直し、節度ある選択を考える
   curriculum_ref: 小学校学習指導要領（平成29年告示）第3章 第2　A　節度、節制（第3・4学年(3)、第5・6学年(3)）

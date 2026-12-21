@@ -4,7 +4,7 @@ description: 共用の棚を例に、物の置き場所と、汚れに合った�
 sidebar:
   order: 10
 learning_context:
-  grade: 小学5・6年生
+  grade: 小学5〜6年
   subject: 家庭科
   unit: 整理・整頓と清掃で住まいを整える
   curriculum_ref: 小学校学習指導要領（平成29年告示）第2章第8節 家庭 B(6) 快適な住まい方

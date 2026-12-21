@@ -3,9 +3,16 @@ title: 小学校の外国語って何を学ぶの？
 description: 小学校の外国語活動と外国語で学ぶことを、小学生にもわかる言葉でまとめたページです。
 sidebar:
   order: 1
+review:
+  source_ref:
+    - "文部科学省『小学校学習指導要領（平成29年告示）解説 外国語活動・外国語編』 https://www.mext.go.jp/content/20220614-mxt_kyoiku02-100002607_11.pdf"
+  ai_process: [summarize, rewrite]
+  confidence: medium
+  human_review: required
+  age_level_review: required
+content_status:
+  update_note: 2026-12 に参考の節の見出しを「参考にした資料」にそろえた（T354）。
 ---
-
-# 小学校の外国語って何を学ぶの？
 
 小学校の外国語の時間は、むずかしい文法を暗記する時間ではありません。
 いちばん大切なのは、**外国語を使って「伝えてみよう」「聞いてみよう」**と思えることです。
@@ -86,7 +93,7 @@ sidebar:
 
 そんな気もちが育つように、外国語の学習は作られています。
 
-## このページのもとにした資料
+## 参考にした資料
 
 - 文部科学省『小学校学習指導要領（平成29年告示）解説 外国語活動・外国語編』
   - 主に参照した内容:

@@ -4,7 +4,7 @@ description: 雨の日の入り口で、かさ立ての番号が読めません�
 sidebar:
   order: 9
 learning_context:
-  grade: 小3〜6
+  grade: 小学3〜6年
   subject: 特別の教科 道徳
   unit: みんなのために働く意味と支え合い
   curriculum_ref: 小学校学習指導要領（平成29年告示）第3章 第2　C　勤労、公共の精神（第3・4学年(13)、第5・6学年(14)）

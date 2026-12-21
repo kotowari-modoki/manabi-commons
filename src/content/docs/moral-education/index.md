@@ -4,7 +4,7 @@ description: 小学校3〜6年生が、身近な物語を読みながら自分�
 sidebar:
   order: 0
 learning_context:
-  grade: 小3〜6
+  grade: 小学3〜6年
   subject: 特別の教科 道徳
   unit: 道徳
   curriculum_ref: 小学校学習指導要領（平成29年告示）第3章 第2　A・B・C・D

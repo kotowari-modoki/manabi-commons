@@ -4,7 +4,7 @@ description: 食事の片付けと地域の交流会を例に、相手の希望�
 sidebar:
   order: 2
 learning_context:
-  grade: 小学5・6年生
+  grade: 小学5〜6年
   subject: 家庭科
   unit: 仕事の分担と家族・地域の人との協力
   curriculum_ref: 小学校学習指導要領（平成29年告示）第2章第8節 家庭 A(2) 家庭生活と仕事、A(3) 家族や地域の人々との関わり

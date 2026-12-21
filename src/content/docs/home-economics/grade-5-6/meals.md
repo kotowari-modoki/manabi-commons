@@ -4,7 +4,7 @@ description: 食事が体や心、くらしにどのように役立つかを考�
 sidebar:
   order: 4
 learning_context:
-  grade: 小学5・6年生
+  grade: 小学5〜6年
   subject: 家庭科
   unit: 食事の役割と楽しく食べる工夫
   curriculum_ref: 小学校学習指導要領（平成29年告示）第2章第8節 家庭 B(1) 食事の役割

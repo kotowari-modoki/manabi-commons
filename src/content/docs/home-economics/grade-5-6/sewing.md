@@ -4,7 +4,7 @@ description: なみ縫い、ボタン付け、ミシンの直線縫いを使い�
 sidebar:
   order: 9
 learning_context:
-  grade: 小学5・6年生
+  grade: 小学5〜6年
   subject: 家庭科
   unit: 手縫い・ボタン付けとミシンによる布の製作
   curriculum_ref: 小学校学習指導要領（平成29年告示）第2章第8節 家庭 B(5) 生活を豊かにするための布を用いた製作、B(4) 衣服の着用と手入れ

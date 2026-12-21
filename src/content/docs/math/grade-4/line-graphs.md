@@ -2,7 +2,7 @@
 title: 折れ線グラフで変わり方を読み表そう
 description: 気温を点で表し、線の向きと傾きから、いつ、どれだけ変わったかを読み取ろう。
 learning_context:
-  grade: 小学4年生
+  grade: 小学4年
   subject: 算数
   unit: 折れ線グラフで変わり方を読み表そう
   curriculum_ref: 小学校学習指導要領（平成29年告示）算数 第4学年 D(1) データの分類整理
@@ -16,8 +16,9 @@ review:
   age_level_review: required
 content_status:
   claim_status: tentative
-  related_pages: [/science/grade-5/forecasts/]
-  update_note: 気温を点で表し、線の向きと傾きから、いつ、どれだけ変わったかを読み取ろう。 2026-12-22 T316：ページの最後に、5年理科「雲の動きと天気の予想」で記録を読んで予想をたしかめる活動への案内を一文追加した（この単元の説明は変えていない）。
+  related_pages:
+    - /science/grade-5/forecasts/
+  update_note: 「折れ線グラフで変わり方を読み表そう」を扱う小学4年向けの新規教材。 2026-12-22 T316：ページの最後に、5年理科「雲の動きと天気の予想」で記録を読んで予想をたしかめる活動への案内を一文追加した（この単元の説明は変えていない）。
 sidebar:
   order: 20
 ---

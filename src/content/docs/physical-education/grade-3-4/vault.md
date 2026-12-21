@@ -2,7 +2,7 @@
 title: 跳び箱運動の基本と安全な場の使い方
 description: 待つ場所と着地する場所を見分け、開脚跳びの踏切り、手のつき方、着地を学びます。
 learning_context:
-  grade: 小学校3・4年生
+  grade: 小学3〜4年
   subject: 体育
   unit: 跳び箱運動の基本と安全な場の使い方
   curriculum_ref: 小学校学習指導要領（平成29年告示）体育 第3学年及び第4学年 B 器械運動（1）ウ

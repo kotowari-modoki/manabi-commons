@@ -2,7 +2,7 @@
 title: 小数で表そう — 0.1がいくつ分？
 description: 1 Lにたりない水のかさを小数で表し、0.1のまとまりを数えてたしたりひいたりしよう。
 learning_context:
-  grade: 小学3年生
+  grade: 小学3年
   subject: 算数
   unit: 小数の意味と十分の一の位の加減
   curriculum_ref: 小学校学習指導要領（平成29年告示）算数 第3学年 A(5) 小数の意味と表し方

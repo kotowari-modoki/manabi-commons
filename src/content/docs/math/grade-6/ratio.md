@@ -4,7 +4,7 @@
 title: 比と比の値・等しい比の利用
 description: 色水を混ぜる場面で、比の順番と比の値を確かめ、全体の量からそれぞれの量を求めよう。
 learning_context:
-  grade: 小学6年生
+  grade: 小学6年
   subject: 算数
   unit: 比と比の値・等しい比の利用
   curriculum_ref: 小学校学習指導要領（平成29年告示）算数 第6学年 C(2) 比
@@ -18,7 +18,7 @@ review:
   age_level_review: required
 content_status:
   claim_status: tentative
-  update_note: 小学6年生向けの新規単元教材。
+  update_note: 小学6年生向けの新規単元教材。2026-12 に答えの折りたたみの見出しを「答えと考え方」にそろえた（T354）。
 sidebar:
   order: 40
 ---
@@ -47,7 +47,7 @@ sidebar:
 3. 黄色と青を3：5にして、合わせて320 mL作ります。それぞれ何 mLですか。
 
 <details>
-<summary>答えと考え方を見る</summary>
+<summary>答えと考え方</summary>
 
 1. **3：4、比の値は3/4**。45と60をどちらも15でわります。
 2. **60 mL**。青の3こ分が90 mLなので、1こ分は30 mL。黄色は2こ分です。

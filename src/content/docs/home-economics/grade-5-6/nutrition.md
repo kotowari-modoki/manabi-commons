@@ -4,7 +4,7 @@ description: 食品の主な働きを手がかりに、ごはんに合わせる�
 sidebar:
   order: 7
 learning_context:
-  grade: 小学5・6年生
+  grade: 小学5〜6年
   subject: 家庭科
   unit: 食品の栄養と一食分の献立づくり
   curriculum_ref: 小学校学習指導要領（平成29年告示）第2章第8節 家庭 B(3) 栄養を考えた食事

@@ -4,7 +4,7 @@ description: 町のお祭りのおどりを発表会でおどることになっ�
 sidebar:
   order: 12
 learning_context:
-  grade: 小3〜6
+  grade: 小学3〜6年
   subject: 特別の教科 道徳
   unit: 郷土の伝統と文化を大切にする
   curriculum_ref: 小学校学習指導要領（平成29年告示）第3章 第2　C　伝統と文化の尊重、国や郷土を愛する態度（第3・4学年(16)、第5・6学年(17)）

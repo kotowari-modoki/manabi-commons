@@ -4,7 +4,7 @@ description: 小学校の国語で大切にすることを、小学生にもわ�
 sidebar:
   order: 1
 learning_context:
-  grade: 小学生
+  grade: 小学3〜6年
   subject: 国語
 review:
   ai_process: [structure]

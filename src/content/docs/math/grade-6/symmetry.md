@@ -4,7 +4,7 @@
 title: 線対称と点対称・対称な図形の作図
 description: 方眼の上で点を写し、折って重なる形と半回転で重なる形をかき分けよう。
 learning_context:
-  grade: 小学6年生
+  grade: 小学6年
   subject: 算数
   unit: 線対称と点対称・対称な図形の作図
   curriculum_ref: 小学校学習指導要領（平成29年告示）算数 第6学年 B(1) 縮図や拡大図、対称な図形

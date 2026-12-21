@@ -21,10 +21,10 @@ review:
 content_status:
   claim_status: tentative
   related_pages:
-    - japanese/grade-3-4/reading
-    - japanese/grade-3-4/dictionaries
-    - japanese/grade-3/library-shelves
-    - japanese/grade-3-4/citations
+    - /japanese/grade-3-4/reading/
+    - /japanese/grade-3-4/dictionaries/
+    - /japanese/grade-3/library-shelves/
+    - /japanese/grade-3-4/citations/
   update_note: 2026-12-22 新規教材（T307）。架空の百科事典・図鑑で、目次（まとまり）とさくいん（決まった言葉・→による参照先）を使い分け、図鑑との使い分けと記録・司書への相談までを一巡させた。書名・巻・ページ・さくいんの書き方は架空。タンポポの「わた毛」を「かんもう（冠毛）」、そう果を「たね」と書いた言いかえ、タンポポとノゲシの見分けの簡略化、実在の事典とのつくりのちがいについて人間レビューが必要。
 sidebar:
   order: 122

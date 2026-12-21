@@ -2,7 +2,7 @@
 title: 分数で長さを表そう
 description: 1 mを同じ長さに分けてものさしを作ろう。分数のたし算やひき算にも使えるよ。
 learning_context:
-  grade: 小学3年生
+  grade: 小学3年
   subject: 算数
   unit: 分数を量として表す・同じ分母の簡単な加減
   curriculum_ref: 小学校学習指導要領（平成29年告示）算数 第3学年 A(6) 分数の意味と表し方

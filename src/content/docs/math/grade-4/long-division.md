@@ -2,7 +2,7 @@
 title: 2けたでわる筆算と商の見当
 description: ひとまず立てた商を、かけ算とあまりの大きさで確かめよう。
 learning_context:
-  grade: 小学4年生
+  grade: 小学4年
   subject: 算数
   unit: 2けたでわる筆算と商の見当
   curriculum_ref: 小学校学習指導要領（平成29年告示）算数 第4学年 A(3) 整数の除法
@@ -16,7 +16,8 @@ review:
   age_level_review: required
 content_status:
   claim_status: tentative
-  related_pages: [math/sho4-hissan-practice]
+  related_pages:
+    - /math/sho4-hissan-practice/
   update_note: 既存の筆算練習の1けたでわる例に続けて、2けたでわるときの商の見当と直し方を扱う補完教材。2026-12 に練習問題を2問から8問に増やし、商が2けた・商に0が立つ場合・あまりを考える文章題を加えた（T342）。
 sidebar:
   order: 40

@@ -18,8 +18,8 @@ review:
 content_status:
   claim_status: tentative
   related_pages:
-    - japanese/hyakunin-isshu
-    - japanese/hyakunin-isshu-complete
+    - /japanese/hyakunin-isshu/
+    - /japanese/hyakunin-isshu-complete/
   update_note: 既存の百人一首紹介と歌の一覧を生かし、俳句との読み比べと創作を別ページで補う。2026-12-21 七・七で変わる見え方の問いに答えと考え方を、創作に振り返りの観点と記述例を加えた（折りたたみ、T385）。本文の説明は変えていない。
 sidebar:
   order: 50

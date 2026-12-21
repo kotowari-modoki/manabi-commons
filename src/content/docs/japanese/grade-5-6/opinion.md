@@ -19,7 +19,8 @@ review:
   age_level_review: required
 content_status:
   claim_status: tentative
-  related_pages: [ai-zemi/unit-future-report]
+  related_pages:
+    - /ai-zemi/unit-future-report/
   update_note: "練習用の調査記録から必要な一文を引用し、根拠が支える範囲に合わせて意見文を書き直します。（新規教材）2026-12-21 見出しに付けていた読みがな（かっこ書き）を外した（T388）。「推敲」の読みは本文の初出（「推敲とは」）に移した。説明の内容は変えていない。"
 ---
 

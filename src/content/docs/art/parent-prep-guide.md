@@ -3,9 +3,15 @@ title: 保護者のための準備ガイド
 description: 小学生のおうちアート活動を安心してサポートするための道具・場所・声かけのガイドです。
 sidebar:
   order: 3
+review:
+  ai_process: [structure, synthesize]
+  confidence: medium
+  human_review: required
+  safety_review: required
+content_status:
+  claim_status: tentative
+  update_note: 2026-12 に review を付けた。本文に参考資料の記載がなく、もとにした資料が分からないため source_ref は空のまま。出典の確認が必要（T353）。
 ---
-
-# 保護者のための準備ガイド
 
 「絵の具を出すと汚れそう」「何を用意すればいいかわからない」という保護者のかたに向けて、
 おうちアートを気軽に始めるためのヒントをまとめました。

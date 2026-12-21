@@ -2,7 +2,7 @@
 title: 大きな数のたし算とひき算
 description: 位をそろえて3けた・4けたの筆算をしよう。暗算では十のまとまりを作って考えよう。
 learning_context:
-  grade: 小学3年生
+  grade: 小学3年
   subject: 算数
   unit: 3桁・4桁のたし算とひき算の筆算・暗算
   curriculum_ref: 小学校学習指導要領（平成29年告示）算数 第3学年 A(2) 加法、減法

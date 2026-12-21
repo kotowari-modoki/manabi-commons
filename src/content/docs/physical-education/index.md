@@ -4,7 +4,7 @@ description: 小学生向けに、体を安全に動かすためのコツをま�
 sidebar:
   order: 1
 learning_context:
-  grade: 小学生
+  grade: 小学3〜6年
   subject: 体育
 review:
   ai_process: [structure]
@@ -14,8 +14,6 @@ review:
 content_status:
   update_note: 2026-12-21 学年ごとの単元ページへのリンク一覧（単元の一覧）を追加。リンクの文字は各ページのタイトル、並び順はサイドバーと同じ。中学で習う漢字にはリスト内の初出でルビを付けた。それまでの説明文は変えていない。
 ---
-
-# 体育
 
 体育では、できるようになることだけでなく、
 

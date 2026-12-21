@@ -16,7 +16,8 @@ review:
   age_level_review: required
 content_status:
   claim_status: tentative
-  related_pages: [/manabi-commons/music/gakufu-no-renshuu/]
+  related_pages:
+    - /music/gakufu-no-renshuu/
   update_note: "既存の個人練習を発展させ、二つのパートが互いに聴いて演奏を調整する補完教材を追加。 2026-12-21 T344 ルビ：小学校で習わない漢字の本文初出にルビを追加（説明は変えていない）。2026-12-21 振り返りの観点と記述例（答えのある問いには答えと考え方）を折りたたみで加えた（T389）。本文の説明は変えていない。"
 sidebar:
   order: 20

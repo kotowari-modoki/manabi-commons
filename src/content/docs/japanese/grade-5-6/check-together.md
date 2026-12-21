@@ -19,7 +19,9 @@ review:
   age_level_review: required
 content_status:
   claim_status: tentative
-  related_pages: [japanese/grade-5-6/register, school-guide/machigai-no-uketorikata]
+  related_pages:
+    - /japanese/grade-5-6/register/
+    - /school-guide/machigai-no-uketorikata/
   update_note: 敬語や指摘を受けたときの教材を補い、違いに気づいた側が確認を頼む練習を追加。自分を責めたり、直接伝える義務を感じたりしない表現か要確認。
 sidebar:
   order: 2.5

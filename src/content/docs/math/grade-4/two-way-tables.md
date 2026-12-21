@@ -2,7 +2,7 @@
 title: 二つの見方で分けて表に整理しよう
 description: 一つひとつの記録を行と列が出会う場所に入れて、組み合わせの数を調べよう。
 learning_context:
-  grade: 小学4年生
+  grade: 小学4年
   subject: 算数
   unit: 二つの見方で分けて表に整理しよう
   curriculum_ref: 小学校学習指導要領（平成29年告示）算数 第4学年 D(1) データの分類整理
@@ -16,7 +16,7 @@ review:
   age_level_review: required
 content_status:
   claim_status: tentative
-  update_note: 一つひとつの記録を行と列が出会う場所に入れて、組み合わせの数を調べよう。
+  update_note: 「二つの見方で分けて表に整理しよう」を扱う小学4年向けの新規教材。
 sidebar:
   order: 30
 ---

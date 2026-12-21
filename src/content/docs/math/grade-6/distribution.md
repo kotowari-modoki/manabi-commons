@@ -4,7 +4,7 @@
 title: 代表値・度数分布と集団の比較
 description: 平均が同じ二組の記録を、中央値・最頻値・ドットプロット・度数分布表・柱状グラフでくらべよう。
 learning_context:
-  grade: 小学6年生
+  grade: 小学6年
   subject: 算数
   unit: 代表値・度数分布と集団の比較
   curriculum_ref: 小学校学習指導要領（平成29年告示）算数 第6学年 D(1) データの考察
@@ -18,8 +18,9 @@ review:
   age_level_review: required
 content_status:
   claim_status: tentative
-  related_pages: [/ai-zemi/unit-graph-detective/]
-  update_note: 小学6年生向けの新規単元教材。2026-12 に、指導要領の第6学年で扱う柱状グラフ（ヒストグラム）の説明と図、練習1問を追加した（T343）。
+  related_pages:
+    - /ai-zemi/unit-graph-detective/
+  update_note: 小学6年生向けの新規単元教材。2026-12 に、指導要領の第6学年で扱う柱状グラフ（ヒストグラム）の説明と図、練習1問を追加した（T343）。2026-12 に答えの折りたたみの見出しを「答えと考え方」にそろえた（T354）。
 sidebar:
   order: 110
 ---
@@ -76,7 +77,7 @@ A組の「2回以上4回未満」は4人なので、横の目もりの2から4�
 4. A組の柱状グラフで、いちばん高い柱はどの階級で、何人を表していますか。その柱には、何回入った人が何人ずつふくまれていますか。
 
 <details>
-<summary>答えと考え方を見る</summary>
+<summary>答えと考え方</summary>
 
 1. **B組**。4回以上の階級の人数をたすと、A組は1 + 0 + 1 = 2人、B組は3 + 1 + 0 = 4人です。
 2. **A組**。ドットプロットのいちばん右の点を見ると9回です。最初の記録の表でもわかります。度数分布表だけでは8回と9回を区別できません。

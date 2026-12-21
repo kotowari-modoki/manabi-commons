@@ -3,6 +3,15 @@ title: 小学校の学びのやくそく
 description: 小学校でどんなことを大切にして学ぶのかを、やさしいことばでまとめたページです。
 sidebar:
   order: 1
+review:
+  source_ref:
+    - "文部科学省「小学校学習指導要領（平成29年告示）解説 総則編」付録2 第1章 総則 https://www.mext.go.jp/content/20230308-mxt_kyoiku02-100002607_001.pdf"
+  ai_process: [summarize, rewrite]
+  confidence: medium
+  human_review: required
+  age_level_review: required
+content_status:
+  update_note: 2026-12 に参考の節の見出しを「参考にした資料」にそろえた（T354）。
 ---
 
 > このページは、先生たちが学校づくりに使う「小学校学習指導要領 総則」を、小学生にもわかりやすいことばでまとめたものです。
@@ -103,7 +112,7 @@ sidebar:
 学校で学ぶことには、ひとつひとつ意味があります。
 「なぜこれを勉強するのかな」と思ったときは、このページを思い出してみてください。
 
-## このページのもとにした資料
+## 参考にした資料
 
 - 対象学年: 小学校全学年
 - 対応する項目: 文部科学省「小学校学習指導要領（平成29年告示）解説 総則編」付録2 第1章 総則（第1から第6）

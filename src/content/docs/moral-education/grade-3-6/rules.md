@@ -4,7 +4,7 @@ description: 公園の「ボール遊びは広場だけ」という看板。だ�
 sidebar:
   order: 7.5
 learning_context:
-  grade: 小3〜6
+  grade: 小学3〜6年
   subject: 特別の教科 道徳
   unit: きまりの意味を考えて、みんなの場所を使う
   curriculum_ref: 小学校学習指導要領（平成29年告示）第3章 第2　C　規則の尊重（第3・4学年(11)、第5・6学年(12)）

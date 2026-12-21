@@ -17,7 +17,7 @@ review:
 content_status:
   claim_status: tentative
   related_pages:
-    - japanese
+    - /japanese/
   update_note: "2026-12-21 見出しに付けていた読みがな（かっこ書き）を外した（T388）。「毛筆」は3年までに習う漢字なので、本文には読みを足していない。説明の内容は変えていない。"
 sidebar:
   order: 140

@@ -2,7 +2,7 @@
 title: 小数の位取りと計算
 description: 0.01がいくつ分かを手がかりに、小数のたし算・ひき算と整数を使うかけ算・わり算を考えよう。
 learning_context:
-  grade: 小学4年生
+  grade: 小学4年
   subject: 算数
   unit: 小数の位取りと計算
   curriculum_ref: 小学校学習指導要領（平成29年告示）算数 第4学年 A(4) 小数の仕組みとその計算
@@ -16,7 +16,8 @@ review:
   age_level_review: required
 content_status:
   claim_status: tentative
-  related_pages: [math/sho4-hissan-practice]
+  related_pages:
+    - /math/sho4-hissan-practice/
   update_note: 既存の筆算練習を位取りから補う。小数に整数をかける・小数を整数でわる計算は小4、乗数・除数が小数の場合は小5と明示した。
 sidebar:
   order: 60

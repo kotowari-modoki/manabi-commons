@@ -2,7 +2,7 @@
 title: 事故・犯罪によるけがの防止と簡単な手当
 description: 通学路や校内の危険を予想し、助けの求め方と、軽いけがで自分にできる手当を確かめます。
 learning_context:
-  grade: 小学校5年生
+  grade: 小学5年
   subject: 体育
   unit: 事故・犯罪によるけがの防止と簡単な手当
   curriculum_ref: 小学校学習指導要領（平成29年告示）第2章第9節 体育 第5学年及び第6学年 G 保健 (2) けがの防止
@@ -18,7 +18,7 @@ review:
   age_level_review: required
 content_status:
   claim_status: tentative
-  update_note: 事故・犯罪の予防と、軽いけがの手当・救急要請の場面を追加。 2026-12-21 T344 ルビ：小学校で習わない漢字の本文初出にルビを追加（説明は変えていない）。
+  update_note: 事故・犯罪の予防と、軽いけがの手当・救急要請の場面を追加。 2026-12-21 T344 ルビ：小学校で習わない漢字の本文初出にルビを追加（説明は変えていない）。2026-12 に参考の節の見出しを「参考にした資料」にそろえた（T354）。
 sidebar:
   order: 20
 ---
@@ -52,7 +52,7 @@ sidebar:
 
 **教室で試そう。** 一人は助けを呼ぶ役、一人は聞く役です。<ruby>架空<rt>かくう</rt></ruby>の校内地図で場所を選び、聞いた人がその場所を指せるように伝えてみよう。
 
-## 参考資料
+## 参考にした資料
 
 - [文部科学省『小学校学習指導要領（平成29年告示）解説 体育編』](https://www.mext.go.jp/content/20240918-mxt_kyoiku01-100002607.pdf)
 - [<ruby>横浜<rt>よこはま</rt></ruby>市「救命処置以外の応急手当」](https://www.city.yokohama.lg.jp/bousai-kyukyu-bohan/kyukyu/okyu/20130314173519.html)

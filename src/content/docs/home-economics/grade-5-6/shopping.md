@@ -4,7 +4,7 @@ description: 巾着袋のひもを選び、売り買いの約束を考えよう�
 sidebar:
   order: 12
 learning_context:
-  grade: 小学5・6年生
+  grade: 小学5〜6年
   subject: 家庭科
   unit: 予算・表示・選び方と売買の仕組み
   curriculum_ref: 小学校学習指導要領（平成29年告示）第2章第8節 家庭 C(1) 物や金銭の使い方と買物

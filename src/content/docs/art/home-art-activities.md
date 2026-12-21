@@ -3,9 +3,16 @@ title: おうちでできるアート活動
 description: 小学生が家でできる図工の延長アート活動を学年別に紹介します。特別な道具がなくても楽しめるものを中心にまとめました。
 sidebar:
   order: 2
+review:
+  ai_process: [structure, synthesize]
+  confidence: medium
+  human_review: required
+  safety_review: required
+  age_level_review: required
+content_status:
+  claim_status: tentative
+  update_note: 2026-12 に review を付けた。本文に参考資料の記載がなく、もとにした資料が分からないため source_ref は空のまま。出典の確認が必要（T353）。
 ---
-
-# おうちでできるアート活動
 
 学校の図工で学んだことを、家でも続けてみましょう。
 

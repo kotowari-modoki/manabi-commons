@@ -16,7 +16,7 @@ review:
 content_status:
   claim_status: tentative
   related_pages:
-    - japanese
+    - /japanese/
 sidebar:
   order: 60
 ---

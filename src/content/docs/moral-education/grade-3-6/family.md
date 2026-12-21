@@ -4,7 +4,7 @@ description: 夕ごはんの前、テーブルいっぱいに広げた絵をど�
 sidebar:
   order: 10
 learning_context:
-  grade: 小3〜6
+  grade: 小学3〜6年
   subject: 特別の教科 道徳
   unit: 家庭を支える関わりを考える
   curriculum_ref: 小学校学習指導要領（平成29年告示）第3章 第2　C　家族愛、家庭生活の充実（第3・4学年(14)、第5・6学年(15)）

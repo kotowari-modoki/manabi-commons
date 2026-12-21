@@ -4,7 +4,7 @@ description: 小学校の理科で3年生から6年生までに学ぶ内容を�
 sidebar:
   order: 1
 learning_context:
-  grade: 小学3〜6年生
+  grade: 小学3〜6年
   subject: 理科
 review:
   ai_process: [structure]

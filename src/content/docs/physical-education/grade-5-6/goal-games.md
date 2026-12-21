@@ -2,7 +2,7 @@
 title: ゴール型で空間を生かすチームの作戦
 description: サッカーをもとにした少人数のゲームで、パスが通る場所を見つけ、作戦を試します。
 learning_context:
-  grade: 小学校5・6年生
+  grade: 小学5〜6年
   subject: 体育
   unit: ゴール型で空間を生かすチームの作戦
   curriculum_ref: 小学校学習指導要領（平成29年告示）第2章第9節 体育 第5学年及び第6学年 E ボール運動 (1)ア、(2)
@@ -17,7 +17,7 @@ review:
   age_level_review: required
 content_status:
   claim_status: tentative
-  update_note: ゴール型のボールを持たないときの動きとチームの作戦を追加。 2026-12-21 T344 ルビ：小学校で習わない漢字の本文初出にルビを追加（説明は変えていない）。
+  update_note: ゴール型のボールを持たないときの動きとチームの作戦を追加。 2026-12-21 T344 ルビ：小学校で習わない漢字の本文初出にルビを追加（説明は変えていない）。2026-12 に参考の節の見出しを「参考にした資料」にそろえた（T354）。
 sidebar:
   order: 70
 ---
@@ -47,7 +47,7 @@ sidebar:
 
 先生と地面やゴールの固定、<ruby>壁<rt>かべ</rt></ruby>までの<ruby>余裕<rt>よゆう</rt></ruby>、使うボールを確認します。体を<ruby>押<rt>お</rt></ruby>す、足をかける、<ruby>滑<rt>すべ</rt></ruby>り<ruby>込<rt>こ</rt></ruby>むプレーはしません。ボールが別のコートに出たら追わず、先生の合図で再開します。だれかが<ruby>倒<rt>たお</rt></ruby>れたり痛みを伝えたりしたら全員が止まります。
 
-## 参考資料
+## 参考にした資料
 
 - [文部科学省『小学校学習指導要領（平成29年告示）解説 体育編』](https://www.mext.go.jp/content/20240918-mxt_kyoiku01-100002607.pdf)
 - [スポーツ庁「ゴール型「サッカーを基にした簡易化されたゲーム」」](https://www.mext.go.jp/sports/content/20230628-spt_sseisaku02-000022053_31.pdf)

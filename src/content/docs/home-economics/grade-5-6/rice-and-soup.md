@@ -4,7 +4,7 @@ description: 米がごはんに変わる様子と、だし・実・みそを合�
 sidebar:
   order: 6
 learning_context:
-  grade: 小学5・6年生
+  grade: 小学5〜6年
   subject: 家庭科
   unit: 米飯とみそ汁を調える
   curriculum_ref: 小学校学習指導要領（平成29年告示）第2章第8節 家庭 B(2) 調理の基礎 ア(オ)、イ

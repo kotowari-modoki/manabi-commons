@@ -2,7 +2,7 @@
 title: 浮いて進む運動ともぐる・浮く運動
 description: 学校のプールで立ち方をたしかめ、息をはく、浮く、け伸びで進む動きを学びます。
 learning_context:
-  grade: 小学校3・4年生
+  grade: 小学3〜4年
   subject: 体育
   unit: 浮いて進む運動ともぐる・浮く運動
   curriculum_ref: 小学校学習指導要領（平成29年告示）体育 第3学年及び第4学年 D 水泳運動（1）ア・イ

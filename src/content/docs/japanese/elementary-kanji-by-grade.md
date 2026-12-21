@@ -3,6 +3,13 @@ title: 小学校で習う漢字一覧
 description: 小学校1年生から6年生までに習う漢字を、学年別漢字配当表にもとづいて一覧にしました。
 sidebar:
   order: 2
+review:
+  source_ref:
+    - "文部科学省「小学校学習指導要領（平成29年告示）」第2章 第1節 国語 別表「学年別漢字配当表」 https://www.mext.go.jp/component/a_menu/education/micro_detail/__icsFiles/afieldfile/2018/09/05/1384661_4_3_2.pdf"
+  ai_process: [extract, structure]
+  confidence: medium
+  human_review: required
+  age_level_review: required
 ---
 
 対象学年は、小学校1年生から6年生です。

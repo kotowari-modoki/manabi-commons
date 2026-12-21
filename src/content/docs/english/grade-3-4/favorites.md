@@ -5,7 +5,7 @@ sidebar:
   order: 20
   label: 数・色・形と友だちの「すき」
 learning_context:
-  grade: 小学3・4年
+  grade: 小学3〜4年
   subject: 外国語活動
   unit: 数・色・形を聞き取り、好みを尋ね合う
   curriculum_ref: 小学校学習指導要領（平成29年告示）第4章 外国語活動〔英語〕「聞くこと」「話すこと［やり取り］」

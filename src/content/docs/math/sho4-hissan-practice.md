@@ -1,8 +1,16 @@
 ---
 title: 4年生からの筆算練習
 description: 小学4年生で大切なわり算の筆算と、4年生で学ぶ「小数×整数」「小数÷整数」を、3年生のかけ算の筆算のふりかえりとあわせて練習できるページです。
+review:
+  source_ref:
+    - "文部科学省「第2章 各教科 第3節 算数」 https://www.mext.go.jp/a_menu/shotou/new-cs/youryou/syo/san.htm"
+    - "文部科学省「小学校学習指導要領（平成29年告示）解説 算数編」 https://www.mext.go.jp/content/20211102-mxt_kyoiku02-100002607_04.pdf"
+  ai_process: [structure, synthesize]
+  confidence: medium
+  human_review: required
+  age_level_review: required
 content_status:
-  update_note: 2026-12 に学年の書き方を直した。小数×整数・小数÷整数は5年ではなく4年で学ぶ内容で、2けた×2けたなどのかけ算の筆算は3年で学ぶ内容のため、説明と「学習指導要領との対応」を書きかえた（T340）。
+  update_note: 2026-12 に学年の書き方を直した。小数×整数・小数÷整数は5年ではなく4年で学ぶ内容で、2けた×2けたなどのかけ算の筆算は3年で学ぶ内容のため、説明と「学習指導要領との対応」を書きかえた（T340）。2026-12 に参考の節の見出しを「参考にした資料」にそろえた（T354）。
 sidebar:
   order: 3
 ---
@@ -262,7 +270,7 @@ sidebar:
 - 小学4年生: 小数の仕組みとその計算（乗数や除数が整数である場合の小数の乗法・除法）…3・4. 小数のかけ算・わり算
 - 乗数や除数が小数である場合は小学5年生で学びます（[小数のかけ算・わり算の意味と計算](/manabi-commons/math/grade-5/decimal-multiplication-division/)）
 
-## 10. 参考にした情報源
+## 10. 参考にした資料
 
 - 文部科学省「第2章 各教科 第3節 算数」
   [https://www.mext.go.jp/a_menu/shotou/new-cs/youryou/syo/san.htm](https://www.mext.go.jp/a_menu/shotou/new-cs/youryou/syo/san.htm)

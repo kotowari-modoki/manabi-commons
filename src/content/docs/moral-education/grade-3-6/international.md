@@ -4,7 +4,7 @@ description: 遠くの国の学校と手紙を交わしているクラス。と�
 sidebar:
   order: 12.5
 learning_context:
-  grade: 小3〜6
+  grade: 小学3〜6年
   subject: 特別の教科 道徳
   unit: 他の国の人々や文化に親しむ
   curriculum_ref: 小学校学習指導要領（平成29年告示）第3章 第2　C　国際理解、国際親善（第3・4学年(17)、第5・6学年(18)）

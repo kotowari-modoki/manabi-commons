@@ -4,7 +4,7 @@ description: 小学生向けに、鉄棒のにぎり方と下り方から、前�
 sidebar:
   order: 5
 learning_context:
-  grade: 小学校1〜6年生（1・2年は運動遊び、3〜6年は先生と技を選ぶ）
+  grade: 小学1〜6年
   subject: 体育
   unit: 鉄棒を使った運動遊び・鉄棒運動
   curriculum_ref: 小学校学習指導要領解説 体育編 第1・2学年 B 器械・器具を使っての運動遊び、第3〜6学年 B 器械運動
@@ -29,7 +29,7 @@ content_status:
   related_pages:
     - /physical-education/
     - /physical-education/sakaagari-no-kotsu/
-  update_note: 真横からの断面図に描き直し、手のにぎりと棒に対する腰・ひざの位置を明示した。回転中の姿勢と補助の条件を公開前に確認する。
+  update_note: 真横からの断面図に描き直し、手のにぎりと棒に対する腰・ひざの位置を明示した。回転中の姿勢と補助の条件を公開前に確認する。2026-12 に参考の節の見出しを「参考にした資料」にそろえた（T354）。
 ---
 
 <!-- ABOUTME: 小学生が鉄棒で体を支え、段階を選んで回るための教材です。 -->
@@ -97,7 +97,7 @@ content_status:
 
 地面をけって後ろ向きに回り、鉄棒の上へ上がる技は、[逆上がりのコツ](../sakaagari-no-kotsu/)へ。棒に体を近づける感覚を、逆上がりにも生かせます。
 
-## 参考資料
+## 参考にした資料
 
 - [文部科学省『小学校学習指導要領（平成29年告示）解説 体育編』](https://www.mext.go.jp/content/20240918-mxt_kyoiku01-100002607.pdf)
 - [スポーツ庁『小学校体育（運動領域）指導の手引』中学年・鉄棒運動](https://www.mext.go.jp/sports/content/20230602-spt_sseisaku02-000022053_22.pdf)

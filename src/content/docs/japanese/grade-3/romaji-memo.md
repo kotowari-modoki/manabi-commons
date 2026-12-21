@@ -23,8 +23,8 @@ review:
 content_status:
   claim_status: tentative
   related_pages:
-    - japanese/grade-3/romaji
-    - science/caterpillar-butterfly-observation
+    - /japanese/grade-3/romaji/
+    - /science/caterpillar-butterfly-observation/
   update_note: 2026-12-22 新規教材（T308）。名ふだのローマ字（romaji）から、架空のかんさつメモを入力・変換・修正・保存・開き直しする段を加えた。表記の例は名ふだのページに合わせて shi（ヘボン式）とし、入力では si でも出ることを示した。「ん」を nn で打つこと、mikanno が「みかんお」になることは主な日本語入力での動きをもとにしており、機械や設定による差、キーの名前、保存の画面、訓令式・ヘボン式の扱いについて人間レビューが必要。
 sidebar:
   order: 30

@@ -16,7 +16,8 @@ review:
   age_level_review: required
 content_status:
   claim_status: tentative
-  related_pages: [/manabi-commons/music/otozukuri-studio/]
+  related_pages:
+    - /music/otozukuri-studio/
   update_note: スタジオで試した短い音のまとまりを材料に、曲全体を組み直して理由を伝える課題を追加。 2026-12-21 T344 ルビ：小学校で習わない漢字の本文初出にルビを追加（説明は変えていない）。
 sidebar:
   order: 30
