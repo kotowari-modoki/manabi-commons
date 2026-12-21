@@ -24,7 +24,7 @@ review:
 content_status:
   claim_status: tentative
   related_pages: [/ai-zemi/, /social/grade-3/local-map/, /math/grade-6/scale/, /social/grade-5/national-land/]
-  update_note: "探検基地の島の3Dマップを大きく開いて遊べるページを新規作成。地図記号の由来（〒は逓信省の「テ」、消防署はさすまた、果樹園は果実を横から見た形など）は国土地理院の説明にそろえたが、記号の形とあわせて確認が必要。等高線の山は高さを強調した模型で、縮尺の数字は計算練習用の仮の値。2026-12-21（T376）：ルビの方針に合わせ、地図の説明文（AiZemiIslandMap.astro）の初出にルビを付けた。文の中身は変えていない。"
+  update_note: "探検基地の島の3Dマップを大きく開いて遊べるページを新規作成。地図記号の由来（〒は逓信省の「テ」、消防署はさすまた、果樹園は果実を横から見た形など）は国土地理院の説明にそろえたが、記号の形とあわせて確認が必要。等高線の山は高さを強調した模型で、縮尺の数字は計算練習用の仮の値。2026-12-21（T376）：ルビの方針に合わせ、地図の説明文（AiZemiIslandMap.astro）の初出にルビを付けた。文の中身は変えていない。2026-12-21：画面上部の「保護者の方へ（レビュー前の教材）」の表示を外した。未レビューであることの案内は AIゼミのトップページの「おうちの方へ」と保護者ガイドにまとめた。教材の中身は変えていない。"
 ---
 
 import AiZemiBoot from '../../../components/AiZemiBoot.astro';
@@ -33,11 +33,6 @@ import AiZemiTextbookLinks from '../../../components/AiZemiTextbookLinks.astro';
 
 <div class="az-shell az-imap-shell">
 <AiZemiIslandMap />
-
-<details class="az-review-banner">
-  <summary>保護者の方へ（レビュー前の教材）</summary>
-  <p>探検基地の3Dの島を使って、方位（4方位・8方位）、主な地図記号、縮尺を使ったきょりの計算、等高線と断面をためすページです。地図記号の形と由来は国土地理院「地図記号一覧」の説明にそろえていますが、記号の描き方は簡略化しています。縮尺（1：10,000・1：25,000・1：50,000）は計算練習のための仮の値で、等高線の山は高さを強調した模型です。等高線の読み取りは中学校で本格的に学ぶ内容のため、小5の「高さを色分けした地図」へつなげています。</p>
-</details>
 
 <AiZemiTextbookLinks links={[
   { href: '/social/grade-3/local-map/', label: '小3 社会：地図記号と方位で読みとく、まちの土地の使い方' },

@@ -1805,7 +1805,11 @@ function renderAll(profile: AiZemiProfileV2): void {
       link.href = '/manabi-commons/ai-zemi/#manapiko';
       nav.append(link);
     }
-    link.textContent = `まなピコ「${growth.name}」 ★ ${growth.stars}こ`;
+const caption = document.createElement('small');
+caption.textContent = 'まなピコの育ち';
+const stage = document.createElement('span');
+stage.textContent = `いまは「${growth.name}」・★ ${growth.stars}こ`;
+link.replaceChildren(caption, stage);
   });
 
   document.querySelectorAll<HTMLElement>('[data-az-progress-count]').forEach((el) => {

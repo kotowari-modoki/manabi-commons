@@ -91,7 +91,7 @@
     .sidebar-content a[aria-current="page"] {
       color: var(--mc-green);
       background: var(--mc-wash);
-      border-inline-start: .22rem solid currentColor;
+      border-radius: .5rem;
       font-weight: 700;
     }
 
@@ -106,8 +106,6 @@
     }
     .sl-markdown-content > .level-h2 h2 {
       font-family: var(--mc-round);
-      border-inline-start: .22em solid var(--mc-green);
-      padding-inline-start: .5em;
     }
     .sl-markdown-content a { text-underline-offset: .21em; }
     .pagination-links a { box-shadow: none; border-color: var(--mc-rule); }
@@ -425,8 +423,10 @@ main:has(.bench-memo) h1 {
 
 /* 導入文 */
 .km-intro {
-  border-left: 4px solid var(--sl-color-accent, #2563eb);
-  padding: 0.25rem 0.9rem;
+  border: 1px solid color-mix(in srgb, var(--sl-color-accent, #2563eb) 35%, transparent);
+  border-radius: 0.75rem;
+  background: color-mix(in srgb, var(--sl-color-accent, #2563eb) 5%, transparent);
+  padding: 0.6rem 0.95rem;
   margin-block: 1rem;
 }
 
@@ -3288,7 +3288,6 @@ main:has(.bench-memo) h1 {
 }
 
 .g5-story {
-  border-inline-start: 5px solid var(--sl-color-accent, #4f46e5);
   margin-block: 0.75rem 1rem;
 }
 
@@ -3949,7 +3948,8 @@ main:has(.bench-memo) h1 {
   align-items: start;
   margin: 0;
   padding: 0.8rem;
-  border-left: 0.3rem solid var(--sl-color-accent);
+  border: 1px solid color-mix(in srgb, var(--sl-color-accent) 30%, transparent);
+  border-radius: 0.75rem;
   background: var(--sl-color-bg-nav);
 }
 
@@ -5509,9 +5509,11 @@ main:has(.bench-memo) h1 {
 
 .az-growth-link {
   display: inline-flex;
-  align-items: center;
+  flex-direction: column;
+  justify-content: center;
   min-height: 44px;
   font-size: 0.88rem;
+  line-height: 1.35;
 }
 
 .az-sprout {
@@ -7413,9 +7415,11 @@ main:has(.bench-memo) h1 {
 
 .az-step-pill {
   display: inline-flex;
-  align-items: center;
-  padding: 0.34rem 0.78rem;
-  border-radius: 999px;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 0.3rem 0.85rem;
+  border-radius: 0.8rem;
   border: 1.5px solid var(--az-primary);
   background: var(--sl-color-bg, #ffffff);
   color: var(--sl-color-text);
@@ -7955,7 +7959,7 @@ main:has(.bench-memo) h1 {
     gap: .25rem;
     min-height: 2.75rem;
     margin: 0;
-    padding-inline: .125rem;
+    padding-inline: .55rem;
     font: inherit;
     color: var(--az-label);
     background: transparent;
@@ -10195,4 +10199,35 @@ button.az-space-label:hover {
   .az-space-label {
     will-change: auto;
   }
+}
+
+/* 上のナビ：行き先（このページの下か、べつのページか）と、まなピコの育ちを小さな字で添える */
+.az-step-pill small,
+.az-growth-link small {
+  font-size: 0.7rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--mc-muted);
+}
+.az-step-pill span { line-height: 1.4; }
+.az-step-pill:not([href^="#"]) {
+  background: color-mix(in srgb, var(--az-primary) 9%, var(--sl-color-bg, #fff));
+}
+.az-step-pill:is(:hover, :focus-visible) small { color: inherit; }
+.az-growth-link span { font-weight: 700; }
+
+/* 本文の開閉（答えなど）と引用：左側だけの線をやめ、うすいわくで全体を囲む。クラス付きの部品（AIゼミの引き出しなど）には当てない */
+:where(.sl-markdown-content) details:not([class], :where(.not-content *)) {
+  border: 1px solid var(--mc-rule);
+  border-radius: 0.75rem;
+  padding: 0.5rem 0.9rem;
+}
+:where(.sl-markdown-content) details:not([class], :where(.not-content *)):is(:not([open]):hover, :has(> summary:hover)) {
+  border-color: var(--sl-color-text-accent);
+}
+:where(.sl-markdown-content) blockquote:not([class], :where(.not-content *)) {
+  border: 1px solid var(--mc-rule);
+  border-radius: 0.75rem;
+  padding: 0.6rem 1rem;
+  background: var(--mc-wash);
 }
