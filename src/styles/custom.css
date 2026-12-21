@@ -9634,6 +9634,7 @@ a.az-unit-card:hover {
     &:active { translate: 0 .2rem; box-shadow: 0 .1rem 0 color-mix(in srgb, var(--az-primary) 60%, #000); }
   }
   .az-lesson-links { font-size: .82rem; }
+}
 
 /* ===== AI-Zemi space trip (宇宙旅行) WebGL window ===== */
 .az-space [hidden] {
