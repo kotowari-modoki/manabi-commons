@@ -24,7 +24,7 @@ content_status:
   related_pages:
     - /social/grade-4/disasters/
     - /social/grade-5/national-disasters/
-  update_note: 初版。小4の地域の備えを学ぶ単元に、架空の二図と町役場のお知らせで災害の種類と地図の版を読み分ける練習を追加。
+  update_note: 初版。小4の地域の備えを学ぶ単元に、架空の二図と町役場のお知らせで災害の種類と地図の版を読み分ける練習を追加。 2026-12-21 学年より上の漢字の本文の初出にルビを付けた（T382 ルビ）。本文の説明は変えていない。
 sidebar:
   order: 50
 ---
@@ -98,9 +98,9 @@ sidebar:
 
 ## 地図帳で川をたどろう
 
-[4年生の「地域の自然災害と協力・備え」](/manabi-commons/social/grade-4/disasters/)では、市とまちの人がどんな計画を立てたかを調べます。
+[4年生の「<ruby>地域<rt>ちいき</rt></ruby>の自然災害と協力・<ruby>備<rt>そな</rt></ruby>え」](/manabi-commons/social/grade-4/disasters/)では、市とまちの人がどんな計画を立てたかを調べます。
 
-[5年生の「国土の自然災害と防災・復旧」](/manabi-commons/social/grade-5/national-disasters/)では、地図帳で山地から平野まで<ruby>鬼怒川<rt>きぬがわ</rt></ruby>をたどります。川の上流と下流の市や町が力を合わせるのは、なぜでしょう。
+[5年生の「国土の自然災害と防災・<ruby>復旧<rt>ふっきゅう</rt></ruby>」](/manabi-commons/social/grade-5/national-disasters/)では、地図帳で山地から平野まで<ruby>鬼怒川<rt>きぬがわ</rt></ruby>をたどります。川の上流と下流の市や町が力を合わせるのは、なぜでしょう。
 
 ## 先生・保護者の方へ
 
