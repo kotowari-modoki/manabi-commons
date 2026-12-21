@@ -17,7 +17,8 @@ content_status:
   claim_status: tentative
   related_pages:
     - japanese
-  update_note: 2026-12-21 ことわざと慣用句を当てはめる問いに答えと考え方を加えた（折りたたみ、T385）。本文の説明は変えていない。
+    - japanese/grade-3-4/encyclopedia
+  update_note: 2026-12-21 ことわざと慣用句を当てはめる問いに答えと考え方を加えた（折りたたみ、T385）。本文の説明は変えていない。2026-12-22 百科事典の練習ページ（T307）へのリンクを本文の最後に加えた。
 sidebar:
   order: 120
 ---
@@ -56,3 +57,5 @@ sidebar:
 「新しい本のお知らせをざっと読んだ」には、「目を通す」が合います。「ざっと読む」は、「ひととおり読む」という意味に近いからです。
 
 </details>
+
+たくさんのことがらを調べる<ruby>百科事典<rt>ひゃっかじてん</rt></ruby>の、目次とさくいんの使い分けは、[百科事典の目次とさくいんを使い分けよう](/manabi-commons/japanese/grade-3-4/encyclopedia/)で練習できます。
