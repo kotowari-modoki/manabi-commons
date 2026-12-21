@@ -16,7 +16,8 @@ review:
   age_level_review: required
 content_status:
   claim_status: tentative
-  update_note: 気温を点で表し、線の向きと傾きから、いつ、どれだけ変わったかを読み取ろう。
+  related_pages: [/science/grade-5/forecasts/]
+  update_note: 気温を点で表し、線の向きと傾きから、いつ、どれだけ変わったかを読み取ろう。 2026-12-22 T316：ページの最後に、5年理科「雲の動きと天気の予想」で記録を読んで予想をたしかめる活動への案内を一文追加した（この単元の説明は変えていない）。
 sidebar:
   order: 20
 ---
@@ -55,3 +56,5 @@ sidebar:
 3. **6℃**。9時の12℃と11時の18℃の差は18−12＝6です。
 
 </details>
+
+**理科とつなげよう**　5年の理科では、ある日の雲の量や気温の記録を読んで、天気の予想が合っていたかをたしかめます。気温の変わり方は、折れ線グラフにすると読み取りやすくなります（[雲の動きと天気の予想](/manabi-commons/science/grade-5/forecasts/)）。
