@@ -18,12 +18,16 @@ review:
   age_level_review: required
 content_status:
   claim_status: tentative
-  update_note: 二つの角がある町の地図を使い、案内を聞いて場所を確かめる活動を追加。
+  related_pages:
+    - /english/grade-3-4/follow-signs/
+  update_note: "二つの角がある町の地図を使い、案内を聞いて場所を確かめる活動を追加。2026-12-22 はじめに、小3・4で右と左を聞き返す練習のページへのリンクを足した（T319）。本文の説明は変えていない。"
 sidebar:
   order: 30
 ---
 
 町に初めて来た友だちを、駅から案内しましょう。まず先生や友だちに “Go straight.”（まっすぐ進んで）、“Turn left.”（左に曲がって）、“Turn right.”（右に曲がって）と言ってもらい、手を動かしてみよう。
+
+[右かな？ 左かな？ 動いて聞き返そう](/manabi-commons/english/grade-3-4/follow-signs/)（小3・4）では、分かれ道が一つの絵地図を指でたどりました。今度は角が二つある町の地図です。
 
 ## 駅からどちらへ行く？
 

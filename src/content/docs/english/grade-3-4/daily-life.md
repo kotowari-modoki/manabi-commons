@@ -19,7 +19,8 @@ content_status:
   claim_status: tentative
   related_pages:
     - /english/elementary-foreign-language-summary/
-  update_note: "初版。時刻・曜日・持ち物を聞き返して、二人の予定をそろえる活動を追加。2026-12-21 聞き返す言い方「Once more, please.」を「One more time, please.」に直した（T355）。小5・6のページと同じ言い方にそろえるため。意味（もう一度おねがい）は変えていない。"
+    - /english/grade-3-4/follow-signs/
+  update_note: "初版。時刻・曜日・持ち物を聞き返して、二人の予定をそろえる活動を追加。2026-12-21 聞き返す言い方「Once more, please.」を「One more time, please.」に直した（T355）。小5・6のページと同じ言い方にそろえるため。意味（もう一度おねがい）は変えていない。2026-12-22 終わりに、道の言い方で右と左を聞き返すページへのリンクを足した（T319）。本文の説明は変えていない。"
 sidebar:
   order: 40
 ---
@@ -58,6 +59,8 @@ sidebar:
 3. 会をひらく人は、合っていたら **Yes!** と返そう。ちがったところは、もう一度ゆっくり言おう。二人の予定がそろったら、役を交代して<ruby>別<rt>べつ</rt></ruby>の会をひらこう。
 
 どの聞き返しで、予定がはっきりしたかな？ そのときに指した絵を相手に見せよう。
+
+聞き返しは、道を教えてもらうときにも使えるよ。[右かな？ 左かな？ 動いて聞き返そう](/manabi-commons/english/grade-3-4/follow-signs/)で、絵地図の上を指で進んでみよう。
 
 ## 先生・おうちの方へ
 
