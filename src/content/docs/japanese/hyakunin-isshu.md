@@ -3,12 +3,23 @@ title: 百人一首って何？
 description: 百人一首の成り立ちや楽しみ方を、国語の学びとつなげてやさしくまとめました。
 sidebar:
   order: 3
+review:
+  source_ref:
+    - "文部科学省「小学校学習指導要領（平成29年告示）解説 国語編」 https://www.mext.go.jp/content/20220606-mxt_kyoiku02-100002607_002.pdf"
+    - "文部科学省「中学校学習指導要領（平成29年告示）解説 国語編」 https://www.mext.go.jp/component/a_menu/education/micro_detail/__icsFiles/afieldfile/2019/03/18/1387018_002.pdf"
+    - "嵯峨嵐山文華館「アイラブ百人一首」 https://www.samac.jp/exhibition/detail.php?id=59"
+  ai_process: [summarize, rewrite]
+  confidence: medium
+  human_review: required
+  age_level_review: required
+content_status:
+  update_note: 2026-12 に参考の節の見出しを「参考にした資料」にそろえた（T354）。
 ---
 
 このページは、文部科学省の学習指導要領解説 国語編と、百人一首を紹介する公開資料をもとに、むずかしい言い方をやさしくしたまとめです。
 
 全100首をまとめて読みたいときは、
-[百人一首100首まとめ](./hyakunin-isshu-complete/) へ進んでください。
+[百人一首100首まとめ](../hyakunin-isshu-complete/) へ進んでください。
 
 ## 百人一首って、どんなもの？
 
@@ -123,7 +134,7 @@ sidebar:
 ことばのリズム、景色のえがき方、気もちの表し方に気づけます。
 まずは一首ずつ、声に出して味わってみましょう。
 
-## 参考にした情報源
+## 参考にした資料
 
 - 文部科学省「小学校学習指導要領（平成29年告示）解説 国語編」
   [https://www.mext.go.jp/content/20220606-mxt_kyoiku02-100002607_002.pdf](https://www.mext.go.jp/content/20220606-mxt_kyoiku02-100002607_002.pdf)

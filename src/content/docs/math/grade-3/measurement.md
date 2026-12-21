@@ -2,7 +2,7 @@
 title: 何ではかる？ 長さと重さ
 description: ものに合う道具と単位を選ぼう。巻き尺とはかりの目もりを読んで、長さや重さを記録しよう。
 learning_context:
-  grade: 小学3年生
+  grade: 小学3年
   subject: 算数
   unit: 長さと重さを測って単位を選ぶ（km・g・kg・t）
   curriculum_ref: 小学校学習指導要領（平成29年告示）算数 第3学年 C(1) 長さ、重さの単位と測定
@@ -18,6 +18,8 @@ review:
 content_status:
   claim_status: tentative
   update_note: 何ではかる？ 長さと重さを扱う小学3年生向けの新規教材。
+sidebar:
+  order: 50
 ---
 
 ## 教室の横の長さをはかるなら？

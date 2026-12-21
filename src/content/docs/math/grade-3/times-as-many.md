@@ -2,7 +2,7 @@
 title: 何倍かな？ もとの長さを見つけよう
 description: 2本のテープをくらべよう。どの長さを1つ分と見るかを決めると、何倍かも、もとの長さも求められるよ。
 learning_context:
-  grade: 小学3年生
+  grade: 小学3年
   subject: 算数
   unit: 倍の意味と何倍・何倍分・もとの量の関係
   curriculum_ref: 小学校学習指導要領（平成29年告示）算数 第3学年 A(3) 乗法、A(4) 除法、A(7) 数量の関係を表す式
@@ -17,6 +17,8 @@ review:
 content_status:
   claim_status: tentative
   update_note: 何倍かな？ もとの長さを見つけようを扱う小学3年生向けの新規教材。
+sidebar:
+  order: 120
 ---
 
 ## どちらを1つ分と見る？

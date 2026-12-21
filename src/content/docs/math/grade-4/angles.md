@@ -2,7 +2,7 @@
 title: 回る大きさと分度器の使い方
 description: 回り始めの辺を決め、分度器の二つの目もりから読む方を選ぼう。
 learning_context:
-  grade: 小学4年生
+  grade: 小学4年
   subject: 算数
   unit: 回る大きさと分度器の使い方
   curriculum_ref: 小学校学習指導要領（平成29年告示）算数 第4学年 B(5) 角の大きさ
@@ -16,7 +16,9 @@ review:
   age_level_review: required
 content_status:
   claim_status: tentative
-  update_note: 回り始めの辺を決め、分度器の二つの目もりから読む方を選ぼう。
+  update_note: 「回る大きさと分度器の使い方」を扱う小学4年向けの新規教材。
+sidebar:
+  order: 50
 ---
 
 時計の長い針が12から3まで動くと、1回転の4分の1だけ回ります。この回った大きさが直角で、**90度（90°）**。半回転なら180°、1回転なら360°です。針を短くしても、同じように回せば角の大きさは同じです。

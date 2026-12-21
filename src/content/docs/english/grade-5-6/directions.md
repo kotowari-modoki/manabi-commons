@@ -2,7 +2,7 @@
 title: 場所を尋ねて道案内を聞き取る
 description: 町の地図で行き先を尋ね、案内する人の声を頼りに、曲がる角と向きを確かめます。
 learning_context:
-  grade: 小学校5・6年
+  grade: 小学5〜6年
   subject: 外国語
   unit: 場所を尋ねて道案内を聞き取る
   curriculum_ref: 小学校学習指導要領（平成29年告示）第2章第10節 第2 英語 1(1)イ 聞くこと、1(3)ア 話すこと［やり取り］、2(3)② 道案内
@@ -19,6 +19,8 @@ review:
 content_status:
   claim_status: tentative
   update_note: 二つの角がある町の地図を使い、案内を聞いて場所を確かめる活動を追加。
+sidebar:
+  order: 30
 ---
 
 町に初めて来た友だちを、駅から案内しましょう。まず先生や友だちに “Go straight.”（まっすぐ進んで）、“Turn left.”（左に曲がって）、“Turn right.”（右に曲がって）と言ってもらい、手を動かしてみよう。

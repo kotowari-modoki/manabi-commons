@@ -4,7 +4,7 @@
 title: Webの文や絵を、どう紹介しよう？
 description: 雨音の記事を読んで、言葉を引用する場面と、自分の言葉や図で伝える場面を考えます。絵を使う前に確かめることも学びます。
 learning_context:
-  grade: 小学5年
+  grade: 小学5〜6年
   subject: 国語
   unit: 目的に応じた要約・引用と図の活用、Web上の作品と著作権
   curriculum_ref: 小学校学習指導要領（平成29年告示）国語 第5学年及び第6学年 知識及び技能 (2) イ、B 書くこと (1) ウ・エ、総則 第2の2 (1) 情報活用能力（情報モラルを含む）。引用・出典の基礎は国語 第3学年及び第4学年 知識及び技能 (2) イ
@@ -22,8 +22,13 @@ review:
   age_level_review: required
 content_status:
   claim_status: tentative
-  related_pages: [japanese/grade-3-4/citations, japanese/grade-5-6/opinion, school-guide/self-study-notebook-guide]
-  update_note: 本から一文を写す練習を発展させ、Webの表現を使う目的と公開範囲を比べる教材を追加。授業での利用と一般公開の区別、引用の条件、児童への説明を原典と照らして要確認。
+  related_pages:
+    - /japanese/grade-3-4/citations/
+    - /japanese/grade-5-6/opinion/
+    - /school-guide/self-study-notebook-guide/
+  update_note: 本から一文を写す練習を発展させ、Webの表現を使う目的と公開範囲を比べる教材を追加。授業での利用と一般公開の区別、引用の条件、児童への説明を原典と照らして要確認。小学5年を中心に作成。2026-12 に learning_context.grade を帯フォルダに合わせて小学5〜6年にした（T353）。
+sidebar:
+  order: 3.5
 ---
 
 「雨の音を、こんなふうに書けるんだ！　この文と絵を、クラスの新聞で紹介したいな。」

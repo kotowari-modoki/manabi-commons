@@ -2,7 +2,7 @@
 title: そろばんの玉を動かそう
 description: そろばんのはりに寄せた玉を読もう。一の位と十の位を決めて、たしたりひいたりしてみよう。
 learning_context:
-  grade: 小学3年生
+  grade: 小学3年
   subject: 算数
   unit: そろばんの位と簡単なたし算・ひき算
   curriculum_ref: 小学校学習指導要領（平成29年告示）算数 第3学年 A(8) そろばん
@@ -17,6 +17,8 @@ review:
 content_status:
   claim_status: tentative
   update_note: そろばんの玉を動かそうを扱う小学3年生向けの新規教材。
+sidebar:
+  order: 140
 ---
 
 ## どの玉を数えるの？

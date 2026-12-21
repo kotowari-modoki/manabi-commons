@@ -3,9 +3,14 @@ title: 小学生の算数で学ぶこと
 description: 文部科学省の学習指導要領をもとに、小学1年生から6年生までの算数の学びをやさしくまとめたページです。
 sidebar:
   order: 1
+review:
+  source_ref:
+    - "文部科学省「小学校学習指導要領解説 算数編」 https://www.mext.go.jp/content/20211102-mxt_kyoiku02-100002607_04.pdf"
+  ai_process: [summarize, rewrite]
+  confidence: medium
+  human_review: required
+  age_level_review: required
 ---
-
-# 小学生の算数で学ぶこと
 
 このページでは、小学校の6年間で学ぶ算数を、できるだけわかりやすくまとめています。
 

@@ -3,6 +3,17 @@ title: 百人一首100首まとめ
 description: 百人一首の全100首を、歌人名つきで1ページにまとめました。
 sidebar:
   order: 4
+review:
+  source_ref:
+    - "文部科学省「小学校学習指導要領（平成29年告示）解説 国語編」 https://www.mext.go.jp/content/20220606-mxt_kyoiku02-100002607_002.pdf"
+    - "文部科学省「中学校学習指導要領（平成29年告示）解説 国語編」 https://www.mext.go.jp/component/a_menu/education/micro_detail/__icsFiles/afieldfile/2019/03/18/1387018_002.pdf"
+    - "Wikisource「小倉百人一首」 https://ja.wikisource.org/wiki/%E5%B0%8F%E5%80%89%E7%99%BE%E4%BA%BA%E4%B8%80%E9%A6%96"
+  ai_process: [extract, structure]
+  confidence: medium
+  human_review: required
+  age_level_review: required
+content_status:
+  update_note: 2026-12 に参考の節の見出しを「参考にした資料」にそろえた（T354）。
 ---
 
 このページは、百人一首の全100首を、読みやすい形でまとめた一覧です。
@@ -104,7 +115,7 @@ sidebar:
 - **27. 中納言兼輔**  
   みかの原 わきて流るる いづみ川  
   いつ見きとてか 恋しかるらむ
-- **28. 源宗行朝臣**  
+- **28. 源宗于朝臣**  
   山里は 冬ぞさびしさ まさりける  
   人目も草も かれぬと思へば
 - **29. 凡河内躬恒**  
@@ -190,7 +201,7 @@ sidebar:
   今日を限りの 命ともがな
 - **55. 大納言公任**  
   滝の音は 絶えて久しく なりぬれど  
-  名こそ流れて なお聞こえけれ
+  名こそ流れて なほ聞こえけれ
 - **56. 和泉式部**  
   あらざらむ この世のほかの 思ひ出に  
   今ひとたびの 逢ふこともがな
@@ -338,7 +349,7 @@ sidebar:
 まずは好きな一首を見つけて、
 何度も声に出して読んでみると親しみやすくなります。
 
-## 参考にした情報源
+## 参考にした資料
 
 - 文部科学省「小学校学習指導要領（平成29年告示）解説 国語編」
   [https://www.mext.go.jp/content/20220606-mxt_kyoiku02-100002607_002.pdf](https://www.mext.go.jp/content/20220606-mxt_kyoiku02-100002607_002.pdf)

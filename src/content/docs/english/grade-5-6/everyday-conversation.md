@@ -2,7 +2,7 @@
 title: 日課・できること・得意なことを聞き合う
 description: 友だちの朝の過ごし方を聞き、二人でいっしょにできそうなことを見つけます。
 learning_context:
-  grade: 小学校5・6年
+  grade: 小学5〜6年
   subject: 外国語
   unit: 日課・できること・得意なことを聞き合う
   curriculum_ref: 小学校学習指導要領（平成29年告示）第2章第10節 第2 英語 1(1)イ 聞くこと、1(3)イ・ウ 話すこと［やり取り］
@@ -19,6 +19,8 @@ review:
 content_status:
   claim_status: tentative
   update_note: 日課や得意なことを、相手の答えに合わせて聞き返す活動を追加。
+sidebar:
+  order: 20
 ---
 
 休み時間に友だちと何をしてみたい？　朝の過ごし方や得意なことを聞くと、いっしょに楽しめることが見つかるかもしれません。

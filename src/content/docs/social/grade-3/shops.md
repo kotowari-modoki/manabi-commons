@@ -16,8 +16,11 @@ review:
   age_level_review: required
 content_status:
   claim_status: tentative
-  related_pages: [/social/field-trip-notebook/]
+  related_pages:
+    - /social/field-trip-notebook/
   update_note: 初版。売り場と仕入れを調べ、消費者が選ぶ理由を考える教材を追加。
+sidebar:
+  order: 30
 ---
 
 <!-- ABOUTME: 果物屋の売り場を例に、商品の売り方と消費者の願いを結び付けます。 -->
@@ -27,7 +30,7 @@ content_status:
 
 ## 売り場で三つのしりょうを集めたよ
 
-| 資料 | 分かったこと |
+| <ruby>資料<rt>しりょう</rt></ruby> | 分かったこと |
 | --- | --- |
 | ア　売り場のメモ | かごには「りんご　一つからどうぞ」。となりのふくろには「四つ入り」。それぞれにねだんが書いてある。 |
 | イ　お客さんの話 | 一人は「今日は一つだけ食べたい」。もう一人は「みんなのおやつに、まとめて買いたい」。 |

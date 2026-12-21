@@ -2,7 +2,7 @@
 title: 秒と、時こく・時間
 description: 時計の長いはりが12を通るとき、あと何分かな。ちょうどの時こくを通って、進んだりもどったりしよう。
 learning_context:
-  grade: 小学3年生
+  grade: 小学3年
   subject: 算数
   unit: 秒と時刻・時間の求め方
   curriculum_ref: 小学校学習指導要領（平成29年告示）算数 第3学年 C(2) 時刻と時間
@@ -17,6 +17,8 @@ review:
 content_status:
   claim_status: tentative
   update_note: 秒と、時こく・時間を扱う小学3年生向けの新規教材。
+sidebar:
+  order: 20
 ---
 
 ## 1分より短い時間をはかろう

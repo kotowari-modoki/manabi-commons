@@ -2,7 +2,7 @@
 title: かけっこ・リレーと小型ハードル走
 description: 走りながらバトンをわたす合図と、低いハードルを走りこすリズムを試します。
 learning_context:
-  grade: 小学校3・4年生
+  grade: 小学3〜4年
   subject: 体育
   unit: かけっこ・リレーと小型ハードル走
   curriculum_ref: 小学校学習指導要領（平成29年告示）体育 第3学年及び第4学年 C 走・跳の運動（1）ア・イ
@@ -19,6 +19,8 @@ review:
 content_status:
   claim_status: tentative
   update_note: 新規教材。公開前の確認事項は「バトンの受けわたしと、ハードルの向き・間隔」。
+sidebar:
+  order: 30
 ---
 
 <!-- ABOUTME: 小学校3・4年生の体育「かけっこ・リレーと小型ハードル走」の教材です。 -->

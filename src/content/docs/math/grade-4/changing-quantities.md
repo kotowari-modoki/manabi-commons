@@ -2,7 +2,7 @@
 title: いっしょに変わる二つの量を表と式で調べよう
 description: 正方形を横につなぐときの正方形の数と棒の本数を、表の二つの読み方で調べよう。
 learning_context:
-  grade: 小学4年生
+  grade: 小学4年
   subject: 算数
   unit: いっしょに変わる二つの量を表と式で調べよう
   curriculum_ref: 小学校学習指導要領（平成29年告示）算数 第4学年 C(1) 伴って変わる二つの数量
@@ -16,7 +16,9 @@ review:
   age_level_review: required
 content_status:
   claim_status: tentative
-  update_note: 正方形を横につなぐときの正方形の数と棒の本数を、表の二つの読み方で調べよう。
+  update_note: 「いっしょに変わる二つの量を表と式で調べよう」を扱う小学4年向けの新規教材。
+sidebar:
+  order: 120
 ---
 
 同じ長さの棒で正方形を作ります。たくさん作るときは横一列につなぎ、となり合う二つの正方形の間には棒を1本だけ置きます。

@@ -16,7 +16,9 @@ review:
 content_status:
   claim_status: tentative
   related_pages:
-    - japanese
+    - /japanese/
+sidebar:
+  order: 110
 ---
 
 「鳥が鳴いた。」この一文に言葉を足して、見えたもの、聞こえた音を友だちにつたえましょう。次に、文と文をつないで小さな観察記（かんさつき）を作ります。

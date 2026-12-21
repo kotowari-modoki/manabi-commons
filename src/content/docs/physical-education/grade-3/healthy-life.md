@@ -2,7 +2,7 @@
 title: 健康な生活の一日・身体の清潔と生活環境
 description: ある子の一日をたどって、運動、食事、休み方や、すごしやすい教室の工夫を考えます。
 learning_context:
-  grade: 小学校3年生
+  grade: 小学3年
   subject: 体育
   unit: 健康な生活の一日・身体の清潔と生活環境
   curriculum_ref: 小学校学習指導要領（平成29年告示）体育 第3学年及び第4学年 G 保健（1）健康な生活
@@ -17,6 +17,8 @@ review:
 content_status:
   claim_status: tentative
   update_note: 新規教材。公開前の確認事項は「養護教諭と、小3の語彙・生活環境の例・相談先を確認」。
+sidebar:
+  order: 10
 ---
 
 <!-- ABOUTME: 小学校3年生の体育「健康な生活の一日・身体の清潔と生活環境」の教材です。 -->

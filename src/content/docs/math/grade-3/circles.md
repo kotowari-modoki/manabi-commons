@@ -2,7 +2,7 @@
 title: 円と球 — 中心からの長さを調べよう
 description: コンパスで円をかき、半径と直径を見つけよう。ボールのような球の中にも中心があるよ。
 learning_context:
-  grade: 小学3年生
+  grade: 小学3年
   subject: 算数
   unit: 円と球・半径と直径・コンパス
   curriculum_ref: 小学校学習指導要領（平成29年告示）算数 第3学年 B(1) 二等辺三角形、正三角形などの図形（円、球）
@@ -18,6 +18,8 @@ review:
 content_status:
   claim_status: tentative
   update_note: 円と球 — 中心からの長さを調べようを扱う小学3年生向けの新規教材。
+sidebar:
+  order: 80
 ---
 
 ## コンパスの開きで何が決まる？

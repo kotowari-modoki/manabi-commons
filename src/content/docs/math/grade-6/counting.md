@@ -4,7 +4,7 @@
 title: 並べ方・組み合わせ方を順序よく調べる
 description: 同じ4枚のカードから2枚を使い、並べる場合と選ぶ場合を表に整理しよう。
 learning_context:
-  grade: 小学6年生
+  grade: 小学6年
   subject: 算数
   unit: 並べ方・組み合わせ方を順序よく調べる
   curriculum_ref: 小学校学習指導要領（平成29年告示）算数 第6学年 D(2) 起こり得る場合
@@ -18,7 +18,9 @@ review:
   age_level_review: required
 content_status:
   claim_status: tentative
-  update_note: 小学6年生向けの新規単元教材。
+  update_note: 小学6年生向けの新規単元教材。2026-12 に答えの折りたたみの見出しを「答えと考え方」にそろえた（T354）。
+sidebar:
+  order: 100
 ---
 
 ## 4枚から、どんな2けたの数ができる？
@@ -55,7 +57,7 @@ content_status:
 3. 0、1、2の3枚から2枚を並べ、2けたの数を作ります。1と同じ通り数になるでしょうか。
 
 <details>
-<summary>答えと考え方を見る</summary>
+<summary>答えと考え方</summary>
 
 1. **12、13、21、23、31、32の6通り**。十の位を決めると、一の位は残り2枚のどちらかです。
 2. **6試合**。赤が出る試合は青・黄・緑との3試合。残った中で青は黄・緑と2試合、最後に黄対緑が1試合です。

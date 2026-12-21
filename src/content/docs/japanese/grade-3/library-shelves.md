@@ -25,8 +25,12 @@ review:
   age_level_review: required
 content_status:
   claim_status: tentative
-  related_pages: [japanese/grade-3-4/reading, school-guide/self-study-notebook-guide]
+  related_pages:
+    - /japanese/grade-3-4/reading/
+    - /school-guide/self-study-notebook-guide/
   update_note: 本選びの教材を補い、案内から背ラベル、隣の本、別置の図鑑へとたどる例を追加。各館の配架の違い、略図と説明の対応、小3での用語の負担を要確認。
+sidebar:
+  order: 10
 ---
 
 池でカモがすいすい泳いでいます。**「カモの足の、どこに水かきがあるのかな？」**　お話の中の「みずうみ図書館」で、絵のある本をさがしてみよう。

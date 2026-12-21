@@ -2,7 +2,7 @@
 title: 概数と四捨五入・見積もり
 description: どの位に目をつけるかを決め、買い物の目的に合う見積もりを考えよう。
 learning_context:
-  grade: 小学4年生
+  grade: 小学4年
   subject: 算数
   unit: 概数と四捨五入・見積もり
   curriculum_ref: 小学校学習指導要領（平成29年告示）算数 第4学年 A(2) 概数と四捨五入
@@ -16,7 +16,9 @@ review:
   age_level_review: required
 content_status:
   claim_status: tentative
-  update_note: どの位に目をつけるかを決め、買い物の目的に合う見積もりを考えよう。
+  update_note: 「概数と四捨五入・見積もり」を扱う小学4年向けの新規教材。
+sidebar:
+  order: 80
 ---
 
 お祭りに2486人が来ました。人出を短く伝えるなら「およそ2500人」と言えます。このように、おおよその大きさを表す数を **概数（がいすう）** といいます。

@@ -2,7 +2,7 @@
 title: 題材になりきる表現とリズムダンス
 description: 風にまう葉っぱになったり、音のはずみに合わせて友達とおどったりします。
 learning_context:
-  grade: 小学校3・4年生
+  grade: 小学3〜4年
   subject: 体育
   unit: 題材になりきる表現とリズムダンス
   curriculum_ref: 小学校学習指導要領（平成29年告示）体育 第3学年及び第4学年 F 表現運動（1）ア・イ
@@ -19,6 +19,8 @@ review:
 content_status:
   claim_status: tentative
   update_note: 新規教材。公開前の確認事項は「題材の変化とリズムの違いを自由な動きで表せるか」。
+sidebar:
+  order: 90
 ---
 
 <!-- ABOUTME: 小学校3・4年生の体育「題材になりきる表現とリズムダンス」の教材です。 -->

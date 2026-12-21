@@ -19,8 +19,11 @@ review:
   age_level_review: required
 content_status:
   claim_status: tentative
-  related_pages: [/science/]
+  related_pages:
+    - /science/
   update_note: 小5理科の概説で紹介している内容を単元教材として新規追加。
+sidebar:
+  order: 70
 ---
 
 <!-- ABOUTME: 母体内の成長を、時期の異なる記録から読み取ります。 -->

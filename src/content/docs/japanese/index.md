@@ -3,6 +3,16 @@ title: 小学校の国語で学ぶこと
 description: 小学校の国語で大切にすることを、小学生にもわかる言葉でまとめました。
 sidebar:
   order: 1
+learning_context:
+  grade: 小学3〜6年
+  subject: 国語
+review:
+  ai_process: [structure]
+  confidence: high
+  human_review: required
+  age_level_review: required
+content_status:
+  update_note: 2026-12-21 学年ごとの単元ページへのリンク一覧（単元の一覧）を追加。リンクの文字は各ページのタイトル、並び順はサイドバーと同じ。中学で習う漢字にはリスト内の初出でルビを付けた。それまでの説明文は変えていない。
 ---
 
 このページは、文部科学省の「小学校学習指導要領（平成29年告示）解説 国語編」をもとに、むずかしい言い方をやさしくしたまとめです。
@@ -119,6 +129,65 @@ sidebar:
 この3つを大切にする教科です。
 
 毎日の話す・聞く・書く・読むの積み重ねが、ことばの力を大きくしていきます。
+
+## 単元の一覧
+
+学年ごとに、学ぶ順にならべています。
+
+### 3年生の単元
+
+- [図書館で、たなの番号をたどろう](./grade-3/library-shelves/)
+- [ローマ字の名ふだを読んで書こう](./grade-3/romaji/)
+
+### 3・4年生の単元
+
+- [聞いた言葉から、次のしつもんを作ろう](./grade-3-4/interview/)
+- [司会を決めて、みんなの考えをまとめよう](./grade-3-4/discussion/)
+- [観察メモを組み立てて、ほうこく文を書こう](./grade-3-4/report/)
+- [相手にとどく手紙と案内を書こう](./grade-3-4/letters/)
+- [短歌と俳句を声に出して、自分の一句・一首を作ろう](./grade-3-4/poetry/)
+- [場面をくらべて、気持ちの動きを読もう](./grade-3-4/narrative/)
+- [説明文の中心を見つけて、要約しよう](./grade-3-4/expository/)
+- [本の言葉と自分の考えを、メモに分けよう](./grade-3-4/citations/)
+- [詩のひびきを、声でとどけよう](./grade-3-4/reading-poems/)
+- [図書館で本をえらび、読んだことをしょうかいしよう](./grade-3-4/reading/)
+- [どの言葉につながる？　文と段落を読もう](./grade-3-4/grammar/)
+- [「これ」「それ」は何のこと？　こそあど言葉](./grade-3-4/kosoado/)
+- [どこから送る？　送りがなのきまり](./grade-3-4/okurigana/)
+- [二つの辞典で、言葉のなぞをとこう](./grade-3-4/dictionaries/)
+- [昔の中国のお話から生まれたことば　故事成語](./grade-3-4/koji-seigo/)
+- [昔の言葉を、声に出して楽しもう](./grade-3-4/classical-reading/)
+- [筆で見つけた線のひみつを、えんぴつに生かそう](./grade-3-4/handwriting/)
+
+### 5・6年生の単元
+
+- [表を見せて提案しよう、相手のねらいを聞き取ろう](./grade-5-6/presentation/)
+- [二つの案を話し合い、学級の考えをまとめよう](./grade-5-6/discussion/)
+- [先生の話とお知らせで、集合時刻がちがう！](./grade-5-6/check-together/)
+- [「みんな」は本当？　資料と見比べて意見文を直そう](./grade-5-6/opinion/)
+- [Webの文や絵を、どう<ruby>紹介<rt>しょうかい</rt></ruby>しよう？](./grade-5-6/online-sources/)
+- [一つの豆から、物語・詩・短歌・俳句を作ろう](./grade-5-6/creative-writing/)
+- [手にした紙から、二人の物語を読もう](./grade-5-6/narrative/)
+- [同じ表から、どうして二つの意見が生まれる？](./grade-5-6/expository/)
+- [言葉を組み立てて、風の強さを書き分けよう](./grade-5-6/grammar/)
+- [きまり・規則・ルール　和語・漢語・外来語](./grade-5-6/wago-kango-gairaigo/)
+- [相手と場面に合う言葉で案内しよう](./grade-5-6/register/)
+- [「春は、あけぼの」と『論語』を声に出そう](./grade-5-6/classics/)
+- [メモと<ruby>掲示<rt>けいじ</rt></ruby>で、字の大きさや速さを変えよう](./grade-5-6/handwriting/)
+- [二冊を選び、次の読者に書評を届けよう](./grade-5-6/reading/)
+- [「か」はどこから来た？　文字と言葉の昔をたどろう](./grade-5-6/writing-history/)
+- [詩「小さなノック」を、ちがうリズムで読んでみよう](./grade-5-6/reading-poems/)
+
+### 漢字ドリル
+
+- [3年生の漢字 水族館ドリル](./grade-3-kanji-aquarium/)
+- [4年生の漢字 森の案内隊ドリル](./grade-4-kanji-forest/)
+- [5年生の漢字 総復習ドリル（鉄道の旅）](./grade-5-kanji-railway/)
+- [6年生の漢字 総復習ドリル ことばの博物館](./grade-6-kanji-museum/)
+
+### そのほかのページ
+
+- [百人一首100首まとめ](./hyakunin-isshu-complete/)
 
 ## 参考にした資料
 

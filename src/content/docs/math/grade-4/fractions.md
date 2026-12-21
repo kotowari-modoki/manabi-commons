@@ -2,7 +2,7 @@
 title: 真分数・仮分数・帯分数と分数のたし算・ひき算
 description: 1 mを同じ長さに分けたテープを使って、1をこえる分数を読み書きしよう。
 learning_context:
-  grade: 小学4年生
+  grade: 小学4年
   subject: 算数
   unit: 真分数・仮分数・帯分数と分数のたし算・ひき算
   curriculum_ref: 小学校学習指導要領（平成29年告示）算数 第4学年 A(5) 同分母の分数の加法、減法
@@ -16,7 +16,9 @@ review:
   age_level_review: required
 content_status:
   claim_status: tentative
-  update_note: 1 mを同じ長さに分けたテープを使って、1をこえる分数を読み書きしよう。
+  update_note: 「真分数・仮分数・帯分数と分数のたし算・ひき算」を扱う小学4年向けの新規教材。2026-12 に練習3の答えの説明（取っておいた1 mと合わせる）を補い、一部の漢字をひらがなにした。
+sidebar:
+  order: 110
 ---
 
 1 mのテープを同じ長さに4つに分けます。一本分は **1/4 m（4分の1メートル）**。この短いテープがいくつ集まったか数えてみましょう。

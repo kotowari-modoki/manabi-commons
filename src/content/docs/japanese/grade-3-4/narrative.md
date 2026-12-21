@@ -16,7 +16,9 @@ review:
 content_status:
   claim_status: tentative
   related_pages:
-    - japanese
+    - /japanese/
+sidebar:
+  order: 60
 ---
 
 紙で作った小さな鳥を、ゆうはどこへ持っていくのでしょう。手の動きに気をつけて、二つの場面を読みましょう。

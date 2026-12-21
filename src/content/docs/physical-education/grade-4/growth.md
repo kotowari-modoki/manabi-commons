@@ -2,7 +2,7 @@
 title: 体の発育・思春期の変化とよりよい生活
 description: 育つ速さのちがいや、初経・精通などの変化を知り、成長を支える生活について考えます。
 learning_context:
-  grade: 小学校4年生
+  grade: 小学4年
   subject: 体育
   unit: 体の発育・思春期の変化とよりよい生活
   curriculum_ref: 小学校学習指導要領（平成29年告示）体育 第3学年及び第4学年 G 保健（2）体の発育・発達
@@ -17,6 +17,8 @@ review:
 content_status:
   claim_status: tentative
   update_note: 新規教材。公開前の確認事項は「養護教諭と、小4の用語・個人差・プライバシーと相談先を確認」。
+sidebar:
+  order: 10
 ---
 
 <!-- ABOUTME: 小学校4年生の体育「体の発育・思春期の変化とよりよい生活」の教材です。 -->

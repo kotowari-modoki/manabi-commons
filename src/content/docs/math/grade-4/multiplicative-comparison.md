@@ -2,7 +2,7 @@
 title: 何倍になったかで二つの関係をくらべよう
 description: テープが何cmのびたか、もとの何倍になったかを調べ、問いに合うくらべ方を選ぼう。
 learning_context:
-  grade: 小学4年生
+  grade: 小学4年
   subject: 算数
   unit: 何倍になったかで二つの関係をくらべよう
   curriculum_ref: 小学校学習指導要領（平成29年告示）算数 第4学年 C(2) 簡単な場合についての割合
@@ -16,7 +16,9 @@ review:
   age_level_review: required
 content_status:
   claim_status: tentative
-  update_note: テープが何cmのびたか、もとの何倍になったかを調べ、問いに合うくらべ方を選ぼう。
+  update_note: 「何倍になったかで二つの関係をくらべよう」を扱う小学4年向けの新規教材。
+sidebar:
+  order: 70
 ---
 
 工作で使うかざりテープAとBに、それぞれ同じ長さのテープをつぎ足しました。どちらの長さもこんなに変わりました。

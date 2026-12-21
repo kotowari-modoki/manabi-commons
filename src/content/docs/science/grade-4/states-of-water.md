@@ -10,6 +10,7 @@ review:
   source_ref:
     - https://www.mext.go.jp/content/1413522_001.pdf#page=100
     - https://www.mext.go.jp/content/20211020-mxt_kyoiku02-100002607_05.pdf#page=55
+    - 文部科学省「小学校理科の観察，実験の手引き」第4学年 A(2) 金属，水，空気と温度 https://www.mext.go.jp/component/a_menu/education/micro_detail/__icsFiles/afieldfile/2012/01/12/1304649_11_1.pdf
   ai_process: [structure, synthesize, fact_check]
   confidence: medium
   human_review: required
@@ -17,7 +18,9 @@ review:
   age_level_review: required
 content_status:
   claim_status: tentative
-  update_note: 小学4年理科の概説で紹介した内容を、予想と観察記録の読み取りで学ぶ新規教材。
+  update_note: 小学4年理科の概説で紹介した内容を、予想と観察記録の読み取りで学ぶ新規教材。2026-12 の点検で、水を熱するときに沸騰石を入れる理由（熱い湯がふき出すのを防ぐ）を追加。
+sidebar:
+  order: 90
 ---
 
 <!-- ABOUTME: 水の温度と氷の量を並べて記録した例を読みます。 -->
@@ -42,7 +45,7 @@ content_status:
 
 ## ふっとうした水から出ていくもの
 
-学校で先生が水を温めるところを、決められた場所から見ます。器具をのぞきこんだり、湯気に手や顔を近づけたりしません。火や熱い器具は先生があつかいます。
+学校で先生が水を温めるところを、決められた場所から見ます。器具をのぞきこんだり、湯気に手や顔を近づけたりしません。火や熱い器具は先生があつかいます。水を熱するときは、先に**ふっとう石**を入れておきます。ふっとう石を入れずに熱すると、熱い湯が急にふき出すことがあり、やけどをする<ruby>危険<rt>きけん</rt></ruby>があるからです。
 
 海に近い高さの場所で、ふつうの<ruby>気圧<rt>きあつ</rt></ruby>のもとでは、水の温度は**約100 ℃**でほぼ一定になり、水の中から大きなあわが<ruby>次々<rt>つぎつぎ</rt></ruby>に出ます。これが**ふっとう（<ruby>沸騰<rt>ふっとう</rt></ruby>）**です。ふっとうして出るあわの中身は、水が気体になった**水蒸気（すいじょうき）**です。水蒸気は目に見えません。
 
@@ -58,3 +61,4 @@ content_status:
 
 - [文部科学省『小学校学習指導要領（平成29年告示）』第4学年 理科](https://www.mext.go.jp/content/1413522_001.pdf#page=100)
 - [文部科学省『小学校学習指導要領（平成29年告示）解説 理科編』第4学年 A (2) 金属、水、空気と温度 ア(ウ)](https://www.mext.go.jp/content/20211020-mxt_kyoiku02-100002607_05.pdf#page=55)
+- [文部科学省『小学校理科の観察，実験の手引き』第4学年 A(2) 金属，水，空気と温度（PDF）](https://www.mext.go.jp/component/a_menu/education/micro_detail/__icsFiles/afieldfile/2012/01/12/1304649_11_1.pdf)

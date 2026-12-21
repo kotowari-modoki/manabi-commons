@@ -4,7 +4,7 @@
 title: 比例・反比例の表・式・グラフ
 description: 水を入れる速さ・時間・水の量のうち一つを固定し、残りの二つの関係を表、式、グラフで調べよう。
 learning_context:
-  grade: 小学6年生
+  grade: 小学6年
   subject: 算数
   unit: 比例・反比例の表・式・グラフ
   curriculum_ref: 小学校学習指導要領（平成29年告示）算数 第6学年 C(1) 比例（反比例を含む）
@@ -18,7 +18,9 @@ review:
   age_level_review: required
 content_status:
   claim_status: tentative
-  update_note: 小学6年生向けの新規単元教材。
+  update_note: 小学6年生向けの新規単元教材。2026-12 に答えの折りたたみの見出しを「答えと考え方」にそろえた（T354）。
+sidebar:
+  order: 90
 ---
 
 ## 毎分2 Lずつ入れるとき
@@ -56,7 +58,7 @@ content_status:
 3. はじめから水が3 L入っている水そうに、毎分2 Lずつ入れます。入れ始めてからの時間と、水そうにある水の量は比例しますか。
 
 <details>
-<summary>答えと考え方を見る</summary>
+<summary>答えと考え方</summary>
 
 1. **9 L**。2 × 4.5 = 9です。グラフでも4分と5分の間で読めます。
 2. **毎分1.5 L**。1分あたりの量と時間の積は12なので、12 ÷ 8 = 1.5です。

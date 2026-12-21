@@ -4,7 +4,7 @@ description: 小学5・6年生の家庭科。家族や地域との協力、衣�
 sidebar:
   order: 0
 learning_context:
-  grade: 小学5・6年生
+  grade: 小学5〜6年
   subject: 家庭科
   unit: 家庭科の学び方
   curriculum_ref: 小学校学習指導要領（平成29年告示）第2章第8節 家庭 A・B・C

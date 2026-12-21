@@ -2,7 +2,7 @@
 title: ゴール型ゲームで空いた場所を見つける
 description: 味方にパスがとどく場所を見つけて動き、小さなゲームでゴールをねらいます。
 learning_context:
-  grade: 小学校3・4年生
+  grade: 小学3〜4年
   subject: 体育
   unit: ゴール型ゲームで空いた場所を見つける
   curriculum_ref: 小学校学習指導要領（平成29年告示）体育 第3学年及び第4学年 E ゲーム（1）ア
@@ -18,6 +18,8 @@ review:
 content_status:
   claim_status: tentative
   update_note: 新規教材。公開前の確認事項は「パスを受ける位置、接触を防ぐ守り方と得点ルール」。
+sidebar:
+  order: 60
 ---
 
 <!-- ABOUTME: 小学校3・4年生の体育「ゴール型ゲームで空いた場所を見つける」の教材です。 -->

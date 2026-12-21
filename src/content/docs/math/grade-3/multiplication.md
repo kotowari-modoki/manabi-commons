@@ -2,7 +2,7 @@
 title: かけ算のきまりと筆算
 description: 1箱に24本の色えんぴつ。箱が12箱になっても、九九を使って本数を出せるよ。
 learning_context:
-  grade: 小学3年生
+  grade: 小学3年
   subject: 算数
   unit: かけ算のきまりと2桁・3桁のかけ算の筆算
   curriculum_ref: 小学校学習指導要領（平成29年告示）算数 第3学年 A(3) 乗法
@@ -17,6 +17,8 @@ review:
 content_status:
   claim_status: tentative
   update_note: 小4からの筆算練習を補い、小3で九九から筆算を組み立てる道すじを追加。
+sidebar:
+  order: 10
 ---
 
 ## 九九の先を、分けて考えよう

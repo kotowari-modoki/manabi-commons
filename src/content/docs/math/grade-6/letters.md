@@ -4,7 +4,7 @@
 title: 文字を使った式と数量の関係
 description: カードの枚数と代金を文字で表し、一つの式から買い方を読み取ろう。
 learning_context:
-  grade: 小学6年生
+  grade: 小学6年
   subject: 算数
   unit: 文字を使った式と数量の関係
   curriculum_ref: 小学校学習指導要領（平成29年告示）算数 第6学年 A(2) 文字を用いた式
@@ -18,7 +18,9 @@ review:
   age_level_review: required
 content_status:
   claim_status: tentative
-  update_note: 小学6年生向けの新規単元教材。
+  update_note: 小学6年生向けの新規単元教材。2026-12 に答えの折りたたみの見出しを「答えと考え方」にそろえた（T354）。
+sidebar:
+  order: 20
 ---
 
 ## 枚数が決まる前に式を作れる？
@@ -48,7 +50,7 @@ content_status:
 3. 今度は式が **(30 + 20) × x = y** になりました。カードと封筒をどんな買い方に変えたと考えられますか。
 
 <details>
-<summary>答えと考え方を見る</summary>
+<summary>答えと考え方</summary>
 
 1. **230円**。x に7を当てはめると、30 × 7 + 20 = 230です。
 2. **6枚**。200円から封筒の20円を引くとカード代は180円。30 × 6 + 20 = 200です。

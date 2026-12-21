@@ -4,7 +4,7 @@
 title: メートル法の単位の仕組みと換算のまとめ
 description: 長さのものさし、正方形のます、立方体の積み木を使って、単位を変えると数が何倍になるかを振り返ろう。
 learning_context:
-  grade: 小学6年生
+  grade: 小学6年
   subject: 算数
   unit: メートル法の単位の仕組みと換算のまとめ
   curriculum_ref: 小学校学習指導要領（平成29年告示）算数 第3学年 C(1) 長さと重さ、第4学年 B(4) 面積、第5学年 B(4) 体積などの既習事項の総復習
@@ -18,7 +18,9 @@ review:
   age_level_review: required
 content_status:
   claim_status: tentative
-  update_note: 各学年で学ぶ単位の関係を小6で振り返る新規教材。
+  update_note: 各学年で学ぶ単位の関係を小6で振り返る新規教材。2026-12 に答えの折りたたみの見出しを「答えと考え方」にそろえた（T354）。
+sidebar:
+  order: 120
 ---
 
 ## 1 mと100 cmは同じ長さ
@@ -53,7 +55,7 @@ content_status:
 4. 500 Lの水は何 m³ですか。
 
 <details>
-<summary>答えと考え方を見る</summary>
+<summary>答えと考え方</summary>
 
 1. **2400 m、3.5 kg**。kmからmへは1000をかけます。gからkgへは1000でわります。
 2. **20000 cm²**。1 m²の中に1 cm²が縦100こ、横100こ分あるので、2 × 100 × 100 = 20000です。

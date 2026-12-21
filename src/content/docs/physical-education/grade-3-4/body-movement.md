@@ -2,7 +2,7 @@
 title: 体ほぐしと多様な動き（バランス・移動・用具操作・力試し）
 description: 友達の動きをまねて心と体の変化に気づき、四つの動きを組み合わせます。
 learning_context:
-  grade: 小学校3・4年生
+  grade: 小学3〜4年
   subject: 体育
   unit: 体ほぐしと多様な動き（バランス・移動・用具操作・力試し）
   curriculum_ref: 小学校学習指導要領（平成29年告示）体育 第3学年及び第4学年 A 体つくり運動（1）ア・イ
@@ -18,6 +18,8 @@ review:
 content_status:
   claim_status: tentative
   update_note: 新規教材。公開前の確認事項は「力試しの負荷と、動きを選び直せる声かけ」。
+sidebar:
+  order: 10
 ---
 
 <!-- ABOUTME: 小学校3・4年生の体育「体ほぐしと多様な動き（バランス・移動・用具操作・力試し）」の教材です。 -->

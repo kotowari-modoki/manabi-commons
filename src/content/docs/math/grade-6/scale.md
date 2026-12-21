@@ -4,7 +4,7 @@
 title: 拡大図・縮図と縮尺の利用
 description: 三角形を方眼にかいて形の保ち方を調べ、縮尺から地図と実際の長さを求めよう。
 learning_context:
-  grade: 小学6年生
+  grade: 小学6年
   subject: 算数
   unit: 拡大図・縮図と縮尺の利用
   curriculum_ref: 小学校学習指導要領（平成29年告示）算数 第6学年 B(1) 縮図や拡大図、対称な図形
@@ -18,7 +18,9 @@ review:
   age_level_review: required
 content_status:
   claim_status: tentative
-  update_note: 小学6年生向けの新規単元教材。
+  update_note: 小学6年生向けの新規単元教材。2026-12 に答えの折りたたみの見出しを「答えと考え方」にそろえた（T354）。
+sidebar:
+  order: 50
 ---
 
 ## 方眼で三角形を大きくしよう
@@ -46,7 +48,7 @@ content_status:
 3. 同じ地図で、実際の長さが90 mの道をかくと何 cmになりますか。
 
 <details>
-<summary>答えと考え方を見る</summary>
+<summary>答えと考え方</summary>
 
 1. **いえません**。横は6 ÷ 3 = 2倍、縦は3 ÷ 2 = 1.5倍で、倍率がそろいません。
 2. **140 m**。この地図の1 cmは実際の2000 cm、つまり20 mです。その7こ分です。
