@@ -5,6 +5,8 @@ import { defineConfig, devices } from '@playwright/test';
 export default defineConfig({
   testDir: './tests',
   testMatch: '**/*.spec.ts',
+  // content-smoke.spec.ts は1ファイルに全ページ分のテストがあるため、ファイルの中でも並列に流す。
+  fullyParallel: true,
   use: {
     baseURL: 'http://localhost:4321/manabi-commons',
   },

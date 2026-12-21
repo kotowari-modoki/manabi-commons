@@ -3,6 +3,7 @@
 // @ts-check
 import { defineConfig } from "astro/config";
 import starlight from "@astrojs/starlight";
+import { unified } from "@astrojs/markdown-remark";
 import remarkCjkStrong from "./src/lib/remark-cjk-strong.mjs";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -102,8 +103,9 @@ export default defineConfig({
   site: "https://kotowari-modoki.github.io/",
   base: "/manabi-commons",
   // 日本語の文で「**子葉（しよう）**といいます」のような太字が記号のまま出ないようにする（src/lib/remark-cjk-strong.mjs）
+  // .mdx も extendMarkdownConfig でこの processor の remarkPlugins を受け取る。
   markdown: {
-    remarkPlugins: [remarkCjkStrong],
+    processor: unified({ remarkPlugins: [remarkCjkStrong] }),
   },
   integrations: [
     starlight({
