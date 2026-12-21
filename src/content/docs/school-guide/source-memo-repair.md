@@ -29,7 +29,8 @@ content_status:
     - /integrated-studies/grade-3-6/search-words/
     - /japanese/grade-5-6/online-sources/
     - /school-guide/research-path/
-  update_note: "初版（T309）。自学ノート第8節の三つのらんと、国語「本の言葉と自分の考えを、メモに分けよう」の一文引用を使い、出典をたどれないメモを次の日に直す場面だけを扱う。本・Webページ・市・センターは架空。小4は本の題とページ・要点・自分の疑問、小5はページ名・発信者・何年の数字か・閲覧日・直したあとを残す分け方、消しゴムで消さず線を引いて直す方法、「未確認」の書き方は学校の決まりと合うか人間レビューで確認する。"
+    - /integrated-studies/grade-3-6/one-sheet/
+  update_note: "初版（T309）。自学ノート第8節の三つのらんと、国語「本の言葉と自分の考えを、メモに分けよう」の一文引用を使い、出典をたどれないメモを次の日に直す場面だけを扱う。本・Webページ・市・センターは架空。小4は本の題とページ・要点・自分の疑問、小5はページ名・発信者・何年の数字か・閲覧日・直したあとを残す分け方、消しゴムで消さず線を引いて直す方法、「未確認」の書き方は学校の決まりと合うか人間レビューで確認する。2026-12-22 T310 関連ページに、出典つきのカードを相手に合わせてまとめ直す練習へのリンクを追加（説明は変えていない）。"
 ---
 
 <!-- ABOUTME: 小学4〜5年生が、出典の抜けたメモを次の日に直し、もとの資料へもどれるようにする練習です。 -->
@@ -172,3 +173,4 @@ content_status:
 - [ことばを変えて、公式ページをさがそう](/manabi-commons/integrated-studies/grade-3-6/search-words/)　Webページの発信者と閲覧日
 - [Webの文や絵を、どう紹介しよう？](/manabi-commons/japanese/grade-5-6/online-sources/)　引用と出典の書き方
 - [本さがしから発表まで　調べ学習の道あんない](/manabi-commons/school-guide/research-path/)　ほかの一歩も練習したいとき
+- [調べたカードを、相手に合わせて一枚にまとめ直そう](/manabi-commons/integrated-studies/grade-3-6/one-sheet/)　直したカードを使って、まとめ直す
