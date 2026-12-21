@@ -209,12 +209,16 @@ export function initDayThreeLabs(record: (lab: string, cleared: boolean) => bool
     experiment = prepare();
     show(0);
   });
+  const stage = time.closest<HTMLElement>('.az-sim-stage');
   runButton.addEventListener('click', () => {
     window.clearInterval(timer);
     const saved = recordRun(experiment.cleared);
     result.textContent = experiment.message + (saved ? '' : ' この端末に記録を保存できませんでした。');
     const end = Number(time.max);
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // On narrow screens the picture sits above the controls; bring it back into view to watch the run.
+    if (stage && stage.getBoundingClientRect().top < 0) stage.scrollIntoView({ block: 'start', behavior: reduced ? 'auto' : 'smooth' });
+    if (reduced) {
       show(end);
       return;
     }
@@ -329,7 +333,7 @@ function initPatternLab(
   root: HTMLElement, result: HTMLElement, runButton: HTMLButtonElement,
   record: (lab: string, cleared: boolean) => boolean,
 ) {
-  const sceneSelect = root.querySelector<HTMLSelectElement>('[name="scene"]')!;
+  const sceneChoices = root.querySelectorAll<HTMLInputElement>('[name="scene"]');
   const amount = root.querySelector<HTMLInputElement>('[name="n"]')!;
   const ruleSelect = root.querySelector<HTMLSelectElement>('[name="rule"]')!;
   const proportional = root.querySelector<HTMLSelectElement>('[name="proportional"]')!;
@@ -339,7 +343,7 @@ function initPatternLab(
   const [top, bottom] = Array.from(root.querySelectorAll<HTMLTableRowElement>('[data-pattern-table] tr'));
   const measured: Record<PatternScene, Set<number>> = { matches: new Set(), water: new Set() };
   const solved = new Set<PatternScene>();
-  const scene = () => sceneSelect.value as PatternScene;
+  const scene = () => (root.querySelector<HTMLInputElement>('[name="scene"]:checked')?.value ?? 'matches') as PatternScene;
 
   const showProgress = () => {
     progress.textContent = '2つのきまりを見つけたらクリア：'
@@ -399,7 +403,7 @@ function initPatternLab(
     showTable();
   };
 
-  sceneSelect.addEventListener('change', setScene);
+  sceneChoices.forEach(choice => choice.addEventListener('change', setScene));
   amount.addEventListener('input', preview);
   runButton.addEventListener('click', () => {
     const key = scene();

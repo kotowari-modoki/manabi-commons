@@ -68,11 +68,11 @@ const landfillBar = { x: 110, width: 170, goalX: Math.round(110 + 170 * TOWN_GOA
         <option value="regular">ほどよい雨</option><option value="dry">雨が少ない</option>
       </select>}
     </label>}
-    {pattern && <label class="az-sim-field">しらべるもの
-      <select name="scene">
-        <option value="matches">マッチぼうで正方形を横にならべる</option><option value="water">水そうに水を入れる</option>
-      </select>
-    </label>}
+    {pattern && <fieldset class="az-sim-field az-sim-choices">
+      <legend>しらべるもの</legend>
+      <label><input type="radio" name="scene" value="matches" checked /> マッチぼうで正方形を横にならべる</label>
+      <label><input type="radio" name="scene" value="water" /> 水そうに水を入れる</label>
+    </fieldset>}
     {pattern && <label class="az-sim-field">
       <span><span data-pattern-x>正方形の数</span>　<strong data-reading="n">1</strong> <span data-pattern-unit>こ</span></span>
       <input type="range" name="n" min="1" max="8" value="1" />
