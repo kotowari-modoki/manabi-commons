@@ -53,10 +53,10 @@ const HATS: Record<string, { back?: string; front: string }> = {
       + '<path d="M4 19Q18 12 31 7" stroke="#16a34a" stroke-width="1.5" fill="none"/>',
   },
   'hat-space': {
-    back: '<circle cx="0" cy="62" r="48" fill="#e0e7ff" fill-opacity="0.35"/>',
-    front: '<circle cx="0" cy="62" r="48" fill="none" stroke="#a5b4fc" stroke-width="5"/>'
-      + '<path d="M-30 34a40 40 0 0 1 22-14" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none" opacity="0.85"/>'
-      + '<path d="M0 14V2" stroke="#a5b4fc" stroke-width="3"/>'
+    back: '<circle cx="0" cy="58" r="42" fill="#e0e7ff" fill-opacity="0.35"/>',
+    front: '<circle cx="0" cy="58" r="42" fill="none" stroke="#a5b4fc" stroke-width="5"/>'
+      + '<path d="M-27 36a36 36 0 0 1 19-15" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none" opacity="0.85"/>'
+      + '<path d="M0 16V4" stroke="#a5b4fc" stroke-width="3"/>'
       + '<path d="M0-6l2.4 4.8 5.3.8-3.8 3.7.9 5.3L0 6.1l-4.8 2.5.9-5.3-3.8-3.7 5.3-.8z" fill="#fde047"/>',
   },
 };
@@ -147,15 +147,14 @@ function kidSvg(equipped: AvatarEquipped): { svg: string; parts: string[] } {
     `<circle cx="-35" cy="64" r="7" fill="${SKIN}"/><circle cx="35" cy="64" r="7" fill="${SKIN}"/>`,
     `<circle cx="-35" cy="64" r="3.5" fill="${SKIN_SHADE}"/><circle cx="35" cy="64" r="3.5" fill="${SKIN_SHADE}"/>`,
     `<circle cx="0" cy="60" r="36" fill="${SKIN}"/>`,
-    // hair with bangs
-    `<path d="M-37 62C-41 26-20 17 0 17S41 26 37 62C35 50 30 42 23 38C20 45 10 48 2 42C-4 48-15 49-22 40C-28 45-33 52-37 62z" fill="${HAIR}"/>`,
-    hat ? '' : `<path d="M2 19C4 9 13 8 12 1" stroke="${HAIR}" stroke-width="3.5" stroke-linecap="round" fill="none"/>`,
-    // face
-    eyes(0, 66, 5.6, 7.2, 13),
-    `<path d="M-18 55q4-3 8-1M10 54q4-2 8 1" stroke="${HAIR}" stroke-width="2" stroke-linecap="round" fill="none"/>`,
-    '<ellipse cx="-22" cy="77" rx="6.5" ry="3.8" fill="#ff8fa3" opacity="0.6"/>',
-    '<ellipse cx="22" cy="77" rx="6.5" ry="3.8" fill="#ff8fa3" opacity="0.6"/>',
-    '<path d="M-5 78q5 6 10 0" stroke="#9f3a4a" stroke-width="2.4" stroke-linecap="round" fill="#fff"/>',
+    // hair: a rounded cap whose soft bangs come down close to the eyes
+    `<path d="M-37 64C-40 30-20 20 0 20S40 30 37 64C35 56 31 50 26 47Q15 53 4 46Q-8 53-18 46Q-29 50-37 64z" fill="${HAIR}"/>`,
+    // face: small round eyes with one highlight, a soft smile and light cheeks
+    `<g class="az-av-eyes">${[-11, 11].map((x) => `<ellipse cx="${x}" cy="67.5" rx="4.2" ry="5.3" fill="${INK}"/>`
+      + `<circle cx="${x + 1.3}" cy="65.6" r="1.5" fill="#fff"/>`).join('')}</g>`,
+    '<ellipse cx="-20" cy="76" rx="5.5" ry="3.2" fill="#ff8fa3" opacity="0.5"/>',
+    '<ellipse cx="20" cy="76" rx="5.5" ry="3.2" fill="#ff8fa3" opacity="0.5"/>',
+    '<path d="M-4.5 77.5q4.5 4.5 9 0" stroke="#9f3a4a" stroke-width="2.2" stroke-linecap="round" fill="none"/>',
     hat ? `<g data-az-part="${equipped.hat}">${hat.front}</g>` : '',
     item ? `<g data-az-part="${equipped.item}">${item}</g>` : '',
   ].join('');
