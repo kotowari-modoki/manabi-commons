@@ -17,6 +17,8 @@ content_status:
   claim_status: tentative
   related_pages:
     - japanese
+    - /school-guide/source-memo-repair/
+  update_note: "2026-12-22 終わりに、次の日もメモから本へもどれるかをたしかめる練習ページへのリンクを足した（T309）。本文の説明は変えていない。"
 sidebar:
   order: 80
 ---
@@ -53,3 +55,5 @@ sidebar:
 引用は「入り口の前に、赤い足あとを三つかきました。」です。出典の題とページは、上の表と同じです。「赤い色なら、入り口で目に入りやすいと思う」のような自分の考えは、引用のかぎかっこの外に書きます。別の考えでも、どの言葉からそう思ったか話せればよいです。
 
 </details>
+
+次の日にメモを見返したとき、「何ページだったかな？」とこまらないかな。[次の日も、もとの資料にもどれるメモに直そう](/manabi-commons/school-guide/source-memo-repair/)で、出典がぬけたメモを直す練習ができます。
