@@ -12,7 +12,8 @@ content_status:
   related_pages:
     - /school-guide/how-to-tackle-hard-tasks/
     - /school-guide/shogakko-manabi-no-yakusoku/
-  update_note: "複数の予定を整える方法と、一つの難しい課題を小さくする方法の使い分けが分かるよう、作戦ノートへの案内と関連ページを追加。2026-12 に review を付けた。本文の参考の節は観点の説明だけで、資料名と該当箇所をたどれないため source_ref は空のまま。出典の確認が必要（T353）。2026-12 に参考の節の見出しを「参考にした資料」にそろえた（T354）。"
+    - /physical-education/grade-3/healthy-life/
+  update_note: "複数の予定を整える方法と、一つの難しい課題を小さくする方法の使い分けが分かるよう、作戦ノートへの案内と関連ページを追加。2026-12 に review を付けた。本文の参考の節は観点の説明だけで、資料名と該当箇所をたどれないため source_ref は空のまま。出典の確認が必要（T353）。2026-12 に参考の節の見出しを「参考にした資料」にそろえた（T354）。2026-12-22 「休けいをさぼらない」に、タブレットなど画面を使う日の休み方を考える体育のページ（T318）への案内を一文足し、関連ページにも加えた。ほかの説明は変えていない。"
 ---
 
 > このページは、小学校中学年から高学年の子どもが、毎日の宿題、遊び、休けいの時間を少しずつ自分で整えられるようにするためのガイドです。
@@ -101,6 +102,7 @@ content_status:
 
 つかれているのに続けると、まちがいが増えたり、やる気がなくなったりします。
 水をのむ、のびをする、目を休めるだけでもちがいます。
+タブレットなど、画面を使う時間が多い日の休み方は、[健康な生活の一日（体育・小学3年）](/manabi-commons/physical-education/grade-3/healthy-life/)で、二つの時間わりをくらべて考えられます。
 
 ### 4. よくばりすぎない
 
@@ -176,3 +178,4 @@ content_status:
 
 - [「何から始める？」を見つける作戦ノート](/manabi-commons/school-guide/how-to-tackle-hard-tasks/)
 - [小学校の学びのやくそく](/manabi-commons/school-guide/shogakko-manabi-no-yakusoku/)
+- [健康な生活の一日・身体の清潔と生活環境](/manabi-commons/physical-education/grade-3/healthy-life/)

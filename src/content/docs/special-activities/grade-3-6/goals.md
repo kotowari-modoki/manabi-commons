@@ -18,9 +18,10 @@ review:
   age_level_review: required
 content_status:
   claim_status: tentative
-  update_note: 個人用の作戦ノートを補い、学級での対話、働く意味、目標の自己決定と見直しを扱う。 2026-12-21 学年より上の漢字の本文の初出にルビを付けた（T382 ルビ）。本文の説明は変えていない。
+  update_note: 個人用の作戦ノートを補い、学級での対話、働く意味、目標の自己決定と見直しを扱う。 2026-12-21 学年より上の漢字の本文の初出にルビを付けた（T382 ルビ）。本文の説明は変えていない。 2026-12-22 係や班の仕事が同じ人に集まるときに、仕事の決め方のしくみを調べるページ（T312）への案内を一文足した。ふり返りや目標の説明は変えていない。
   related_pages:
     - /school-guide/how-to-tackle-hard-tasks/
+    - /special-activities/grade-4-6/teamwork/
 ---
 
 <!-- ABOUTME: 学び方や働くことを振り返り、将来につながる目標を決めるを扱う小学3〜6年向けの教材です。 -->
@@ -49,6 +50,8 @@ content_status:
 ノートに **なりたい自分／いつ・どこで<ruby>試<rt>ため</rt></ruby>すか／ふり返る日** を書きます。やることが大きくて始めにくいときは、[「何から始める？」を見つける<ruby>作戦<rt>さくせん</rt></ruby>ノート](/manabi-commons/school-guide/how-to-tackle-hard-tasks/)で、<ruby>最初<rt>さいしょ</rt></ruby>の一歩に分けられます。
 
 ふり返る日に、「絵を見て本だなまでは行けたけれど、<ruby>何段目<rt>なんだんめ</rt></ruby>か分からなかった。次は段のしるしも入れよう」と、起きたことと次の一歩を書きます。前のメモを<ruby>残<rt>のこ</rt></ruby>しておくと、学期の終わりに、できるようになったことや目標の変わり方を読み返せます。
+
+ふり返ってみて、係や<ruby>班<rt>はん</rt></ruby>の仕事がいつも同じ人に集まっていると気づいたら、[班の仕事が一人に集まるのはなぜ？](/manabi-commons/special-activities/grade-4-6/teamwork/)で、仕事の決め方のしくみを調べられます。
 
 ## 参考にした資料
 
