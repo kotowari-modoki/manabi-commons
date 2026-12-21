@@ -5431,11 +5431,8 @@ main:has(.bench-memo) h1 {
 
 /* Day 4 調査ミッション：手順・ノート記入例ガイド */
 .az-howto {
+  /* No frame of its own: it always sits inside a card or section box, so the example box stays the only inner box. */
   margin-top: 0.25rem;
-  padding: 0.85rem 1rem;
-  border-radius: 0.85rem;
-  border: 1px solid var(--sl-color-gray-5, #cbd5e1);
-  background: var(--sl-color-bg-sidebar, #f8fafc);
   display: grid;
   gap: 0.55rem;
   font-size: 0.94rem;
