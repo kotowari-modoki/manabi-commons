@@ -102,6 +102,56 @@ main:has(.lab) { --sl-content-width: 76rem; }
   input { accent-color: #9fe9d4; }
   :is(button, select, input):focus-visible { outline-color: #9fe9d4; }
 }
+/* 写っているものの名前の札。押すと寄る */
+.lab .lab-place {
+  position: absolute;
+  top: 0;
+  left: 0;
+  min-height: 2.75rem;
+  padding: 0 .8rem 1.1rem;
+  background: none;
+  border: 0;
+  color: #dfe9ff;
+  font-size: .875rem;
+  text-shadow: 0 1px 4px #000, 0 0 10px #000;
+  visibility: hidden;
+  &:hover { color: #fff; text-decoration: underline; text-underline-offset: .25em; }
+}
+.lab-card {
+  position: absolute;
+  left: 1.25rem;
+  top: 1.1rem;
+  max-width: 21rem;
+  color: #f4f8ff;
+  text-shadow: 0 1px 8px rgb(0 0 0 / .8);
+  p { display: grid; gap: .3rem; line-height: 1.75; }
+  strong { font: 800 2.1rem/1.3 var(--mc-round); }
+  button { margin-top: .8rem !important; color: #eef4ff; background: rgb(24 38 66 / .82); border-color: rgb(160 190 235 / .38); }
+}
+.lab[data-close] :is(.lab-now, .lab-state) { display: none; }
+
+/* 始まりの画面。主役と問いだけを見せ、操作はまだ出さない */
+.lab-opening {
+  position: absolute;
+  inset: 0;
+  display: none;
+  align-content: center;
+  justify-items: start;
+  gap: 1rem;
+  padding: 2rem clamp(1.5rem, 5vw, 4.5rem);
+  color: #f4f8ff;
+  background: linear-gradient(90deg, rgb(2 5 14 / .62), rgb(2 5 14 / 0) 62%);
+  p { max-width: 24rem; font-size: 1.05rem; line-height: 1.85; }
+  .lab-opening-title { font-weight: 700; color: #ffd48a; font-size: 1rem; }
+  .lab-opening-question { font: 800 clamp(1.7rem, 3vw, 2.5rem)/1.5 var(--mc-round); max-width: 11.5em; text-wrap: balance; word-break: auto-phrase; }
+  button { min-height: 3.4rem; padding-inline: 1.9rem; margin-top: .4rem !important; border: 0; border-radius: 99rem; background: #ffd48a; color: #2a1a02; font-size: 1.1rem; }
+  button:hover:enabled { background: #ffe3b1; }
+  button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+}
+.lab[data-opening] {
+  .lab-opening { display: grid; }
+  :is(.lab-now, .lab-state, .lab-player, .lab-controls, .lab-legend, .lab-status) { display: none; }
+}
 .lab-player { position: absolute; left: 1rem; bottom: 1rem; display: flex; flex-wrap: wrap; gap: .5rem; }
 .lab-views { display: flex; gap: .3rem; button { min-width: 2.75rem; padding-inline: .3rem; font-size: 1.1rem; } }
 .lab-controls {
@@ -118,12 +168,15 @@ main:has(.lab) { --sl-content-width: 76rem; }
   backdrop-filter: blur(10px);
   border-radius: .85rem;
   legend { float: left; font: 700 1.05rem/1.5 var(--mc-round); }
-  > div { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 0 .75rem; clear: both; }
+  .lab-more-box { display: grid; gap: .55rem; }
+  [data-control] { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 0 .75rem; clear: both; }
+  .lab-more.lab-more { justify-self: start; background: none; border-color: transparent; padding-inline: 0; font-weight: 400; text-decoration: underline; text-underline-offset: .25em; }
+  .lab-more[aria-expanded='true'] { display: none; }
   label { white-space: nowrap; }
   .lab-check { white-space: normal; }
   output { font-weight: 700; font-variant-numeric: tabular-nums; }
   input[type='range'] { grid-column: 1 / -1; width: 100%; height: 2.4rem; cursor: pointer; }
-  > div:has(select) { grid-template-columns: 1fr; gap: .15rem; }
+  [data-control]:has(select) { grid-template-columns: 1fr; gap: .15rem; }
 }
 .lab-check { display: flex; gap: .5rem; align-items: center; min-height: 2.5rem; cursor: pointer; }
 .lab-bench.is-large {
@@ -266,6 +319,11 @@ html.lab-large {
   .lab-player { button { background: #1a2946; } }
   .lab-controls { background: #0e1830; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: .6rem 1.75rem; legend { grid-column: 1 / -1; } }
   .lab-bench.is-large { grid-template-rows: minmax(0, 1fr) auto auto; padding: 0 .75rem .75rem; .lab-stage { position: relative; top: 0; height: auto; min-height: 0; margin-inline: -.75rem; } .lab-controls { max-height: 32vh; } }
+}
+@media (width < 64rem) {
+  .lab-opening { align-content: end; padding: 1.5rem 1.25rem; gap: .6rem; background: linear-gradient(rgb(2 5 14 / 0) 25%, rgb(2 5 14 / .85)); p { font-size: .95rem; line-height: 1.7; } .lab-opening-question { font-size: 1.55rem; } }
+  .lab[data-opening] .lab-stage { height: min(74vh, 42rem); }
+  .lab-card { max-width: none; right: 1.25rem; p { font-size: .9rem; line-height: 1.6; } strong { font-size: 1.4rem; } button { margin-top: .4rem !important; } }
 }
 @media (width < 44rem) {
   .lab-guide { padding: .9rem 1rem; li { grid-template-columns: 1fr; } }

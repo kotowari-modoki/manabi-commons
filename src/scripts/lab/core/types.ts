@@ -30,6 +30,8 @@ export interface Control {
   touched?: (value: Value) => string;
   /** 見方や進み方だけを変える操作。結果の条件としては数えない */
   aside?: boolean;
+  /** 最初から見せる操作。ほかは「ほかの条件」を押すと出る */
+  lead?: boolean;
   /** このレベルから出す。自由に試すときも同じ */
   from?: LevelIndex;
   /** 案内つきでは、このレベルから出す */
@@ -56,6 +58,11 @@ export interface ChartInfo {
   keys: { name: string; kind: string }[];
 }
 
+/** 画面の中で寄って見られるもの */
+export interface PlaceInfo { id: string; label: string; /** 寄ったときの短い説明 */ text: string }
+/** 実験を始める前の画面。主役に寄った所から始まる */
+export interface Opening { place: string; yaw: number; pitch: number; distance: number; shift: number; lead: string }
+
 export interface WorldInfo {
   id: string;
   title: string;
@@ -72,6 +79,10 @@ export interface WorldInfo {
   /** 点滅や光を消すための切りかえ */
   effect: string;
   camera: CameraOptions;
+  opening?: Opening;
+  places?: PlaceInfo[];
+  /** 寄っているあいだの時間の進み方（もとの速さに対する割合） */
+  closePace?: number;
   /** 記録に残せるまでの条件の説明 */
   waiting: string;
   /** 軽量版でちがうところ */
@@ -98,7 +109,10 @@ export interface Runtime {
   change(conditions: Conditions): void;
   /** 実際の時間で seconds 秒ぶん進める */
   advance(seconds: number): void;
-  draw(seconds: number, effect: boolean): void;
+  /** bare なら、線や矢印を出さずに世界だけを描く */
+  draw(seconds: number, effect: boolean, bare: boolean): void;
+  /** 寄って見られるものの、いまの場所と大きさ */
+  places?(): { id: string; at: Vec3; size: number; /** 寄る距離。大きさの何倍か */ wide?: number }[];
   measure(): Measured | null;
   charts(level: LevelIndex, records: Records): Record<string, string>;
   /** 画面をさわったとき。使ったら true（カメラは動かさない）。change で条件を画面へ返せる */
