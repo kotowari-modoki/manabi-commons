@@ -11,7 +11,7 @@ export { OUTFIT_COLORS, PET_COLORS, hexToRgb };
 /** Points on the rocket the renderer needs: engine exhaust and the glass domes over the seats. */
 export const CREW_ANCHORS = {
   nozzle: [0, 0, -2.35] as Vec3,
-  kidDome: { center: [0, 0.78, 0.35] as Vec3, radius: 0.74 },
+  kidDome: { center: [0, 0.85, 0.35] as Vec3, radius: 0.75 },
   petDome: { center: [0, 0.62, -0.85] as Vec3, radius: 0.52 },
 };
 
@@ -109,6 +109,12 @@ function rocket(m: MeshBuilder): void {
   ball(m, 0, 0.52, petDome.center[2], 0.46, 0.07, 0.46, rim, 32, 8);
 }
 
+/** The explorer's big head has to fit under the dome with any hat on. */
+const KID_SIZE = 0.84;
+function sized(m: MeshBuilder, k: number): MeshBuilder {
+  return { ...m, positions: m.positions.map(v => v * k) };
+}
+
 /** The whole crew in rocket space: nose toward +Z, crew sitting on top (+Y). */
 export function buildCrewMesh(equipped: AvatarEquipped, petId: string | null): MeshBuilder {
   const m = createBuilder();
@@ -116,8 +122,8 @@ export function buildCrewMesh(equipped: AvatarEquipped, petId: string | null): M
   smoothNormals(m, 0, 0.75);
   const seat = (center: Vec3): Vec3 => [0, 0.55, center[2]];
   const kidSeat = seat(CREW_ANCHORS.kidDome.center), petSeat = seat(CREW_ANCHORS.petDome.center);
-  append(m, buildKid(equipped, { bothArms: true }), kidSeat);
-  append(m, buildEyes('kid'), kidSeat);
+  append(m, sized(buildKid(equipped, { bothArms: true }), KID_SIZE), kidSeat);
+  append(m, sized(buildEyes('kid'), KID_SIZE), kidSeat);
   const pet = buildPet(petId);
   if (pet) {
     append(m, pet, petSeat);

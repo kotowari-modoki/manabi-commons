@@ -8,115 +8,124 @@ export interface AvatarEquipped {
   item: string | null;
 }
 
-const SKIN = '#ffe1c7';
-const SKIN_SHADE = '#f7c9a6';
-const HAIR = '#5b3a29';
-const INK = '#2b2340';
+const SKIN = '#ffdfc4';
+const SKIN_SHADE = '#f7bd9c';
+const HAIR = '#7b4a30';
+const HAIR_LIGHT = '#935c3d';
+const INK = '#170d1a';
+const BLUSH = '#ff9f9f';
 
 const OUTFITS: Record<string, { main: string; shade: string; trim: string; extra: string }> = {
   starter: {
     main: '#14b8a6', shade: '#0f9488', trim: '#ccfbf1',
-    extra: '<path d="M0 108l2.4 4.8 5.3.8-3.8 3.7.9 5.3L0 120.1l-4.8 2.5.9-5.3-3.8-3.7 5.3-.8z" fill="#fde047"/>',
+    extra: '<path d="M0 109l2.4 4.8 5.3.8-3.8 3.7.9 5.3L0 121.1l-4.8 2.5.9-5.3-3.8-3.7 5.3-.8z" fill="#fde047"/>',
   },
   'outfit-lab': {
     main: '#f8fafc', shade: '#e2e8f0', trim: '#38bdf8',
-    extra: '<path d="M-3 94v36M3 94v36" stroke="#cbd5e1" stroke-width="1.5"/>'
-      + '<rect x="7" y="110" width="10" height="9" rx="2" fill="#e0f2fe" stroke="#94a3b8"/>'
-      + '<rect x="9" y="105" width="2.4" height="8" rx="1" fill="#f43f5e"/>',
+    extra: '<path d="M0 104v28" stroke="#94a3b8" stroke-width="1"/>'
+      + '<circle cx="3.6" cy="108" r="1.4" fill="#38bdf8"/><circle cx="3.8" cy="116" r="1.4" fill="#38bdf8"/><circle cx="4" cy="124" r="1.4" fill="#38bdf8"/>'
+      + '<rect x="8.5" y="116" width="9" height="8" rx="2" fill="#dbeafe" stroke="#b6c7dd" stroke-width=".8"/>'
+      + '<rect x="12" y="111" width="2.2" height="8" rx="1" fill="#f43f5e"/>',
   },
   'outfit-nature': {
     main: '#22a35a', shade: '#15803d', trim: '#fde68a',
-    extra: '<rect x="-18" y="108" width="11" height="10" rx="2.5" fill="#facc15" stroke="#a16207"/>'
-      + '<rect x="7" y="108" width="11" height="10" rx="2.5" fill="#facc15" stroke="#a16207"/>'
-      + '<path d="M-6 94v36M6 94v36" stroke="#166534" stroke-width="2" stroke-dasharray="3 3"/>',
+    extra: '<path d="M0 104v28" stroke="#15803d" stroke-width="1.4"/>'
+      + [-16.5, 7].map(x => `<rect x="${x}" y="115" width="9.5" height="9" rx="2.2" fill="#facc15"/><rect x="${x - 0.4}" y="114" width="10.3" height="3.4" rx="1.6" fill="#d99a10"/>`).join(''),
   },
   'outfit-star': {
     main: '#4f46e5', shade: '#4338ca', trim: '#fde047',
-    extra: '<circle cx="-12" cy="106" r="1.8" fill="#fef9c3"/><circle cx="13" cy="114" r="1.4" fill="#fef9c3"/>'
-      + '<circle cx="-8" cy="122" r="1.2" fill="#fef9c3"/>'
-      + '<path d="M4 102l2 4 4.4.6-3.2 3.1.8 4.4L4 112l-4 2.1.8-4.4-3.2-3.1 4.4-.6z" fill="#fde047"/>',
+    extra: '<circle cx="-11" cy="109" r="1.6" fill="#fef9c3"/><circle cx="14" cy="125" r="1.4" fill="#fef9c3"/>'
+      + '<circle cx="-9" cy="124" r="1.4" fill="#fef9c3"/><circle cx="-3" cy="116" r="1.2" fill="#fef9c3"/>'
+      + '<path d="M7 106l2.1 4.2 4.6.7-3.3 3.2.8 4.6L7 116.5l-4.2 2.2.8-4.6-3.3-3.2 4.6-.7z" fill="#fde047"/>',
   },
 };
 
 const HATS: Record<string, { back?: string; front: string }> = {
   'hat-explorer': {
-    front: '<path d="M-35 42c0-30 70-30 70 0z" fill="#3b82f6"/>'
-      + '<path d="M-35 42c0-30 70-30 70 0" fill="none" stroke="#1d4ed8" stroke-width="2"/>'
-      + '<path d="M-4 39q30-6 50 3q-22 7-50 3z" fill="#1d4ed8"/>'
-      + '<circle cx="0" cy="17" r="3.2" fill="#facc15"/><circle cx="-14" cy="31" r="5.5" fill="#facc15"/>'
-      + '<path d="M-14 27.5l1 2.4 2.5.3-1.9 1.6.6 2.5-2.2-1.3-2.2 1.3.6-2.5-1.9-1.6 2.5-.3z" fill="#f97316"/>',
+    front: '<path d="M-39 45C-41 6 41 6 39 45z" fill="#4b93fb"/>'
+      + '<path d="M-39 41.5Q0 35 39 41.5L38.5 47Q0 40 -38.5 47z" fill="#2563eb"/>'
+      + '<path d="M-26 44Q0 37 26 44Q0 53 -26 44z" fill="#2563eb"/>'
+      + '<ellipse cx="0" cy="15" rx="4" ry="2.8" fill="#facc15"/>'
+      + '<path d="M0 21.5l2.3 4.7 5.2.7-3.8 3.6.9 5.2L0 33.2l-4.6 2.5.9-5.2-3.8-3.6 5.2-.7z" fill="#facc15"/>',
   },
   'hat-leaf': {
-    front: '<path d="M-36 40c2-26 70-26 72 0q-36-8-72 0z" fill="#22c55e"/>'
-      + '<ellipse cx="0" cy="40" rx="38" ry="6" fill="#16a34a"/>'
-      + '<path d="M2 20C8 2 30 0 34 6C27 18 14 22 2 20z" fill="#86efac" stroke="#16a34a" stroke-width="1.5"/>'
-      + '<path d="M4 19Q18 12 31 7" stroke="#16a34a" stroke-width="1.5" fill="none"/>',
+    front: '<path d="M-38 45C-38 6 38 6 38 45z" fill="#4ccb74"/>'
+      + '<ellipse cx="0" cy="44" rx="46" ry="4.6" fill="#22a559"/>'
+      + '<path d="M0 16V8" stroke="#22a559" stroke-width="3.4" stroke-linecap="round"/>'
+      + '<path d="M0 9C-3 0-14-3-20 1C-16 9-8 12 0 9zM0 9C3 0 14-3 20 1C16 9 8 12 0 9z" fill="#a3eeb4"/>',
   },
   'hat-space': {
-    back: '<circle cx="0" cy="58" r="42" fill="#e0e7ff" fill-opacity="0.35"/>',
-    front: '<circle cx="0" cy="58" r="42" fill="none" stroke="#a5b4fc" stroke-width="5"/>'
-      + '<path d="M-27 36a36 36 0 0 1 19-15" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none" opacity="0.85"/>'
-      + '<path d="M0 16V4" stroke="#a5b4fc" stroke-width="3"/>'
-      + '<path d="M0-6l2.4 4.8 5.3.8-3.8 3.7.9 5.3L0 6.1l-4.8 2.5.9-5.3-3.8-3.7 5.3-.8z" fill="#fde047"/>',
+    back: '<circle cx="0" cy="58" r="46" fill="#e8edff"/>'
+      + '<rect x="-50" y="49" width="8" height="19" rx="4" fill="#a5b4fc"/><rect x="42" y="49" width="8" height="19" rx="4" fill="#a5b4fc"/>',
+    front: '<circle cx="0" cy="60" r="39" fill="none" stroke="#a5b4fc" stroke-width="8"/>'
+      + '<path d="M-33 39a39 39 0 0 1 13-13" stroke="#fff" stroke-width="3.4" stroke-linecap="round" fill="none"/>'
+      + '<path d="M0 13V6" stroke="#a5b4fc" stroke-width="3"/>'
+      + '<path d="M0-5l2.2 4.4 4.9.7-3.5 3.4.8 4.8L0 6l-4.4 2.3.8-4.8-3.5-3.4 4.9-.7z" fill="#fde047"/>',
   },
 };
 
 const ITEMS: Record<string, string> = {
-  'item-loupe': '<path d="M-31 116l7 8" stroke="#92400e" stroke-width="5" stroke-linecap="round"/>'
-    + '<circle cx="-37" cy="108" r="10" fill="#bae6fd" fill-opacity="0.6" stroke="#334155" stroke-width="3.5"/>'
-    + '<path d="M-42 104a6 6 0 0 1 5-3" stroke="#fff" stroke-width="2.5" stroke-linecap="round" fill="none"/>',
-  'item-compass': '<circle cx="-36" cy="116" r="10" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>'
-    + '<path d="M-36 108l3 8h-6z" fill="#ef4444"/><path d="M-36 124l3-8h-6z" fill="#94a3b8"/>'
-    + '<circle cx="-36" cy="116" r="1.6" fill="#334155"/>',
-  'item-tablet': '<rect x="-47" y="102" width="20" height="26" rx="4" fill="#1e293b"/>'
-    + '<rect x="-44.5" y="105" width="15" height="19" rx="1.5" fill="#7dd3fc"/>'
-    + '<rect x="-42" y="116" width="3" height="6" fill="#2563eb"/><rect x="-38" y="112" width="3" height="10" fill="#22c55e"/>'
-    + '<rect x="-34" y="109" width="3" height="13" fill="#f97316"/>',
+  'item-loupe': '<path d="M-37 128V112" stroke="#92400e" stroke-width="4.6" stroke-linecap="round"/>'
+    + '<circle cx="-37" cy="103" r="9.5" fill="#bae6fd" fill-opacity="0.75" stroke="#334155" stroke-width="3.2"/>'
+    + '<path d="M-42 100a6 6 0 0 1 5-3" stroke="#fff" stroke-width="2.4" stroke-linecap="round" fill="none"/>',
+  'item-compass': '<circle cx="-36" cy="119" r="10" fill="#fef3c7" stroke="#d08a1d" stroke-width="3"/>'
+    + '<path d="M-36 111l2.6 8h-5.2z" fill="#ef4444"/><path d="M-36 127l2.6-8h-5.2z" fill="#64748b"/>',
+  'item-tablet': '<rect x="-47" y="103" width="20" height="26" rx="3.5" fill="#1e293b"/>'
+    + '<rect x="-44.5" y="105.5" width="15" height="21" rx="1.5" fill="#7dd3fc"/>'
+    + '<rect x="-42.4" y="118" width="3" height="6" rx=".6" fill="#2563eb"/><rect x="-38.5" y="114" width="3" height="10" rx=".6" fill="#22c55e"/>'
+    + '<rect x="-34.6" y="110" width="3" height="14" rx=".6" fill="#f97316"/>',
 };
 
-function eyes(cx: number, cy: number, rx: number, ry: number, gap: number): string {
+/** Large eyes with a coloured lower half and two highlights, the same as the 3D models. */
+function eyes(cy: number, rx: number, ry: number, gap: number, iris: string): string {
   return `<g class="az-av-eyes">${[-1, 1].map((side) => {
-    const x = cx + side * gap;
+    const x = side * gap;
     return `<ellipse cx="${x}" cy="${cy}" rx="${rx}" ry="${ry}" fill="${INK}"/>`
-      + `<circle cx="${x + rx * 0.35}" cy="${cy - ry * 0.4}" r="${rx * 0.42}" fill="#fff"/>`
-      + `<circle cx="${x - rx * 0.35}" cy="${cy + ry * 0.4}" r="${rx * 0.18}" fill="#fff"/>`;
+      + `<ellipse cx="${x}" cy="${cy + ry * 0.42}" rx="${rx * 0.7}" ry="${ry * 0.45}" fill="${iris}"/>`
+      + `<ellipse cx="${x + rx * 0.28}" cy="${cy - ry * 0.38}" rx="${rx * 0.4}" ry="${ry * 0.36}" fill="#fff"/>`
+      + `<circle cx="${x - rx * 0.34}" cy="${cy + ry * 0.4}" r="${rx * 0.2}" fill="#fff"/>`;
   }).join('')}</g>`;
 }
+const cheeks = (x: number, y: number, rx: number, ry: number) => [-x, x]
+  .map(cx => `<ellipse cx="${cx}" cy="${y}" rx="${rx}" ry="${ry}" fill="${BLUSH}" opacity="0.6"/>`).join('');
+/** Draws a part for the left and mirrors it to the right. */
+const pair = (part: string) => `${part}<g transform="scale(-1 1)">${part}</g>`;
 
 const PETS: Record<string, string> = {
-  'pet-owl': '<ellipse cx="0" cy="150" rx="20" ry="4" fill="#0f172a" opacity="0.12"/>'
-    + '<path d="M-17 102l-3-14 12 8zM17 102l3-14-12 8z" fill="#92400e"/>'
-    + '<ellipse cx="0" cy="124" rx="21" ry="24" fill="#b45309"/>'
-    + '<ellipse cx="-19" cy="128" rx="6" ry="12" fill="#92400e"/><ellipse cx="19" cy="128" rx="6" ry="12" fill="#92400e"/>'
-    + '<ellipse cx="0" cy="133" rx="13" ry="13" fill="#fef3c7"/>'
-    + '<path d="M-6 128q2 2 4 0M2 134q2 2 4 0M-6 139q2 2 4 0" stroke="#d6b98c" stroke-width="1.4" fill="none"/>'
-    + '<circle cx="-8.5" cy="115" r="9" fill="#fff7ed"/><circle cx="8.5" cy="115" r="9" fill="#fff7ed"/>'
-    + eyes(0, 115, 4.2, 4.8, 8.5)
-    + '<path d="M-3 122h6l-3 4.5z" fill="#f59e0b"/>'
-    + '<ellipse cx="-14" cy="123" rx="3.5" ry="2" fill="#fb7185" opacity="0.55"/><ellipse cx="14" cy="123" rx="3.5" ry="2" fill="#fb7185" opacity="0.55"/>'
-    + '<path d="M-7 147v3M-4 147v3M4 147v3M7 147v3" stroke="#f59e0b" stroke-width="2.4" stroke-linecap="round"/>',
-  'pet-fox': '<ellipse cx="0" cy="150" rx="22" ry="4" fill="#0f172a" opacity="0.12"/>'
-    + '<path d="M12 140c18 2 24-12 18-26c-2 10-10 14-18 14z" fill="#f97316"/>'
-    + '<path d="M26 117c4 6 4 12 1 16c-3-3-4-8-1-16z" fill="#fff7ed"/>'
-    + '<ellipse cx="0" cy="136" rx="15" ry="13" fill="#fb923c"/><ellipse cx="0" cy="140" rx="8" ry="8" fill="#fff7ed"/>'
-    + '<path d="M-16 104l-3-18 14 10zM16 104l3-18-14 10z" fill="#f97316"/>'
-    + '<path d="M-15 100l-2-9 7 5zM15 100l2-9-7 5z" fill="#7c2d12"/>'
-    + '<ellipse cx="0" cy="112" rx="19" ry="16" fill="#fb923c"/>'
-    + '<path d="M-19 114q9 2 12 12q7 4 14 0q3-10 12-12q-2 12-19 14q-17-2-19-14z" fill="#fff7ed"/>'
-    + eyes(0, 112, 3.4, 4.4, 7.5)
-    + '<ellipse cx="0" cy="120" rx="2.6" ry="2" fill="#3b2a24"/>'
-    + '<path d="M-3 123q3 2.5 6 0" stroke="#3b2a24" stroke-width="1.4" fill="none" stroke-linecap="round"/>'
-    + '<ellipse cx="-12.5" cy="119" rx="3.2" ry="1.9" fill="#fb7185" opacity="0.5"/><ellipse cx="12.5" cy="119" rx="3.2" ry="1.9" fill="#fb7185" opacity="0.5"/>',
-  'pet-penguin': '<ellipse cx="0" cy="150" rx="20" ry="4" fill="#0f172a" opacity="0.12"/>'
-    + '<ellipse cx="-20" cy="126" rx="5" ry="12" fill="#1e293b" transform="rotate(18 -20 126)"/>'
-    + '<ellipse cx="20" cy="126" rx="5" ry="12" fill="#1e293b" transform="rotate(-18 20 126)"/>'
-    + '<ellipse cx="0" cy="122" rx="20" ry="26" fill="#334155"/>'
-    + '<ellipse cx="0" cy="132" rx="13.5" ry="16" fill="#fff"/>'
-    + '<path d="M-15 112c0-8 6-11 15-6c9-5 15-2 15 6c0 6-6 10-15 10s-15-4-15-10z" fill="#fff"/>'
-    + eyes(0, 111, 3, 4, 6.5)
-    + '<path d="M-4 117h8l-4 4.5z" fill="#fb923c"/>'
-    + '<ellipse cx="-10" cy="119" rx="3" ry="1.8" fill="#fb7185" opacity="0.6"/><ellipse cx="10" cy="119" rx="3" ry="1.8" fill="#fb7185" opacity="0.6"/>'
-    + '<ellipse cx="-7" cy="148" rx="6" ry="2.8" fill="#fb923c"/><ellipse cx="7" cy="148" rx="6" ry="2.8" fill="#fb923c"/>',
+  'pet-owl': '<ellipse cx="0" cy="150" rx="22" ry="4" fill="#0f172a" opacity="0.12"/>'
+    + pair('<path d="M-23 104Q-23 93-20 88Q-10 92-5 100z" fill="#8a5229"/>')
+    + '<ellipse cx="0" cy="122.5" rx="25" ry="26.5" fill="#b9763f"/>'
+    + pair('<path d="M-22 113C-32 120-31 137-24 142C-19 136-18 122-22 113z" fill="#8a5229"/>')
+    + '<ellipse cx="0" cy="136" rx="15" ry="12.5" fill="#fff1d6"/>'
+    + [[-5.6, 132], [0, 132], [5.6, 132], [-2.9, 137], [2.9, 137]].map(([x, y]) => `<path d="M${x - 1.6} ${y}a1.6 1.6 0 0 1 3.2 0q0 1.4-1.6 2.6q-1.6-1.2-1.6-2.6z" fill="#e3b983"/>`).join('')
+    + '<circle cx="-9.2" cy="116.5" r="10.3" fill="#fff1d6"/><circle cx="9.2" cy="116.5" r="10.3" fill="#fff1d6"/>'
+    + eyes(116.5, 5, 5.7, 9.4, '#a4591c')
+    + '<path d="M-3.2 119.5Q0 117.5 3.2 119.5Q2.6 124 0 126Q-2.6 124-3.2 119.5z" fill="#f8a823"/>'
+    + cheeks(17, 125, 3, 1.9)
+    + pair('<path d="M-11.5 148v1.8M-8.5 148v2.2M-5.5 148v1.8" stroke="#f8a823" stroke-width="3.2" stroke-linecap="round"/>'),
+  'pet-fox': '<ellipse cx="2" cy="150" rx="24" ry="4" fill="#0f172a" opacity="0.12"/>'
+    + '<path d="M6 146C26 148 40 134 34 112C32 104 26 102 22 108C19 122 14 128 6 132z" fill="#f97f2b"/>'
+    + '<path d="M35.3 119C36 110 32 101 25.5 103.5C22 106 21 111 20.3 115.5Q28 121 35.3 119z" fill="#fff8ee"/>'
+    + '<ellipse cx="0" cy="137" rx="14.5" ry="13" fill="#ff9640"/><path d="M-8.5 130Q0 126 8.5 130Q8 141 0 147Q-8 141-8.5 130z" fill="#fff8ee"/>'
+    + pair('<path d="M-23.5 106C-25 94-24 84-21 79.5C-14 83-7 92-4 99z" fill="#f97f2b"/><path d="M-23.9 86Q-23 81.5-21 79.5Q-18 81-15 84.5Q-20 84.5-23.9 86z" fill="#7a3b1e"/><path d="M-20.5 101C-21 95-20.8 90-19.5 87.5C-15 90-11 95-9 99z" fill="#ffd9c2"/>')
+    + '<ellipse cx="0" cy="114" rx="25" ry="20" fill="#ff9640"/>'
+    + pair('<path d="M-24.5 116C-19 111-6 114-3 122Q-3 131-6 132.5C-15 132-23 125-24.5 116z" fill="#fff8ee"/>')
+    + '<path d="M-7 121Q0 114 7 121V132.6Q0 134.6-7 132.6z" fill="#fff8ee"/>'
+    + eyes(113.5, 3.6, 4.7, 10.8, '#8a4420')
+    + '<ellipse cx="0" cy="118.8" rx="2.5" ry="1.8" fill="#3b2420"/>'
+    + '<path d="M-2.7 123q2.7 2.6 5.4 0" stroke="#7a3b2e" stroke-width="1.3" fill="none" stroke-linecap="round"/>'
+    + cheeks(17.5, 121, 3, 1.9)
+    + '<ellipse cx="-7" cy="146.5" rx="4.8" ry="3.9" fill="#7a3b1e"/><ellipse cx="7" cy="146.5" rx="4.8" ry="3.9" fill="#7a3b1e"/>',
+  'pet-penguin': '<ellipse cx="0" cy="150" rx="22" ry="4" fill="#0f172a" opacity="0.12"/>'
+    + '<path d="M0 95Q-1 90-5 89M0 95Q0 88 6 86" stroke="#354c7a" stroke-width="3" fill="none" stroke-linecap="round"/>'
+    + pair('<path d="M-20 116C-29 120-34 130-32 137C-26 137-19 130-18 122z" fill="#354c7a"/>')
+    + '<ellipse cx="0" cy="121" rx="24" ry="28" fill="#48659c"/>'
+    + '<ellipse cx="0" cy="133.5" rx="17" ry="14.3" fill="#ffffff"/>'
+    + '<circle cx="-8" cy="114" r="9.9" fill="#ffffff"/><circle cx="8" cy="114" r="9.9" fill="#ffffff"/>'
+    + eyes(113.5, 3.5, 4.6, 9.2, '#3f5f9a')
+    + '<path d="M-3.8 118.5Q0 115.8 3.8 118.5Q2.5 121.8 0 122Q-2.5 121.8-3.8 118.5z" fill="#ffab3d"/>'
+    + cheeks(14.8, 120.5, 2.9, 1.9)
+    + '<ellipse cx="-8.7" cy="148" rx="7" ry="2.8" fill="#ffab3d"/><ellipse cx="8.7" cy="148" rx="7" ry="2.8" fill="#ffab3d"/>',
 };
 
 function kidSvg(equipped: AvatarEquipped): string {
@@ -126,34 +135,37 @@ function kidSvg(equipped: AvatarEquipped): string {
   const item = equipped.item ? ITEMS[equipped.item] : undefined;
 
   return [
-    '<ellipse cx="0" cy="150" rx="30" ry="5" fill="#0f172a" opacity="0.13"/>',
-    // legs and shoes
-    '<rect x="-13" y="124" width="10" height="20" rx="5" fill="#475569"/>',
-    '<rect x="3" y="124" width="10" height="20" rx="5" fill="#475569"/>',
-    '<ellipse cx="-9" cy="145" rx="8.5" ry="4.5" fill="#e11d48"/><ellipse cx="9" cy="145" rx="8.5" ry="4.5" fill="#e11d48"/>',
-    // arms
-    `<rect x="-31" y="95" width="12" height="27" rx="6" fill="${o.shade}"/>`,
-    `<rect x="19" y="95" width="12" height="27" rx="6" fill="${o.shade}"/>`,
-    `<circle cx="-25" cy="122" r="6" fill="${SKIN}"/><circle cx="25" cy="122" r="6" fill="${SKIN}"/>`,
-    // body and outfit
-    `<g data-az-part="${outfitId}">`,
-    `<path d="M-22 108c0-12 8-17 22-17s22 5 22 17v16c0 5-4 8-9 8h-26c-5 0-9-3-9-8z" fill="${o.main}"/>`,
-    `<path d="M-11 92l11 12 11-12z" fill="${o.trim}"/>`,
-    o.extra,
-    '</g>',
+    '<ellipse cx="0" cy="150" rx="28" ry="4.5" fill="#0f172a" opacity="0.13"/>',
+    // legs and shoes with white soles
+    '<rect x="-15" y="128" width="13" height="17" rx="6" fill="#56657c"/><rect x="2" y="128" width="13" height="17" rx="6" fill="#56657c"/>',
+    '<ellipse cx="-9" cy="148.3" rx="8.8" ry="2.2" fill="#fff"/><ellipse cx="9" cy="148.3" rx="8.8" ry="2.2" fill="#fff"/>',
+    '<path d="M-17.5 147.5Q-17.5 139-9 139T-.5 147.5zM.5 147.5Q.5 139 9 139T17.5 147.5z" fill="#ef4460"/>',
     hat?.back ?? '',
+    // arms: chubby sleeves with a cuff and a round hand
+    pair(`<circle cx="-29.5" cy="121" r="6" fill="${SKIN}"/>`
+      + `<path d="M-12 97L-25.5 117.5" stroke="${o.shade}" stroke-width="13"/>`
+      + `<path d="M-31 114.5L-22.5 120.5" stroke="${o.trim}" stroke-width="4.5" stroke-linecap="round"/>`),
+    // a short bell-shaped smock
+    `<g data-az-part="${outfitId}">`,
+    `<path d="M-14 94C-17 108-21 120-23.5 130Q-24 135.5-18 135.5H18Q24 135.5 23.5 130C21 120 17 108 14 94z" fill="${o.main}"/>`,
+    `<path d="M-23 128.5Q0 133 23 128.5L23.5 131Q24 135.5 18 135.5H-18Q-24 135.5-23.5 131z" fill="${o.shade}"/>`,
+    o.extra,
+    pair(`<path d="M0 98.5Q-9 101-8.5 107Q-2 106.5 0 101z" fill="${o.trim}"/>`),
+    `<rect x="-17.5" y="91" width="35" height="7.5" rx="3.7" fill="${o.trim}"/><circle cx="0" cy="99.5" r="3.2" fill="${o.trim}"/>`,
+    '</g>',
     // head
-    `<circle cx="-35" cy="64" r="7" fill="${SKIN}"/><circle cx="35" cy="64" r="7" fill="${SKIN}"/>`,
-    `<circle cx="-35" cy="64" r="3.5" fill="${SKIN_SHADE}"/><circle cx="35" cy="64" r="3.5" fill="${SKIN_SHADE}"/>`,
-    `<circle cx="0" cy="60" r="36" fill="${SKIN}"/>`,
-    // hair: a rounded cap whose soft bangs come down close to the eyes
-    `<path d="M-37 64C-40 30-20 20 0 20S40 30 37 64C35 56 31 50 26 47Q15 53 4 46Q-8 53-18 46Q-29 50-37 64z" fill="${HAIR}"/>`,
-    // face: small round eyes with one highlight, a soft smile and light cheeks
-    `<g class="az-av-eyes">${[-11, 11].map((x) => `<ellipse cx="${x}" cy="67.5" rx="4.2" ry="5.3" fill="${INK}"/>`
-      + `<circle cx="${x + 1.3}" cy="65.6" r="1.5" fill="#fff"/>`).join('')}</g>`,
-    '<ellipse cx="-20" cy="76" rx="5.5" ry="3.2" fill="#ff8fa3" opacity="0.5"/>',
-    '<ellipse cx="20" cy="76" rx="5.5" ry="3.2" fill="#ff8fa3" opacity="0.5"/>',
-    '<path d="M-4.5 77.5q4.5 4.5 9 0" stroke="#9f3a4a" stroke-width="2.2" stroke-linecap="round" fill="none"/>',
+    pair(`<ellipse cx="-36" cy="67" rx="5" ry="6" fill="${SKIN}"/><ellipse cx="-36.5" cy="67.5" rx="2.4" ry="3.2" fill="${SKIN_SHADE}"/>`),
+    `<ellipse cx="0" cy="54" rx="38" ry="34" fill="${HAIR}"/>`,
+    `<ellipse cx="0" cy="62" rx="36" ry="32" fill="${SKIN}"/>`,
+    // hair: a swept fringe of soft locks, sideburns, and one lock that will not lie down
+    hat ? '' : `<path d="M0 23Q-2 15-9 14M1 23Q3 12 13 12" stroke="${HAIR_LIGHT}" stroke-width="4" stroke-linecap="round" fill="none"/>`,
+    `<path d="M-38 56C-38 30-22 20 0 20S38 30 38 56Q38 66 34.5 73Q31 62 30.5 53Q24 54 19 49Q14 56 9 49.5Q3 56-3 49.5Q-9 56-15 49Q-22 55-30.5 53Q-31 62-34.5 73Q-38 66-38 56z" fill="${HAIR}"/>`,
+    `<path d="M-15 49Q-16 33-9 24Q-3 33-3 49.5Q-9 56-15 49zM9 49.5Q9 34 5 24Q17 30 19 49Q14 56 9 49.5z" fill="${HAIR_LIGHT}"/>`,
+    // face: large eyes set low, a tiny nose and a soft smile
+    eyes(67.5, 5, 6.8, 13.8, '#8a4b2a'),
+    cheeks(22, 77, 4.8, 3.4),
+    `<ellipse cx="0" cy="74.5" rx="1.3" ry="1" fill="${SKIN_SHADE}"/>`,
+    '<path d="M-3.6 79q3.6 3.8 7.2 0" stroke="#b4485a" stroke-width="1.8" stroke-linecap="round" fill="none"/>',
     hat ? `<g data-az-part="${equipped.hat}">${hat.front}</g>` : '',
     item ? `<g data-az-part="${equipped.item}">${item}</g>` : '',
   ].join('');
@@ -181,7 +193,7 @@ export function buildAvatarSvg(equipped: AvatarEquipped, petId: string | null): 
     + '<path d="M180 40l1.2 3 3 1.2-3 1.2-1.2 3-1.2-3-3-1.2 3-1.2z"/>'
     + '<circle cx="164" cy="18" r="1.8"/><circle cx="36" cy="58" r="1.4"/></g>';
 
-  return `<svg viewBox="0 0 200 160" class="az-avatar-svg" role="img" aria-label="${label}">`
+  return `<svg viewBox="0 -6 200 166" class="az-avatar-svg" role="img" aria-label="${label}">`
     + sparkles
     + `<g transform="translate(${kidX} 0)"><g class="az-av-bob" data-az-av="kid">${kid}</g></g>`
     + (pet

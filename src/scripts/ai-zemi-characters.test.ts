@@ -29,6 +29,24 @@ describe('3D characters', () => {
     expect(Math.min(...eyes)).toBeGreaterThan(0.15);
   });
 
+  it('has the proportions of a small child: a head as tall as the rest, and eyes in its lower half', () => {
+    const y = (values: number[]) => values.filter((_, i) => i % 3 === 1);
+    const top = Math.max(...y(models.kid.positions)), eyes = y(buildEyes('kid').positions);
+    const middle = (Math.max(...eyes) + Math.min(...eyes)) / 2, height = top + LEG;
+    expect((middle + LEG) / height).toBeLessThan(0.66);
+    expect(Math.max(...eyes) - Math.min(...eyes)).toBeGreaterThan(height * 0.09);
+  });
+
+  it('keeps every eye on the front of its face, open or closed', () => {
+    for (const who of ['kid', 'pet-owl', 'pet-fox', 'pet-penguin']) {
+      for (const open of [true, false]) {
+        const { positions, normals } = buildEyes(who, open);
+        expect(Math.min(...positions.filter((_, i) => i % 3 === 2))).toBeGreaterThan(0.12);
+        expect(normals.every(Number.isFinite)).toBe(true);
+      }
+    }
+  });
+
   it('returns no companion for an unknown id', () => {
     expect(buildPet(null)).toBeNull();
     expect(buildPet('pet-x')).toBeNull();

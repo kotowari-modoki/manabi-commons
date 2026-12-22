@@ -12,7 +12,7 @@ import { createGLScene, lookFor, type GLScene } from './ai-zemi-webgl';
 
 export interface AvatarState { equipped: AvatarEquipped; petId: string | null; theme: ThemeId }
 
-const KID_SCALE = 1.12;
+const KID_SCALE = 1.2;
 const JUMP_SECONDS = 0.75;
 
 interface Models { kid: MeshBuilder; arm: MeshBuilder; pet: MeshBuilder | null; eyes: Record<'kid' | 'pet', [MeshBuilder, MeshBuilder]> }
@@ -38,7 +38,7 @@ export function avatarPose(models: Models, t: number, jumped = Infinity): Prop[]
     { shape: models.eyes.kid[t % 4.6 > 4.44 ? 1 : 0], items: [kid] },
     { shape: models.arm, items: [{
       at: [x + c * sx + s * sz, kid.at[1] + sy * (1 + breath), -s * sx + c * sz],
-      turn, size: KID_SCALE, lean: wave ? 2.45 + 0.28 * Math.sin(t * 9) : 0.42,
+      turn, size: KID_SCALE, lean: wave ? 2.2 + 0.26 * Math.sin(t * 9) : 0.55,
     }] },
   ];
   if (models.pet) {
