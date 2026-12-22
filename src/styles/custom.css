@@ -5887,6 +5887,8 @@ main:has(.bench-memo) h1 {
       padding-top: .75rem;
       & > h2 { margin-bottom: .8rem; }
     }
+    #az-missions > h2:has(+ .az-mission-note) { margin-bottom: .2rem; }
+    .az-mission-note { margin: 0 0 .8rem; font-size: .9rem; color: var(--mc-muted); }
     .az-mission {
       display: grid;
       position: relative;
