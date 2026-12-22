@@ -100,8 +100,8 @@ function subjectGroup(label, subjects, { folderGroups = {} } = {}) {
 
 
 export default defineConfig({
-  site: "https://kotowari-modoki.github.io/",
-  base: "/manabi-commons",
+  site: "https://manabi.geeknees.com/",
+  base: "/",
   // 日本語の文で「**子葉（しよう）**といいます」のような太字が記号のまま出ないようにする（src/lib/remark-cjk-strong.mjs）
   // .mdx も extendMarkdownConfig でこの processor の remarkPlugins を受け取る。
   markdown: {
@@ -168,18 +168,18 @@ export default defineConfig({
         },
         {
           tag: "link",
-          attrs: { rel: "icon", href: "/manabi-commons/favicon.ico", sizes: "32x32" },
+          attrs: { rel: "icon", href: "/favicon.ico", sizes: "32x32" },
         },
         {
           tag: "link",
-          attrs: { rel: "apple-touch-icon", href: "/manabi-commons/apple-touch-icon.png" },
+          attrs: { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
         },
         {
           tag: "link",
           attrs: {
             rel: "alternate",
             type: "text/plain",
-            href: "/manabi-commons/llms.txt",
+            href: "/llms.txt",
             title: "LLMs.txt",
           },
         },

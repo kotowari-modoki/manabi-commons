@@ -80,7 +80,7 @@ content_status:
 このページでは、一日の中で「いつ、何をするか」を整えます。
 けれど、作文や文章題、調べ学習などは、やるものを一つ選んでも、最初に何をすればよいか分からないことがあります。
 
-そんなときは、[「何から始める？」を見つける作戦ノート](/manabi-commons/school-guide/how-to-tackle-hard-tasks/)を使います。
+そんなときは、[「何から始める？」を見つける作戦ノート](/school-guide/how-to-tackle-hard-tasks/)を使います。
 選んだ課題のゴールを確かめ、最初の一歩まで小さくできます。
 
 - やることが多くて選べない → このページで一日を整える
@@ -102,7 +102,7 @@ content_status:
 
 つかれているのに続けると、まちがいが増えたり、やる気がなくなったりします。
 水をのむ、のびをする、目を休めるだけでもちがいます。
-タブレットなど、画面を使う時間が多い日の休み方は、[健康な生活の一日（体育・小学3年）](/manabi-commons/physical-education/grade-3/healthy-life/)で、二つの時間わりをくらべて考えられます。
+タブレットなど、画面を使う時間が多い日の休み方は、[健康な生活の一日（体育・小学3年）](/physical-education/grade-3/healthy-life/)で、二つの時間わりをくらべて考えられます。
 
 ### 4. よくばりすぎない
 
@@ -176,6 +176,6 @@ content_status:
 
 ## 関連ページ
 
-- [「何から始める？」を見つける作戦ノート](/manabi-commons/school-guide/how-to-tackle-hard-tasks/)
-- [小学校の学びのやくそく](/manabi-commons/school-guide/shogakko-manabi-no-yakusoku/)
-- [健康な生活の一日・身体の清潔と生活環境](/manabi-commons/physical-education/grade-3/healthy-life/)
+- [「何から始める？」を見つける作戦ノート](/school-guide/how-to-tackle-hard-tasks/)
+- [小学校の学びのやくそく](/school-guide/shogakko-manabi-no-yakusoku/)
+- [健康な生活の一日・身体の清潔と生活環境](/physical-education/grade-3/healthy-life/)

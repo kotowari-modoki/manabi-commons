@@ -62,7 +62,7 @@ content_status:
 
 **小5・6のみなさんへ**　今週は三回、終わりに急ぎました。遊ぶ長さ、始める時刻、片づけの分け方のうち、どれを一つ<ruby>変<rt>か</rt></ruby>えたら、楽しみと帰り道の安全をどちらも大切にできるでしょう。明日ためす<ruby>案<rt>あん</rt></ruby>と、その日の終わりに<ruby>確<rt>たし</rt></ruby>かめることを一組にしてみましょう。
 
-遊ぶ時間や休む時間を紙に書いて考えたいときは、[子どもの時間のつかい方](/manabi-commons/school-guide/kodomo-no-jikan-tsukaikata/)を使えます。
+遊ぶ時間や休む時間を紙に書いて考えたいときは、[子どもの時間のつかい方](/school-guide/kodomo-no-jikan-tsukaikata/)を使えます。
 
 ## ふり返りの観点
 

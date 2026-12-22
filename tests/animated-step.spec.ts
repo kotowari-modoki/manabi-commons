@@ -4,7 +4,7 @@ import { test, expect } from '@playwright/test';
 
 test.describe('AnimatedStep component', () => {
   test.beforeEach(async ({ page }) => {
-    await page.goto('/manabi-commons/test/interactive');
+    await page.goto('/test/interactive');
   });
 
   test('only the first step is visible on load', async ({ page }) => {

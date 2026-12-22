@@ -84,7 +84,7 @@ content_status:
 
 <ruby>最後<rt>さいご</rt></ruby>に、係の人として「見せる前に、まず何と聞くか」を決めましょう。教室とウェブサイトの両方の場面で<ruby>試<rt>ため</rt></ruby>して、相手が「今は決められない」と言える聞き方になったか、ふり返ってみましょう。
 
-[学校で気持ちよく<ruby>過<rt>す</rt></ruby>ごすために、自分の行動を選ぼう](/manabi-commons/special-activities/grade-3-6/class-life/)にも、友だちと考えられる場面があります。
+[学校で気持ちよく<ruby>過<rt>す</rt></ruby>ごすために、自分の行動を選ぼう](/special-activities/grade-3-6/class-life/)にも、友だちと考えられる場面があります。
 
 ## 参考にした資料
 

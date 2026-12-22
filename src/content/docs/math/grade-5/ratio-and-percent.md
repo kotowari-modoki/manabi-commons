@@ -67,4 +67,4 @@ sidebar:
 
 </details>
 
-[コスモクエストの練習問題（MISSION 17〜19）](/manabi-commons/math/grade-5-cosmo-quest/#ヒレイコーンの転送装置)
+[コスモクエストの練習問題（MISSION 17〜19）](/math/grade-5-cosmo-quest/#ヒレイコーンの転送装置)

@@ -40,7 +40,7 @@ sidebar:
 2. コンパスを3 cmに開き、カを中心に線の上側へ円の一部（円弧）をかきます。頂点クはこの線上にあります。
 3. 次に4 cmに開き、キを中心に円弧をかきます。二つの円弧が上側で交わる点がクです。カとク、キとクを定規で結びましょう。
 
-![底辺カキの両はしから半径3 cmと4 cmの円弧をかく。円弧が交わる点クは両方の長さに合う。](/manabi-commons/images/math/grade-5/construction.svg)
+![底辺カキの両はしから半径3 cmと4 cmの円弧をかく。円弧が交わる点クは両方の長さに合う。](/images/math/grade-5/construction.svg)
 
 コンパスの針は机に置いた紙に立てます。底辺の下側に交点を取っても、裏返せばぴったり重なります。
 
@@ -85,4 +85,4 @@ sidebar:
 
 </details>
 
-[コスモクエストの練習問題（MISSION 13・14）](/manabi-commons/math/grade-5-cosmo-quest/#ゴウドウミラーの石板)
+[コスモクエストの練習問題（MISSION 13・14）](/math/grade-5-cosmo-quest/#ゴウドウミラーの石板)

@@ -153,7 +153,7 @@ content_status:
 
 ## 先生・保護者の方へ
 
-公園・本・Webページ・市・日付はすべて架空です。[地域の「どうして？」を調べよう](/manabi-commons/integrated-studies/grade-3-6/local-inquiry/)の練習記録に、日付・台数・朝の再調査の結果を加えて使っています。このページでねらうのは、資料の種類ではなく問いでカードを整理すること、合わない記録を消さずに「保留」として残すこと、相手に合わせて省いても中身を変えないことです。
+公園・本・Webページ・市・日付はすべて架空です。[地域の「どうして？」を調べよう](/integrated-studies/grade-3-6/local-inquiry/)の練習記録に、日付・台数・朝の再調査の結果を加えて使っています。このページでねらうのは、資料の種類ではなく問いでカードを整理すること、合わない記録を消さずに「保留」として残すこと、相手に合わせて省いても中身を変えないことです。
 
 下の学年向けの一枚にどこまで出典や直したいきさつを書くかは、学校の決まりや相手によって変わります。省いた情報を、説明する側がたどれるようにしてあるかを見てください。公園課などに問い合わせる場合は、学校を通して行ってください。
 
@@ -165,7 +165,7 @@ content_status:
 
 ## 関連ページ
 
-- [地域の「どうして？」を調べよう](/manabi-commons/integrated-studies/grade-3-6/local-inquiry/)　観察と聞き取り、質問のあとの再調査
-- [次の日も、もとの資料にもどれるメモに直そう](/manabi-commons/school-guide/source-memo-repair/)　カードに出典を残す
-- [表を見せて提案しよう、相手のねらいを聞き取ろう](/manabi-commons/japanese/grade-5-6/presentation/)　資料を見せて話す
-- [本さがしから発表まで　調べ学習の道あんない](/manabi-commons/school-guide/research-path/)　ほかの一歩も練習したいとき
+- [地域の「どうして？」を調べよう](/integrated-studies/grade-3-6/local-inquiry/)　観察と聞き取り、質問のあとの再調査
+- [次の日も、もとの資料にもどれるメモに直そう](/school-guide/source-memo-repair/)　カードに出典を残す
+- [表を見せて提案しよう、相手のねらいを聞き取ろう](/japanese/grade-5-6/presentation/)　資料を見せて話す
+- [本さがしから発表まで　調べ学習の道あんない](/school-guide/research-path/)　ほかの一歩も練習したいとき

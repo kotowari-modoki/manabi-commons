@@ -58,4 +58,4 @@ sidebar:
 
 文字の名前を聞いて、形を選ぶところまでを扱います。音やリズムの気付きは日本語や手の動きでも共有できます。じゃんけんは遊び方の一例として、子どもが知っている別のかけ声も迎え入れてください。 題材と順番は活動の一例です。英文の読み書きは求めません。
 
-[小学校の外国語って何を学ぶの？](/manabi-commons/english/elementary-foreign-language-summary/) ／ [文部科学省『小学校学習指導要領解説 外国語活動・外国語編』](https://www.mext.go.jp/content/20220614-mxt_kyoiku02-100002607_11.pdf) ／ [じゃんけんのかけ声の例（McKendree University）](https://www.mckendree.edu/student-life/involvement/intramurals/rpsrules.pdf)
+[小学校の外国語って何を学ぶの？](/english/elementary-foreign-language-summary/) ／ [文部科学省『小学校学習指導要領解説 外国語活動・外国語編』](https://www.mext.go.jp/content/20220614-mxt_kyoiku02-100002607_11.pdf) ／ [じゃんけんのかけ声の例（McKendree University）](https://www.mckendree.edu/student-life/involvement/intramurals/rpsrules.pdf)

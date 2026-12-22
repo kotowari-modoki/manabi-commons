@@ -2,7 +2,7 @@
 // ABOUTME: 実ブラウザー上で読み上げボタンが表示され、状態が切り替わることを検証します。
 import { expect, test } from '@playwright/test';
 
-const PAGE_URL = '/manabi-commons/test/page-tts';
+const PAGE_URL = '/test/page-tts';
 
 test.describe('page text-to-speech controls', () => {
   test('renders reading controls on a docs page', async ({ page }) => {

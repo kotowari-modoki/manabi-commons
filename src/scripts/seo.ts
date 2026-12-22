@@ -1,8 +1,8 @@
 // ABOUTME: SEO および AIO（LLMO）向けのメタ情報・構造化データ・llms.txt を生成する純粋関数群です。
 // ABOUTME: Head.astro や llms.txt エンドポイントから共通利用し、ユニットテストで品質を担保します。
 
-export const SITE_URL = "https://kotowari-modoki.github.io";
-export const BASE_PATH = "/manabi-commons";
+export const SITE_URL = "https://manabi.geeknees.com";
+export const BASE_PATH = "";
 export const SITE_ROOT_URL = `${SITE_URL}${BASE_PATH}/`;
 export const SITE_NAME = "まなびコモンズ";
 export const SITE_DESCRIPTION = "小中高生のための無料教科書";

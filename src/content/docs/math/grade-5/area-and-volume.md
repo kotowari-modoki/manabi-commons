@@ -30,7 +30,7 @@ sidebar:
 
 ## 切って移すと長方形になる
 
-![平行四辺形の左の三角形を右に移す前と後。底辺6 cm、高さ4 cmの長方形になる。](/manabi-commons/images/math/grade-5/area.svg)
+![平行四辺形の左の三角形を右に移す前と後。底辺6 cm、高さ4 cmの長方形になる。](/images/math/grade-5/area.svg)
 
 平行四辺形のはしの三角形を切って反対側へ移すと、底辺と高さが同じ長方形になります。高さは**底辺と向かいの辺との間を垂直に測った長さ**です。図の面積は 6 × 4 = **24 cm²（平方センチメートル）**。ななめの辺の長さは使いません。
 
@@ -91,4 +91,4 @@ sidebar:
 
 </details>
 
-[コスモクエストの練習問題（MISSION 15・16）](/manabi-commons/math/grade-5-cosmo-quest/#メンセキオンの設計図)
+[コスモクエストの練習問題（MISSION 15・16）](/math/grade-5-cosmo-quest/#メンセキオンの設計図)

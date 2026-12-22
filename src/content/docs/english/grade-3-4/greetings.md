@@ -53,4 +53,4 @@ sidebar:
 
 会話は読み手が声で示してください。呼び名や気持ちは作り話でも参加できます。相手の答えを聞き、その名前を次のあいさつに使えたかを見取ります。 題材と順番は活動の一例です。英文の読み書きは求めません。
 
-[小学校の外国語って何を学ぶの？](/manabi-commons/english/elementary-foreign-language-summary/) ／ [文部科学省『小学校学習指導要領解説 外国語活動・外国語編』](https://www.mext.go.jp/content/20220614-mxt_kyoiku02-100002607_11.pdf)
+[小学校の外国語って何を学ぶの？](/english/elementary-foreign-language-summary/) ／ [文部科学省『小学校学習指導要領解説 外国語活動・外国語編』](https://www.mext.go.jp/content/20220614-mxt_kyoiku02-100002607_11.pdf)

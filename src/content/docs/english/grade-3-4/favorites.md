@@ -72,4 +72,4 @@ content_status:
 
 表の英文は、音を聞かせるための手がかりです。子どもには絵や実物を見せながら、ゆっくり話してください。小3・4では、聞いて意味をつかみ、短いことばや身ぶりで答えられることを大切にします。英文を読んだり書き写したりする準備は要りません。ここでの色や形の種類、活動の順番は一例です。
 
-[小学校の外国語って何を学ぶの？](/manabi-commons/english/elementary-foreign-language-summary/) ／ [文部科学省『小学校学習指導要領（平成29年告示）解説 外国語活動・外国語編』](https://www.mext.go.jp/content/20220614-mxt_kyoiku02-100002607_11.pdf)
+[小学校の外国語って何を学ぶの？](/english/elementary-foreign-language-summary/) ／ [文部科学省『小学校学習指導要領（平成29年告示）解説 外国語活動・外国語編』](https://www.mext.go.jp/content/20220614-mxt_kyoiku02-100002607_11.pdf)
