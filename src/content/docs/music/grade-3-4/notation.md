@@ -59,4 +59,4 @@ content_status:
 
 答えは、四分音符と二分音符の順です。指で一拍ずつ数えながら、今度は自分の声で答えをたしかめましょう。
 
-ほかの音符や拍子を<ruby>楽譜<rt>がくふ</rt></ruby>で見たいときは、[音符と<ruby>休符<rt>きゅうふ</rt></ruby>の長さ](/manabi-commons/music/onpu-to-kyuufu/)と[拍子と小節](/manabi-commons/music/hyoushi-to-shousetsu/)へ進めます。
+ほかの音符や拍子を<ruby>楽譜<rt>がくふ</rt></ruby>で見たいときは、[音符と<ruby>休符<rt>きゅうふ</rt></ruby>の長さ](/music/onpu-to-kyuufu/)と[拍子と小節](/music/hyoushi-to-shousetsu/)へ進めます。

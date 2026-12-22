@@ -48,7 +48,7 @@ import AiZemiSeaZukan from '../../../components/AiZemiSeaZukan.astro';
     <li>状態：<code>human_review: required</code> / <code>safety_review: required</code> / <code>age_level_review: required</code></li>
     <li>お子さまに渡す前に、内容・難易度・表現を確認してください。</li>
     <li>外部サーバーへの送信は一切ありません。端末内の <code>localStorage</code> にのみ、学年コース・テーマ・音の設定・ミッション完了スタンプ・クイズの回答履歴（IDと正誤・回数）・活動日・XP を保存します（氏名・自由記述は保存しません）。</li>
-    <li>家庭内Wi-Fiでの起動方法や iPad での記録保持（ホーム画面に追加・バックアップ）は <a href="/manabi-commons/ai-zemi/parent-guide/">おうちの方へ：運用・教材追加ガイド</a> をご覧ください。</li>
+    <li>家庭内Wi-Fiでの起動方法や iPad での記録保持（ホーム画面に追加・バックアップ）は <a href="/ai-zemi/parent-guide/">おうちの方へ：運用・教材追加ガイド</a> をご覧ください。</li>
   </ul>
 </details>
 
@@ -69,7 +69,7 @@ import AiZemiSeaZukan from '../../../components/AiZemiSeaZukan.astro';
     </div>
     <figure class="az-cover-art">
       <img
-        src="/manabi-commons/images/ai-zemi/ai-zemi-cover.webp"
+        src="/images/ai-zemi/ai-zemi-cover.webp"
         alt="案内ロボ・まなピコと相棒ペットたちが、浮遊する探検ベースと冒険の海の前で手を振っている表紙イラスト"
         width="1200"
         height="800"
@@ -94,7 +94,7 @@ import AiZemiSeaZukan from '../../../components/AiZemiSeaZukan.astro';
   <div class="az-progress-track" aria-hidden="true">
     <div class="az-progress-fill" data-az-progress-bar></div>
   </div>
-  <a class="az-cta az-imap-open" href="/manabi-commons/ai-zemi/island-map/" target="az-island-map" data-az-island-popout>🗺️ 島の地図を別ウィンドウで開く</a>
+  <a class="az-cta az-imap-open" href="/ai-zemi/island-map/" target="az-island-map" data-az-island-popout>🗺️ 島の地図を別ウィンドウで開く</a>
   <div class="az-map-picker">
     <div class="az-map-webgl" data-az-map-webgl hidden>
       <div class="az-map-window">
@@ -152,9 +152,9 @@ import AiZemiSeaZukan from '../../../components/AiZemiSeaZukan.astro';
             </span>
             <span class="az-island-progress">
               <svg viewBox="0 0 160 128" aria-hidden="true">
-                <use href="/manabi-commons/images/ai-zemi/islands.svg#land" />
-                <use href={'/manabi-commons/images/ai-zemi/islands.svg#' + cat.id} />
-                <use class="az-island-flag" href="/manabi-commons/images/ai-zemi/islands.svg#flag" />
+                <use href="/images/ai-zemi/islands.svg#land" />
+                <use href={'/images/ai-zemi/islands.svg#' + cat.id} />
+                <use class="az-island-flag" href="/images/ai-zemi/islands.svg#flag" />
               </svg>
               <span class="az-island-track" aria-hidden="true">
                 {cat.units.filter(unit => unit.href).map(unit => <i data-az-segment={unit.id} />)}
@@ -213,50 +213,50 @@ import AiZemiSeaZukan from '../../../components/AiZemiSeaZukan.astro';
   <h2>5日分のミッション</h2>
   <p class="az-mission-note">時間は、Step 1つ分のめやすだよ。</p>
   <article class="az-mission" data-az-mission-card="day-1">
-    <img alt="" loading="lazy" width="120" height="80" src="/manabi-commons/images/ai-zemi/day-1-cipher.webp" />
+    <img alt="" loading="lazy" width="120" height="80" src="/images/ai-zemi/day-1-cipher.webp" />
     <div>
       <span class="az-mission-day">Day 1 ・ <ruby>基礎学力<rt>きそがくりょく</rt></ruby>（<ruby>約<rt>やく</rt></ruby>10〜15分）</span>
-      <h3><a href="/manabi-commons/ai-zemi/day-1-foundations/">計算とことばの暗号をとけ！ <Icon name="right-arrow" /></a></h3>
+      <h3><a href="/ai-zemi/day-1-foundations/">計算とことばの暗号をとけ！ <Icon name="right-arrow" /></a></h3>
       <p>たし算・かけ算・<ruby>割合<rt>わりあい</rt></ruby>と、文章から<ruby>根拠<rt>こんきょ</rt></ruby>をさがす力で、研究所のロックをひらこう。</p>
     </div>
     <span class="az-status" data-az-mission-status>○ これから</span>
   </article>
 
   <article class="az-mission" data-az-mission-card="day-2">
-    <img alt="" loading="lazy" width="120" height="80" src="/manabi-commons/images/ai-zemi/day-2-detective.webp" />
+    <img alt="" loading="lazy" width="120" height="80" src="/images/ai-zemi/day-2-detective.webp" />
     <div>
       <span class="az-mission-day">Day 2 ・ AI<ruby>探偵団<rt>たんていだん</rt></ruby>（約10〜15分）</span>
-      <h3><a href="/manabi-commons/ai-zemi/day-2-ai-detective/">AIのレポートのまちがいをさがせ！ <Icon name="right-arrow" /></a></h3>
+      <h3><a href="/ai-zemi/day-2-ai-detective/">AIのレポートのまちがいをさがせ！ <Icon name="right-arrow" /></a></h3>
       <p>AIがもっともそうに書いた文章に、計算ミスや「事実と意見のまざり」、写真や<ruby>広告<rt>こうこく</rt></ruby>のトリックがかくれてるよ。</p>
     </div>
     <span class="az-status" data-az-mission-status>○ これから</span>
   </article>
 
   <article class="az-mission" data-az-mission-card="day-3">
-    <img alt="" loading="lazy" width="120" height="80" src="/manabi-commons/images/ai-zemi/day-3-juice-lab.webp" />
+    <img alt="" loading="lazy" width="120" height="80" src="/images/ai-zemi/day-3-juice-lab.webp" />
     <div>
       <span class="az-mission-day">Day 3 ・ しくみ実験（約15分）</span>
-      <h3><a href="/manabi-commons/ai-zemi/day-3-world-simulator/">ミニ商店街・ジューススタンド経営ラボ <Icon name="right-arrow" /></a></h3>
+      <h3><a href="/ai-zemi/day-3-world-simulator/">ミニ商店街・ジューススタンド経営ラボ <Icon name="right-arrow" /></a></h3>
       <p>ねだん・仕入れ・天気を変えて実験！<ruby>利益<rt>りえき</rt></ruby>と食品ロスのバランスを見つけよう。</p>
     </div>
     <span class="az-status" data-az-mission-status>○ これから</span>
   </article>
 
   <article class="az-mission" data-az-mission-card="day-4">
-    <img alt="" loading="lazy" width="120" height="80" src="/manabi-commons/images/ai-zemi/day-4-field-mission.webp" />
+    <img alt="" loading="lazy" width="120" height="80" src="/images/ai-zemi/day-4-field-mission.webp" />
     <div>
       <span class="az-mission-day">Day 4 ・ リアル<ruby>探究<rt>たんきゅう</rt></ruby>（約10〜15分）</span>
-      <h3><a href="/manabi-commons/ai-zemi/day-4-real-world/">身近な「ふしぎ」を調査せよ！ <Icon name="right-arrow" /></a></h3>
+      <h3><a href="/ai-zemi/day-4-real-world/">身近な「ふしぎ」を調査せよ！ <Icon name="right-arrow" /></a></h3>
       <p>iPadをとじて紙とえんぴつで出かけよう。ねだん調べ・<ruby>観察<rt>かんさつ</rt></ruby>スケッチ・インタビュー（学校の人・聞き取りカード・おうちの人からえらべる）。</p>
     </div>
     <span class="az-status" data-az-mission-status>○ これから</span>
   </article>
 
   <article class="az-mission" data-az-mission-card="day-5">
-    <img alt="" loading="lazy" width="120" height="80" src="/manabi-commons/images/ai-zemi/day-5-future-news.webp" />
+    <img alt="" loading="lazy" width="120" height="80" src="/images/ai-zemi/day-5-future-news.webp" />
     <div>
       <span class="az-mission-day">Day 5 ・ <ruby>未来<rt>みらい</rt></ruby>新聞（約10分）</span>
-      <h3><a href="/manabi-commons/ai-zemi/day-5-future-news/">AIってどうやって絵や文章を作るの？ <Icon name="right-arrow" /></a></h3>
+      <h3><a href="/ai-zemi/day-5-future-news/">AIってどうやって絵や文章を作るの？ <Icon name="right-arrow" /></a></h3>
       <p>「わかっている事実」と「これからの予想」を分けながら、AIとのつきあい方を考えよう。</p>
     </div>
     <span class="az-status" data-az-mission-status>○ これから</span>
@@ -277,7 +277,7 @@ import AiZemiSeaZukan from '../../../components/AiZemiSeaZukan.astro';
     >
       <span class="az-labot-avatar" aria-hidden="true">
         <img
-          src="/manabi-commons/images/ai-zemi/manapiko-icon.webp"
+          src="/images/ai-zemi/manapiko-icon.webp"
           alt=""
           class="az-manapiko-img"
           width="128"
@@ -408,7 +408,7 @@ import AiZemiSeaZukan from '../../../components/AiZemiSeaZukan.astro';
           </div>
           <p style="margin:0; font-size:0.84rem;" data-az-base-next>つぎの拡張まで あと 150 累計XP（0%）</p>
           <div class="az-base-placed" data-az-base-placed></div>
-          <a class="az-cta az-blab-open" href="/manabi-commons/ai-zemi/base-lab/" target="az-base-lab">🔬 3Dラボに入って実験する（大きな画面で開く）</a>
+          <a class="az-cta az-blab-open" href="/ai-zemi/base-lab/" target="az-base-lab">🔬 3Dラボに入って実験する（大きな画面で開く）</a>
         </section>
 
         <section class="az-section-box" aria-label="じぶんのアバターと相棒ペット">
@@ -417,7 +417,7 @@ import AiZemiSeaZukan from '../../../components/AiZemiSeaZukan.astro';
           <p style="margin:0; font-weight:700; font-size:0.88rem;" data-az-pet-status>🐾 相棒ペット：まだいません</p>
           <p style="margin:0; font-size:0.82rem; opacity:0.88;">相棒ペットをえらぶと、ミニチャレンジで1日2回まで<ruby>特技<rt>とくぎ</rt></ruby>が使えるよ！</p>
           <div class="az-base-placed" data-az-avatar-equip></div>
-          <a class="az-cta az-space-open" href="/manabi-commons/ai-zemi/space-trip/" target="az-space-trip" data-az-space-popout>🚀 宇宙旅行に出かける（大きな画面で開く）</a>
+          <a class="az-cta az-space-open" href="/ai-zemi/space-trip/" target="az-space-trip" data-az-space-popout>🚀 宇宙旅行に出かける（大きな画面で開く）</a>
         </section>
       </div>
 
@@ -516,7 +516,7 @@ import AiZemiSeaZukan from '../../../components/AiZemiSeaZukan.astro';
         </div>
       </div>
   </section>
-  <a class="az-records-more" href="/manabi-commons/ai-zemi/records/">
+  <a class="az-records-more" href="/ai-zemi/records/">
     <span class="az-records-more__icon" aria-hidden="true">⚙️</span>
     <span><strong>きろくとせってい</strong><small>印刷・バックアップ・リセット・基地のテーマ</small></span>
   </a>
@@ -541,42 +541,42 @@ import AiZemiSeaZukan from '../../../components/AiZemiSeaZukan.astro';
           <span class="az-card-tag">国語・3年生（<ruby>印刷対応<rt>いんさつたいおう</rt></ruby>）</span>
           <h3>3年生の漢字 水族館ドリル</h3>
           <p>見習い館長になって、3年生の漢字200字を40ミッションで練習できるよ。</p>
-          <a class="az-cta az-cta--secondary" href="/manabi-commons/japanese/grade-3-kanji-aquarium/">水族館へ行く →</a>
+          <a class="az-cta az-cta--secondary" href="/japanese/grade-3-kanji-aquarium/">水族館へ行く →</a>
         </article>
 
         <article class="az-card">
           <span class="az-card-tag">算数・4年生〜</span>
           <h3>4年生からの筆算練習</h3>
           <p>紙に書いてたしかめながら、筆算のコツを自分のペースで練習できるよ。</p>
-          <a class="az-cta az-cta--secondary" href="/manabi-commons/math/sho4-hissan-practice/">筆算を練習する →</a>
+          <a class="az-cta az-cta--secondary" href="/math/sho4-hissan-practice/">筆算を練習する →</a>
         </article>
 
         <article class="az-card">
           <span class="az-card-tag">算数・5年生（印刷対応）</span>
           <h3>5年生の算数 コスモクエスト</h3>
           <p><ruby>宇宙調査船<rt>うちゅうちょうさせん</rt></ruby>《ステラ》で20の<ruby>惑星<rt>わくせい</rt></ruby>をめぐり、5年生の算数をまるごと復習しよう。</p>
-          <a class="az-cta az-cta--secondary" href="/manabi-commons/math/grade-5-cosmo-quest/">宇宙へ出発する →</a>
+          <a class="az-cta az-cta--secondary" href="/math/grade-5-cosmo-quest/">宇宙へ出発する →</a>
         </article>
 
         <article class="az-card">
           <span class="az-card-tag">学び方・高学年にもおすすめ</span>
           <h3>自学ノートをおもしろくする調べ方</h3>
           <p>「なぜ？」を自分の言葉でまとめるノート<ruby>術<rt>じゅつ</rt></ruby>。自由研究や日々の発見ノートに使えるよ。</p>
-          <a class="az-cta az-cta--secondary" href="/manabi-commons/school-guide/self-study-notebook-guide/">まとめ方を見る →</a>
+          <a class="az-cta az-cta--secondary" href="/school-guide/self-study-notebook-guide/">まとめ方を見る →</a>
         </article>
 
         <article class="az-card" data-az-band="all">
           <span class="az-card-tag">図工・アート（つくる）</span>
           <h3>おうちで楽しむ図工・アート</h3>
           <p>観察してかく、色をつくる、<ruby>材料<rt>ざいりょう</rt></ruby>実験ノートなど、手を動かしてアイデアを形にしよう。</p>
-          <a class="az-cta az-cta--secondary" href="/manabi-commons/art/">アトリエをひらく →</a>
+          <a class="az-cta az-cta--secondary" href="/art/">アトリエをひらく →</a>
         </article>
 
         <article class="az-card" data-az-band="all">
           <span class="az-card-tag">紙のきろくシート（印刷）</span>
           <h3>できた日を見つける 1か月記録シート</h3>
           <p>iPadの記録が消えても安心。○△いの<ruby>印<rt>しるし</rt></ruby>で、おうちでの取り組みを紙に残せるよ。</p>
-          <a class="az-cta az-cta--secondary" href="/manabi-commons/parent-guide/habit-tracking-sheet/">記録シートを見る →</a>
+          <a class="az-cta az-cta--secondary" href="/parent-guide/habit-tracking-sheet/">記録シートを見る →</a>
         </article>
       </div>
     </div>

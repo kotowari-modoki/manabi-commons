@@ -19,21 +19,21 @@ export const BASE_LAB_EXPERIMENTS: readonly BaseLabExperiment[] = [
     title: 'じしゃくの極',
     minLevel: 1,
     takeaway: '同じ極どうしはしりぞけ合い、ちがう極どうしは引き合う。',
-    textbookHref: '/manabi-commons/science/grade-3/magnets/',
+    textbookHref: '/science/grade-3/magnets/',
   },
   {
     id: 'light',
     title: '光を重ねる',
     minLevel: 3,
     takeaway: 'はね返した日光を重ねるほど、的は明るくなり、温まりやすくなる。',
-    textbookHref: '/manabi-commons/science/grade-3/light/',
+    textbookHref: '/science/grade-3/light/',
   },
   {
     id: 'pendulum',
     title: 'ふりこの1往復',
     minLevel: 3,
     takeaway: 'ふりこの1往復の時間を変えるのは長さ。重さや小さなふれはばでは変わらない。',
-    textbookHref: '/manabi-commons/science/grade-5/pendulum/',
+    textbookHref: '/science/grade-5/pendulum/',
   },
 ];
 

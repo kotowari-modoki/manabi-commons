@@ -39,7 +39,7 @@ sidebar:
 
 ## 四本の線に書いてみよう
 
-![四線に B、b、d、p を書いた見本。B、b、d の上は一番上の線に届く。小文字の丸い部分は真ん中の二本の間にあり、p の棒だけが一番下の線まで下がる。](/manabi-commons/images/english/grade-5-6/letter-lines.svg)
+![四線に B、b、d、p を書いた見本。B、b、d の上は一番上の線に届く。小文字の丸い部分は真ん中の二本の間にあり、p の棒だけが一番下の線まで下がる。](/images/english/grade-5-6/letter-lines.svg)
 
 指で見本をたどってみましょう。**上から三本目の太い線**が、多くの文字の足がそろうところです。
 
@@ -55,4 +55,4 @@ sidebar:
 
 答えはボールです。**B の名前は「ビー」**。でも **ball** や **bus** の初めでは、くちびるを閉じてから開く短い音がします。もう一度二つのことばを聞いてから、つづりの初めにある **b** を探してみましょう。
 
-[小学校の外国語で学ぶことにもどる](/manabi-commons/english/elementary-foreign-language-summary/)
+[小学校の外国語で学ぶことにもどる](/english/elementary-foreign-language-summary/)

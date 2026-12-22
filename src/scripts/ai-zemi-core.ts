@@ -1809,7 +1809,7 @@ export const MASTERY_CURRICULUM: CurriculumCategory[] = [
         step: 1,
         title: '計算のくふう＆文のしょうこ',
         shortDesc: '分解のくふうと、文章から根拠をさがす',
-        href: '/manabi-commons/ai-zemi/day-1-foundations/#step-1',
+        href: '/ai-zemi/day-1-foundations/#step-1',
         questionIds: ['az-d1-34-q1', 'az-d1-34-q2', 'az-d1-34-q3'],
       },
       {
@@ -1818,7 +1818,7 @@ export const MASTERY_CURRICULUM: CurriculumCategory[] = [
         step: 2,
         title: '割合・小数と理由のつながり',
         shortDesc: '割引や小数の計算と、根拠をくみ立てる読解',
-        href: '/manabi-commons/ai-zemi/day-1-foundations/#step-2',
+        href: '/ai-zemi/day-1-foundations/#step-2',
         questionIds: ['az-d1-56-q1', 'az-d1-56-q2', 'az-d1-56-q3'],
       },
       {
@@ -1827,7 +1827,7 @@ export const MASTERY_CURRICULUM: CurriculumCategory[] = [
         step: 3,
         title: '条件を整理する論理パズル',
         shortDesc: '表・順番・ベン図に手がかりを書きこもう',
-        href: '/manabi-commons/ai-zemi/unit-logic-puzzle/',
+        href: '/ai-zemi/unit-logic-puzzle/',
         questionIds: ['az-logic-table', 'az-logic-order', 'az-logic-venn'],
       },
       {
@@ -1836,13 +1836,13 @@ export const MASTERY_CURRICULUM: CurriculumCategory[] = [
         step: 4,
         title: 'プロンプト思考・つたえる設計図',
         shortDesc: '条件・順番・見本をそろえて正確に伝えよう',
-        href: '/manabi-commons/ai-zemi/unit-prompt-design/',
+        href: '/ai-zemi/unit-prompt-design/',
         questionIds: ['az-prompt-condition', 'az-prompt-order', 'az-prompt-example'],
       },
       {
         id: 'words-3', categoryId: 'day-1', step: 'special',
         title: '小3 文章題・何こ分？何時何分？', shortDesc: '1つ分・あまり・時こく・□の式を図で考えよう',
-        href: '/manabi-commons/ai-zemi/unit-words-3/',
+        href: '/ai-zemi/unit-words-3/',
         questionIds: [
           'az-words-3-1', 'az-words-3-2', 'az-words-3-3', 'az-words-3-4', 'az-words-3-5',
           'az-words-3-6', 'az-words-3-7', 'az-words-3-8', 'az-words-3-9', 'az-words-3-10',
@@ -1851,7 +1851,7 @@ export const MASTERY_CURRICULUM: CurriculumCategory[] = [
       {
         id: 'words-4', categoryId: 'day-1', step: 'special',
         title: '小4 文章題・計算の順番・概数・何倍', shortDesc: '計算の順番、見積もり、何倍かを考えよう',
-        href: '/manabi-commons/ai-zemi/unit-words-4/',
+        href: '/ai-zemi/unit-words-4/',
         questionIds: [
           'az-words-4-1', 'az-words-4-2', 'az-words-4-3', 'az-words-4-4', 'az-words-4-5',
           'az-words-4-6', 'az-words-4-7', 'az-words-4-8', 'az-words-4-9', 'az-words-4-10',
@@ -1860,13 +1860,13 @@ export const MASTERY_CURRICULUM: CurriculumCategory[] = [
       {
         id: 'words-5', categoryId: 'day-1', step: 'special',
         title: '小5 文章題・割合', shortDesc: 'もとの量を100％と見て考えよう',
-        href: '/manabi-commons/ai-zemi/unit-words-5/',
+        href: '/ai-zemi/unit-words-5/',
         questionIds: ['az-words-5-1', 'az-words-5-2', 'az-words-5-3'],
       },
       {
         id: 'words-5-speed', categoryId: 'day-1', step: 'special',
         title: '小5 文章題・速さとこみぐあい', shortDesc: '1あたりの量を二本の数直線で考えよう',
-        href: '/manabi-commons/ai-zemi/unit-words-5-speed/',
+        href: '/ai-zemi/unit-words-5-speed/',
         questionIds: [
           'az-words-5-speed-1', 'az-words-5-speed-2', 'az-words-5-speed-3', 'az-words-5-speed-4', 'az-words-5-speed-5',
           'az-words-5-speed-6', 'az-words-5-speed-7', 'az-words-5-speed-8', 'az-words-5-speed-9', 'az-words-5-speed-10',
@@ -1875,13 +1875,13 @@ export const MASTERY_CURRICULUM: CurriculumCategory[] = [
       {
         id: 'words-6', categoryId: 'day-1', step: 'special',
         title: '小6 文章題・比', shortDesc: '合計やちがいから1つ分を見つけよう',
-        href: '/manabi-commons/ai-zemi/unit-words-6/',
+        href: '/ai-zemi/unit-words-6/',
         questionIds: ['az-words-6-1', 'az-words-6-2', 'az-words-6-3'],
       },
       {
         id: 'words-6-fraction', categoryId: 'day-1', step: 'special',
         title: '小6 文章題・分数のかけ算わり算', shortDesc: '何をもとにするかを見きわめよう',
-        href: '/manabi-commons/ai-zemi/unit-words-6-fraction/',
+        href: '/ai-zemi/unit-words-6-fraction/',
         questionIds: [
           'az-words-6-fraction-1', 'az-words-6-fraction-2', 'az-words-6-fraction-3', 'az-words-6-fraction-4', 'az-words-6-fraction-5',
           'az-words-6-fraction-6', 'az-words-6-fraction-7', 'az-words-6-fraction-8', 'az-words-6-fraction-9', 'az-words-6-fraction-10',
@@ -1890,7 +1890,7 @@ export const MASTERY_CURRICULUM: CurriculumCategory[] = [
       {
         id: 'reading-story', categoryId: 'day-1', step: 'special',
         title: '小3・4 物語の読解・気持ちの根拠', shortDesc: '人物の言葉や行動から、気持ちとその根拠を読もう',
-        href: '/manabi-commons/ai-zemi/unit-reading-story/',
+        href: '/ai-zemi/unit-reading-story/',
         questionIds: [
           'az-reading-story-1', 'az-reading-story-2', 'az-reading-story-3', 'az-reading-story-4', 'az-reading-story-5',
           'az-reading-story-6', 'az-reading-story-7', 'az-reading-story-8', 'az-reading-story-9',
@@ -1899,7 +1899,7 @@ export const MASTERY_CURRICULUM: CurriculumCategory[] = [
       {
         id: 'reading-explain', categoryId: 'day-1', step: 'special',
         title: '小5・6 説明文の読解・要約と要旨', shortDesc: '段落の役割を読み、筆者の主張と例を見分けよう',
-        href: '/manabi-commons/ai-zemi/unit-reading-explain/',
+        href: '/ai-zemi/unit-reading-explain/',
         questionIds: [
           'az-reading-explain-1', 'az-reading-explain-2', 'az-reading-explain-3', 'az-reading-explain-4', 'az-reading-explain-5',
           'az-reading-explain-6', 'az-reading-explain-7', 'az-reading-explain-8', 'az-reading-explain-9',
@@ -1919,7 +1919,7 @@ export const MASTERY_CURRICULUM: CurriculumCategory[] = [
         step: 1,
         title: '計算・事実・写真や日付のチェック',
         shortDesc: '計算ミス・決めつけ・写真や日付のわなを発見',
-        href: '/manabi-commons/ai-zemi/day-2-ai-detective/#step-1',
+        href: '/ai-zemi/day-2-ai-detective/#step-1',
         questionIds: ['az-detective-34-1', 'az-detective-34-2', 'az-detective-34-3', 'az-detective-34-4', 'az-detective-34-5', 'az-detective-34-6'],
       },
       {
@@ -1928,7 +1928,7 @@ export const MASTERY_CURRICULUM: CurriculumCategory[] = [
         step: 2,
         title: '割合・広告・グラフの言いすぎ',
         shortDesc: '割合・平均・目もり・原因の言いすぎを見ぬく',
-        href: '/manabi-commons/ai-zemi/day-2-ai-detective/#step-2',
+        href: '/ai-zemi/day-2-ai-detective/#step-2',
         questionIds: ['az-detective-56-1', 'az-detective-56-2', 'az-detective-56-3', 'az-detective-56-4', 'az-detective-56-5', 'az-detective-56-6'],
       },
       {
@@ -1937,7 +1937,7 @@ export const MASTERY_CURRICULUM: CurriculumCategory[] = [
         step: 3,
         title: 'グラフ探偵・データのトリック',
         shortDesc: '目もり・真ん中の値・もとの人数を調べよう',
-        href: '/manabi-commons/ai-zemi/unit-graph-detective/',
+        href: '/ai-zemi/unit-graph-detective/',
         questionIds: ['az-graph-axis', 'az-graph-median', 'az-graph-ratio'],
       },
       {
@@ -1946,13 +1946,13 @@ export const MASTERY_CURRICULUM: CurriculumCategory[] = [
         step: 4,
         title: '情報源くらべとAIの限界',
         shortDesc: '一次情報・複数照合・AIの弱点を見わけよう',
-        href: '/manabi-commons/ai-zemi/unit-source-check/',
+        href: '/ai-zemi/unit-source-check/',
         questionIds: ['az-source-primary', 'az-source-cross', 'az-source-ai-limit'],
       },
       {
         id: 'research-skills', categoryId: 'day-2', step: 'special',
         title: '調べるワザ', shortDesc: '図書館・辞典・検索語・公式ページ・引用を使い分けよう',
-        href: '/manabi-commons/ai-zemi/unit-research-skills/',
+        href: '/ai-zemi/unit-research-skills/',
         questionIds: [
           'az-research-shelf', 'az-research-dictionary', 'az-research-search-words',
           'az-research-official', 'az-research-quote', 'az-research-web-source',
@@ -1973,7 +1973,7 @@ export const MASTERY_CURRICULUM: CurriculumCategory[] = [
         step: 1,
         title: '1日テスト：うりあげと利益',
         shortDesc: 'ねだん・仕入れ・コストのつながりを実験',
-        href: '/manabi-commons/ai-zemi/day-3-world-simulator/#step-1',
+        href: '/ai-zemi/day-3-world-simulator/#step-1',
         questionIds: ['az-d3-q1'],
         missionId: 'sim:juice-1day',
       },
@@ -1983,7 +1983,7 @@ export const MASTERY_CURRICULUM: CurriculumCategory[] = [
         step: 2,
         title: '5日間実験：天気と食品ロス',
         shortDesc: '天気の変化とロス率20%以下に挑戦',
-        href: '/manabi-commons/ai-zemi/day-3-world-simulator/#step-2',
+        href: '/ai-zemi/day-3-world-simulator/#step-2',
         missionId: 'sim:juice-5day',
       },
       {
@@ -1992,7 +1992,7 @@ export const MASTERY_CURRICULUM: CurriculumCategory[] = [
         step: 3,
         title: 'まちのエコ発電ラボ',
         shortDesc: '太陽・風・電池を組み合わせて夜も明るいまちに',
-        href: '/manabi-commons/ai-zemi/unit-eco-power-lab/',
+        href: '/ai-zemi/unit-eco-power-lab/',
         missionId: 'sim:eco-power',
         questionIds: ['az-sim-eco-q1'],
       },
@@ -2002,32 +2002,32 @@ export const MASTERY_CURRICULUM: CurriculumCategory[] = [
         step: 4,
         title: '生態系バランス実験室',
         shortDesc: '草・ウサギ・キツネの20ターンをたどろう',
-        href: '/manabi-commons/ai-zemi/unit-ecosystem-lab/',
+        href: '/ai-zemi/unit-ecosystem-lab/',
         missionId: 'sim:ecosystem',
         questionIds: ['az-sim-eco-balance-q1'],
       },
       {
         id: 'sim-garden', categoryId: 'day-3', step: 'special',
         title: '花だんの広さくらべ', shortDesc: 'さくが同じ長さでも、広さは変わる？',
-        href: '/manabi-commons/ai-zemi/unit-garden-lab/',
+        href: '/ai-zemi/unit-garden-lab/',
         missionId: 'sim:garden', questionIds: ['az-sim-garden-q1'],
       },
       {
         id: 'sim-lever', categoryId: 'day-3', step: 'special',
         title: 'てこのつり合い', shortDesc: '少ないおもりでつり合う場所をさがそう',
-        href: '/manabi-commons/ai-zemi/unit-lever-lab/',
+        href: '/ai-zemi/unit-lever-lab/',
         missionId: 'sim:lever', questionIds: ['az-sim-lever-q1'],
       },
       {
         id: 'sim-town-systems', categoryId: 'day-3', step: 'special',
         title: 'まちのくらしを支えるしくみ', shortDesc: '水とごみの行き先をたどり、雨が少ない夏をのりこえよう',
-        href: '/manabi-commons/ai-zemi/unit-town-systems-lab/',
+        href: '/ai-zemi/unit-town-systems-lab/',
         missionId: 'sim:town-systems', questionIds: ['az-sim-town-q1'],
       },
       {
         id: 'sim-pattern', categoryId: 'day-3', step: 'special',
         title: 'きまり発見ラボ', shortDesc: '一方をふやすと、もう一方はどう変わる？ 表から式を見つけよう',
-        href: '/manabi-commons/ai-zemi/unit-pattern-lab/',
+        href: '/ai-zemi/unit-pattern-lab/',
         missionId: 'sim:pattern', questionIds: ['az-sim-pattern-q1', 'az-sim-pattern-q2'],
       },
     ],
@@ -2044,7 +2044,7 @@ export const MASTERY_CURRICULUM: CurriculumCategory[] = [
         step: 1,
         title: '身近なねだん・量・道具の観察',
         shortDesc: '紙とえんぴつで買い物・道具を調査スケッチ',
-        href: '/manabi-commons/ai-zemi/day-4-real-world/#step-1',
+        href: '/ai-zemi/day-4-real-world/#step-1',
         missionId: 'day-4-step-1',
       },
       {
@@ -2053,7 +2053,7 @@ export const MASTERY_CURRICULUM: CurriculumCategory[] = [
         step: 2,
         title: 'インタビューとまとめ',
         shortDesc: '質問と「どうして？」の深掘りメモ',
-        href: '/manabi-commons/ai-zemi/day-4-real-world/#step-2',
+        href: '/ai-zemi/day-4-real-world/#step-2',
         missionId: 'day-4-step-2',
       },
       {
@@ -2062,7 +2062,7 @@ export const MASTERY_CURRICULUM: CurriculumCategory[] = [
         step: 3,
         title: 'ちいさな仮説と実験ノート',
         shortDesc: '予想→観察→わかったことを紙に記録しよう',
-        href: '/manabi-commons/ai-zemi/unit-hypothesis-lab/',
+        href: '/ai-zemi/unit-hypothesis-lab/',
         missionId: 'day-4-step-3',
       },
       {
@@ -2071,13 +2071,13 @@ export const MASTERY_CURRICULUM: CurriculumCategory[] = [
         step: 4,
         title: 'くらしの困りごと解決アイデア',
         shortDesc: '紙プロトタイプを作って家族と試そう',
-        href: '/manabi-commons/ai-zemi/unit-design-solution/',
+        href: '/ai-zemi/unit-design-solution/',
         missionId: 'day-4-step-4',
       },
       {
         id: 'real-adult-check', categoryId: 'day-4', step: 'special',
         title: '大人がまちがえているかも？', shortDesc: 'たしかめる・自分も見直す・ていねいに聞く',
-        href: '/manabi-commons/ai-zemi/unit-adult-check/',
+        href: '/ai-zemi/unit-adult-check/',
         questionIds: ['az-adult-check-first', 'az-adult-check-self', 'az-adult-check-ask'],
         missionId: 'day-4-adult-check',
       },
@@ -2095,7 +2095,7 @@ export const MASTERY_CURRICULUM: CurriculumCategory[] = [
         step: 1,
         title: 'AIのしくみ：事実と問いを分ける',
         shortDesc: '生成AIの仕組みとハルシネーションを学ぶ',
-        href: '/manabi-commons/ai-zemi/day-5-future-news/#step-1',
+        href: '/ai-zemi/day-5-future-news/#step-1',
         questionIds: ['az-d5-fact-1', 'az-d5-fact-2', 'az-d5-q1'],
         missionId: 'day-5',
       },
@@ -2105,7 +2105,7 @@ export const MASTERY_CURRICULUM: CurriculumCategory[] = [
         step: 2,
         title: 'ほんとうのニュース①：宇宙・自然・エネルギー',
         shortDesc: '火星の飛行記録から事実と意見を読み分けよう',
-        href: '/manabi-commons/ai-zemi/unit-real-news-1/',
+        href: '/ai-zemi/unit-real-news-1/',
         questionIds: ['az-d5-news1-fact-1', 'az-d5-news1-fact-2', 'az-news1-source'],
         missionId: 'day-5-step-2',
       },
@@ -2115,7 +2115,7 @@ export const MASTERY_CURRICULUM: CurriculumCategory[] = [
         step: 3,
         title: 'ほんとうのニュース②：くらしと技術',
         shortDesc: '点字ブロックや字幕・翻訳の工夫を学ぼう',
-        href: '/manabi-commons/ai-zemi/unit-real-news-2/',
+        href: '/ai-zemi/unit-real-news-2/',
         questionIds: ['az-d5-news2-fact-1', 'az-d5-news2-fact-2', 'az-news2-design'],
         missionId: 'day-5-step-3',
       },
@@ -2125,14 +2125,14 @@ export const MASTERY_CURRICULUM: CurriculumCategory[] = [
         step: 4,
         title: 'わたしの未来レポート',
         shortDesc: '事実・意見・ちがう視点の3本柱でまとめよう',
-        href: '/manabi-commons/ai-zemi/unit-future-report/',
+        href: '/ai-zemi/unit-future-report/',
         questionIds: ['az-report-claim', 'az-report-other-view'],
         missionId: 'day-5-step-4',
       },
       {
         id: 'news-real-3', categoryId: 'day-5', step: 'special',
         title: 'ほんとうのニュース③：防災と天気', shortDesc: '降水確率・警報・ハザードマップと、災害のときのうわさ',
-        href: '/manabi-commons/ai-zemi/unit-real-news-3/',
+        href: '/ai-zemi/unit-real-news-3/',
         questionIds: [
           'az-d5-news3-fact-1', 'az-d5-news3-fact-2',
           'az-news3-chance', 'az-news3-warning', 'az-news3-hazard', 'az-news3-rumor',
@@ -2142,7 +2142,7 @@ export const MASTERY_CURRICULUM: CurriculumCategory[] = [
       {
         id: 'news-real-4', categoryId: 'day-5', step: 'special',
         title: 'ほんとうのニュース④：食べ物と自給率', shortDesc: 'カロリーと金額で変わる自給率と、グラフの読み方',
-        href: '/manabi-commons/ai-zemi/unit-real-news-4/',
+        href: '/ai-zemi/unit-real-news-4/',
         questionIds: [
           'az-d5-news4-fact-1', 'az-d5-news4-fact-2',
           'az-news4-rice', 'az-news4-graph', 'az-news4-headline',

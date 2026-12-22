@@ -60,7 +60,7 @@ content_status:
 
 **紙でできること**　たなの番号と本の題を、メモ用紙に写して持ち歩きます。見つからなければ、図書館の人に「知りたいこと」と「見たたな」をつたえて聞きます。
 
-次の練習　[図書館で、たなの番号をたどろう](/manabi-commons/japanese/grade-3/library-shelves/)／[本の言葉と自分の考えを、メモに分けよう](/manabi-commons/japanese/grade-3-4/citations/)
+次の練習　[図書館で、たなの番号をたどろう](/japanese/grade-3/library-shelves/)／[本の言葉と自分の考えを、メモに分けよう](/japanese/grade-3-4/citations/)
 
 ## 小4　事典と検索で、ことばを変えてさがす
 
@@ -74,7 +74,7 @@ content_status:
 
 **紙でできること**　事典の目次とさくいんだけでも進められます。Webが使えないときは、図書館の人に「〇〇について、子ども向けの事典や本はありますか」と聞きます。
 
-次の練習　[ことばを変えて、公式ページをさがそう](/manabi-commons/integrated-studies/grade-3-6/search-words/)／[図書館で本をえらび、読んだことをしょうかいしよう](/manabi-commons/japanese/grade-3-4/reading/)
+次の練習　[ことばを変えて、公式ページをさがそう](/integrated-studies/grade-3-6/search-words/)／[図書館で本をえらび、読んだことをしょうかいしよう](/japanese/grade-3-4/reading/)
 
 ## 小5　資料をたしかめて、引用する
 
@@ -88,7 +88,7 @@ content_status:
 
 **紙でできること**　資料一つにつき、カードを一まい作ります。本の題とページ、写した一文、見た日を書いておくと、ならべてくらべられます。
 
-次の練習　[次の日も、もとの資料にもどれるメモに直そう](/manabi-commons/school-guide/source-memo-repair/)／[Webの文や絵を、どう紹介しよう？](/manabi-commons/japanese/grade-5-6/online-sources/)／[「みんな」は本当？　資料と見比べて意見文を直そう](/manabi-commons/japanese/grade-5-6/opinion/)
+次の練習　[次の日も、もとの資料にもどれるメモに直そう](/school-guide/source-memo-repair/)／[Webの文や絵を、どう紹介しよう？](/japanese/grade-5-6/online-sources/)／[「みんな」は本当？　資料と見比べて意見文を直そう](/japanese/grade-5-6/opinion/)
 
 ## 小6　調べたことを発表する
 
@@ -102,7 +102,7 @@ content_status:
 
 **紙でできること**　画用紙に表を一つ大きく書きます。話すことは「問い」「分かったこと」「してほしいこと」の三まいのカードに分けます。
 
-次の練習　[表を見せて提案しよう、相手のねらいを聞き取ろう](/manabi-commons/japanese/grade-5-6/presentation/)／[地域の「どうして？」を調べよう](/manabi-commons/integrated-studies/grade-3-6/local-inquiry/)
+次の練習　[表を見せて提案しよう、相手のねらいを聞き取ろう](/japanese/grade-5-6/presentation/)／[地域の「どうして？」を調べよう](/integrated-studies/grade-3-6/local-inquiry/)
 
 ## どこで困った？
 
@@ -110,20 +110,20 @@ content_status:
 
 | 困ったこと | まず、ためすこと | 次に開くページ |
 | --- | --- | --- |
-| 何を調べるか決まらない | 「なぜ？」「どう変わる？」をつけて、小さな問いにする | [自学ノートをおもしろくする調べ方・まとめ方](/manabi-commons/school-guide/self-study-notebook-guide/) |
-| 本が見つからない | たなの番号をたどる。図書館の人に聞く | [図書館で、たなの番号をたどろう](/manabi-commons/japanese/grade-3/library-shelves/) |
-| 本のどこを読めばいいか分からない | 目次とさくいんを見る | [図書館で本をえらび、読んだことをしょうかいしよう](/manabi-commons/japanese/grade-3-4/reading/) |
-| 言葉の意味が分からない | 国語<ruby>辞典<rt>じてん</rt></ruby>で引く | [二つの辞典で、言葉のなぞをとこう](/manabi-commons/japanese/grade-3-4/dictionaries/) |
-| 検索で多すぎる、0<ruby>件<rt>けん</rt></ruby>になる | ことばを足す、言いかえる | [ことばを変えて、公式ページをさがそう](/manabi-commons/integrated-studies/grade-3-6/search-words/) |
-| 本の言葉と自分の考えがまざる | らんを分けて、一文をかぎかっこで写す | [本の言葉と自分の考えを、メモに分けよう](/manabi-commons/japanese/grade-3-4/citations/) |
-| 次の日、何ページか分からない | 出典を書き足す。分からなければ「未確認」 | [次の日も、もとの資料にもどれるメモに直そう](/manabi-commons/school-guide/source-memo-repair/) |
-| Webの文や絵を使いたい | 引用か、自分のことばでまとめるかを決める | [Webの文や絵を、どう紹介しよう？](/manabi-commons/japanese/grade-5-6/online-sources/) |
-| メモから文章にできない | 調べ方・分かったこと・考えに分ける | [観察メモを組み立てて、ほうこく文を書こう](/manabi-commons/japanese/grade-3-4/report/) |
-| カードが多くて、一枚にまとめられない | 問いごとにならべ、伝える相手を決める | [調べたカードを、相手に合わせて一枚にまとめ直そう](/manabi-commons/integrated-studies/grade-3-6/one-sheet/) |
-| 発表で何を見せるか決まらない | 見てほしい行を一つにしぼる | [表を見せて提案しよう、相手のねらいを聞き取ろう](/manabi-commons/japanese/grade-5-6/presentation/) |
-| 発表で質問に答えられなかった | 質問をメモして、次の問いにする | [地域の「どうして？」を調べよう](/manabi-commons/integrated-studies/grade-3-6/local-inquiry/) |
+| 何を調べるか決まらない | 「なぜ？」「どう変わる？」をつけて、小さな問いにする | [自学ノートをおもしろくする調べ方・まとめ方](/school-guide/self-study-notebook-guide/) |
+| 本が見つからない | たなの番号をたどる。図書館の人に聞く | [図書館で、たなの番号をたどろう](/japanese/grade-3/library-shelves/) |
+| 本のどこを読めばいいか分からない | 目次とさくいんを見る | [図書館で本をえらび、読んだことをしょうかいしよう](/japanese/grade-3-4/reading/) |
+| 言葉の意味が分からない | 国語<ruby>辞典<rt>じてん</rt></ruby>で引く | [二つの辞典で、言葉のなぞをとこう](/japanese/grade-3-4/dictionaries/) |
+| 検索で多すぎる、0<ruby>件<rt>けん</rt></ruby>になる | ことばを足す、言いかえる | [ことばを変えて、公式ページをさがそう](/integrated-studies/grade-3-6/search-words/) |
+| 本の言葉と自分の考えがまざる | らんを分けて、一文をかぎかっこで写す | [本の言葉と自分の考えを、メモに分けよう](/japanese/grade-3-4/citations/) |
+| 次の日、何ページか分からない | 出典を書き足す。分からなければ「未確認」 | [次の日も、もとの資料にもどれるメモに直そう](/school-guide/source-memo-repair/) |
+| Webの文や絵を使いたい | 引用か、自分のことばでまとめるかを決める | [Webの文や絵を、どう紹介しよう？](/japanese/grade-5-6/online-sources/) |
+| メモから文章にできない | 調べ方・分かったこと・考えに分ける | [観察メモを組み立てて、ほうこく文を書こう](/japanese/grade-3-4/report/) |
+| カードが多くて、一枚にまとめられない | 問いごとにならべ、伝える相手を決める | [調べたカードを、相手に合わせて一枚にまとめ直そう](/integrated-studies/grade-3-6/one-sheet/) |
+| 発表で何を見せるか決まらない | 見てほしい行を一つにしぼる | [表を見せて提案しよう、相手のねらいを聞き取ろう](/japanese/grade-5-6/presentation/) |
+| 発表で質問に答えられなかった | 質問をメモして、次の問いにする | [地域の「どうして？」を調べよう](/integrated-studies/grade-3-6/local-inquiry/) |
 
-全部の流れをまとめて読みたいときは、[自学ノートをおもしろくする調べ方・まとめ方](/manabi-commons/school-guide/self-study-notebook-guide/)を開きましょう。
+全部の流れをまとめて読みたいときは、[自学ノートをおもしろくする調べ方・まとめ方](/school-guide/self-study-notebook-guide/)を開きましょう。
 
 ## 先生・保護者の方へ
 

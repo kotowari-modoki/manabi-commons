@@ -5,14 +5,14 @@ import { contentRoutes } from './helpers/content-routes';
 
 for (const route of contentRoutes()) {
   test(`renders /${route || '(top)'}`, async ({ page }) => {
-    const response = await page.goto(`/manabi-commons/${route}`);
+    const response = await page.goto(`/${route}`);
     expect(response?.status()).toBe(200);
     await expect(page.locator('main h1').first()).toBeVisible();
 
     const ogImage = page.locator('meta[property="og:image"]');
     await expect(ogImage).toHaveCount(1);
     const imageUrl = await ogImage.getAttribute('content');
-    expect(imageUrl).toMatch(/^https:\/\/kotowari-modoki\.github\.io\/manabi-commons\/og\/.+\.png$/);
+    expect(imageUrl).toMatch(/^https:\/\/manabi\.geeknees\.com\/og\/.+\.png$/);
     await expect(page.locator('meta[name="twitter:image"]')).toHaveAttribute('content', imageUrl!);
     await expect(page.locator('meta[name="twitter:card"]')).toHaveAttribute('content', 'summary_large_image');
 

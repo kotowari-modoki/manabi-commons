@@ -770,7 +770,7 @@ describe('Phase 3: base level, point shop, avatar, pet abilities, and co-study t
     expect(specials.slice(-2)).toEqual(['reading-story', 'reading-explain']);
     for (const [index, id] of ['reading-story', 'reading-explain'].entries()) {
       const unit = () => units().find(u => u.id === id)!;
-      expect(unit().href).toBe(`/manabi-commons/ai-zemi/unit-${id}/`);
+      expect(unit().href).toBe(`/ai-zemi/unit-${id}/`);
       expect(unit().questionIds).toEqual(Array.from({ length: 9 }, (_, i) => `az-${id}-${i + 1}`));
       for (const [i, questionId] of unit().questionIds!.entries()) {
         profile = recordAnswer(profile, {
@@ -786,7 +786,7 @@ describe('Phase 3: base level, point shop, avatar, pet abilities, and co-study t
     let profile = createEmptyProfile();
     const unit = () => deriveCurriculumProgress(profile).categories[1].units.find(u => u.id === 'research-skills');
     expect(unit()?.step).toBe('special');
-    expect(unit()?.href).toBe('/manabi-commons/ai-zemi/unit-research-skills/');
+    expect(unit()?.href).toBe('/ai-zemi/unit-research-skills/');
     expect(unit()?.totalQuestions).toBe(6);
     for (const questionId of unit()!.questionIds!) {
       profile = recordAnswer(profile, {
@@ -802,8 +802,8 @@ describe('Phase 3: base level, point shop, avatar, pet abilities, and co-study t
     const units = deriveCurriculumProgress(createEmptyProfile()).categories[4].units;
     expect(units.map(unit => unit.step)).toEqual([1, 2, 3, 4, 'special', 'special']);
     expect(units.slice(4).map(unit => unit.href)).toEqual([
-      '/manabi-commons/ai-zemi/unit-real-news-3/',
-      '/manabi-commons/ai-zemi/unit-real-news-4/',
+      '/ai-zemi/unit-real-news-3/',
+      '/ai-zemi/unit-real-news-4/',
     ]);
   });
 
@@ -811,7 +811,7 @@ describe('Phase 3: base level, point shop, avatar, pet abilities, and co-study t
     let profile = createEmptyProfile();
     const unit = () => deriveCurriculumProgress(profile).categories[3].units.find(u => u.id === 'real-adult-check');
     expect(unit()?.step).toBe('special');
-    expect(unit()?.href).toBe('/manabi-commons/ai-zemi/unit-adult-check/');
+    expect(unit()?.href).toBe('/ai-zemi/unit-adult-check/');
     expect(unit()?.questionIds).toEqual(['az-adult-check-first', 'az-adult-check-self', 'az-adult-check-ask']);
     profile = recordMission(profile, { missionId: 'day-4-adult-check', stamp: 'wakatta' }).profile;
     expect(unit()?.status).toBe('in_progress');

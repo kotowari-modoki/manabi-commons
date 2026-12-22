@@ -35,7 +35,7 @@ sidebar:
 
 ## 平行な線を引いて、四角形を作ろう
 
-![下の辺ABと上の辺DCが平行で、ななめの辺ADとBCも平行な四角形。](/manabi-commons/images/math/grade-4/quadrilaterals.svg)
+![下の辺ABと上の辺DCが平行で、ななめの辺ADとBCも平行な四角形。](/images/math/grade-4/quadrilaterals.svg)
 
 1. 横に5 cmの線を引き、左はしをA、右はしをBとします。Aから右ななめ上に3 cmの線を引き、その先をDとします。
 2. 三角じょうぎの一つの辺をABに当て、別のじょうぎを三角じょうぎの別の辺にぴったり当てます。別のじょうぎをおさえたまま、三角じょうぎをすべらせ、Dを通るABに平行な線を引きます。

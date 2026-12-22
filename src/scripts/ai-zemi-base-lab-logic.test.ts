@@ -108,7 +108,7 @@ describe('unlockedExperiments', () => {
   it('describes every experiment with a takeaway and a textbook link', () => {
     for (const exp of BASE_LAB_EXPERIMENTS) {
       expect(exp.takeaway.length).toBeGreaterThan(0);
-      expect(exp.textbookHref).toMatch(/^\/manabi-commons\/science\//);
+      expect(exp.textbookHref).toMatch(/^\/science\//);
     }
   });
 });

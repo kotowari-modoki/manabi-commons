@@ -16,7 +16,7 @@ hero:
       variant: minimal
       icon: down-arrow
     - text: AIゼミ
-      link: /manabi-commons/ai-zemi/
+      link: /ai-zemi/
       variant: minimal
       icon: right-arrow
 review:
@@ -112,20 +112,20 @@ export const grades = [
       <h2 id="bench-question"><span>公園にベンチをもうひとつ。</span>きみならどこにおく？</h2>
       <p>木の下？　入り口のそば？<br />紙とえんぴつで考えてみよう。</p>
       <div class="home-feature-links">
-        <a class="home-start" href="/manabi-commons/integrated-studies/grade-3-6/park-bench/">考えてみる <Icon name="right-arrow" /></a>
-        <a href="/manabi-commons/integrated-studies/grade-3-6/park-bench/#guide">おうちの方・先生へ</a>
+        <a class="home-start" href="/integrated-studies/grade-3-6/park-bench/">考えてみる <Icon name="right-arrow" /></a>
+        <a href="/integrated-studies/grade-3-6/park-bench/#guide">おうちの方・先生へ</a>
       </div>
     </div>
-    <img src="/manabi-commons/images/home/park.svg" width="600" height="354" alt="開いた本の上に、木やベンチ、池、小道のある公園が広がっています。" />
+    <img src="/images/home/park.svg" width="600" height="354" alt="開いた本の上に、木やベンチ、池、小道のある公園が広がっています。" />
   </section>
 
   <section aria-labelledby="clues">
     <h2 id="clues">どの手がかりを使う？</h2>
     <div class="home-clues">
       {clues.map(item => (
-        <a href={'/manabi-commons/' + item.path + '/'}>
+        <a href={'/' + item.path + '/'}>
           <div class="home-art">
-            <img src={'/manabi-commons/images/home/' + item.art + '.svg'} width="340" height="126" alt="" />
+            <img src={'/images/home/' + item.art + '.svg'} width="340" height="126" alt="" />
             <span>{item.subject}</span>
           </div>
           <h3>{item.action} <Icon name="right-arrow" /></h3>
@@ -136,19 +136,19 @@ export const grades = [
   </section>
 
   <section class="home-zemi" aria-labelledby="home-zemi-title">
-    <img src="/manabi-commons/images/ai-zemi/manapiko-icon.webp" width="80" height="80" alt="" />
+    <img src="/images/ai-zemi/manapiko-icon.webp" width="80" height="80" alt="" />
     <div>
       <h2 id="home-zemi-title">AIゼミ 探検基地</h2>
       <p>小学3〜6年生向けの実験版です。おうちの方といっしょに、まなピコの待つ島を探検しよう。</p>
     </div>
-    <a class="home-start" href="/manabi-commons/ai-zemi/">基地へ行く <Icon name="right-arrow" /></a>
+    <a class="home-start" href="/ai-zemi/">基地へ行く <Icon name="right-arrow" /></a>
   </section>
 
   <section id="公開中のコンテンツ" aria-labelledby="subjects">
     <h2 id="subjects">教科からさがす</h2>
     <div class="home-subjects">
       {subjects.map(([label, path]) => (
-        <a href={'/manabi-commons/' + path + '/'}>{label} <Icon name="right-arrow" /></a>
+        <a href={'/' + path + '/'}>{label} <Icon name="right-arrow" /></a>
       ))}
     </div>
     <a class="home-junior" href="#中学生向け">中学校の5教科を見る <Icon name="down-arrow" /></a>
@@ -162,7 +162,7 @@ export const grades = [
           <h3>{group.label}</h3>
           <ul>
             {group.links.map(([label, path]) => (
-              <li><a href={'/manabi-commons/' + path + '/'}>{label}</a></li>
+              <li><a href={'/' + path + '/'}>{label}</a></li>
             ))}
           </ul>
         </div>

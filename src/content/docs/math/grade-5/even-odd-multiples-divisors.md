@@ -71,4 +71,4 @@ sidebar:
 
 </details>
 
-[コスモクエストの練習問題（MISSION 06）](/manabi-commons/math/grade-5-cosmo-quest/#ヤクスライムの鍵)
+[コスモクエストの練習問題（MISSION 06）](/math/grade-5-cosmo-quest/#ヤクスライムの鍵)

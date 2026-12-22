@@ -58,4 +58,4 @@ sidebar:
 
 </details>
 
-[コスモクエストの練習問題（MISSION 07の問6）](/manabi-commons/math/grade-5-cosmo-quest/#ブンレツラの正体)
+[コスモクエストの練習問題（MISSION 07の問6）](/math/grade-5-cosmo-quest/#ブンレツラの正体)

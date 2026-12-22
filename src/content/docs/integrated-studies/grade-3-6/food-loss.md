@@ -175,6 +175,6 @@ SDGsは、2030年までに世界がめざす目標です。12番目の目標「�
 
 ## 関連ページ
 
-- [食事の役割と楽しく食べる工夫](/manabi-commons/home-economics/grade-5-6/meals/)　食べられる物や量は人によってちがう
-- [物の使い方を見直して環境への負担を減らす](/manabi-commons/home-economics/grade-5-6/environment/)　身近な物をむだにしない工夫
-- [ことばを変えて、公式ページをさがそう](/manabi-commons/integrated-studies/grade-3-6/search-words/)　だれが、いつのことを知らせているか
+- [食事の役割と楽しく食べる工夫](/home-economics/grade-5-6/meals/)　食べられる物や量は人によってちがう
+- [物の使い方を見直して環境への負担を減らす](/home-economics/grade-5-6/environment/)　身近な物をむだにしない工夫
+- [ことばを変えて、公式ページをさがそう](/integrated-studies/grade-3-6/search-words/)　だれが、いつのことを知らせているか

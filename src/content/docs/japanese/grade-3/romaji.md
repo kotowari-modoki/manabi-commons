@@ -57,7 +57,7 @@ no・ri は「のり」。so・ra は「そら」、tsu・ki は「つき」で�
 
 </details>
 
-ローマ字でキーを打って、かんさつメモをのこす練習は、[ローマ字で打って、かんさつメモをのこそう](/manabi-commons/japanese/grade-3/romaji-memo/)でできます。
+ローマ字でキーを打って、かんさつメモをのこす練習は、[ローマ字で打って、かんさつメモをのこそう](/japanese/grade-3/romaji-memo/)でできます。
 
 ## 先生・保護者の方へ
 

@@ -11,7 +11,7 @@ import { renderWebGLAdventureMap, type WebGLMapState } from './ai-zemi-webgl';
 const NS = 'http://www.w3.org/2000/svg';
 const POPUP_NAME = 'az-island-map';
 const POPUP_FEATURES = 'popup=yes,width=1000,height=720';
-const BASE = '/manabi-commons';
+const BASE = '';
 
 type Attrs = Record<string, string | number>;
 type View = typeof homeView;

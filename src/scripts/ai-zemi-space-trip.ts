@@ -1361,7 +1361,7 @@ export function initSpaceTrip(deps: SpaceTripDeps): void {
     if (!planetsCleared(planets.visited, planets.quizCorrect)) return;
     showTakeaway('planets',
       '太陽に近い水星・金星・地球・火星は{岩石|がんせき}でできた小さめの{惑星|わくせい}、外側の木星・土星・天王星・海王星はガスや{氷|こおり}でできた大きな{惑星|わくせい}だよ。本当のきょりはとても遠く、地図や画面ではちぢめてかくと{比|くら}べやすいよ。',
-      '/manabi-commons/science/grade-6/moon-phases/', '📘 月と太陽の教科書も読む', !cleared.planets);
+      '/science/grade-6/moon-phases/', '📘 月と太陽の教科書も読む', !cleared.planets);
   }
 
   function setLineup(on: boolean) {
@@ -1442,7 +1442,7 @@ export function initSpaceTrip(deps: SpaceTripDeps): void {
           if (moonCleared(moon.done)) {
             showTakeaway('moon-phase',
               '月は自分では光らず、太陽の光を{反射|はんしゃ}してかがやいているよ。光っている{側|がわ}に、いつも太陽がある。太陽と月の{位置|いち}の{関係|かんけい}が変わると、地球から見える光った部分の形が変わる（{満|み}ち{欠|か}け）よ。',
-              '/manabi-commons/science/grade-6/moon-phases/', '📘 教科書でくわしく読む', !cleared['moon-phase']);
+              '/science/grade-6/moon-phases/', '📘 教科書でくわしく読む', !cleared['moon-phase']);
           } else {
             const next = activeTarget();
             if (next) result.append(' ', rich('span', `つぎは「${next.label}」を作ろう。`));
@@ -1555,7 +1555,7 @@ export function initSpaceTrip(deps: SpaceTripDeps): void {
     if (!starsCleared(stars)) return;
     showTakeaway('stars',
       '星の集まりは、時間がたつと見える{位置|いち}は変わるけれど、ならび方（形）は変わらないよ。南の空の星は東から西へ動き、北の空の星は{北極星|ほっきょくせい}のまわりを回るように動く。ベテルギウスは赤っぽく、リゲルは青白く見えるように、星によって色や明るさがちがうよ。',
-      '/manabi-commons/science/grade-4/night-sky/', '📘 教科書でくわしく読む', !cleared.stars);
+      '/science/grade-4/night-sky/', '📘 教科書でくわしく読む', !cleared.stars);
   }
 
   // ---------- start ----------

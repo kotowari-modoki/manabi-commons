@@ -97,7 +97,7 @@ content_status:
 
 たとえば「そばにいてもらったら安心した。でも、見られていると書きにくかった。次は少しはなれたところで待ってもらおう」。何度も助けをたのむ日も、たのまない日もあります。どれだけたのんだかで、やる気は決まりません。
 
-[<ruby>作戦<rt>さくせん</rt></ruby>ノート](/manabi-commons/school-guide/how-to-tackle-hard-tasks/)で最初の一歩を決めたら、だれかに伝えたい一言もそえてみましょう。[次の<ruby>目標<rt>もくひょう</rt></ruby>を決めるとき](/manabi-commons/special-activities/grade-3-6/goals/)には、試してみて分かったことが使えます。
+[<ruby>作戦<rt>さくせん</rt></ruby>ノート](/school-guide/how-to-tackle-hard-tasks/)で最初の一歩を決めたら、だれかに伝えたい一言もそえてみましょう。[次の<ruby>目標<rt>もくひょう</rt></ruby>を決めるとき](/special-activities/grade-3-6/goals/)には、試してみて分かったことが使えます。
 
 ## 参考にした資料
 

@@ -72,7 +72,7 @@ public/
 `pnpm build` は、教材の `title` から1200 × 630のPNGを自動生成します。教科ディレクトリに応じて色を変え、`learning_context.subject` と `learning_context.grade` があれば表示します。教材ごとの画像登録は不要です。
 
 - 生成先: `dist/og/index.png`（トップ）、`dist/og/math/sho4-hissan-practice.png`（教材の例）
-- ローカル確認: `pnpm dev` の起動後、`http://localhost:4321/manabi-commons/og/index.png` を開く
+- ローカル確認: `pnpm dev` の起動後、`http://localhost:4321/og/index.png` を開く
 - `src/pages/og/[...slug].png.ts` がコレクションを列挙し、`src/lib/og-image.ts` が描画します。開発時は下書きも生成しますが、公開ビルドでは `draft: true` を除外します。
 - `src/components/overrides/Head.astro` が絶対URLの `og:image` と `twitter:image` を追加します。404ページにはトップ画像を使います。frontmatterやサイト設定で明示した画像は優先されます。
 - 長い題名は単語の途中や助詞の直前を避けながら折り返し、画像内に収まるよう文字サイズを調整します。

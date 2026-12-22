@@ -81,11 +81,11 @@ const AREA_TITLES: Record<string, string> = {
 };
 
 const AREA_URLS: Record<string, string> = {
-  'day-1': '/manabi-commons/ai-zemi/day-1-foundations/',
-  'day-2': '/manabi-commons/ai-zemi/day-2-ai-detective/',
-  'day-3': '/manabi-commons/ai-zemi/day-3-world-simulator/',
-  'day-4': '/manabi-commons/ai-zemi/day-4-real-world/',
-  'day-5': '/manabi-commons/ai-zemi/day-5-future-news/',
+  'day-1': '/ai-zemi/day-1-foundations/',
+  'day-2': '/ai-zemi/day-2-ai-detective/',
+  'day-3': '/ai-zemi/day-3-world-simulator/',
+  'day-4': '/ai-zemi/day-4-real-world/',
+  'day-5': '/ai-zemi/day-5-future-news/',
 };
 
 const TAG_TO_AREA: Record<string, string> = {
@@ -1426,8 +1426,8 @@ function renderLessonRoute(profile: AiZemiProfileV2, categories: DerivedCurricul
     route.innerHTML = `
       <div class="az-lesson-heading">
         <svg viewBox="0 0 160 128" aria-hidden="true">
-          <use href="/manabi-commons/images/ai-zemi/islands.svg#land"/>
-          <use href="/manabi-commons/images/ai-zemi/islands.svg#${island.id}"/>
+          <use href="/images/ai-zemi/islands.svg#land"/>
+          <use href="/images/ai-zemi/islands.svg#${island.id}"/>
         </svg>
         <strong>${island.name}</strong>
         <span data-az-lesson-total></span>
@@ -1436,8 +1436,8 @@ function renderLessonRoute(profile: AiZemiProfileV2, categories: DerivedCurricul
       <a class="az-island-goal"></a>
       <p hidden>のこりの単元は、このページにあるよ。</p>
       <div class="az-lesson-links">
-        <a href="/manabi-commons/ai-zemi/#island-${island.id}">単元一覧</a>
-        <a href="/manabi-commons/ai-zemi/#az-atlas">島の地図</a>
+        <a href="/ai-zemi/#island-${island.id}">単元一覧</a>
+        <a href="/ai-zemi/#az-atlas">島の地図</a>
       </div>`;
     const other = fallback.parentElement!.querySelector(':scope > .az-cta--secondary');
     if (other) {
@@ -1511,7 +1511,7 @@ function reviewDestination(item: Pick<ReviewQueueItem, 'questionId' | 'area'>, u
   const unit = units.find(entry => entry.questionIds?.includes(item.questionId));
   const number = unit?.questionIds && unit.questionIds.length > 1
     ? `${unit.questionIds.indexOf(item.questionId) + 1}問目` : '';
-  const page = inlineQ ? '/manabi-commons/ai-zemi/' : unit?.href?.split('#')[0];
+  const page = inlineQ ? '/ai-zemi/' : unit?.href?.split('#')[0];
   const href = page ? page + '#review-' + item.questionId : undefined;
   const title = unit?.title ?? inlineQ?.tag ?? AREA_TITLES[item.area] ?? 'ウォームアップ問題';
   return { inlineQ, number, href, title };
@@ -1644,7 +1644,7 @@ function renderReviewRoute(profile: AiZemiProfileV2, categories: DerivedCurricul
   const heading = document.createElement('strong');
   heading.textContent = 'きょうの復習';
   const back = document.createElement('a');
-  back.href = '/manabi-commons/ai-zemi/#az-review-title';
+  back.href = '/ai-zemi/#az-review-title';
   back.textContent = '復習の一覧へ';
   route.replaceChildren(heading, back);
   target.append(route);
@@ -1802,7 +1802,7 @@ function renderAll(profile: AiZemiProfileV2): void {
     if (!link) {
       link = document.createElement('a');
       link.className = 'az-growth-link';
-      link.href = '/manabi-commons/ai-zemi/#manapiko';
+      link.href = '/ai-zemi/#manapiko';
       nav.append(link);
     }
 const caption = document.createElement('small');
@@ -2077,7 +2077,7 @@ link.replaceChildren(caption, stage);
     const span = document.createElement('span');
     span.textContent = `「${found?.label ?? mastery.recommendedTag}」をためしてみよう。 `;
     const link = document.createElement('a');
-    link.href = AREA_URLS[areaId] ?? '/manabi-commons/ai-zemi/day-1-foundations/';
+    link.href = AREA_URLS[areaId] ?? '/ai-zemi/day-1-foundations/';
     link.textContent = `${AREA_TITLES[areaId] ?? areaId} へ`;
     el.append(span, link);
   });
@@ -2692,7 +2692,7 @@ function practiceFinish(group: HTMLElement, count: number) {
   finish.className = 'az-practice-finish';
   finish.hidden = true;
   finish.innerHTML = `
-    <img alt="" width="48" height="48" src="/manabi-commons/images/ai-zemi/manapiko-icon.webp">
+    <img alt="" width="48" height="48" src="/images/ai-zemi/manapiko-icon.webp">
     <div>ここまでのきろく<strong>全${count}問正解！</strong></div>`;
 
   // A step can end with optional reading. Keep the next step's introduction and paper tasks intact.

@@ -653,7 +653,7 @@ describe('learning records', () => {
         new CustomEvent('manabi:quiz-answer', { detail: { id, correct } }));
       const route = () => document.querySelector<HTMLElement>('.az-review-route')!;
       const next = () => route().querySelector<HTMLAnchorElement>('.az-review-next');
-      expect(route().querySelector('a')?.getAttribute('href')).toBe('/manabi-commons/ai-zemi/#az-review-title');
+      expect(route().querySelector('a')?.getAttribute('href')).toBe('/ai-zemi/#az-review-title');
       answer('az-d1-34-q2', false);
       expect(next()).toBeNull();
       answer('az-d1-34-q2', true);
@@ -689,7 +689,7 @@ describe('learning records', () => {
       expect(route.querySelectorAll('a')).toHaveLength(pending ? 2 : 1);
       expect(route.querySelector('a')?.hash).toBe('#az-review-title');
       if (pending) {
-        expect(route.querySelector('.az-review-next')?.getAttribute('href')).toBe('/manabi-commons/ai-zemi/#review-az-spark-34-1');
+        expect(route.querySelector('.az-review-next')?.getAttribute('href')).toBe('/ai-zemi/#review-az-spark-34-1');
       } else {
         expect(route.textContent).toContain('1問');
       }
@@ -941,7 +941,7 @@ it('refreshes the study link, including the step, as an attempt is saved and com
 });
 
 describe('lesson navigation', () => {
-  const home = '/manabi-commons/ai-zemi/';
+  const home = '/ai-zemi/';
   afterEach(() => window.history.replaceState(null, '', '/'));
 
   function mount(path: string, lesson = '') {

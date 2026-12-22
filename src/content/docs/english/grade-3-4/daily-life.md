@@ -60,10 +60,10 @@ sidebar:
 
 どの聞き返しで、予定がはっきりしたかな？ そのときに指した絵を相手に見せよう。
 
-聞き返しは、道を教えてもらうときにも使えるよ。[右かな？ 左かな？ 動いて聞き返そう](/manabi-commons/english/grade-3-4/follow-signs/)で、絵地図の上を指で進んでみよう。
+聞き返しは、道を教えてもらうときにも使えるよ。[右かな？ 左かな？ 動いて聞き返そう](/english/grade-3-4/follow-signs/)で、絵地図の上を指で進んでみよう。
 
 ## 先生・おうちの方へ
 
 最初は曜日と時計だけでも遊べます。聞こえたことを指さしたり、一語を聞き返したりして、二人が同じ予定を選べたかを見てください。 題材と順番は活動の一例です。英文の読み書きは求めません。
 
-[小学校の外国語って何を学ぶの？](/manabi-commons/english/elementary-foreign-language-summary/) ／ [文部科学省『小学校学習指導要領解説 外国語活動・外国語編』](https://www.mext.go.jp/content/20220614-mxt_kyoiku02-100002607_11.pdf)
+[小学校の外国語って何を学ぶの？](/english/elementary-foreign-language-summary/) ／ [文部科学省『小学校学習指導要領解説 外国語活動・外国語編』](https://www.mext.go.jp/content/20220614-mxt_kyoiku02-100002607_11.pdf)
