@@ -6,15 +6,27 @@ import { UNIT_SPEED, type System } from './model';
 export const DUST = 20_000;
 export const LIGHT_DUST = 1200;
 export const SUN_SIZE = 0.15;
-export interface Look { size: number; a: Vec3; b: Vec3; /** 模様。0: しみ、1: しま、2: 海と陸 */ pattern: number; ring: boolean }
+export interface Look {
+  size: number;
+  a: Vec3;
+  b: Vec3;
+  /** 表面の種類。planets.ts の groundOf と同じ番号 */
+  kind: number;
+  /** 大気の色と濃さ */
+  air: Vec3;
+  /** 自転の軸のかたむき（度）と、見た目の回る速さ */
+  tilt: number;
+  spin: number;
+  ring?: boolean;
+}
 export const LOOKS: Record<string, Look> = {
-  mercury: { size: 0.045, a: [0.5, 0.42, 0.36], b: [0.24, 0.2, 0.18], pattern: 0, ring: false },
-  venus: { size: 0.07, a: [0.95, 0.72, 0.38], b: [0.72, 0.45, 0.2], pattern: 1, ring: false },
-  earth: { size: 0.085, a: [0.05, 0.25, 0.75], b: [0.18, 0.5, 0.2], pattern: 2, ring: false },
-  mars: { size: 0.058, a: [0.8, 0.28, 0.12], b: [0.4, 0.13, 0.07], pattern: 0, ring: false },
-  jupiter: { size: 0.24, a: [0.85, 0.68, 0.5], b: [0.5, 0.27, 0.15], pattern: 1, ring: false },
-  saturn: { size: 0.2, a: [0.88, 0.75, 0.5], b: [0.62, 0.47, 0.28], pattern: 1, ring: true },
-  giant: { size: 0.17, a: [0.35, 0.75, 0.8], b: [0.1, 0.35, 0.55], pattern: 1, ring: true },
+  mercury: { size: 0.045, a: [0.36, 0.33, 0.3], b: [0.17, 0.155, 0.145], kind: 0, air: [0, 0, 0], tilt: 0, spin: 0.02 },
+  venus: { size: 0.07, a: [0.86, 0.72, 0.47], b: [0.62, 0.42, 0.2], kind: 4, air: [0.5, 0.36, 0.16], tilt: 3, spin: -0.015 },
+  earth: { size: 0.085, a: [0.05, 0.25, 0.75], b: [0.18, 0.5, 0.2], kind: 2, air: [0.13, 0.36, 0.95], tilt: 23.4, spin: 0.035 },
+  mars: { size: 0.058, a: [0.62, 0.25, 0.1], b: [0.2, 0.085, 0.05], kind: 3, air: [0.2, 0.1, 0.05], tilt: 25, spin: 0.035 },
+  jupiter: { size: 0.24, a: [0.76, 0.66, 0.53], b: [0.42, 0.21, 0.11], kind: 1, air: [0.16, 0.12, 0.08], tilt: 3, spin: 0.05 },
+  saturn: { size: 0.2, a: [0.8, 0.67, 0.43], b: [0.56, 0.42, 0.24], kind: 5, air: [0.14, 0.11, 0.06], tilt: 26.7, spin: 0.05, ring: true },
+  giant: { size: 0.17, a: [0.3, 0.62, 0.7], b: [0.07, 0.24, 0.42], kind: 6, air: [0.08, 0.24, 0.32], tilt: 28, spin: 0.05, ring: true },
 };
 /** 画面の世界では、軌道の面が水平になる */
 export const toWorld = (x: number, y: number): Vec3 => [x, 0, -y];
@@ -34,6 +46,12 @@ export const TRAIL = 420;
 /** 天体ごとの通った道。一つの点は、道のりがほどよくはなれるように間引く */
 export class Trails {
   lines: Vec3[][] = [];
+  /** 前の条件で通った道。新しいものから二つまで残す */
+  past: Vec3[][] = [];
+  /** 条件を変える前に、いまの道を残す。短すぎる道は残さない */
+  keep(): void {
+    if ((this.lines[0]?.length ?? 0) > 60) this.past = [this.lines[0], ...this.past].slice(0, 2);
+  }
   clear(system: System): void {
     this.lines = system.kinds.map((_, i) => [toWorld(system.around(i + 1).x, system.around(i + 1).y)]);
   }

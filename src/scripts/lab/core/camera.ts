@@ -51,6 +51,9 @@ export interface CameraOptions {
   shift?: number;
 }
 
+/** カメラの置き方 */
+export interface Pose { target: Vec3; yaw: number; pitch: number; distance: number; shift: number }
+
 export interface Projected { x: number; y: number; depth: number; /** 長さ1が何画素になるか */ scale: number }
 
 export class OrbitCamera {
@@ -68,8 +71,22 @@ export class OrbitCamera {
     this.shift = options.shift ?? 0;
   }
 
+  /** 天体などに寄っているあいだの、近づける範囲。null ならもとの範囲 */
+  range: [number, number] | null = null;
+
+  get base(): Pose {
+    const { target, yaw, pitch, distance, shift = 0 } = this.options;
+    return { target: [...target], yaw, pitch, distance, shift };
+  }
+  get pose(): Pose {
+    return { target: [...this.target], yaw: this.yaw, pitch: this.pitch, distance: this.distance, shift: this.shift };
+  }
+  set pose(p: Pose) { Object.assign(this, { ...p, target: [...p.target] }); }
+
   home(): void {
-    Object.assign(this, { yaw: this.options.yaw, pitch: this.options.pitch, distance: this.options.distance, target: [...this.options.target] });
+    this.range = null;
+    const { shift: _, ...rest } = this.base;
+    Object.assign(this, rest);
   }
 
   rotate(dx: number, dy: number): void {
@@ -79,7 +96,7 @@ export class OrbitCamera {
   }
 
   zoom(factor: number): void {
-    const [low, high] = this.options.distanceRange;
+    const [low, high] = this.range ?? this.options.distanceRange;
     this.distance = Math.min(high, Math.max(low, this.distance * factor));
   }
 
@@ -99,8 +116,14 @@ export class OrbitCamera {
 
   get view(): Mat4 { return lookAt(this.eye, this.target); }
 
+  /** 画面の右・上・手前の向き */
+  get axes(): [Vec3, Vec3, Vec3] {
+    const back = unit(sub(this.eye, this.target)), right = unit(cross([0, 1, 0], back));
+    return [right, cross(back, right), back];
+  }
+
   get projection(): Mat4 {
-    const p = perspective(this.options.fov ?? 0.72, this.aspect, 0.05, 400);
+    const p = perspective(this.options.fov ?? 0.72, this.aspect, Math.min(0.05, this.distance * 0.05), 400);
     p[8] = this.shift * 2;
     return p;
   }
@@ -131,4 +154,16 @@ export class OrbitCamera {
     const k = (y - eye[1]) / ray[1];
     return k > 0 ? [eye[0] + ray[0] * k, y, eye[2] + ray[2] * k] : null;
   }
+}
+
+/** 二つの置き方の間。距離は倍率で変えるので、遠くからでも一定の速さで寄って見える */
+export function between(a: Pose, b: Pose, t: number): Pose {
+  const k = t * t * t * (t * (t * 6 - 15) + 10), mix = (x: number, y: number) => x + (y - x) * k;
+  const turn = Math.atan2(Math.sin(b.yaw - a.yaw), Math.cos(b.yaw - a.yaw)), distance = a.distance * (b.distance / a.distance) ** k;
+  // 寄る先が画面からはずれないように、見る点は距離の変わり方に合わせて動かす。
+  const near = Math.abs(b.distance - a.distance) < 1e-6 ? k : (distance - a.distance) / (b.distance - a.distance);
+  return {
+    target: a.target.map((v, i) => v + (b.target[i] - v) * near) as Vec3,
+    yaw: a.yaw + turn * k, pitch: mix(a.pitch, b.pitch), distance, shift: mix(a.shift, b.shift),
+  };
 }

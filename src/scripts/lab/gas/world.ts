@@ -8,7 +8,7 @@ import {
   pressureSpread, sampleFromTally, speedHistogram, stepParticles, theoryPressure, type Conditions as GasInput, type Distribution,
 } from './model';
 import { Observation, SECONDS_TO_RECORD, STEPS_PER_SAMPLE, StepClock } from './observation';
-import { Trail } from './look';
+import { Trail, drawRadius } from './look';
 import { createGasGpu, type GasGpu } from './webgpu';
 import { createGasLight } from './light';
 import { MAX_COUNT, info } from './info';
@@ -56,9 +56,10 @@ function runtime(host: Host, kind: Runtime['kind'], connect: (observation: Obser
         if (part.sample) parts.sample();
       }
     },
-    draw(seconds, effect) {
-      parts.draw(host.camera, seconds, trail, effect);
+    draw(seconds, effect, bare) {
+      parts.draw(host.camera, seconds, trail, effect, bare);
     },
+    places: () => [{ id: 'marked', at: trail.head, size: drawRadius(input.count) + 0.03, wide: 13 }],
     measure() {
       const s = observation.summary();
       const theory = theoryPressure(input), estimate = pressureSpread(gasConditions(input), STEPS_PER_SAMPLE * DT);
@@ -147,7 +148,7 @@ export const world: World = {
         observation.add(sampleFromTally(tally, conditions, meanSquareSpeed(particles), speedHistogram(particles)));
         tally = emptyTally();
       },
-      draw(camera, _seconds, trail, effect) { paint(camera, particles, conditions, trail, effect); },
+      draw(camera, _seconds, trail, effect, bare) { paint(camera, particles, conditions, trail, effect, bare); },
     }), () => {});
   },
 };

@@ -4,7 +4,7 @@ import { openGpu } from '../core/gpu';
 import { niceMax, plot, timeAxis, type Item, type Point } from '../core/chart';
 import type { Conditions, Host, Runtime, World } from '../core/types';
 import { DT, DUST_EVERY, G, UNIT_KMS, UNIT_SPEED, System, createDust, stepDust, theoryOrbit, type Input } from './model';
-import { DUST, LIGHT_DUST, Trails } from './look';
+import { DUST, LIGHT_DUST, LOOKS, SUN_SIZE, Trails, toWorld } from './look';
 import { createOrbitGpu } from './webgpu';
 import { createOrbitLight } from './light';
 import { info } from './info';
@@ -21,7 +21,7 @@ export const toInput = (c: Conditions): Input => ({
 interface Parts {
   restart(system: System): void;
   step(bodies: Float32Array[], count: number): void;
-  draw(seconds: number, system: System, trails: Trails, effect: boolean): void;
+  draw(seconds: number, system: System, trails: Trails, effect: boolean, bare: boolean): void;
 }
 interface Moment { time: number; distance: number; kinetic: number; potential: number }
 
@@ -37,9 +37,15 @@ function runtime(kind: Runtime['kind'], parts: Parts, close: () => void): Runtim
   }
   return {
     kind,
-    restart,
+    restart(c) {
+      trails.past = [];
+      restart(c);
+    },
     // どの条件も「最初の状態」を決めるものなので、変えたら始めからになる。
-    change: restart,
+    change(c) {
+      trails.keep();
+      restart(c);
+    },
     advance(seconds) {
       left += (seconds * YEARS_PER_SECOND) / (DT * DUST_EVERY);
       const steps = Math.floor(left), bodies: Float32Array[] = [];
@@ -56,7 +62,14 @@ function runtime(kind: Runtime['kind'], parts: Parts, close: () => void): Runtim
       }
       parts.step(bodies, system.count);
     },
-    draw: (seconds, effect) => parts.draw(seconds, system, trails, effect),
+    draw: (seconds, effect, bare) => parts.draw(seconds, system, trails, effect, bare),
+    places: () => [
+      { id: 'sun', at: [0, 0, 0], size: SUN_SIZE * Math.cbrt(system.input.sun) },
+      ...system.kinds.flatMap(({ id }, i) => {
+        const { x, y } = system.around(i + 1);
+        return i === 0 && system.outcome === 'collided' ? [] : [{ id, at: toWorld(x, y), size: LOOKS[id].size, wide: LOOKS[id].ring ? 8 : 5.2 }];
+      }),
+    ],
     measure() {
       const { lap, outcome, input } = system, { r, v } = system.around(1), theory = theoryOrbit(input);
       const state = outcome === 'collided' ? '太陽にぶつかりました' : outcome === 'escaped' ? '太陽からはなれて、もどってきません' : lap && lap.far / lap.near < 1.05 ? '円に近い道をまわっています' : lap ? 'だ円の道をまわっています' : '一周目です';
@@ -120,7 +133,7 @@ export const world: World = {
     return runtime('cpu', {
       restart(system) { dust = createDust(LIGHT_DUST, system.input.sun) as Float32Array<ArrayBuffer>; },
       step(bodies, count) { for (const b of bodies) stepDust(dust, b, count); },
-      draw(_seconds, system, trails, effect) { paint(host.camera, system, trails, dust, effect); },
+      draw(seconds, system, trails, effect, bare) { paint(host.camera, seconds, system, trails, dust, effect, bare); },
     }, () => {});
   },
 };

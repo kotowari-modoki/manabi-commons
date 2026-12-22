@@ -12,6 +12,8 @@ review:
   source_ref:
     - https://www.mext.go.jp/content/20260730-mxt_kyoiku01-100002608_05.pdf#page=113
     - https://www.mext.go.jp/kaigisiryo/content/000235672.pdf#page=80
+    - https://nssdc.gsfc.nasa.gov/planetary/factsheet/
+    - https://science.nasa.gov/sun/facts/
   ai_process: [structure, synthesize, fact_check]
   confidence: medium
   human_review: required
@@ -22,7 +24,7 @@ content_status:
   related_pages:
     - /science/junior-high-science-summary/
     - /science/grade-6/moon-phases/
-  update_note: まなびコモンズ Lab の実験教材として新規に作成。大学・大学院の問いは、物理・天文の専門家による確認が必要。
+  update_note: まなびコモンズ Lab の実験教材として新規に作成。大学・大学院の問いは、物理・天文の専門家による確認が必要。始まりの画面と、寄って見られるカメラを加え、絵を描き直した。モデルと理論値は変えていない。
 sidebar:
   order: 50
 ---
@@ -53,6 +55,7 @@ import { info } from '../../../scripts/lab/orbit/info';
 
 - 天体は、同じ平面の上を動く点として計算しています。画面の大きさは見やすくしたもので、距離との比は本物とちがいます。
 - ほかの惑星は、水星・金星・火星・木星・土星だけです。平均の距離と質量は実際に近い値で、円の軌道から始めます。最初の向きは、ある日の本物の位置ではありません。
+- 惑星の模様は、特ちょうをまねて計算で描いた絵で、写真ではありません。地球の陸の形も大まかです。
 - 太陽の中心から0.05 auより近づくと「ぶつかった」とします。本物の太陽の半径は約0.005 auで、この約10分の1です。惑星どうしの<ruby>衝突<rt>しょうとつ</rt></ruby>は計算しません。
 - 小惑星は太陽と惑星に引かれて動きますが、小惑星が引く力は計算しません。数も並び方も本物とはちがいます。
 
@@ -86,5 +89,7 @@ import { info } from '../../../scripts/lab/orbit/info';
 
 ## 参考にした資料
 
+- [NASA『Planetary Fact Sheet』](https://nssdc.gsfc.nasa.gov/planetary/factsheet/)：惑星の大きさ・質量・温度・公転の速さ（英語）
+- [NASA『Solar System Exploration』の太陽と惑星のページ](https://science.nasa.gov/sun/facts/)：太陽の質量の割合、惑星の表面と大気の説明（英語）
 - [文部科学省『中学校学習指導要領（平成29年告示）解説 理科編』](https://www.mext.go.jp/content/20260730-mxt_kyoiku01-100002608_05.pdf)：第2分野(6)(イ)太陽系と恒星
 - [文部科学省『高等学校学習指導要領（平成30年告示）解説 理科編 理数編』](https://www.mext.go.jp/kaigisiryo/content/000235672.pdf)：物理(1)(エ)万有引力
