@@ -67,6 +67,7 @@ const themes: Record<string, { label: string; color: string; light: string }> = 
   'physical-education': { label: '体育', color: '#167d91', light: '#dff3f6' },
   'school-guide': { label: '学びのガイド', color: '#457552', light: '#e6f0dc' },
   'parent-guide': { label: 'おうちの方へ', color: '#95632f', light: '#f6ead9' },
+  lab: { label: 'まなびコモンズ Lab', color: '#1f6fb2', light: '#e2effa' },
   about: { label: 'このサイトについて', color: '#526981', light: '#e5edf5' },
 };
 const defaultTheme = { label: '無料の教科書', color: '#2563eb', light: '#e1ecff' };

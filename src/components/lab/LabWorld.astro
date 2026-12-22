@@ -1,0 +1,163 @@
+---
+// ABOUTME: Lab の四つの世界に共通の画面です。問い・手順・写真を静的な HTML として出し、JavaScript が動けば操作できる実験に変わります。
+// ABOUTME: 中身は各世界の info から作り、動きは src/scripts/lab/core/shell.ts が受け持ちます。
+import type { WorldInfo } from '../../scripts/lab/core/types';
+import '../../styles/lab.css';
+
+interface Props { info: WorldInfo; /** 写真の説明 */ picture: string }
+const { info, picture } = Astro.props;
+const steps = ['予想する', '実験する', '観察する', '説明する', 'もう一度試す'];
+const views = [['left', '⟲', '左から見る'], ['right', '⟳', '右から見る'], ['in', '＋', '近づく'], ['out', '－', 'はなれる'], ['home', '⌂', '見る向きをもどす']];
+---
+
+<section class="lab" data-lab={info.id} aria-label={`${info.title}の実験`}>
+  <div class="lab-choices" data-needs-js>
+    <fieldset>
+      <legend>レベル</legend>
+      <div class="lab-segments">
+        {info.levels.map((level, i) => (
+          <label><input type="radio" name="lab-level" value={level.id} checked={i === 0} /><span>{level.label}</span></label>
+        ))}
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>進め方</legend>
+      <div class="lab-segments">
+        <label><input type="radio" name="lab-mode" value="guided" checked /><span>案内つき</span></label>
+        <label><input type="radio" name="lab-mode" value="free" /><span>自由に試す</span></label>
+      </div>
+    </fieldset>
+  </div>
+
+  <div class="lab-bench" data-bench>
+    <div class="lab-stage" data-stage>
+      <img src={`/images/lab/${info.id}.webp`} width="1280" height="720" alt={picture} />
+      <dl class="lab-now" data-needs-js>
+        {info.readings.filter((r) => r.main).map((r) => <div><dt>{r.label}</dt><dd data-read={r.key}>–</dd></div>)}
+      </dl>
+      <p class="lab-state" data-state data-needs-js></p>
+    </div>
+    <div class="lab-player" data-needs-js>
+      <button type="button" class="lab-play" data-play>止める</button>
+      <button type="button" data-reset>最初にもどす</button>
+      <div class="lab-views" role="group" aria-label="見る向き">
+        {views.map(([id, mark, label]) => <button type="button" data-view={id} aria-label={label}>{mark}</button>)}
+      </div>
+      <button type="button" data-large aria-pressed="false">大きく表示</button>
+    </div>
+    <fieldset class="lab-controls" data-needs-js>
+      <legend>条件</legend>
+      {info.controls.map((c) => (
+        <div data-control={c.key}>
+          <label for={`lab-${c.key}`}>{c.label}</label>
+          {c.range ? (
+            <>
+              <output for={`lab-${c.key}`} data-out={c.key}></output>
+              <input id={`lab-${c.key}`} data-input={c.key} type="range" min={c.range.min} max={c.range.max} step={c.range.step} value={c.base as number} />
+            </>
+          ) : c.touched ? (
+            <><input id={`lab-${c.key}`} data-input={c.key} type="hidden" /><output data-out={c.key}></output></>
+          ) : (
+            <select id={`lab-${c.key}`} data-input={c.key}>
+              {c.options!.map((o) => <option value={o.value} selected={o.value === c.base}>{o.label}</option>)}
+            </select>
+          )}
+        </div>
+      ))}
+      <label class="lab-check"><input type="checkbox" data-slow />ゆっくり動かす</label>
+      <label class="lab-check"><input type="checkbox" data-effect checked />{info.effect}</label>
+    </fieldset>
+  </div>
+  <p class="lab-legend">{info.legend}</p>
+  <p class="lab-status" role="status" data-status data-needs-js></p>
+
+  <div class="lab-guide" data-guide>
+    {info.levels.map((level) => (
+      <div data-level={level.id}>
+        <p class="lab-question"><span class="lab-tag">{level.label}</span><strong set:html={level.question} /></p>
+        <ol>
+          {steps.map((name, step) => (
+            <li data-step={step}>
+              <p class="lab-step-name"><span>{step + 1}</span>{name}</p>
+              <div>
+                {level.steps[step].map((text) => <p set:html={text} />)}
+                {step === 0 && (
+                  <fieldset class="lab-predict">
+                    <legend>予想を選ぶ</legend>
+                    {level.choices.map((choice) => (
+                      <label><input type="radio" name={`lab-predict-${level.id}`} value={choice} /><span>{choice}</span></label>
+                    ))}
+                  </fieldset>
+                )}
+                {step === 3 && (
+                  <>
+                    <p class="lab-recall" data-needs-js>最初の予想：<span data-recall>まだ選んでいません</span></p>
+                    <label class="lab-explain" data-needs-js>自分のことばで書く
+                      <textarea rows="3"></textarea>
+                      <small>書いたことは、このページを閉じると消えます。どこへも送られません。</small>
+                    </label>
+                    <details><summary>ヒント</summary>{level.hints.map((hint) => <p set:html={hint} />)}</details>
+                  </>
+                )}
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    ))}
+    <div class="lab-steps-nav" data-needs-js>
+      <button type="button" data-prev>前へ</button>
+      <span data-step-count aria-live="polite"></span>
+      <button type="button" data-next>次へ</button>
+    </div>
+  </div>
+
+  <div class="lab-results" data-needs-js>
+    <div class="lab-readings">
+      <p class="lab-heading">はかった値<small data-span></small></p>
+      <dl>
+        {info.readings.map((r) => (
+          <div data-from={r.from}><dt>{r.label}{r.note && <small>{r.note}</small>}</dt><dd data-read={r.key}>–</dd></div>
+        ))}
+      </dl>
+      <p class="lab-basis">{info.basis}</p>
+    </div>
+    {info.charts.map((chart) => (
+      <figure data-from={chart.from}>
+        <figcaption>{chart.title}{chart.note && <small>{chart.note}</small>}</figcaption>
+        <p class="lab-keys">{chart.keys.map((k) => <span class={`key-${k.kind}`}>{k.name}</span>)}</p>
+        <div data-chart={chart.id}></div>
+      </figure>
+    ))}
+    <div class="lab-compare">
+      <p class="lab-heading">AとBを比べる</p>
+      <div class="lab-save">
+        <button type="button" data-save="a">いまの結果をAに残す</button>
+        <button type="button" data-save="b">いまの結果をBに残す</button>
+        <button type="button" class="lab-quiet" data-clear>記録を消す</button>
+      </div>
+      <table>
+        <thead><tr><th scope="col">くらべること</th><th scope="col">A</th><th scope="col">B</th><th scope="col">BはAの</th></tr></thead>
+        <tbody data-compare></tbody>
+      </table>
+      <p data-compare-note>{info.waiting}</p>
+    </div>
+  </div>
+  <p class="lab-engine" data-engine data-needs-js></p>
+  <noscript><p>この画面では実験を動かせません（JavaScript が使えない設定です）。問いと写真、下の「動かせないときの観察例」で考えることができます。</p></noscript>
+</section>
+
+<script>
+  import { startLab } from '../../scripts/lab/core/shell';
+  import type { World } from '../../scripts/lab/core/types';
+  // 開いたページの世界だけを読みこむ。
+  const worlds: Record<string, () => Promise<{ world: World }>> = {
+    gas: () => import('../../scripts/lab/gas/world'),
+    wave: () => import('../../scripts/lab/wave/world'),
+    orbit: () => import('../../scripts/lab/orbit/world'),
+    life: () => import('../../scripts/lab/life/world'),
+  };
+  for (const root of document.querySelectorAll<HTMLElement>('[data-lab]')) {
+    worlds[root.dataset.lab!]().then(({ world }) => startLab(root, world));
+  }
+</script>

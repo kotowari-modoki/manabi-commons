@@ -1,0 +1,90 @@
+---
+title: 宇宙の世界：惑星の軌道の実験室
+description: 惑星の速さや太陽の質量を変えて、公転の道と周期を調べる実験室です。中学生から大学院生まで、同じモデルをちがう問いで探究できます。
+template: doc
+tableOfContents: false
+learning_context:
+  grade: 中学生〜大学院生
+  subject: 理科・物理・地学
+  unit: 惑星の運動と万有引力
+  curriculum_ref: 中学校 第2分野(6)ア(イ)太陽系と恒星（惑星と恒星）／高等学校 物理(1)ア(エ)万有引力（惑星の運動、万有引力）。大学・大学院の問いは学習指導要領の範囲外
+review:
+  source_ref:
+    - https://www.mext.go.jp/content/20260730-mxt_kyoiku01-100002608_05.pdf#page=113
+    - https://www.mext.go.jp/kaigisiryo/content/000235672.pdf#page=80
+  ai_process: [structure, synthesize, fact_check]
+  confidence: medium
+  human_review: required
+  safety_review: required
+  age_level_review: required
+content_status:
+  claim_status: tentative
+  related_pages:
+    - /science/junior-high-science-summary/
+    - /science/grade-6/moon-phases/
+  update_note: まなびコモンズ Lab の実験教材として新規に作成。大学・大学院の問いは、物理・天文の専門家による確認が必要。
+sidebar:
+  order: 50
+---
+
+import LabWorld from '../../../components/lab/LabWorld.astro';
+import LabExample from '../../../components/lab/LabExample.astro';
+import { info } from '../../../scripts/lab/orbit/info';
+
+地球がもっと速く動いていたら、太陽がもっと重かったら、公転の道はどうなるでしょう。先に予想し、一つずつ条件を変えて確かめましょう。
+
+<LabWorld info={info} picture="光る太陽のまわりを、惑星と小惑星の帯がまわる星空。" />
+
+## 教科書にもどって確かめる
+
+- [中学校理科で学ぶこと](/science/junior-high-science-summary/)：中学3年では、惑星の大きさや動き、太陽系のつくりを学びます。軌道の形を力から求めるのは高校の物理の内容なので、この実験は発展です。
+- [月の形の見え方と太陽との位置関係](/science/grade-6/moon-phases/)：小学6年生の内容です。月も、地球に引かれながらまわっています。
+
+高校・大学の教科書ページは、まだこのサイトにありません。
+
+## この実験室の決まり
+
+実験の前に読まなくてもかまいません。結果を説明するときや、本物とのちがいを考えるときに使ってください。
+
+<details>
+<summary>モデルの仮定・単位・理論値を読む</summary>
+
+**本物とちがうところ**
+
+- 天体は、同じ平面の上を動く点として計算しています。画面の大きさは見やすくしたもので、距離との比は本物とちがいます。
+- ほかの惑星は、水星・金星・火星・木星・土星だけです。平均の距離と質量は実際に近い値で、円の軌道から始めます。最初の向きは、ある日の本物の位置ではありません。
+- 太陽の中心から0.05 auより近づくと「ぶつかった」とします。本物の太陽の半径は約0.005 auで、この約10分の1です。惑星どうしの<ruby>衝突<rt>しょうとつ</rt></ruby>は計算しません。
+- 小惑星は太陽と惑星に引かれて動きますが、小惑星が引く力は計算しません。数も並び方も本物とはちがいます。
+
+**単位と、はかった値**
+
+- 距離は天文単位（au）、時間は年、質量は太陽を1とします。この単位では、万有引力の定数は 4π² になります。
+- 最初の速さの100%は29.8 km/sで、いまの地球の平均の速さとほぼ同じです。最初の向きは、太陽の方向と直角です。
+- 公転周期は、太陽から見た角度が一周するまでの時間です。
+
+**理論値**
+
+太陽と惑星が二つだけのときの、だ円の軌道の式から計算した値です。周期 <i>T</i>（年）、半長軸 <i>a</i>（au）、太陽の質量 <i>M</i> について <i>T</i>² = <i>a</i>³/<i>M</i> です。ほかの惑星がいると、はかった値は理論値から少しずれます。
+
+**再現するための条件**
+
+- 時間の刻み：1/8000年（約1.1時間）　／　計算の方法：リープフロッグ法（大学院生は前進オイラー法も選べます）
+- 確かめた差：惑星が一つのとき、六つの条件で、周期・いちばん近い距離・いちばん遠い距離が理論値とほぼ0.5%以内で合いました。リープフロッグ法のエネルギーのずれは、10年で10万分の1より小さい値でした。
+
+</details>
+
+<details>
+<summary>動かせないときの観察例を見る</summary>
+
+実験と同じ決まりで、ページを作るときに計算した結果です。
+
+<LabExample world="orbit" />
+
+周期の2乗と、近い距離・遠い距離の平均の3乗を計算して比べてみましょう。
+
+</details>
+
+## 参考にした資料
+
+- [文部科学省『中学校学習指導要領（平成29年告示）解説 理科編』](https://www.mext.go.jp/content/20260730-mxt_kyoiku01-100002608_05.pdf)：第2分野(6)(イ)太陽系と恒星
+- [文部科学省『高等学校学習指導要領（平成30年告示）解説 理科編 理数編』](https://www.mext.go.jp/kaigisiryo/content/000235672.pdf)：物理(1)(エ)万有引力

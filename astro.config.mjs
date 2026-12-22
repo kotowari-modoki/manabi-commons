@@ -146,6 +146,10 @@ export default defineConfig({
         subjectGroup("道徳", ["moral-education"]),
         subjectGroup("特別活動・総合的な学習の時間", ["special-activities", "integrated-studies"]),
         {
+          label: "まなびコモンズ Lab",
+          items: [{ autogenerate: { directory: "lab" } }],
+        },
+        {
           label: "おうちの方へ",
           items: [{ autogenerate: { directory: "parent-guide" } }],
         },
