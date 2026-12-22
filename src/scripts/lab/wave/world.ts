@@ -2,7 +2,7 @@
 // ABOUTME: GPU 版と軽量版のちがいは、水面の計算と描画をどこで行うかと、格子の細かさだけです。
 import { openGpu } from '../core/gpu';
 import { niceMax, plot, type Item, type Point } from '../core/chart';
-import type { Conditions, Host, Runtime, World } from '../core/types';
+import type { Conditions, Host, Runtime, Vec3, World } from '../core/types';
 import { GRID, LIGHT_GRID, Metronome, SIZE, SPEED, Water, cellOf, placeOf, theoryAmplitude, type Drive, type Setup } from './model';
 import { UNIT, nearest } from './look';
 import { HISTORY, createWaveGpu, type Read } from './webgpu';
@@ -32,7 +32,7 @@ interface Parts {
   moveProbe(setup: Setup): void;
   step(drives: Drive[], clock: Metronome): void;
   read(clock: Metronome): void;
-  draw(seconds: number, effect: boolean, settled: number): void;
+  draw(seconds: number, effect: boolean, settled: number, bare: boolean): void;
 }
 
 function runtime(host: Host, kind: Runtime['kind'], grid: number, connect: (onRead: (r: Read) => void) => Parts, close: () => void): Runtime {
@@ -81,7 +81,11 @@ function runtime(host: Host, kind: Runtime['kind'], grid: number, connect: (onRe
       sinceRead = 0;
       parts.read(clock);
     },
-    draw: (seconds, effect) => parts.draw(seconds, effect, Math.min(1, Math.max(0, settledFor() - 1.5) / 3)),
+    draw: (seconds, effect, bare) => parts.draw(seconds, effect, Math.min(1, Math.max(0, settledFor() - 1.5) / 3), bare),
+    places: () => [
+      ...setup.sources.slice(0, 1).map((s) => ({ id: 'source', at: [s.x / UNIT, 0.01, s.z / UNIT] as Vec3, size: 0.06, wide: 13 })),
+      { id: 'probe', at: [setup.probe.x / UNIT, 0.01, setup.probe.z / UNIT], size: 0.06, wide: 13 },
+    ],
     measure() {
       const { sources, probe, wavelength } = setup, settled = settledFor() >= SETTLE;
       const difference = sources.length === 2 ? Math.abs(Math.hypot(probe.x - sources[0].x, probe.z - sources[0].z) - Math.hypot(probe.x - sources[1].x, probe.z - sources[1].z)) : null;
@@ -147,7 +151,7 @@ export const world: World = {
       const parts = await createWaveGpu(gpu, (r) => onRead(r));
       return runtime(host, 'webgpu', GRID, (listen) => {
         onRead = listen;
-        return { ...parts, draw: (seconds, effect, settled) => parts.draw(host.camera, seconds, effect, settled) };
+        return { ...parts, draw: (...rest) => parts.draw(host.camera, ...rest) };
       }, () => gpu.destroy());
     } catch (error) {
       gpu.destroy();

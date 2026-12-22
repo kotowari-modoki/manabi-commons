@@ -1,21 +1,10 @@
 // ABOUTME: 太陽と惑星の表面を計算で描く WGSL です。画像は使わず、しま・クレーター・雲・海岸線を式と小さな地図から作ります。
 // ABOUTME: 視線と球の交わる点を画素ごとに求めるので、すぐ近くまで寄っても丸く見え、輪とも正しく前後します。
 
-export const PLANETS_WGSL = /* wgsl */ `
-fn hash3(p: vec3f) -> f32 { let q = fract(p * vec3f(0.1031, 0.1030, 0.0973)); let r = q + dot(q, q.yzx + 33.33); return fract((r.x + r.y) * r.z); }
-fn noise3(p: vec3f) -> f32 {
-  let i = floor(p); let f = fract(p); let u = f * f * f * (f * (f * 6.0 - 15.0) + 10.0);
-  return mix(
-    mix(mix(hash3(i), hash3(i + vec3f(1.0, 0.0, 0.0)), u.x), mix(hash3(i + vec3f(0.0, 1.0, 0.0)), hash3(i + vec3f(1.0, 1.0, 0.0)), u.x), u.y),
-    mix(mix(hash3(i + vec3f(0.0, 0.0, 1.0)), hash3(i + vec3f(1.0, 0.0, 1.0)), u.x), mix(hash3(i + vec3f(0.0, 1.0, 1.0)), hash3(i + vec3f(1.0, 1.0, 1.0)), u.x), u.y), u.z);
-}
-/** 細かさの違う模様を重ねる。octaves は、画面での大きさに合わせて減らす */
-fn fbm3(p: vec3f, octaves: i32) -> f32 {
-  var q = p + 31.7; var sum = 0.0; var gain = 0.5; var total = 0.0;
-  for (var i = 0; i < octaves; i++) { sum += gain * noise3(q); total += gain; q = q.yzx * 2.03 + 11.3; gain *= 0.5; }
-  return sum / total;
-}
+import { NOISE3_WGSL } from '../core/gpu';
 
+export const PLANETS_WGSL = /* wgsl */ `
+${NOISE3_WGSL}
 struct Globe { @builtin(position) position: vec4f, @location(0) way: vec3f, @location(1) @interpolate(flat) n: u32 }
 struct Shown { @location(0) color: vec4f, @builtin(frag_depth) depth: f32 }
 

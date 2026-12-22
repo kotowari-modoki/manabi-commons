@@ -50,7 +50,7 @@ ${PLANETS_WGSL}
 struct Sky { @builtin(position) position: vec4f, @location(0) way: vec3f }
 @vertex fn skyVertex(@builtin(vertex_index) i: u32) -> Sky {
   let c = corner(i);
-  let way = -cameraBack() + cameraRight() * c.x * 0.3764 * frame.aspect + cameraUp() * c.y * 0.3764;
+  let way = -cameraBack() + cameraRight() * (c.x + frame.shift) * 0.3764 * frame.aspect + cameraUp() * c.y * 0.3764;
   return Sky(vec4f(c, 1.0, 1.0), way);
 }
 @fragment fn skyFragment(v: Sky) -> @location(0) vec4f {

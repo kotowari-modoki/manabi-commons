@@ -178,7 +178,7 @@ export async function startLab(root: HTMLElement, world: World): Promise<void> {
       if (playing) {
         const seconds = elapsed * (slow.checked ? SLOW : 1);
         clock += seconds;
-        if (opened) runtime.advance(seconds * (focus ? info.closePace ?? 1 : 1));
+        if (opened || info.opening?.live) runtime.advance(seconds * (focus ? info.closePace ?? 1 : 1));
       }
       if (stageVisible) draw();
       if (now - refreshed > REFRESH_MS) {

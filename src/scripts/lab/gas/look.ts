@@ -3,8 +3,8 @@
 import { DT, THERMAL_SPEED, createParticles, emptyTally, stepParticles, type GasConditions, type Particles } from './model';
 import type { Vec3 } from '../core/camera';
 
-export const SLOW: Vec3 = [0.05, 0.32, 1];
-export const FAST: Vec3 = [1, 0.25, 0.03];
+export const SLOW: Vec3 = [0.03, 0.17, 0.72];
+export const FAST: Vec3 = [0.95, 0.2, 0.03];
 export const drawRadius = (count: number) => Math.min(0.055, 0.29 / Math.cbrt(count));
 /** この速さのとき、いちばん速い色になる */
 export const FASTEST = THERMAL_SPEED * 3.4;

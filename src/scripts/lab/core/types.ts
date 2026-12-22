@@ -61,7 +61,7 @@ export interface ChartInfo {
 /** 画面の中で寄って見られるもの */
 export interface PlaceInfo { id: string; label: string; /** 寄ったときの短い説明 */ text: string }
 /** 実験を始める前の画面。主役に寄った所から始まる */
-export interface Opening { place: string; yaw: number; pitch: number; distance: number; shift: number; lead: string }
+export interface Opening { place: string; yaw: number; pitch: number; distance: number; shift: number; lead: string; /** 始まりの画面でも計算を進める */ live?: boolean }
 
 export interface WorldInfo {
   id: string;
