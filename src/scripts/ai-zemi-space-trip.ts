@@ -528,7 +528,7 @@ export function initSpaceTrip(deps: SpaceTripDeps): void {
   /** The Moon scene's Sun sits closer on narrow screens so it stays in view. */
   function moonLayout() {
     const { w, h } = viewportSize();
-    const free = (w / h) * (1 - panelShift);
+    const free = w / h;
     return free < 1.1 ? { sunX: 10.5, sunR: 1.3 } : { sunX: 16, sunR: 1.8 };
   }
 
@@ -548,9 +548,9 @@ export function initSpaceTrip(deps: SpaceTripDeps): void {
   function currentCamera(): Camera {
     const { w, h } = viewportSize();
     const aspect = w / h;
-    const free = aspect * (1 - panelShift);
+    const free = aspect;
     if (mode === 'moon') {
-      // Fit the Moon's orbit and the Sun into the uncovered part of the view.
+      // Fit the Moon's orbit and the Sun into the view.
       const { sunX, sunR } = moonLayout();
       const fovY = 0.85;
       const left = -MOON_ORBIT - 1.2, right = sunX + sunR + 0.8;
@@ -626,20 +626,10 @@ export function initSpaceTrip(deps: SpaceTripDeps): void {
     skyAim.alt += (((at?.alt ?? 30) * Math.PI) / 180 - skyAim.alt) * ease;
   }
 
-  /** Share of the view's width covered by the side panel on wide screens (it floats over the 3D view). */
-  let panelShift = 0;
-  const panelEl = root.querySelector<HTMLElement>('.az-space-panel')!;
-  const wideQuery = window.matchMedia('(min-width: 900px)');
-  function measurePanel() {
-    panelShift = wideQuery.matches ? Math.min(0.5, (panelEl.offsetWidth + 20) / Math.max(1, view.clientWidth)) : 0;
-  }
-
-  function matrices(cam: Camera, aspect: number, shift = panelShift) {
+  function matrices(cam: Camera, aspect: number) {
     const far = (mode === 'planets' && planets.lineup) || mode === 'moon' ? 200 : 400;
     const near = mode === 'stars' || mode === 'sky' ? 0.1 : planets.lineup && mode === 'planets' ? 0.5 : 0.08;
     const proj = perspective(cam.fovY, aspect, near, far);
-    // Move the picture left so the look-at point sits in the middle of the uncovered part.
-    proj[8] = shift;
     const viewM = lookAt(cam.eye, cam.target, cam.up);
     return { proj, view: viewM, vp: multiply(proj, viewM) };
   }
@@ -692,7 +682,6 @@ export function initSpaceTrip(deps: SpaceTripDeps): void {
 
   function drawFrame(now: number) {
     const r = renderer!;
-    measurePanel();
     const { w: cssW, h: cssH } = viewportSize();
     const { w, h } = r.resize(pixelScale);
     r.viewport();
@@ -876,7 +865,7 @@ export function initSpaceTrip(deps: SpaceTripDeps): void {
     r.clear([0.01, 0.02, 0.06]);
     const eye = scale(normalize(mp), 1.02);
     const icam: Camera = { eye, target: mp, up: [0, 1, 0], fovY: 0.3 };
-    const im = matrices(icam, rect[2] / Math.max(1, rect[3]), 0);
+    const im = matrices(icam, rect[2] / Math.max(1, rect[3]));
     r.setCamera(im.vp, im.view, eye, rect[3], icam.fovY);
     r.drawStars(starsHandle!, SKY_FIXED, now * 0.001, 0.8, 0, starPx);
     r.drawGlow(sunDir, 0.06, [1, 0.75, 0.35], 0.8, simTime, true);
@@ -1042,8 +1031,7 @@ export function initSpaceTrip(deps: SpaceTripDeps): void {
   }
 
   function paintStill() {
-    measurePanel();
-    const free = 1 - panelShift;
+    const free = 1;
     if (mode === 'moon') paintMoonStill(canvas, moon.theta, free);
     else if (mode === 'sky') paintSkyStill(canvas, skyPane.moment(), free);
     else if (mode === 'stars') {
@@ -1094,7 +1082,7 @@ export function initSpaceTrip(deps: SpaceTripDeps): void {
   function moonFromPointer(x: number, y: number) {
     const { w, h } = viewportSize();
     const cam = currentCamera();
-    const ray = screenRay(cam, w / h, (x / w) * 2 - 1 + panelShift, 1 - (y / h) * 2);
+    const ray = screenRay(cam, w / h, (x / w) * 2 - 1, 1 - (y / h) * 2);
     const hit = rayToPlaneY(cam.eye, ray, 0);
     if (!hit) return;
     const deg = Math.round(normalizeDeg((Math.atan2(-hit[2], hit[0]) * 180) / Math.PI));
@@ -1281,7 +1269,9 @@ export function initSpaceTrip(deps: SpaceTripDeps): void {
     root.querySelectorAll<HTMLElement>('[data-az-space-pane]').forEach((p) => { p.hidden = p.dataset.azSpacePane !== next; });
     inset.hidden = (next !== 'moon' && next !== 'sky') || still;
     $('[data-az-space-inset-title]').textContent = next === 'sky' ? 'この日の月の形' : '地球（日本）から見た月';
-    $('.az-space-panel').scrollTop = 0;
+    // Back to where the activity starts, when the page was scrolled down inside the last one.
+    const world = $('.az-space-world');
+    if (world.getBoundingClientRect().top < 0) world.scrollIntoView({ block: 'start' });
     showHint(HINTS[next]);
     if (stars.playing && next !== 'stars') stars.playing = false;
     if (skyPane.playing() && next !== 'sky') skyPane.stop();
