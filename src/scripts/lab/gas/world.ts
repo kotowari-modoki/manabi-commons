@@ -148,7 +148,7 @@ export const world: World = {
         observation.add(sampleFromTally(tally, conditions, meanSquareSpeed(particles), speedHistogram(particles)));
         tally = emptyTally();
       },
-      draw(camera, _seconds, trail, effect) { paint(camera, particles, conditions, trail, effect); },
+      draw(camera, _seconds, trail, effect, bare) { paint(camera, particles, conditions, trail, effect, bare); },
     }), () => {});
   },
 };

@@ -185,7 +185,7 @@ export const world: World = {
           const z = cellOf(LIGHT_GRID, setup.probe.z) * LIGHT_GRID;
           onRead({ trace, row: water.amplitude.slice(z, z + LIGHT_GRID), step: clock.step });
         },
-        draw(_seconds, effect, settled) { paint(host.camera, water, setup, effect, settled); },
+        draw(_seconds, effect, settled, bare) { paint(host.camera, water, setup, effect, settled, bare); },
       };
     }, () => {});
   },

@@ -121,6 +121,7 @@ main:has(.lab) { --sl-content-width: 76rem; }
   position: absolute;
   left: 1.25rem;
   top: 1.1rem;
+  z-index: 0;
   max-width: 21rem;
   color: #f4f8ff;
   text-shadow: 0 1px 8px rgb(0 0 0 / .8);
@@ -129,6 +130,8 @@ main:has(.lab) { --sl-content-width: 76rem; }
   button { margin-top: .8rem !important; color: #eef4ff; background: rgb(24 38 66 / .82); border-color: rgb(160 190 235 / .38); }
 }
 .lab[data-close] :is(.lab-now, .lab-state) { display: none; }
+/* 説明の文字の後ろだけを暗くして、明るい絵の上でも読めるようにする */
+.lab-card::before { content: ''; position: absolute; z-index: -1; inset: -1.1rem -7rem -4rem -1.25rem; background: radial-gradient(farthest-side at 22% 32%, rgb(3 8 20 / .74), rgb(3 8 20 / .5) 45%, rgb(3 8 20 / 0)); pointer-events: none; }
 
 /* 始まりの画面。主役と問いだけを見せ、操作はまだ出さない */
 .lab-opening {
@@ -140,7 +143,7 @@ main:has(.lab) { --sl-content-width: 76rem; }
   gap: 1rem;
   padding: 2rem clamp(1.5rem, 5vw, 4.5rem);
   color: #f4f8ff;
-  background: linear-gradient(90deg, rgb(2 5 14 / .62), rgb(2 5 14 / 0) 62%);
+  background: linear-gradient(90deg, rgb(2 5 14 / .74), rgb(2 5 14 / .5) 30%, rgb(2 5 14 / 0) 64%);
   p { max-width: 24rem; font-size: 1.05rem; line-height: 1.85; }
   .lab-opening-title { font-weight: 700; color: #ffd48a; font-size: 1rem; }
   .lab-opening-question { font: 800 clamp(1.7rem, 3vw, 2.5rem)/1.5 var(--mc-round); max-width: 11.5em; text-wrap: balance; word-break: auto-phrase; }
@@ -321,7 +324,7 @@ html.lab-large {
   .lab-bench.is-large { grid-template-rows: minmax(0, 1fr) auto auto; padding: 0 .75rem .75rem; .lab-stage { position: relative; top: 0; height: auto; min-height: 0; margin-inline: -.75rem; } .lab-controls { max-height: 32vh; } }
 }
 @media (width < 64rem) {
-  .lab-opening { align-content: end; padding: 1.5rem 1.25rem; gap: .6rem; background: linear-gradient(rgb(2 5 14 / 0) 25%, rgb(2 5 14 / .85)); p { font-size: .95rem; line-height: 1.7; } .lab-opening-question { font-size: 1.55rem; } }
+  .lab-opening { align-content: end; padding: 1.5rem 1.25rem; gap: .6rem; background: linear-gradient(rgb(2 5 14 / 0) 12%, rgb(2 5 14 / .62) 42%, rgb(2 5 14 / .88)); p { font-size: .95rem; line-height: 1.7; } .lab-opening-question { font-size: 1.55rem; } }
   .lab[data-opening] .lab-stage { height: min(74vh, 42rem); }
   .lab-card { max-width: none; right: 1.25rem; p { font-size: .9rem; line-height: 1.6; } strong { font-size: 1.4rem; } button { margin-top: .4rem !important; } }
 }

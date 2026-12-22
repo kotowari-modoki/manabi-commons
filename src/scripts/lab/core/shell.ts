@@ -212,6 +212,8 @@ export async function startLab(root: HTMLElement, world: World): Promise<void> {
   function setPlaying(next: boolean): void {
     playing = next;
     find('[data-play]').textContent = playing ? '止める' : '動かす';
+    // 止めた瞬間の値を見せる。前の表示のままだと、少し古い値が残る
+    if (!playing) refresh();
     schedule();
   }
 
@@ -267,7 +269,7 @@ export async function startLab(root: HTMLElement, world: World): Promise<void> {
     all('[data-level]').forEach((el) => { el.hidden = el.dataset.level !== id; });
     all('[data-from]').forEach((el) => { el.hidden = level < Number(el.dataset.from); });
     if (info.opening) find('[data-opening-question]').innerHTML = info.levels[level].question;
-    setMore(level > 0);
+    setMore(level > 0 || !guided());
     // 見えなくなる操作は、もとの値にもどす。知らない条件が残って結果が変わるのを防ぐ。
     const base = baseConditions(info), next = { ...conditions };
     for (const control of info.controls) if (!visible(control)) next[control.key] = base[control.key];
@@ -387,6 +389,8 @@ export async function startLab(root: HTMLElement, world: World): Promise<void> {
   const touch = (event: PointerEvent, phase: 'down' | 'move' | 'up') => runtime?.touch?.(place(event, phase), apply) ?? false;
   stage.addEventListener('pointerdown', (event) => {
     if (!opened || !(event.target instanceof HTMLCanvasElement) || event.button !== 0) return;
+    // カメラが飛んでいる途中で触れたら、待たせずに着かせる
+    if (flight && flight.seconds > 0.4) flight = { from: camera.pose, start: performance.now(), seconds: 0.4 };
     event.target.setPointerCapture(event.pointerId);
     pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
     grabbed = pointers.size === 1 && touch(event, 'down');

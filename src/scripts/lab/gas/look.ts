@@ -4,7 +4,14 @@ import { DT, THERMAL_SPEED, createParticles, emptyTally, stepParticles, type Gas
 import type { Vec3 } from '../core/camera';
 
 export const SLOW: Vec3 = [0.03, 0.17, 0.72];
+export const MIDDLE: Vec3 = [0.62, 0.7, 0.8];
 export const FAST: Vec3 = [0.95, 0.2, 0.03];
+/** 速さの割合（0〜1）の色。おそい青、中くらいの白、速いだいだい */
+export function tint(t: number): Vec3 {
+  const step = (a: number, b: number) => { const k = Math.min(1, Math.max(0, (t - a) / (b - a))); return k * k * (3 - 2 * k); };
+  const low = step(0.2, 0.46), high = step(0.44, 0.72);
+  return SLOW.map((s, i) => (s + (MIDDLE[i] - s) * low) * (1 - high) + FAST[i] * high) as Vec3;
+}
 export const drawRadius = (count: number) => Math.min(0.055, 0.29 / Math.cbrt(count));
 /** この速さのとき、いちばん速い色になる */
 export const FASTEST = THERMAL_SPEED * 3.4;

@@ -139,6 +139,6 @@ export const world: World = {
   },
   openLight(host) {
     const draw = createLifeLight(host.canvas);
-    return runtime(host, 'cpu', (_seconds, forest, herd, effect) => draw(host.camera, forest, herd, effect), () => {});
+    return runtime(host, 'cpu', (_seconds, forest, herd, effect, bare) => draw(host.camera, forest, herd, effect, bare), () => {});
   },
 };

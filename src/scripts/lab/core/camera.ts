@@ -116,6 +116,12 @@ export class OrbitCamera {
 
   get view(): Mat4 { return lookAt(this.eye, this.target); }
 
+  /** 画面の右・上・手前の向き */
+  get axes(): [Vec3, Vec3, Vec3] {
+    const back = unit(sub(this.eye, this.target)), right = unit(cross([0, 1, 0], back));
+    return [right, cross(back, right), back];
+  }
+
   get projection(): Mat4 {
     const p = perspective(this.options.fov ?? 0.72, this.aspect, Math.min(0.05, this.distance * 0.05), 400);
     p[8] = this.shift * 2;

@@ -3,7 +3,7 @@
 import type { DrawOptions, Gpu } from '../core/gpu';
 import type { OrbitCamera } from '../core/camera';
 import { DT, MARK_SECONDS, SPEED_BINS, SPEED_BIN_WIDTH, sampleFromTally, type GasConditions, type Particles, type Sample } from './model';
-import { FAST, FASTEST, SLOW, TRAIL, drawRadius, markStrength, type Trail } from './look';
+import { FAST, FASTEST, MIDDLE, SLOW, TRAIL, drawRadius, markStrength, type Trail } from './look';
 
 /** 一つのグループが足し合わせる粒の数 */
 const GROUP = 256;
@@ -169,7 +169,7 @@ fn ribbon(a: vec3f, b: vec3f, width: f32, i: u32, color: vec3f) -> Line {
 struct Ball { @builtin(position) position: vec4f, @location(0) uv: vec2f, @location(1) color: vec3f, @location(2) soft: f32, @location(3) dim: f32, @location(4) center: vec3f, @location(5) size: f32 }
 fn tint(v: vec3f) -> vec3f {
   let t = clamp(length(v) * scene.speed / ${FASTEST}, 0.0, 1.0);
-  return mix(mix(SLOW, vec3f(0.62, 0.7, 0.8), smoothstep(0.2, 0.46, t)), FAST, smoothstep(0.44, 0.72, t));
+  return mix(mix(SLOW, vec3f(${MIDDLE.join(',')}), smoothstep(0.2, 0.46, t)), FAST, smoothstep(0.44, 0.72, t));
 }
 @vertex fn ballVertex(@builtin(vertex_index) i: u32, @builtin(instance_index) n: u32) -> Ball {
   let at = world(place[n].xyz); let depth = -(frame.view * vec4f(at, 1.0)).z;

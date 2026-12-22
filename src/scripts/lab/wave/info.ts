@@ -72,7 +72,7 @@ export const info: WorldInfo = {
   waiting: '条件を決めて約6秒待つと、結果を残せます。',
   light: '水面の計算の細かさは半分です。',
   effect: '強め合う所と弱め合う所に色をつける',
-  opening: { place: 'source', yaw: 0.55, pitch: 0.13, distance: 0.95, shift: -0.17, live: true, lead: '二つの浮きがゆれて、波が広がります。重なった所で何が起きるかを、場所を変えて確かめます。' },
+  opening: { place: 'source', yaw: -0.5, pitch: 0.14, distance: 1, shift: -0.14, live: true, lead: '二つの浮きがゆれて、波が広がります。重なった所で何が起きるかを、場所を変えて確かめます。' },
   closePace: 0.35,
   places: [
     { id: 'source', label: '波源', text: '決まったリズムで水面をゆらし、丸い波を送り出します。指やマウスでつかんで動かせます。' },

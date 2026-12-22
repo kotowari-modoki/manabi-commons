@@ -133,7 +133,7 @@ export const world: World = {
     return runtime('cpu', {
       restart(system) { dust = createDust(LIGHT_DUST, system.input.sun) as Float32Array<ArrayBuffer>; },
       step(bodies, count) { for (const b of bodies) stepDust(dust, b, count); },
-      draw(_seconds, system, trails, effect) { paint(host.camera, system, trails, dust, effect); },
+      draw(seconds, system, trails, effect, bare) { paint(host.camera, seconds, system, trails, dust, effect, bare); },
     }, () => {});
   },
 };
