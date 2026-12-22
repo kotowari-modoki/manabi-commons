@@ -1,0 +1,89 @@
+---
+title: 波の世界：水面の波の実験室
+description: 二つの波源から広がる波を重ねて、強め合う場所と弱め合う場所を調べる実験室です。中学生から大学院生まで、同じモデルをちがう問いで探究できます。
+template: doc
+tableOfContents: false
+learning_context:
+  grade: 中学生〜大学院生
+  subject: 理科・物理
+  unit: 波の重ね合わせと干渉
+  curriculum_ref: 中学校 第1分野(1)ア(ア)光と音（音の性質からの発展）／高等学校 物理(2)ア(ア)波（波の伝わり方、波の干渉と回折）。大学・大学院の問いは学習指導要領の範囲外
+review:
+  source_ref:
+    - https://www.mext.go.jp/content/20260730-mxt_kyoiku01-100002608_05.pdf#page=38
+    - https://www.mext.go.jp/kaigisiryo/content/000235672.pdf#page=82
+  ai_process: [structure, synthesize, fact_check]
+  confidence: medium
+  human_review: required
+  safety_review: required
+  age_level_review: required
+content_status:
+  claim_status: tentative
+  related_pages:
+    - /science/junior-high-science-summary/
+  update_note: まなびコモンズ Lab の実験教材として新規に作成。大学・大学院の問いは、物理の専門家による確認が必要。
+sidebar:
+  order: 30
+---
+
+import LabWorld from '../../../components/lab/LabWorld.astro';
+import LabExample from '../../../components/lab/LabExample.astro';
+import { info } from '../../../scripts/lab/wave/info';
+
+水面の二か所をゆらすと、二つの波が重なります。重なった所は、いつも大きくゆれるでしょうか。先に予想し、一つずつ条件を変えて確かめましょう。
+
+<LabWorld info={info} picture="二つの波源から丸い波が広がり、重なり合ってしま模様を作る青い水面。" />
+
+## 教科書にもどって確かめる
+
+- [中学校理科で学ぶこと](/science/junior-high-science-summary/)：中学1年の「光と音」では、音が波として伝わること、音の大きさと<ruby>振幅<rt>しんぷく</rt></ruby>の関係を学びます。波の重なりは高校の物理で学ぶ内容なので、この実験は発展です。
+
+高校・大学の教科書ページは、まだこのサイトにありません。
+
+## この実験室の決まり
+
+実験の前に読まなくてもかまいません。結果を説明するときや、本物とのちがいを考えるときに使ってください。
+
+<details>
+<summary>モデルの仮定・単位・理論値を読む</summary>
+
+**本物とちがうところ**
+
+- 水面の高さは、二次元の波動方程式で計算しています。波の速さは、波長によらず20 cm/sで一定です。本物の水の波は、波長や深さによって速さが変わります。
+- 水の<ruby>粘<rt>ねば</rt></ruby>り気、表面張力、波がくずれることは考えません。波は広がることだけで弱くなります。
+- 水面の高さは、見やすいように大きくして描いています。
+- 計算する水面は一辺160 cmです。ふちの26 cmで波を少しずつ弱め、はね返りをおさえています。その外の水面は<ruby>景色<rt>けしき</rt></ruby>です。
+
+**単位と、はかった値**
+
+- 振幅は、一つの波源から20 cm離れた所の理論値を1とした比です。
+- 振幅は、2周期ぶんの水面の動きから求めます。条件を変えたあとは、波が広がりきるまで約6秒待ちます。
+- 「道のりの差」は、観測点から二つの波源までの距離の差です。
+
+**理論値**
+
+点の波源から広がる円形の波（ハンケル関数）を、波源の数だけ重ねた値です。波源から波長の約半分より近い所では使えないので、値を出しません。はかった値を理論値に合わせる操作はしていません。
+
+**再現するための条件**
+
+- 格子：GPU 版は512×512、軽量版は256×256　／　時間の刻み：クーラン数が0.68以下で、一周期がちょうど整数回になる値
+- 波源の広がり：標準<ruby>偏差<rt>へんさ</rt></ruby>1.2 cm
+- 確かめた差：波源が一つのとき、軽量版の振幅は調べた四つの場所で理論値との差が4%以内でした。波源が二つのときは、三つの位相差と八つの場所で、差が0.09以内でした。
+
+</details>
+
+<details>
+<summary>動かせないときの観察例を見る</summary>
+
+実験と同じ決まりで、ページを作るときに計算した結果です。
+
+<LabExample world="wave" />
+
+経路差÷波長が0、0.5、1に近い場所で、振幅はどうなっていますか。
+
+</details>
+
+## 参考にした資料
+
+- [文部科学省『中学校学習指導要領（平成29年告示）解説 理科編』](https://www.mext.go.jp/content/20260730-mxt_kyoiku01-100002608_05.pdf)：第1分野(1)(ア)㋒音の性質
+- [文部科学省『高等学校学習指導要領（平成30年告示）解説 理科編 理数編』](https://www.mext.go.jp/kaigisiryo/content/000235672.pdf)：物理(2)(ア)波

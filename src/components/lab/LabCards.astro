@@ -1,0 +1,25 @@
+---
+// ABOUTME: Lab の入口に並べる、公開中の世界のカードです。写真は、それぞれの実験の画面を写したものです。
+// ABOUTME: 公開している世界だけを載せます。
+import { info as gas } from '../../scripts/lab/gas/info';
+import { info as wave } from '../../scripts/lab/wave/info';
+import { info as life } from '../../scripts/lab/life/info';
+import { info as orbit } from '../../scripts/lab/orbit/info';
+import '../../styles/lab.css';
+
+const worlds = [
+  { info: gas, fields: '物理・化学', text: '温度と大きさを変えて、気体の圧力のもとを見る' },
+  { info: wave, fields: '物理', text: '水面の波を重ねて、強め合いと弱め合いを調べる' },
+  { info: life, fields: '生物', text: '草・ウサギ・キツネのつながりを、数の変化で追う' },
+  { info: orbit, fields: '物理・地学', text: '速さや質量を変えて、惑星の通り道を作る' },
+];
+---
+
+<div class="lab-cards not-content">
+  {worlds.map(({ info, fields, text }) => (
+    <a href={`/lab/${info.id}/`}>
+      <img src={`/images/lab/${info.id}.webp`} width="1280" height="720" alt="" />
+      <span><small>{fields}</small><strong>{info.title}</strong><small>{text}</small></span>
+    </a>
+  ))}
+</div>

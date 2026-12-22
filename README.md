@@ -47,7 +47,7 @@ pnpm astro -- --help
 - [AI支援教材編集ポリシー](docs/ai-assisted-content-policy.md)
 - [出典とレビューのポリシー](docs/source-and-review-policy.md)
 - [教材ページ作成テンプレート](docs/article-template.md)
-- [まなびコモンズ Lab・気体の実験室 設計メモ](docs/lab-gas-design.md)
+- [まなびコモンズ Lab 設計メモ](docs/lab-design.md)
 - [エージェント向け運用ルール](AGENTS.md)
 
 ## ディレクトリ概要

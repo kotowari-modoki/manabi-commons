@@ -1,0 +1,68 @@
+---
+// ABOUTME: 実験を動かせない人のための観察例です。ページを作るときに、実験と同じモデルで実際に計算した値を表にします。
+// ABOUTME: 書き写した数ではないので、モデルを変えれば表の値も変わります。
+import * as gas from '../../scripts/lab/gas/model';
+import * as wave from '../../scripts/lab/wave/model';
+import * as orbit from '../../scripts/lab/orbit/model';
+import * as life from '../../scripts/lab/life/model';
+
+interface Props { world: 'gas' | 'wave' | 'orbit' | 'life' }
+interface Table { head: string[]; rows: string[][]; note: string }
+const { world } = Astro.props;
+
+function gasTable(): Table {
+  const seconds = 60;
+  const rows = ([['基準', {}], ['大きさを半分に', { volume: 0.5 }], ['絶対温度を2倍に', { temperature: 600 }], ['全部同じ速さに', { distribution: 'single' }]] as [string, Partial<gas.Conditions>][]).map(([name, change]) => {
+    const conditions = { ...gas.BASE, ...change }, c = gas.gasConditions(conditions), tally = gas.emptyTally();
+    const particles = gas.createParticles(c.count, gas.SEED, c.distribution);
+    gas.stepParticles(particles, c, seconds / gas.DT, tally);
+    const s = gas.sampleFromTally(tally, c, gas.meanSquareSpeed(particles));
+    return [`${name}（${c.temperature} K・${c.volume * 100}%）`, `${Math.round(s.hitsPerSecond)}`, s.energy.toFixed(2), s.pressure.toFixed(2), gas.theoryPressure(conditions).toFixed(2)];
+  });
+  return { head: ['条件（粒は400個）', '壁に当たった回数（1秒あたり）', '平均の運動エネルギー', 'はかった圧力', '圧力の理論値'], rows, note: `それぞれ${seconds}秒はかった値です。運動エネルギーと圧力は、基準の理論値を1としています。` };
+}
+
+function waveTable(): Table {
+  const grid = wave.LIGHT_GRID, water = new wave.Water(grid), clock = new wave.Metronome(grid);
+  const setup: wave.Setup = { wavelength: 12, sources: [{ x: -12, z: 0, phase: 0 }, { x: 12, z: 0, phase: 0 }], probe: { x: 0, z: 30 } };
+  clock.restart(setup.wavelength);
+  water.setSources(setup.sources);
+  while (clock.time < 9 || clock.step % clock.window !== 0) for (const d of clock.advance(clock.timing.dt, setup.sources)) water.step(d, clock.timing.dt, clock.window);
+  const rows = [0, 4, 8, 12, 18, 26, 35].map((x) => {
+    const i = wave.cellOf(grid, x), j = wave.cellOf(grid, 30), difference = Math.abs(Math.hypot(x + 12, 30) - Math.hypot(x - 12, 30));
+    return [`${x} cm`, `${difference.toFixed(1)} cm`, (difference / 12).toFixed(2), water.amplitude[j * grid + i].toFixed(2), wave.theoryAmplitude(setup, wave.placeOf(grid, i), wave.placeOf(grid, j))!.toFixed(2)];
+  });
+  return { head: ['観測点の左右', '道のりの差', '経路差÷波長', 'はかった振幅', '振幅の理論値'], rows, note: '波長12 cm、波源の間かく24 cm、観測点の前後30 cmのときの値です。振幅は、一つの波源から20 cm離れた所の理論値を1としています。' };
+}
+
+function orbitTable(): Table {
+  const rows = ([['いまの地球と同じ', {}], ['速さを80%に', { speed: 0.8 }], ['速さを120%に', { speed: 1.2 }], ['太陽の質量を2倍に', { sun: 2 }]] as [string, Partial<orbit.Input>][]).map(([name, change]) => {
+    const input = { ...orbit.BASE, companions: 'none' as const, ...change }, system = new orbit.System(input);
+    while (!system.lap) system.step();
+    const { period, near, far } = system.lap;
+    return [name, `${period.toFixed(2)} 年`, `${near.toFixed(2)} au`, `${far.toFixed(2)} au`, `${orbit.theoryOrbit(input).period!.toFixed(2)} 年`];
+  });
+  return { head: ['条件', '公転周期', 'いちばん近い距離', 'いちばん遠い距離', '公転周期の理論値'], rows, note: 'ほかの惑星を「なし」にして、一周したときの値です。1 auは太陽と地球の平均の距離です。' };
+}
+
+function lifeTable(): Table {
+  const months = 60, span = 24;
+  const rows = ([['基準', {}], ['キツネを0匹に', { foxes: 0 }], ['草の育つ速さを50%に', { grass: 0.5 }]] as [string, Partial<life.Input>][]).map(([name, change]) => {
+    const forest = new life.Forest({ ...life.BASE, ...change }), sum = [0, 0, 0];
+    for (let i = 1; i <= months * life.STEPS_PER_MONTH; i++) {
+      forest.step();
+      if (forest.month > months - span) [forest.rabbits.length, forest.foxes.length, forest.cover * 100].forEach((v, k) => { sum[k] += v / (span * life.STEPS_PER_MONTH); });
+    }
+    return [name, `${Math.round(sum[0])}匹`, `${sum[1].toFixed(1)}匹`, `${Math.round(sum[2])}%`];
+  });
+  return { head: ['条件', 'ウサギの平均', 'キツネの平均', '草の量の平均'], rows, note: `ウサギ150匹・キツネ12匹から始めて、${months - span}〜${months}か月めを平均した値です。乱数の種は1で、種を変えると値も少し変わります。` };
+}
+
+const { head, rows, note } = { gas: gasTable, wave: waveTable, orbit: orbitTable, life: lifeTable }[world]();
+---
+
+<table>
+  <thead><tr>{head.map((h) => <th scope="col">{h}</th>)}</tr></thead>
+  <tbody>{rows.map(([name, ...values]) => <tr><th scope="row">{name}</th>{values.map((v) => <td>{v}</td>)}</tr>)}</tbody>
+</table>
+<p>{note}</p>
