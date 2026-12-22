@@ -99,9 +99,24 @@ function subjectGroup(label, subjects, { folderGroups = {} } = {}) {
 }
 
 
+// 移転前のパス（/manabi-commons/…）を開いても、開発サーバーでは今のパスへ送る。公開サイトの転送は GitHub Pages が行う。
+const redirectOldBasePath = {
+  name: "redirect-old-base-path",
+  apply: "serve",
+  configureServer(server) {
+    server.middlewares.use((req, res, next) => {
+      const match = req.url?.match(/^\/manabi-commons(?:\/+(.*)|(\?.*)?)$/);
+      if (!match) return next();
+      res.writeHead(302, { Location: `/${match[1] ?? match[2] ?? ""}` });
+      res.end();
+    });
+  },
+};
+
 export default defineConfig({
   site: "https://manabi.geeknees.com/",
   base: "/",
+  vite: { plugins: [redirectOldBasePath] },
   // 日本語の文で「**子葉（しよう）**といいます」のような太字が記号のまま出ないようにする（src/lib/remark-cjk-strong.mjs）
   // .mdx も extendMarkdownConfig でこの processor の remarkPlugins を受け取る。
   markdown: {
