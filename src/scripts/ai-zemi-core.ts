@@ -228,6 +228,7 @@ export interface StreakSummary {
 export const STORAGE_KEYS = {
   storeV2: 'ai-zemi:v2:state',
   storeV2Backup: 'ai-zemi:v2:state:backup',
+  studyTimer: 'ai-zemi:v2:studyTimer',
   v1Migrated: 'ai-zemi:v1:migrated',
   v1GradeBand: 'ai-zemi:v1:gradeBand',
   v1Progress: 'ai-zemi:v1:progress',
@@ -237,7 +238,8 @@ export const STORAGE_KEYS = {
 } as const;
 
 export const LIMITS = {
-  dailyTotalPoints: 150,
+  dailyTotalPoints: 250,
+  dailyTimerRewards: 10,
   dailyReviewPoints: 30,
   maxRestTickets: 3,
   maxActivityWeeks: 12,
@@ -1714,7 +1716,7 @@ export function recordStudyTimerComplete(
   rawProfile: AiZemiProfileV2,
   minutes: number,
   now: Date = new Date(),
-): { profile: AiZemiProfileV2; pointsAwarded: number; dailyCount: number } {
+): { profile: AiZemiProfileV2; pointsAwarded: number; dailyCount: number; limitedBy?: 'timer' | 'daily' } {
   const todayKey = localDateKey(now);
   let profile = settleWeeks(rawProfile, now);
   profile = resetDailyCountersIfNeeded(profile, todayKey);
@@ -1724,17 +1726,19 @@ export function recordStudyTimerComplete(
   }
 
   const claimedTimers = profile.points.todayClaimedIds.filter((id) => id.startsWith('timer:'));
-  if (claimedTimers.length >= 2) {
-    return { profile, pointsAwarded: 0, dailyCount: claimedTimers.length };
+  if (claimedTimers.length >= LIMITS.dailyTimerRewards) {
+    return { profile, pointsAwarded: 0, dailyCount: claimedTimers.length, limitedBy: 'timer' };
   }
 
   const claimId = `timer:${claimedTimers.length + 1}`;
   // Deliberately does NOT add to activityLog so passive timer cannot farm weekly streaks.
   const { profile: rewarded, awarded } = applyPoints(profile, 15, { claimId });
+  const limited = awarded < 15 ? { limitedBy: 'daily' as const } : {};
   return {
     profile: rewarded,
     pointsAwarded: awarded,
     dailyCount: claimedTimers.length + 1,
+    ...limited,
   };
 }
 

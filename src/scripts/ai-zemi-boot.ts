@@ -2502,6 +2502,7 @@ function initCompletionAndReset(): void {
       const writeOk =
         safeSet(STORAGE_KEYS.storeV2, JSON.stringify(resetStore)) &&
         safeSet(STORAGE_KEYS.v1Migrated, '1') &&
+        safeRemove(STORAGE_KEYS.studyTimer) &&
         safeRemove(STORAGE_KEYS.v1Progress) &&
         safeRemove(STORAGE_KEYS.v1QuizKeys);
 

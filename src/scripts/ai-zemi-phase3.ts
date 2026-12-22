@@ -6,6 +6,7 @@ import {
   equipAvatarPart,
   getPetRemainingUses,
   isShopItemOwned,
+  LIMITS,
   localDateKey,
   purchaseShopItem,
   recordStudyTimerComplete,
@@ -20,6 +21,14 @@ import {
 import { renderWebGLBaseScene } from './ai-zemi-webgl';
 import { battleQuestionIndexes } from './ai-zemi-rotation';
 import { buildAvatarSvg } from './ai-zemi-avatar';
+import {
+  createStudyTimer,
+  loadStudyTimer,
+  pauseStudyTimer,
+  saveStudyTimer,
+  startStudyTimer,
+  studyTimerRemaining,
+} from './ai-zemi-study-timer';
 
 type UpdateProfileFn = (
   updater: (profile: AiZemiProfileV2) => AiZemiProfileV2,
@@ -462,111 +471,111 @@ export function initPhase3Widgets(
   });
   renderTeach();
 
-  // 3) Co-Study Timer (5/10/15 min, pauses when tab is hidden via visibilitychange)
+  // 3) Co-Study Timer (5/10/15 min). The saved end time is the source of truth, so it keeps
+  // counting while the tab is hidden or the child studies on another page.
   const timerDisplay = costudyRoot.querySelector<HTMLElement>('[data-az-timer-display]');
   const timerStatus = costudyRoot.querySelector<HTMLElement>('[data-az-timer-status]');
   const timerMinBtns = costudyRoot.querySelectorAll<HTMLButtonElement>('[data-az-timer-min]');
   const timerStartBtn = costudyRoot.querySelector<HTMLButtonElement>('[data-az-timer-start]');
   const timerStopBtn = costudyRoot.querySelector<HTMLButtonElement>('[data-az-timer-stop]');
-
-  let selectedMinutes = 5;
-  let remainingMs = selectedMinutes * 60 * 1000;
   let intervalId: number | null = null;
-  let lastTickAt: number | null = null;
-  let pausedByVisibility = false;
 
   function formatSec(sec: number): string {
-    const clamped = Math.max(0, sec);
-    const m = Math.floor(clamped / 60);
-    const s = clamped % 60;
-    return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    return `${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}`;
+  }
+
+  function setTimerStatus(message: string): void {
+    if (timerStatus) timerStatus.textContent = message;
   }
 
   function updateTimerDisplay(): void {
-    if (timerDisplay) timerDisplay.textContent = formatSec(Math.ceil(remainingMs / 1000));
+    const timer = loadStudyTimer();
+    const remaining = studyTimerRemaining(timer, Date.now());
+    if (timerDisplay) timerDisplay.textContent = formatSec(Math.ceil(remaining / 1000));
+    timerMinBtns.forEach((b) => {
+      b.setAttribute('aria-pressed', Number(b.getAttribute('data-az-timer-min')) === timer.minutes ? 'true' : 'false');
+    });
   }
 
-  function stopTimer(): void {
-    if (intervalId !== null) {
-      window.clearInterval(intervalId);
-      intervalId = null;
-    }
-    lastTickAt = null;
-    pausedByVisibility = false;
+  function stopTicking(): void {
+    if (intervalId !== null) window.clearInterval(intervalId);
+    intervalId = null;
   }
 
-  function monotonicNow(): number {
-    return typeof performance !== 'undefined' && typeof performance.now === 'function'
-      ? performance.now()
-      : Date.now();
+  function finishTimer(minutes: number): void {
+    // Clear the saved timer first so another open tab cannot award the same run again.
+    saveStudyTimer({ ...createStudyTimer(minutes), remainingMs: 0 });
+    stopTicking();
+    updateTimerDisplay();
+    let points = 0;
+    let limitedBy: 'timer' | 'daily' | undefined;
+    const res = updateProfile((p) => {
+      const r = recordStudyTimerComplete(p, minutes);
+      points = r.pointsAwarded;
+      limitedBy = r.limitedBy;
+      return r.profile;
+    });
+    renderAll(res.profile);
+    const xpText = res.ok && points > 0 ? `（+${points} XP）` : '';
+    let reason = '';
+    if (!res.ok) reason = 'きろくを保存できなかったので、XPは入っていないよ。';
+    else if (limitedBy === 'timer') reason = `今日のタイマーのXPは、もう${LIMITS.dailyTimerRewards}回もらったよ。また明日ね！`;
+    else if (limitedBy === 'daily') reason = `今日のXPは、1日にもらえる${LIMITS.dailyTotalPoints}までたまったよ。また明日ね！`;
+    setTimerStatus(`🎉 ${minutes}分間おつかれさま！まなピコも応援してるよ！${xpText}${reason}`);
+    showToast(`⏱️ いっしょに勉強タイマー完了！${xpText}${reason}`, { celebrate: true });
   }
 
   function tickTimer(): void {
-    if (intervalId === null || document.hidden || lastTickAt === null) return;
-    const now = monotonicNow();
-    remainingMs = Math.max(0, remainingMs - Math.max(0, now - lastTickAt));
-    lastTickAt = now;
-    updateTimerDisplay();
-
-    if (remainingMs <= 0) {
-      stopTimer();
-      let pts = 0;
-      const res = updateProfile((p) => {
-        const r = recordStudyTimerComplete(p, selectedMinutes);
-        pts = r.pointsAwarded;
-        return r.profile;
-      });
-      renderAll(res.profile);
-      const xpText = res.ok && pts > 0 ? `（+${pts} XP）` : '';
-      if (timerStatus) {
-        timerStatus.textContent = `🎉 ${selectedMinutes}分間おつかれさま！まなピコも応援してるよ！${xpText}`;
-      }
-      showToast(`⏱️ いっしょに勉強タイマー完了！${xpText}`, { celebrate: true });
+    if (!costudyRoot?.isConnected) return stopTicking();
+    const timer = loadStudyTimer();
+    if (timer.endsAt === null) {
+      // Paused or finished in another tab.
+      stopTicking();
+      updateTimerDisplay();
+      return;
     }
+    if (studyTimerRemaining(timer, Date.now()) <= 0) finishTimer(timer.minutes);
+    else updateTimerDisplay();
   }
 
-  document.addEventListener('visibilitychange', () => {
-    if (intervalId === null) return;
-    if (document.hidden) {
-      // Bank elapsed active time right as the tab hides, then pause.
-      if (lastTickAt !== null) {
-        remainingMs = Math.max(0, remainingMs - Math.max(0, monotonicNow() - lastTickAt));
-        updateTimerDisplay();
-      }
-      lastTickAt = null;
-      pausedByVisibility = true;
-    } else if (pausedByVisibility) {
-      pausedByVisibility = false;
-      lastTickAt = monotonicNow();
-      if (timerStatus) timerStatus.textContent = '🤖 おかえり！タイマーを再開したよ。';
-    }
-  });
+  function startTicking(): void {
+    if (intervalId === null) intervalId = window.setInterval(tickTimer, 250);
+    tickTimer();
+  }
 
   timerMinBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
-      stopTimer();
-      selectedMinutes = Number(btn.getAttribute('data-az-timer-min') || 5);
-      remainingMs = selectedMinutes * 60 * 1000;
-      timerMinBtns.forEach((b) => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
+      stopTicking();
+      const minutes = Number(btn.getAttribute('data-az-timer-min') || 5);
+      saveStudyTimer(createStudyTimer(minutes));
       updateTimerDisplay();
-      if (timerStatus) timerStatus.textContent = `${selectedMinutes}分タイマーをセットしたよ。準備できたらスタート！`;
+      setTimerStatus(`${minutes}分タイマーをセットしたよ。準備できたらスタート！`);
     });
   });
 
   timerStartBtn?.addEventListener('click', () => {
-    if (intervalId !== null) return;
-    if (remainingMs <= 0) remainingMs = selectedMinutes * 60 * 1000;
-    lastTickAt = document.hidden ? null : monotonicNow();
-    pausedByVisibility = document.hidden;
-    if (timerStatus) timerStatus.textContent = '🤖 まなピコも横でいっしょに勉強してるよ！集中タイムスタート！';
-    intervalId = window.setInterval(tickTimer, 250);
+    saveStudyTimer(startStudyTimer(loadStudyTimer(), Date.now()));
+    setTimerStatus('🤖 まなピコも横でいっしょに勉強してるよ！集中タイムスタート！');
+    startTicking();
   });
 
   timerStopBtn?.addEventListener('click', () => {
     tickTimer();
-    stopTimer();
-    if (timerStatus) timerStatus.textContent = '⏸️ タイマーを一時停止したよ。';
+    const timer = loadStudyTimer();
+    if (timer.endsAt === null) return;
+    stopTicking();
+    saveStudyTimer(pauseStudyTimer(timer, Date.now()));
+    updateTimerDisplay();
+    setTimerStatus('⏸️ タイマーを一時停止したよ。');
   });
 
   updateTimerDisplay();
+  if (loadStudyTimer().endsAt !== null) {
+    // Coming back to a running or finished timer: bring it into view instead of hiding it in the drawer.
+    const drawer = costudyRoot.closest('details');
+    if (drawer) drawer.open = true;
+    costudyRoot.querySelector<HTMLButtonElement>('[data-az-costudy-tab="timer"]')?.click();
+    setTimerStatus('🤖 おかえり！タイマーは、そのまま進んでいるよ。');
+    startTicking();
+  }
 }

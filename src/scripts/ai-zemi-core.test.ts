@@ -233,7 +233,7 @@ describe('recordAnswer (non-punitive points, lifetime guard, daily caps)', () =>
     expect(r2Rev.pointsAwarded).toBe(20);
   });
 
-  it('scales binary-choice rewards down and enforces the 150pt daily total cap', () => {
+  it('scales binary-choice rewards down and enforces the 250pt daily total cap', () => {
     const day = new Date(2026, 11, 7, 15, 0, 0);
     let profile = createEmptyProfile();
 
@@ -249,7 +249,7 @@ describe('recordAnswer (non-punitive points, lifetime guard, daily caps)', () =>
     expect(bin.pointsAwarded).toBe(15);
     profile = bin.profile;
 
-    for (let i = 1; i <= 6; i += 1) {
+    for (let i = 1; i <= 9; i += 1) {
       profile = recordAnswer(profile, {
         questionId: `az-cap-${i}`,
         band: '3-4',
@@ -260,8 +260,8 @@ describe('recordAnswer (non-punitive points, lifetime guard, daily caps)', () =>
         now: day,
       }).profile;
     }
-    expect(profile.points.todayEarned).toBe(150);
-    expect(profile.points.balance).toBe(150);
+    expect(profile.points.todayEarned).toBe(250);
+    expect(profile.points.balance).toBe(250);
   });
 });
 
@@ -640,15 +640,16 @@ describe('Phase 3: base level, point shop, avatar, pet abilities, and co-study t
     expect(getPetRemainingUses(u2.profile, d2)).toBe(2);
   });
 
-  it('caps co-study timer rewards at 2/day without polluting streak activityLog', () => {
+  it('caps co-study timer rewards at 10/day without polluting streak activityLog', () => {
     const d1 = new Date(2026, 11, 7, 10, 0, 0);
-    const r1 = recordStudyTimerComplete(createEmptyProfile(), 5, d1);
-    const r2 = recordStudyTimerComplete(r1.profile, 10, d1);
-    const r3 = recordStudyTimerComplete(r2.profile, 15, d1);
-    expect(r1.pointsAwarded).toBe(15);
-    expect(r2.pointsAwarded).toBe(15);
-    expect(r3.pointsAwarded).toBe(0);
-    expect(Object.keys(r2.profile.streak.activityLog)).toHaveLength(0);
+    let profile = createEmptyProfile();
+    for (let i = 0; i < 10; i += 1) {
+      const r = recordStudyTimerComplete(profile, 5, d1);
+      expect(r.pointsAwarded).toBe(15);
+      profile = r.profile;
+    }
+    expect(recordStudyTimerComplete(profile, 15, d1)).toMatchObject({ pointsAwarded: 0, limitedBy: 'timer' });
+    expect(Object.keys(profile.streak.activityLog)).toHaveLength(0);
   });
 
   it('distinguishes skipped questions from a pending experiment or reflection without saving derived state', () => {
