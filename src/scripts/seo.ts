@@ -40,7 +40,8 @@ export const CATEGORIES: Record<string, CategoryInfo> = {
     subject: "家庭学習ガイド",
     hasIndex: true,
   },
-  about: { key: "about", label: "このサイトについて", order: 11 },
+  lab: { key: "lab", label: "まなびコモンズ Lab", order: 11, subject: "理科・物理・化学", hasIndex: true },
+  about: { key: "about", label: "このサイトについて", order: 12 },
 };
 
 export const SUBSECTIONS: Record<string, { label: string }> = {

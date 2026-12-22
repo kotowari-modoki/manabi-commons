@@ -1,0 +1,235 @@
+/* ABOUTME: まなびコモンズ Lab の実験画面のスタイルです。色は明るい画面と暗い画面で別々に選んでいます。 */
+/* ABOUTME: 実験を広く見せ、せまい画面では一列に並べます。JavaScript が動くまでは操作の部分を隠します。 */
+
+main:has(.gas-lab) { --sl-content-width: 72rem; }
+
+.gas-lab {
+  --gas-slow: #1f6fb2;
+  --gas-fast: #d9560f;
+  --gas-mark: #f0a020;
+  --gas-ink: #173843;
+  --gas-a: #1f6fb2;
+  --gas-b: #c2571a;
+  --gas-faint: #8fb4d3;
+  --gas-surface: #ffffff;
+  margin-block: 1.5rem;
+  color: var(--mc-ink);
+  line-height: 1.7;
+
+  &:not([data-ready]) [data-needs-js] { display: none; }
+  &[data-ready] [data-static] { display: none; }
+  [hidden] { display: none !important; }
+
+  /* 本文用の兄弟要素の余白は使わず、間隔は gap だけで決める。 */
+  *, :is(p, ol, dl, figure, fieldset, table) { margin: 0; }
+  fieldset { border: 0; padding: 0; min-width: 0; }
+  legend { padding: 0; }
+  small { font-size: .8125rem; font-weight: 400; color: var(--mc-muted); }
+
+  button, select, textarea {
+    font: inherit;
+    color: var(--mc-ink);
+    background: var(--gas-surface);
+    border: 1px solid var(--mc-rule);
+    border-radius: .55rem;
+  }
+  button, select { min-height: 2.75rem; padding: .3rem .9rem; }
+  button { cursor: pointer; font-weight: 700; color: var(--mc-green); }
+  button:hover:enabled { border-color: currentColor; }
+  button:disabled { color: var(--mc-muted); opacity: .6; cursor: default; }
+  textarea { width: 100%; padding: .6rem .75rem; resize: vertical; }
+  input { accent-color: var(--mc-green); }
+  :is(input, textarea):focus-visible { outline: 3px solid var(--mc-green); outline-offset: 3px; }
+}
+:root[data-theme='dark'] .gas-lab {
+  --gas-slow: #5fb0f0;
+  --gas-fast: #ff9d57;
+  --gas-mark: #ffd166;
+  --gas-ink: #fff9e9;
+  --gas-a: #4f9fe0;
+  --gas-b: #d9772f;
+  --gas-faint: #3f6f93;
+  --gas-surface: #1b3038;
+}
+
+.gas-choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem 2rem;
+  margin-bottom: 1rem !important;
+  legend { font-size: .875rem; color: var(--mc-muted); margin-bottom: .25rem; }
+}
+.gas-segments {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35rem;
+  label { position: relative; cursor: pointer; }
+  input { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; cursor: pointer; }
+  span { display: flex; align-items: center; min-height: 2.75rem; padding: .3rem .95rem; border: 1px solid var(--mc-rule); border-radius: .55rem; }
+  input:checked + span { background: var(--mc-green); color: var(--mc-paper); border-color: var(--mc-green); font-weight: 700; }
+  input:focus-visible + span { outline: 3px solid var(--mc-green); outline-offset: 3px; }
+}
+
+.gas-guide {
+  background: var(--mc-wash);
+  border-radius: .75rem;
+  padding: 1rem 1.25rem;
+  margin-bottom: 1rem !important;
+  display: grid;
+  gap: 1rem;
+
+  > div:not(.gas-steps-nav) { display: grid; gap: .75rem; }
+  ol { list-style: none; padding: 0; display: grid; gap: 1rem; }
+  li { display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: .25rem 1rem; }
+  li > div { display: grid; gap: .5rem; max-width: 46rem; }
+  details p { padding-top: .4rem; }
+  summary { cursor: pointer; color: var(--mc-green); font-weight: 700; }
+}
+.gas-question { display: flex; flex-wrap: wrap; gap: .25rem .75rem; align-items: baseline; font: 700 1.2rem/1.6 var(--mc-round); }
+.gas-tag { font-size: .875rem; color: var(--mc-green); white-space: nowrap; }
+.gas-lab[data-ready] .gas-tag { display: none; }
+.gas-step-name {
+  display: flex;
+  gap: .5rem;
+  align-items: baseline;
+  font-weight: 700;
+  span { color: var(--mc-paper); background: var(--mc-green); border-radius: 50%; width: 1.6rem; height: 1.6rem; line-height: 1.6rem; text-align: center; font-size: .9rem; flex: none; }
+}
+.gas-predict {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .25rem 1.25rem;
+  legend { font-size: .875rem; color: var(--mc-muted); }
+  label { display: inline-flex; gap: .4rem; align-items: center; min-height: 2.75rem; cursor: pointer; }
+  input { width: 1.15rem; height: 1.15rem; }
+}
+.gas-explain { display: grid; gap: .3rem; font-weight: 700; textarea { font-weight: 400; } }
+.gas-steps-nav { display: flex; align-items: center; gap: 1rem; span { min-width: 3rem; text-align: center; font-variant-numeric: tabular-nums; } }
+
+.gas-bench { display: grid; grid-template-columns: minmax(0, 1fr) 19rem; gap: 1.25rem; }
+.gas-main { display: grid; gap: .6rem; align-content: start; }
+.gas-stage {
+  position: relative;
+  background: var(--gas-surface);
+  border: 1px solid var(--mc-rule);
+  border-radius: .75rem;
+  overflow: hidden;
+  canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+}
+.gas-box {
+  position: absolute;
+  left: var(--margin-x);
+  bottom: var(--margin-y);
+  outline: 4px solid var(--gas-ink);
+  border-radius: 1px;
+  /* 右の壁はピストン。厚くして、棒を外へのばす。 */
+  &::after { content: ""; position: absolute; inset: 0 -13px 0 auto; width: 13px; background: var(--gas-ink); }
+  span { position: absolute; left: calc(100% + 12px); top: 50%; width: 100vw; height: 8px; margin-top: -4px; background: var(--gas-ink); opacity: .45; }
+}
+.gas-player {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem 1rem;
+  align-items: center;
+  label { display: inline-flex; gap: .4rem; align-items: center; min-height: 2.75rem; cursor: pointer; }
+  input { width: 1.15rem; height: 1.15rem; }
+}
+.gas-lab .gas-play { background: var(--mc-green); border-color: var(--mc-green); color: var(--mc-paper); min-width: 6.5rem; }
+.gas-legend, .gas-base, .gas-engine { font-size: .875rem; color: var(--mc-muted); }
+.gas-ramp { display: inline-block; width: 4.5rem; height: .6rem; border-radius: .3rem; margin-right: .6rem !important; background: linear-gradient(90deg, var(--gas-slow), var(--gas-fast)); }
+
+.gas-panel { display: grid; gap: 1.25rem; align-content: start; }
+.gas-heading, .gas-controls legend, .gas-results figcaption { font: 700 1.05rem/1.5 var(--mc-round); }
+.gas-heading, .gas-results figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 .75rem; }
+.gas-controls {
+  display: grid;
+  gap: .75rem;
+  legend { margin-bottom: .5rem; }
+  > div { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: .1rem .75rem; }
+  output { font-weight: 700; font-variant-numeric: tabular-nums; }
+  input[type='range'] { grid-column: 1 / -1; width: 100%; height: 2.25rem; cursor: pointer; }
+}
+.gas-readings {
+  display: grid;
+  gap: .4rem;
+  dl { display: grid; }
+  dl > div { display: flex; justify-content: space-between; align-items: center; gap: .75rem; padding-block: .4rem; border-top: 1px solid var(--mc-rule); }
+  dt { line-height: 1.45; small { display: block; } }
+  dd { font-size: 1.3rem; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  dd[data-read^='spread'] { font-size: 1.1rem; }
+}
+.gas-status { min-height: 1.7em; padding-block: .5rem; font-weight: 700; color: var(--mc-green); }
+
+.gas-results {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  > * { border: 1px solid var(--mc-rule); border-radius: .75rem; padding: 1rem; display: grid; gap: .4rem; align-content: start; min-width: 0; }
+  svg { display: block; width: 100%; height: auto; }
+  svg text { font-size: 11px; fill: var(--mc-muted); }
+  svg .on-dot { font-weight: 700; fill: #fff; }
+  .grid { stroke: var(--mc-rule); stroke-width: 1; }
+  .each, .average, .theory { fill: none; }
+  .each { stroke: var(--gas-faint); stroke-width: 1.25; }
+  .average { stroke: var(--gas-a); stroke-width: 2.5; stroke-linejoin: round; }
+  .average-end { fill: var(--gas-a); stroke: var(--mc-paper); stroke-width: 2; }
+  .theory { stroke: var(--mc-ink); stroke-width: 1.5; stroke-dasharray: 5 4; }
+  .change { stroke: var(--mc-muted); stroke-width: 1; stroke-dasharray: 1 3; }
+  .bar { fill: var(--gas-faint); }
+  .dot-now { fill: var(--mc-paper); stroke: var(--mc-ink); stroke-width: 2.5; }
+  .dot-a { fill: var(--gas-a); stroke: var(--mc-paper); stroke-width: 2; }
+  .dot-b { fill: var(--gas-b); stroke: var(--mc-paper); stroke-width: 2; }
+}
+.gas-keys {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1rem;
+  font-size: .8125rem;
+  color: var(--mc-muted);
+  span::before { content: ""; display: inline-block; width: 1.3rem; margin-right: .35rem; vertical-align: middle; border-top: 2.5px solid var(--gas-a); }
+  .key-each::before { border-top: 1.5px solid var(--gas-faint); }
+  .key-theory::before { border-top: 2px dashed var(--mc-ink); }
+  .key-change::before { width: 0; height: 1em; border-top: 0; border-left: 2px dotted var(--mc-muted); }
+  .key-dot::before { width: .6rem; height: .6rem; border: 2px solid var(--mc-ink); border-radius: 50%; }
+  .key-bar::before { height: .7rem; width: .7rem; border: 0; background: var(--gas-faint); }
+}
+.gas-readout { font-size: .8125rem; color: var(--mc-muted); font-variant-numeric: tabular-nums; }
+.gas-save { display: flex; flex-wrap: wrap; gap: .5rem; }
+.gas-lab .gas-quiet { border-color: transparent; background: none; font-weight: 400; color: var(--mc-muted); text-decoration: underline; }
+.gas-compare table { display: table; width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.gas-compare :is(th, td) { padding: .3rem .4rem; border: 0; border-top: 1px solid var(--mc-rule); text-align: right; background: none; }
+.gas-compare th:first-child { text-align: left; font-weight: 400; }
+.gas-compare td { white-space: nowrap; }
+.gas-lab[data-level-index='1'] .gas-compare { grid-column: 1 / -1; }
+.gas-compare thead th { font-weight: 700; border-top: 0; }
+.gas-engine { padding-top: .75rem; }
+
+.gas-static {
+  display: grid;
+  gap: .5rem;
+  svg { width: 100%; height: auto; }
+  rect { fill: var(--gas-surface); stroke: var(--gas-ink); stroke-width: 3; }
+  circle { fill: var(--gas-slow); }
+  line { stroke: var(--mc-muted); stroke-width: 1; }
+  marker path { fill: var(--mc-muted); }
+  figcaption { font-size: .9375rem; }
+}
+
+@media (width < 64rem) {
+  .gas-bench { grid-template-columns: 1fr; }
+  .gas-panel { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* 操作や値を見ているあいだも、実験の画面を上に残す。 */
+  .gas-main { display: contents; }
+  .gas-stage { position: sticky; top: calc(var(--sl-nav-height) + var(--sl-mobile-toc-height, 0rem) + .25rem); z-index: 1; width: min(100%, 60vh * 1.6); }
+}
+@media (width < 44rem) {
+  .gas-guide { padding: .9rem 1rem; li { grid-template-columns: 1fr; } }
+  .gas-panel, .gas-results { grid-template-columns: 1fr; }
+  .gas-question { font-size: 1.08rem; }
+  .gas-segments span { padding-inline: .7rem; }
+  .gas-compare :is(th, td) { padding-inline: .15rem; font-size: .9rem; }
+}
+@media print {
+  .gas-lab [data-needs-js] { display: none !important; }
+  .gas-lab [data-static] { display: grid !important; }
+}

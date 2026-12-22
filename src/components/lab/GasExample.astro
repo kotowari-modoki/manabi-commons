@@ -1,0 +1,35 @@
+---
+// ABOUTME: 実験を動かせない人のための観察例です。ページを作るときに、実験と同じモデルで実際にはかった値を表にします。
+// ABOUTME: 書き写した数ではないので、モデルを変えれば表の値も変わります。
+import {
+  BASE, DT, SEED, createParticles, emptyTally, gasConditions, meanSquareSpeed, sampleFromTally, stepParticles, theoryPressure,
+} from '../../scripts/lab/gas-model';
+
+const SECONDS = 60;
+const rows = [
+  ['基準', {}],
+  ['大きさを半分に', { volume: 0.5 }],
+  ['絶対温度を2倍に', { temperature: 600 }],
+  ['全部同じ速さに', { distribution: 'single' as const }],
+].map(([name, change]) => {
+  const conditions = { ...BASE, ...(change as object) };
+  const c = gasConditions(conditions);
+  const particles = createParticles(c.count, SEED, c.distribution);
+  const tally = emptyTally();
+  stepParticles(particles, c, SECONDS / DT, tally);
+  return { name: name as string, conditions, theory: theoryPressure(conditions), sample: sampleFromTally(tally, c, meanSquareSpeed(particles)) };
+});
+---
+
+<table>
+  <thead><tr><th scope="col">条件（粒は400個）</th><th scope="col">壁に当たった回数（1秒あたり）</th><th scope="col">平均の運動エネルギー</th><th scope="col">はかった圧力</th><th scope="col">圧力の理論値</th></tr></thead>
+  <tbody>
+    {rows.map(({ name, conditions, sample, theory }) => (
+      <tr>
+        <th scope="row">{name}（{conditions.temperature} K・{conditions.volume * 100}%）</th>
+        <td>{Math.round(sample.hitsPerSecond)}</td><td>{sample.energy.toFixed(2)}</td><td>{sample.pressure.toFixed(2)}</td><td>{theory.toFixed(2)}</td>
+      </tr>
+    ))}
+  </tbody>
+</table>
+<p>それぞれ{SECONDS}秒はかった値です。運動エネルギーと圧力は、基準の理論値を1としています。</p>

@@ -32,7 +32,7 @@ review:
   human_review: required
   age_level_review: required
 content_status:
-  update_note: "公園の問いから三つの関連教材へ進む入口を追加。教科一覧と学年別のおすすめを分け、家庭科・道徳・特別活動・総合の案内を加えた。 2026-12-22 学び方・生活に、本さがしから発表までの調べ学習の道あんないを足した（T311）。 AIゼミの公開にあわせて、実験版のAIゼミへの案内を加えた。"
+  update_note: "公園の問いから三つの関連教材へ進む入口を追加。教科一覧と学年別のおすすめを分け、家庭科・道徳・特別活動・総合の案内を加えた。 2026-12-22 学び方・生活に、本さがしから発表までの調べ学習の道あんないを足した（T311）。 AIゼミの公開にあわせて、実験版のAIゼミへの案内を加えた。 2026-12-23 学年・目的の一覧に、まなびコモンズ Lab への入口を足した。"
 ---
 
 import { Icon } from '@astrojs/starlight/components';
@@ -86,6 +86,10 @@ export const grades = [
     ['社会', 'social/junior-high-social-overview'],
     ['外国語', 'english/junior-high-foreign-language-summary'],
     ['中学校の学びのやくそく', 'school-guide/chugakko-manabi-no-yakusoku'],
+  ] },
+  { label: 'まなびコモンズ Lab', links: [
+    ['気体の実験室（中学生〜大学院生）', 'lab/gas'],
+    ['Labについて', 'lab'],
   ] },
   { label: '学び方・生活', links: [
     ['時間のつかい方', 'school-guide/kodomo-no-jikan-tsukaikata'],
