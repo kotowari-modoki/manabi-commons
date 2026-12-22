@@ -96,15 +96,20 @@ test('波の世界で、GPU と CPU の水面の高さと振幅が合う', async
   expect(trace).toBeLessThan(0.005);
 });
 
-test('四つの世界が GPU で動き、エラーを出さない', async ({ page }) => {
+test('四つの世界が GPU で動き、始まりの画面でも寄っても、エラーを出さない', async ({ page }) => {
   await page.goto('/lab/');
   test.skip(!(await hasGpu(page)), 'この環境では WebGPU の実機を使えません');
   const messages: string[] = [];
   page.on('console', (m) => { if (['warning', 'error'].includes(m.type()) && !/GPU stall|Astro/.test(m.text())) messages.push(m.text()); });
-  for (const id of ['gas', 'wave', 'life', 'orbit']) {
+  for (const [id, place] of [['gas', 'marked'], ['wave', 'probe'], ['life', 'rabbit'], ['orbit', 'jupiter']]) {
     await page.goto(`/lab/${id}/`);
     await expect(page.locator('[data-lab]')).toHaveAttribute('data-backend', 'webgpu');
-    await page.waitForTimeout(1200);
+    await page.waitForTimeout(500);
+    await page.locator('[data-start]').click();
+    await page.waitForTimeout(800);
+    // 札はほかのものに重なると隠れるので、ここでは画面の状態によらず押す
+    await page.locator(`[data-place="${place}"]`).dispatchEvent('click');
+    await page.waitForTimeout(800);
     await expect(page.locator('[data-lab]')).toHaveAttribute('data-backend', 'webgpu');
   }
   expect(messages).toEqual([]);
@@ -125,6 +130,7 @@ test('動いている途中で GPU のエラーが起きたら、記録を残し
   test.skip(!(await hasGpu(page)), 'この環境では WebGPU の実機を使えません');
   const lab = page.locator('[data-lab]');
   await expect(lab).toHaveAttribute('data-backend', 'webgpu');
+  await page.locator('[data-start]').click();
   await page.locator('[data-save="a"]').click();
   // 一度目は GPU で作り直し、二度目は GPU の準備も失敗させて軽量版へ移す。
   await page.evaluate(() => (window as any).devices.at(-1).dispatchEvent(new Event('uncapturederror')));

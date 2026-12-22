@@ -7,6 +7,7 @@ import '../../styles/lab.css';
 interface Props { info: WorldInfo; /** 写真の説明 */ picture: string }
 const { info, picture } = Astro.props;
 const steps = ['予想する', '実験する', '観察する', '説明する', 'もう一度試す'];
+const lead = info.controls.filter((c) => c.lead), rest = info.controls.filter((c) => !c.lead);
 const views = [['left', '⟲', '左から見る'], ['right', '⟳', '右から見る'], ['in', '＋', '近づく'], ['out', '－', 'はなれる'], ['home', '⌂', '見る向きをもどす']];
 ---
 
@@ -36,6 +37,19 @@ const views = [['left', '⟲', '左から見る'], ['right', '⟳', '右から�
         {info.readings.filter((r) => r.main).map((r) => <div><dt>{r.label}</dt><dd data-read={r.key}>–</dd></div>)}
       </dl>
       <p class="lab-state" data-state data-needs-js></p>
+      {info.places?.map((place) => <button type="button" class="lab-place" data-place={place.id} data-needs-js aria-label={`${place.label}に寄る`}>{place.label}</button>)}
+      <div class="lab-card" data-place-card data-needs-js hidden>
+        <p><strong data-place-name></strong><span data-place-text></span></p>
+        <button type="button" data-leave>全体にもどる</button>
+      </div>
+      {info.opening && (
+        <div class="lab-opening" data-needs-js>
+          <p class="lab-opening-title">{info.title}</p>
+          <p class="lab-opening-question" data-opening-question set:html={info.levels[0].question} />
+          <p>{info.opening.lead}</p>
+          <button type="button" data-start>実験をはじめる</button>
+        </div>
+      )}
     </div>
     <div class="lab-player" data-needs-js>
       <button type="button" class="lab-play" data-play>止める</button>
@@ -47,7 +61,7 @@ const views = [['left', '⟲', '左から見る'], ['right', '⟳', '右から�
     </div>
     <fieldset class="lab-controls" data-needs-js>
       <legend>条件</legend>
-      {info.controls.map((c) => (
+      {lead.map((c) => (
         <div data-control={c.key}>
           <label for={`lab-${c.key}`}>{c.label}</label>
           {c.range ? (
@@ -64,8 +78,28 @@ const views = [['left', '⟲', '左から見る'], ['right', '⟳', '右から�
           )}
         </div>
       ))}
-      <label class="lab-check"><input type="checkbox" data-slow />ゆっくり動かす</label>
-      <label class="lab-check"><input type="checkbox" data-effect checked />{info.effect}</label>
+      {lead.length > 0 && <button type="button" class="lab-more" data-more aria-expanded="false">ほかの条件</button>}
+      <div class="lab-more-box" data-more-box>
+        {rest.map((c) => (
+          <div data-control={c.key}>
+            <label for={`lab-${c.key}`}>{c.label}</label>
+            {c.range ? (
+              <>
+                <output for={`lab-${c.key}`} data-out={c.key}></output>
+                <input id={`lab-${c.key}`} data-input={c.key} type="range" min={c.range.min} max={c.range.max} step={c.range.step} value={c.base as number} />
+              </>
+            ) : c.touched ? (
+              <><input id={`lab-${c.key}`} data-input={c.key} type="hidden" /><output data-out={c.key}></output></>
+            ) : (
+              <select id={`lab-${c.key}`} data-input={c.key}>
+                {c.options!.map((o) => <option value={o.value} selected={o.value === c.base}>{o.label}</option>)}
+              </select>
+            )}
+          </div>
+        ))}
+        <label class="lab-check"><input type="checkbox" data-slow />ゆっくり動かす</label>
+        <label class="lab-check"><input type="checkbox" data-effect checked />{info.effect}</label>
+      </div>
     </fieldset>
   </div>
   <p class="lab-legend">{info.legend}</p>

@@ -52,7 +52,7 @@ export interface Sample {
   pressure: number;
   energy: number;
   /** 速さの分布。SPEED_BINS 個に分けた、それぞれの粒の数 */
-  histogram: Uint32Array;
+  histogram: Uint32Array<ArrayBufferLike>;
 }
 
 export const BASE: Conditions = { temperature: 300, volume: 1, count: 400, distribution: 'maxwell' };
@@ -228,7 +228,7 @@ export function theoryPressure(c: Conditions): number {
  * 力積の合計から圧力を求める。圧力 ＝ 力積 ÷（時間 × 壁の面積）。
  * 左右・上下・前後の壁で別々に求めて、平均する。理論値は使わない。
  */
-export function sampleFromTally(tally: Tally, c: GasConditions, meanSquare: number, histogram = new Uint32Array(SPEED_BINS)): Sample {
+export function sampleFromTally(tally: Tally, c: GasConditions, meanSquare: number, histogram: Uint32Array<ArrayBufferLike> = new Uint32Array(SPEED_BINS)): Sample {
   const seconds = tally.steps * DT;
   const [x, y, z] = tally.impulse;
   const pressure = (x / c.area.x + y / c.area.y + z / c.area.z) / (3 * 2 * seconds);

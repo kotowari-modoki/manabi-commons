@@ -3,11 +3,15 @@
 import type { Gpu } from '../core/gpu';
 import type { OrbitCamera, Vec3 } from '../core/camera';
 import { DT, DUST_EVERY, DUST_SOFTENING, G, createDust, theoryPath, type System } from './model';
+import { MAP_HEIGHT, MAP_WIDTH, drawEarth, packEarth } from './earth';
+import { PLANETS_WGSL } from './planets';
 import { DUST, LOOKS, SUN_SIZE, TRAIL, arrows, toWorld, type Trails } from './look';
 
 const MAX_BODIES = 8;
 const MAX_STEPS = 32;
 const STRIDE = 256;
+/** 一つの天体につき、シェーダーへ渡す数 */
+const BODY = 20;
 const MAX_LINES = (MAX_BODIES + 1) * TRAIL + 300;
 
 const COMPUTE = /* wgsl */ `
@@ -32,39 +36,40 @@ fn step(@builtin(global_invocation_id) id: vec3u) {
 }`;
 
 const DRAW = /* wgsl */ `
-struct Body { place: vec4f, a: vec4f, b: vec4f }
+// air.w は軸のかたむき、b.w は回る速さ、spin は（最初の向き、輪があるか）
+struct Body { place: vec4f, a: vec4f, b: vec4f, air: vec4f, spin: vec4f }
 struct Scene { sun: vec4f, bodies: array<Body, ${MAX_BODIES}> }
 @group(1) @binding(0) var<uniform> scene: Scene;
 @group(1) @binding(1) var<storage, read> dust: array<vec4f>;
 // 点（xyz と太さ）と色（rgb とつながり）の組
 @group(1) @binding(2) var<storage, read> lines: array<vec4f>;
+@group(1) @binding(3) var<storage, read> earth: array<u32>;
+${PLANETS_WGSL}
 
 // ---- 星とガス ----
 struct Sky { @builtin(position) position: vec4f, @location(0) way: vec3f }
 @vertex fn skyVertex(@builtin(vertex_index) i: u32) -> Sky {
   let c = corner(i);
-  let way = -cameraBack() + cameraRight() * c.x * 0.3764 * frame.aspect + cameraUp() * c.y * 0.3764;
+  let way = -cameraBack() + cameraRight() * (c.x + frame.shift) * 0.3764 * frame.aspect + cameraUp() * c.y * 0.3764;
   return Sky(vec4f(c, 1.0, 1.0), way);
 }
 @fragment fn skyFragment(v: Sky) -> @location(0) vec4f {
   let d = normalize(v.way);
-  // 天の川のような帯を、いくつかの細かさの雲を重ねて作る
+  // 天の川のような帯。こまかい星の集まりを、暗いちりの筋が横切る
   let axis = normalize(vec3f(0.35, 0.8, 0.45));
-  let band = exp(-pow(dot(d, axis) * 2.3, 2.0));
-  let q = vec2f(atan2(d.z, d.x) * 1.6, d.y * 3.0);
-  let cloud = fbm(q * 1.6 + vec2f(fbm(q * 2.4) * 1.4, 3.0));
-  let dark = smoothstep(0.42, 0.75, fbm(q * 3.1 + 9.0));
-  var color = vec3f(0.0035, 0.005, 0.011);
-  color += (band + 0.25) * 2.6 * pow(cloud, 2.6) * (vec3f(0.03, 0.075, 0.12) + vec3f(0.17, 0.075, 0.035) * smoothstep(0.35, 0.7, fbm(q * 1.1 + 4.0))) * (1.0 - dark * 0.75);
-  for (var k = 0; k < 3; k++) {
-    let size = 60.0 + f32(k) * 70.0;
-    let cell = floor(d * size); let f = fract(d * size) - 0.5;
-    let h = hash(cell.xy + cell.z * 17.3 + f32(k) * 5.0);
-    if (h > 0.985) {
-      let shift = vec3f(hash(cell.yz), hash(cell.zx), hash(cell.xy)) * 0.5 - 0.25;
-      let glow = exp(-dot(f - shift, f - shift) * 160.0);
-      color += mix(vec3f(1.0, 0.75, 0.55), vec3f(0.65, 0.8, 1.0), hash(cell.xz)) * glow * (0.3 + 1.6 * pow(fract(h * 977.0), 6.0));
-    }
+  let high = dot(d, axis); let band = exp(-high * high * 9.0);
+  let cloud = fbm3(d * 3.2, 5); let dark = smoothstep(0.44, 0.62, fbm3(d * 5.5 + 9.0, 5));
+  var color = vec3f(0.0016, 0.0023, 0.0055) + vec3f(0.0025, 0.004, 0.011) * smoothstep(0.35, 0.7, fbm3(d * 1.3 + 3.0, 3));
+  color += band * smoothstep(0.3, 0.75, cloud) * (1.0 - dark * 0.85) * mix(vec3f(0.016, 0.022, 0.042), vec3f(0.045, 0.03, 0.024), exp(-high * high * 50.0));
+  // 星。明るい星ほど少ない
+  for (var k = 0; k < 4; k++) {
+    let size = 45.0 + f32(k) * 62.0; let q = d * size;
+    let cell = floor(q); let h = hash3(cell + f32(k) * 13.0);
+    if (h < 0.994 - band * 0.012 * f32(k)) { continue; }
+    let shift = vec3f(hash3(cell + 5.0), hash3(cell + 8.0), hash3(cell + 3.0)) * 0.5 + 0.25;
+    let off = length(fract(q) - shift) / size; let power = pow(hash3(cell + 21.0), 14.0) * 3.2 + 0.1;
+    let wide = max(0.0008, 1.1 / frame.size.y);
+    color += mix(vec3f(1.0, 0.76, 0.56), vec3f(0.66, 0.8, 1.0), hash3(cell + 31.0)) * exp(-off * off / (wide * wide) * 1.6) * power;
   }
   return vec4f(color, 1.0);
 }
@@ -81,61 +86,12 @@ struct Ball { @builtin(position) position: vec4f, @location(0) uv: vec2f, @locat
   let glow = exp(-r * 6.5) * 1.5 * rays + 0.012 / (r * r + 0.02) * (1.0 - r);
   return vec4f(vec3f(1.0, 0.44, 0.1) * glow * smoothstep(1.0, 0.55, r), 0.0);
 }
-@vertex fn sunVertex(@builtin(vertex_index) i: u32) -> Ball {
-  let c = corner(i);
-  return Ball(frame.viewProjection * vec4f((cameraRight() * c.x + cameraUp() * c.y) * scene.sun.x, 1.0), c, 0u);
-}
-@fragment fn sunFragment(v: Ball) -> @location(0) vec4f {
-  let r = length(v.uv);
-  if (r > 1.0) { discard; }
-  let z = sqrt(1.0 - r * r);
-  let boil = fbm(v.uv / (0.35 + z) * 5.0 + frame.time * 0.06);
-  let edge = 1.0 - smoothstep(0.92, 1.0, r);
-  return vec4f(mix(vec3f(2.6, 0.75, 0.12), vec3f(3.4, 2.5, 1.35), z * (0.55 + boil * 0.7)) * edge, edge);
-}
-
-// ---- 惑星 ----
-@vertex fn planetVertex(@builtin(vertex_index) i: u32, @builtin(instance_index) n: u32) -> Ball {
-  let b = scene.bodies[n]; let c = corner(i) * 1.03;
-  return Ball(frame.viewProjection * vec4f(b.place.xyz + (cameraRight() * c.x + cameraUp() * c.y) * b.place.w, 1.0), c, n);
-}
-@fragment fn planetFragment(v: Ball) -> @location(0) vec4f {
-  let r = length(v.uv);
-  if (r > 1.0) { discard; }
-  let b = scene.bodies[v.n];
-  let n = cameraRight() * v.uv.x + cameraUp() * v.uv.y + cameraBack() * sqrt(1.0 - r * r);
-  let axis = normalize(vec3f(0.25, 1.0, 0.12));
-  let turn = frame.time * 0.35;
-  let side = normalize(cross(axis, vec3f(cos(turn), 0.0, sin(turn)))); let front = cross(side, axis);
-  let at = vec2f(atan2(dot(n, side), dot(n, front)), dot(n, axis));
-  var k = fbm(at * vec2f(2.2, 5.0) + 3.0);
-  if (b.a.w > 0.5) { k = 0.5 + 0.5 * sin(at.y * 17.0 + fbm(at * vec2f(1.3, 9.0)) * 3.6); }
-  if (b.a.w > 1.5) { k = smoothstep(0.47, 0.53, fbm(at * vec2f(1.4, 2.6) + 7.0)); }
-  var color = mix(b.a.xyz, b.b.xyz, k);
-  if (b.a.w > 1.5) { color = mix(color, vec3f(0.85, 0.92, 1.0), max(smoothstep(0.78, 0.9, abs(at.y)), smoothstep(0.52, 0.7, fbm(at * vec2f(2.4, 5.5) + turn * 0.1 + 20.0)) * 0.8)); }
-  let light = max(0.0, dot(n, normalize(-b.place.xyz)));
-  let rim = pow(1.0 - sqrt(1.0 - r * r), 3.0);
-  let shown = color * (light * 1.45 + 0.05) + b.a.xyz * rim * (0.1 + light) * 0.7;
-  let edge = 1.0 - smoothstep(0.95, 1.0, r);
-  return vec4f(shown * edge, edge);
-}
-@vertex fn ringVertex(@builtin(vertex_index) i: u32, @builtin(instance_index) n: u32) -> Ball {
-  let b = scene.bodies[n]; let c = corner(i) * 2.4 * b.place.w * b.b.w;
-  let x = normalize(vec3f(1.0, -0.25, 0.0)); let y = normalize(cross(vec3f(0.25, 1.0, 0.12), x));
-  return Ball(frame.viewProjection * vec4f(b.place.xyz + x * c.x + y * c.y, 1.0), corner(i) * 2.4, n);
-}
-@fragment fn ringFragment(v: Ball) -> @location(0) vec4f {
-  let r = length(v.uv);
-  let band = smoothstep(1.3, 1.36, r) * smoothstep(2.3, 2.22, r) * (0.45 + 0.55 * noise(vec2f(r * 22.0, 1.0))) * (1.0 - 0.85 * smoothstep(0.05, 0.0, abs(r - 1.95)));
-  return vec4f(mix(scene.bodies[v.n].a.xyz, vec3f(0.8), 0.25) * band * 0.75, band * 0.7);
-}
-
 // ---- 小惑星 ----
 @vertex fn dustVertex(@builtin(vertex_index) i: u32, @builtin(instance_index) n: u32) -> Ball {
   let d = dust[n]; let h = hash(vec2f(f32(n), 3.0));
   let at = vec3f(d.x - scene.sun.y, (hash(vec2f(f32(n), 8.0)) - 0.5) * 0.12, -(d.y - scene.sun.z));
   let depth = -(frame.view * vec4f(at, 1.0)).z;
-  let r = max(0.003 + 0.007 * h * h * h, depth * 0.0009);
+  let r = max(mix(0.003 + 0.007 * h * h * h, 0.0016 + 0.002 * h, scene.sun.w), depth * 0.0009);
   let c = corner(i);
   return Ball(frame.viewProjection * vec4f(at + (cameraRight() * c.x + cameraUp() * c.y) * r, 1.0), c, n);
 }
@@ -143,7 +99,7 @@ struct Ball { @builtin(position) position: vec4f, @location(0) uv: vec2f, @locat
   let r = length(v.uv);
   if (r > 1.0) { discard; }
   let h = hash(vec2f(f32(v.n), 21.0));
-  return vec4f(mix(vec3f(0.42, 0.3, 0.2), vec3f(0.35, 0.4, 0.48), h) * (1.0 - r * r) * 0.5, 0.0);
+  return vec4f(mix(vec3f(0.42, 0.3, 0.2), vec3f(0.35, 0.4, 0.48), h) * (1.0 - r * r) * mix(0.5, 0.16, scene.sun.w), 0.0);
 }
 
 // ---- 線と矢印 ----
@@ -165,11 +121,13 @@ export async function createOrbitGpu(gpu: Gpu) {
   const params = buffer(STRIDE * MAX_STEPS, UNIFORM | COPY_DST);
   const dust = buffer(DUST * 16, STORAGE | COPY_DST);
   const lines = buffer((MAX_LINES + 1) * 32, STORAGE | COPY_DST);
-  const scene = buffer(16 + MAX_BODIES * 48, UNIFORM | COPY_DST);
+  const scene = buffer(16 + MAX_BODIES * BODY * 4, UNIFORM | COPY_DST);
+  const earth = buffer(MAP_WIDTH * MAP_HEIGHT * 4, STORAGE | COPY_DST);
+  device.queue.writeBuffer(earth, 0, packEarth(drawEarth()));
   const layout = gpu.bindings(['dynamic', 'write'], GPUShaderStage.COMPUTE);
   const group = gpu.bind(layout, [{ buffer: params, size: MAX_BODIES * 16 + 16 }, dust]);
-  const sceneLayout = gpu.bindings(['uniform', 'read', 'read'], GPUShaderStage.VERTEX | GPUShaderStage.FRAGMENT);
-  const sceneGroup = gpu.bind(sceneLayout, [scene, dust, lines]);
+  const sceneLayout = gpu.bindings(['uniform', 'read', 'read', 'read'], GPUShaderStage.VERTEX | GPUShaderStage.FRAGMENT);
+  const sceneGroup = gpu.bind(sceneLayout, [scene, dust, lines, earth]);
   const picture = (name: string, extra = {}) => gpu.draw({ code: DRAW, vertex: `${name}Vertex`, fragment: `${name}Fragment`, layout: sceneLayout, ...extra });
   const [step, sky, glow, sun, planet, ring, rocks, line] = await Promise.all([
     gpu.compute(COMPUTE, 'step', layout), picture('sky', { depthTest: false }), picture('glow', { blend: 'add' }),
@@ -199,14 +157,16 @@ export async function createOrbitGpu(gpu: Gpu) {
       pass.end();
       device.queue.submit([encoder.finish()]);
     },
-    draw(camera: OrbitCamera, seconds: number, system: System, trails: Trails, effect: boolean) {
+    draw(camera: OrbitCamera, seconds: number, system: System, trails: Trails, effect: boolean, bare: boolean) {
       if (gpu.closed) return;
-      const values = new Float32Array(4 + MAX_BODIES * 12);
-      values.set([SUN_SIZE * Math.cbrt(system.input.sun), system.place[0], system.place[1], 0]);
+      const values = new Float32Array(4 + MAX_BODIES * BODY);
+      values.set([SUN_SIZE * Math.cbrt(system.input.sun), system.place[0], system.place[1], bare ? 1 : 0]);
+      // 遠くから見ているときは、惑星を少し大きく描く
+      const grown = Math.min(1.7, Math.max(1, camera.distance / 2.6));
       const hidden = system.outcome === 'collided';
       system.kinds.forEach((kind, i) => {
         const look = LOOKS[kind.id], { x, y } = system.around(i + 1);
-        values.set([...toWorld(x, y), i === 0 && hidden ? 0 : look.size, ...look.a, look.pattern, ...look.b, look.ring ? 1 : 0], 4 + i * 12);
+        values.set([...toWorld(x, y), i === 0 && hidden ? 0 : look.size * grown, ...look.a, look.kind, ...look.b, look.spin, ...look.air, (look.tilt * Math.PI) / 180, kind.id === 'jupiter' ? 3.4 : i * 1.7, look.ring ? 1 : 0, 0, 0], 4 + i * BODY);
       });
       device.queue.writeBuffer(scene, 0, values);
 
@@ -216,11 +176,12 @@ export async function createOrbitGpu(gpu: Gpu) {
       const add = (points: Vec3[], width: number, color: (k: number) => number[], joined: (i: number) => boolean = () => true) => points.forEach((p, i) => {
         if (n < MAX_LINES) data.set([...p, width, ...color(i / Math.max(1, points.length - 1)), i < points.length - 1 && joined(i) ? 1 : 0], n++ * 8);
       });
-      trails.lines.forEach((points, i) => {
+      if (!bare) trails.past.forEach((points, i) => add(points, 0.0014, () => [0.42, 0.3, 0.62].map((c) => c * (i ? 0.3 : 0.6))));
+      if (!bare) trails.lines.forEach((points, i) => {
         const now = system.around(i + 1);
         add([...points, toWorld(now.x, now.y)], i === 0 ? 0.0022 : 0.0014, (k) => (i === 0 ? [0.25, 0.62, 1.1] : [0.42, 0.34, 0.2]).map((c) => c * (0.12 + 0.88 * k)));
       });
-      if (effect) {
+      if (effect && !bare) {
         add(theoryPath(system.input).map(([x, y]) => toWorld(x, y)), 0.0014, () => [0.7, 0.75, 0.8], (i) => i % 4 < 2);
         if (!hidden) for (const { from, to, color } of arrows(system)) {
           const way = to.map((v, i) => v - from[i]) as Vec3, length = Math.hypot(...way) || 1, unit = way.map((v) => v / length);
@@ -230,7 +191,7 @@ export async function createOrbitGpu(gpu: Gpu) {
         }
       }
       device.queue.writeBuffer(lines, 0, data, 0, (n + 1) * 8);
-      gpu.render(camera, seconds, { clear: [0, 0, 0], bloom: 0.55, exposure: 1.2 }, (pass) => {
+      gpu.render(camera, seconds, { clear: [0, 0, 0], bloom: 0.5, exposure: 1.15 }, (pass) => {
         pass.setBindGroup(1, sceneGroup);
         const show = (pipeline: GPURenderPipeline, instances = 1) => {
           pass.setPipeline(pipeline);

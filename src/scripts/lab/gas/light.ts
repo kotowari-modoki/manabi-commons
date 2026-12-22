@@ -3,28 +3,28 @@
 import { fitCanvas } from '../core/gpu';
 import type { OrbitCamera } from '../core/camera';
 import { MARK_SECONDS, type GasConditions, type Particles } from './model';
-import { EDGES, FAST, FASTEST, SLOW, drawRadius, markStrength, toWorld, type Trail } from './look';
+import { EDGES, FASTEST, tint, drawRadius, markStrength, toWorld, type Trail } from './look';
 
 const COLORS = 10;
-const SPRITE = 64;
+const SPRITE = 128;
 
-/** ガラス玉の絵を、速さの色ごとに一度だけ描いておく */
+/** つやのある玉の絵を、速さの色ごとに一度だけ描いておく */
 function sprites(): HTMLCanvasElement[] {
+  const css = (c: number[], k: number) => `rgb(${c.map((v) => Math.round(255 * Math.min(1, v * k) ** (1 / 2.2))).join(' ')})`;
   return Array.from({ length: COLORS }, (_, i) => {
-    const t = i / (COLORS - 1);
-    const rgb = SLOW.map((s, k) => Math.round((s + (FAST[k] - s) * t) * 215 + 40)).join(' ');
-    const canvas = Object.assign(document.createElement('canvas'), { width: SPRITE, height: SPRITE });
+    const color = tint(i / (COLORS - 1)), canvas = Object.assign(document.createElement('canvas'), { width: SPRITE, height: SPRITE });
     const ctx = canvas.getContext('2d')!, c = SPRITE / 2;
-    const body = ctx.createRadialGradient(c, c, 0, c, c, c);
-    body.addColorStop(0, `rgb(${rgb} / .3)`);
-    body.addColorStop(0.6, `rgb(${rgb} / .45)`);
-    body.addColorStop(0.9, `rgb(${rgb} / 1)`);
-    body.addColorStop(1, `rgb(${rgb} / 0)`);
+    const body = ctx.createRadialGradient(c * 0.68, c * 0.55, 0, c * 0.9, c * 0.85, c * 1.2);
+    body.addColorStop(0, css(color, 1.5));
+    body.addColorStop(0.5, css(color, 0.75));
+    body.addColorStop(1, css(color, 0.13));
     ctx.fillStyle = body;
-    ctx.fillRect(0, 0, SPRITE, SPRITE);
-    ctx.fillStyle = 'rgb(255 255 255 / .85)';
     ctx.beginPath();
-    ctx.arc(c * 0.7, c * 0.62, c * 0.13, 0, 7);
+    ctx.arc(c, c, c - 0.5, 0, 7);
+    ctx.fill();
+    ctx.fillStyle = 'rgb(255 255 255 / .5)';
+    ctx.beginPath();
+    ctx.ellipse(c * 0.66, c * 0.52, c * 0.2, c * 0.13, -0.6, 0, 7);
     ctx.fill();
     return canvas;
   });
@@ -34,20 +34,21 @@ export function createGasLight(canvas: HTMLCanvasElement) {
   const ctx = canvas.getContext('2d');
   if (!ctx) throw new Error('Canvas 2D を使えません');
   const balls = sprites();
-  return function draw(camera: OrbitCamera, particles: Particles, conditions: GasConditions, trail: Trail, effect: boolean): void {
+  return function draw(camera: OrbitCamera, particles: Particles, conditions: GasConditions, trail: Trail, effect: boolean, bare: boolean): void {
     fitCanvas(canvas, 1.5);
     const { width, height } = canvas;
     camera.aspect = width / height;
     const project = camera.projector(width, height);
     const back = ctx.createLinearGradient(0, 0, 0, height);
-    back.addColorStop(0, '#060818');
-    back.addColorStop(1, '#101a45');
+    back.addColorStop(0, '#101a33');
+    back.addColorStop(0.45, '#1c2b50');
+    back.addColorStop(1, '#080d1e');
     ctx.fillStyle = back;
     ctx.fillRect(0, 0, width, height);
 
     const { place, motion, marks, count } = particles;
     const { speed } = conditions;
-    if (effect) {
+    if (effect && !bare) {
       ctx.fillStyle = '#ffb84a';
       for (let i = 0; i < count; i++) {
         const left = 1 - place[i * 4 + 3] / MARK_SECONDS;
@@ -73,7 +74,8 @@ export function createGasLight(canvas: HTMLCanvasElement) {
     const seen = [];
     for (let i = 0; i < count; i++) {
       const o = i * 4, p = project(toWorld(conditions, place[o], place[o + 1], place[o + 2]));
-      if (p) seen.push({ p, t: (Math.hypot(motion[o], motion[o + 1], motion[o + 2]) * speed) / FASTEST });
+      // カメラのすぐ前の粒は、見たい所をかくさないように描かない
+      if (p && p.depth > camera.distance * 0.45) seen.push({ p, t: (Math.hypot(motion[o], motion[o + 1], motion[o + 2]) * speed) / FASTEST });
     }
     seen.sort((a, b) => b.p.depth - a.p.depth);
     const radius = drawRadius(count);

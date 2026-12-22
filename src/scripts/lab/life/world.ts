@@ -2,7 +2,7 @@
 // ABOUTME: 動物と草の計算は GPU 版でも軽量版でも同じです。ちがうのは描き方だけです。
 import { openGpu } from '../core/gpu';
 import { niceMax, plot, timeAxis, type Point } from '../core/chart';
-import type { Conditions, Host, Runtime, World } from '../core/types';
+import type { Conditions, Host, Runtime, Vec3, World } from '../core/types';
 import { Forest, SIZE, STEPS_PER_MONTH, type Input } from './model';
 import { HALF, Herd } from './look';
 import { parseReleased } from './scenery';
@@ -25,9 +25,10 @@ const sameStart = (a: Conditions, b: Conditions) => STARTING.every((key) => a[ke
 
 interface Moment { month: number; rabbits: number; foxes: number; cover: number; caught: number }
 
-function runtime(host: Host, kind: Runtime['kind'], paint: (seconds: number, forest: Forest, herd: Herd, effect: boolean) => void, close: () => void): Runtime {
+function runtime(host: Host, kind: Runtime['kind'], paint: (seconds: number, forest: Forest, herd: Herd, effect: boolean, bare: boolean) => void, close: () => void): Runtime {
   let forest: Forest, conditions: Conditions, history: Moment[] = [], left = 0, since = WARM_UP;
   let herd = new Herd();
+  const chosen: Record<string, number> = {};
   const note = () => history.push({ month: forest.month, rabbits: forest.rabbits.length, foxes: forest.foxes.length, cover: forest.cover * 100, caught: forest.caught });
 
   function restart(c: Conditions): void {
@@ -41,7 +42,7 @@ function runtime(host: Host, kind: Runtime['kind'], paint: (seconds: number, for
     left = 0;
     since = WARM_UP;
     note();
-    herd.update(forest);
+    for (let i = 0; i < 60; i++) herd.update(forest);
   }
 
   return {
@@ -62,7 +63,15 @@ function runtime(host: Host, kind: Runtime['kind'], paint: (seconds: number, for
       while (history[0].month < forest.month - SHOWN) history.shift();
       herd.update(forest);
     },
-    draw: (seconds, effect) => paint(seconds, forest, herd, effect),
+    draw: (seconds, effect, bare) => paint(seconds, forest, herd, effect, bare),
+    places: () => (['rabbit', 'fox'] as const).flatMap((id) => {
+      const fox = id === 'fox', same = herd.seen.filter((s) => s.fox === fox);
+      // 同じ一匹を追いつづける。いなくなったら、まん中にいちばん近い一匹に移る
+      const found = same.find((s) => s.id === chosen[id]) ?? same.sort((a, b) => Math.hypot(a.x, a.z) - Math.hypot(b.x, b.z))[0];
+      if (!found) return [];
+      chosen[id] = found.id;
+      return [{ id, at: [found.x, found.size * (fox ? 0.42 : 0.3), found.z] as Vec3, size: found.size * 0.42, wide: 6 }];
+    }),
     measure() {
       const { month, rabbits, foxes } = forest, ready = month >= since + WINDOW;
       const recent = history.filter((m) => m.month > month - WINDOW), mean = (key: keyof Moment) => recent.reduce((sum, m) => sum + m[key], 0) / recent.length;
@@ -130,6 +139,6 @@ export const world: World = {
   },
   openLight(host) {
     const draw = createLifeLight(host.canvas);
-    return runtime(host, 'cpu', (_seconds, forest, herd, effect) => draw(host.camera, forest, herd, effect), () => {});
+    return runtime(host, 'cpu', (_seconds, forest, herd, effect, bare) => draw(host.camera, forest, herd, effect, bare), () => {});
   },
 };

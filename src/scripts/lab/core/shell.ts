@@ -1,11 +1,13 @@
 // ABOUTME: Lab の四つの世界に共通の画面を動かします。レベル・手順・操作・記録・カメラと、GPU 版から軽量版への切りかえを受け持ちます。
 // ABOUTME: 物理や生き物の決まりは各世界（World）にまかせ、入力した内容はページの外へ送りません。
-import { OrbitCamera } from './camera';
+import { OrbitCamera, between, type Pose } from './camera';
 import { changedControls, describeChange, ratioText } from './compare';
 import { baseConditions, showValue, type Conditions, type Control, type LevelIndex, type Measured, type Records, type Runtime, type Value, type World } from './types';
 
 const REFRESH_MS = 300;
 const SLOW = 0.2;
+/** カメラが飛ぶ秒数。始まりの画面からは、ゆっくり引く */
+const FLIGHT = 1.9, FIRST_FLIGHT = 3.6;
 
 export async function startLab(root: HTMLElement, world: World): Promise<void> {
   const { info } = world;
@@ -31,6 +33,11 @@ export async function startLab(root: HTMLElement, world: World): Promise<void> {
   let step = 0;
   let measured: Measured | null = null;
   const records: Records = {};
+  /** 始まりの画面を出しているあいだは、計算を進めない */
+  let opened = !info.opening;
+  /** 寄って見ているもの */
+  let focus: string | null = null;
+  let flight: { from: Pose; start: number; seconds: number } | null = null;
 
   const say = (message: string) => { find('[data-status]').textContent = message; };
   const guided = () => find<HTMLInputElement>('input[name="lab-mode"]:checked').value === 'guided';
@@ -95,9 +102,73 @@ export async function startLab(root: HTMLElement, world: World): Promise<void> {
     if (lostReason) say(`${lostReason}。${light ? '軽量版に切りかえて、' : ''}最初の状態からやり直しました。AとBの記録は残っています。`);
   }
 
+  const placeNow = (id: string) => runtime?.places?.().find((p) => p.id === id);
+
+  /** いま向かう先のカメラ。寄っている相手が動くので、毎回求める */
+  function destination(from: Pose): Pose {
+    const { opening } = info, shift = wide.matches ? info.camera.shift ?? 0 : 0;
+    const at = focus ? placeNow(focus) : undefined;
+    if (!opened && opening && at) {
+      // せまい画面では、文字の上に主役がくるように、見る点を下げる。水面や地面の下にもぐらないように、そのぶん高い所から見る。
+      const low = wide.matches ? 0 : opening.distance * 0.2;
+      return { target: [at.at[0], at.at[1] - low, at.at[2]], yaw: opening.yaw, pitch: opening.pitch + (wide.matches ? 0 : 0.2), distance: opening.distance, shift: wide.matches ? opening.shift : 0 };
+    }
+    // 光の当たっている側が見える向きから寄る。
+    if (at) return { target: at.at, yaw: Math.hypot(at.at[0], at.at[2]) > 0.01 ? Math.atan2(-at.at[0], -at.at[2]) + 0.8 : from.yaw, pitch: 0.24, distance: at.size * (at.wide ?? 5.2), shift };
+    return { ...camera.base, shift };
+  }
+
+  function fly(to: string | null, seconds = FLIGHT): void {
+    focus = to;
+    const size = to ? placeNow(to)?.size : undefined;
+    camera.range = size ? [size * 2.4, size * 40] : null;
+    flight = { from: camera.pose, start: performance.now(), seconds: reducedMotion.matches ? 0 : seconds };
+    const place = info.places?.find((p) => p.id === to);
+    find('[data-place-card]').hidden = !place || !opened;
+    if (place) {
+      find('[data-place-name]').textContent = place.label;
+      find('[data-place-text]').textContent = place.text;
+    }
+    root.toggleAttribute('data-close', !!place && opened);
+    schedule();
+  }
+
+  function moveCamera(): void {
+    if (flight) {
+      const t = flight.seconds ? Math.min(1, (performance.now() - flight.start) / 1000 / flight.seconds) : 1;
+      camera.pose = between(flight.from, destination(flight.from), t);
+      if (t === 1) flight = null;
+      return;
+    }
+    if (!opened) camera.pose = destination(camera.pose);
+    else {
+      camera.shift = wide.matches ? info.camera.shift ?? 0 : 0;
+      if (focus) camera.target = placeNow(focus)?.at ?? camera.target;
+    }
+  }
+
+  /** 名前の札を、写っているものの下に置く。重なるときは先に並んでいるものを残す */
+  function showPlaces(): void {
+    const labels = all<HTMLButtonElement>('[data-place]');
+    if (!labels.length) return;
+    const { clientWidth: width, clientHeight: height } = stage, project = camera.projector(width, height), used: [number, number][] = [];
+    for (const label of labels) {
+      const place = opened && !focus && !flight ? placeNow(label.dataset.place!) : undefined, p = place && project(place.at);
+      const x = p?.x ?? 0, y = p ? p.y + p.scale * place.size + 4 : 0;
+      const clear = !!p && x > 40 && x < width - 40 && y > 60 && y < height - 110 && used.every(([a, b]) => Math.abs(a - x) > 64 || Math.abs(b - y) > 34);
+      label.style.visibility = clear ? 'visible' : 'hidden';
+      if (!clear) continue;
+      used.push([x, y]);
+      label.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) translateX(-50%)`;
+    }
+  }
+
   function draw(): void {
-    camera.shift = wide.matches ? info.camera.shift ?? 0 : 0;
-    runtime?.draw(clock, effect.checked);
+    if (!runtime) return;
+    camera.aspect = stage.clientWidth / Math.max(1, stage.clientHeight);
+    moveCamera();
+    runtime.draw(clock, effect.checked, !opened || !!focus);
+    showPlaces();
   }
 
   function frame(now: number): void {
@@ -107,7 +178,7 @@ export async function startLab(root: HTMLElement, world: World): Promise<void> {
       if (playing) {
         const seconds = elapsed * (slow.checked ? SLOW : 1);
         clock += seconds;
-        runtime.advance(seconds);
+        if (opened || info.opening?.live) runtime.advance(seconds * (focus ? info.closePace ?? 1 : 1));
       }
       if (stageVisible) draw();
       if (now - refreshed > REFRESH_MS) {
@@ -120,7 +191,7 @@ export async function startLab(root: HTMLElement, world: World): Promise<void> {
 
   function schedule(): void {
     cancelAnimationFrame(request);
-    if (playing && onScreen && !document.hidden) request = requestAnimationFrame(frame);
+    if ((playing || flight) && onScreen && !document.hidden) request = requestAnimationFrame(frame);
     else previous = 0;
   }
 
@@ -129,9 +200,20 @@ export async function startLab(root: HTMLElement, world: World): Promise<void> {
     if (!playing) requestAnimationFrame(draw);
   }
 
+  function setOpened(): void {
+    if (opened) return;
+    opened = true;
+    delete root.dataset.opening;
+    fly(null, FIRST_FLIGHT);
+    showConditions();
+    find('[data-play]').focus({ preventScroll: true });
+  }
+
   function setPlaying(next: boolean): void {
     playing = next;
     find('[data-play]').textContent = playing ? '止める' : '動かす';
+    // 止めた瞬間の値を見せる。前の表示のままだと、少し古い値が残る
+    if (!playing) refresh();
     schedule();
   }
 
@@ -186,6 +268,8 @@ export async function startLab(root: HTMLElement, world: World): Promise<void> {
     find('[data-guide]').hidden = !guided();
     all('[data-level]').forEach((el) => { el.hidden = el.dataset.level !== id; });
     all('[data-from]').forEach((el) => { el.hidden = level < Number(el.dataset.from); });
+    if (info.opening) find('[data-opening-question]').innerHTML = info.levels[level].question;
+    setMore(level > 0 || !guided());
     // 見えなくなる操作は、もとの値にもどす。知らない条件が残って結果が変わるのを防ぐ。
     const base = baseConditions(info), next = { ...conditions };
     for (const control of info.controls) if (!visible(control)) next[control.key] = base[control.key];
@@ -195,6 +279,14 @@ export async function startLab(root: HTMLElement, world: World): Promise<void> {
     refresh();
     showComparison();
   }
+
+  const more = root.querySelector<HTMLButtonElement>('[data-more]');
+  function setMore(open: boolean): void {
+    if (!more) return;
+    more.setAttribute('aria-expanded', String(open));
+    find('[data-more-box]').hidden = !open;
+  }
+  more?.addEventListener('click', () => setMore(more.getAttribute('aria-expanded') !== 'true'));
 
   function showStep(): void {
     all('[data-step]').forEach((el) => { el.hidden = Number(el.dataset.step) !== step; });
@@ -224,6 +316,7 @@ export async function startLab(root: HTMLElement, world: World): Promise<void> {
   find('[data-play]').addEventListener('click', () => setPlaying(!playing));
   find('[data-reset]').addEventListener('click', () => {
     conditions = baseConditions(info);
+    fly(null, 0);
     camera.home();
     runtime?.restart(conditions);
     showConditions();
@@ -262,15 +355,29 @@ export async function startLab(root: HTMLElement, world: World): Promise<void> {
   const views: Record<string, () => void> = {
     left: () => camera.rotate(0.3, 0), right: () => camera.rotate(-0.3, 0),
     up: () => camera.rotate(0, 0.15), down: () => camera.rotate(0, -0.15),
-    in: () => camera.zoom(0.85), out: () => camera.zoom(1.18), home: () => camera.home(),
+    in: () => camera.zoom(0.85), out: () => camera.zoom(1.18), home: () => fly(null),
   };
   all<HTMLButtonElement>('[data-view]').forEach((button) => button.addEventListener('click', () => { views[button.dataset.view!](); redraw(); }));
   const keys: Record<string, string> = { ArrowLeft: 'left', ArrowRight: 'right', ArrowUp: 'up', ArrowDown: 'down', '+': 'in', ';': 'in', '-': 'out', Home: 'home' };
   stage.addEventListener('keydown', (event) => {
-    if (!(event.target instanceof HTMLCanvasElement) || !keys[event.key]) return;
+    if (!opened || !(event.target instanceof HTMLCanvasElement) || !keys[event.key]) return;
     event.preventDefault();
     views[keys[event.key]]();
     redraw();
+  });
+
+  if (info.opening) {
+    root.dataset.opening = '';
+    focus = info.opening.place;
+    find('[data-start]').addEventListener('click', setOpened);
+  }
+  all<HTMLButtonElement>('[data-place]').forEach((button) => button.addEventListener('click', () => {
+    fly(button.dataset.place!);
+    find('[data-leave]').focus({ preventScroll: true });
+  }));
+  root.querySelector('[data-leave]')?.addEventListener('click', () => {
+    fly(null);
+    find('[data-play]').focus({ preventScroll: true });
   });
 
   const pointers = new Map<number, { x: number; y: number }>();
@@ -281,7 +388,9 @@ export async function startLab(root: HTMLElement, world: World): Promise<void> {
   };
   const touch = (event: PointerEvent, phase: 'down' | 'move' | 'up') => runtime?.touch?.(place(event, phase), apply) ?? false;
   stage.addEventListener('pointerdown', (event) => {
-    if (!(event.target instanceof HTMLCanvasElement) || event.button !== 0) return;
+    if (!opened || !(event.target instanceof HTMLCanvasElement) || event.button !== 0) return;
+    // カメラが飛んでいる途中で触れたら、待たせずに着かせる
+    if (flight && flight.seconds > 0.4) flight = { from: camera.pose, start: performance.now(), seconds: 0.4 };
     event.target.setPointerCapture(event.pointerId);
     pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
     grabbed = pointers.size === 1 && touch(event, 'down');

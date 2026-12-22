@@ -7,9 +7,54 @@ const lab = (page: Page) => page.locator('[data-lab]');
 const read = (page: Page, name: string) => page.locator(`.lab-readings [data-read="${name}"]`);
 const seconds = async (page: Page) => parseFloat((await page.locator('[data-span]').textContent())!) || 0;
 
-test('大きさだけを変えて A と B を比べられる', async ({ page }) => {
-  await page.goto(PAGE);
+/** ページを開き、始まりの画面から実験に進んで、すべての操作を出す */
+async function start(page: Page, url = PAGE): Promise<void> {
+  await page.goto(url);
+  await expect(lab(page)).toHaveAttribute('data-backend', /cpu|webgpu/);
+  await page.locator('[data-start]').click();
+  const more = page.locator('[data-more]');
+  if (await more.getAttribute('aria-expanded') === 'false') await more.click();
+}
+
+test('始まりの画面では主役と問いだけを見せ、押すと実験が始まる', async ({ page }) => {
+  await page.goto('/lab/orbit/?engine=cpu');
   await expect(lab(page)).toHaveAttribute('data-backend', 'cpu');
+  await expect(page.locator('[data-opening-question]')).toBeVisible();
+  await expect(page.locator('[data-play]')).toBeHidden();
+  await expect(page.locator('.lab-controls')).toBeHidden();
+  const before = await page.locator('[data-span]').textContent();
+  await page.waitForTimeout(700);
+  expect(await page.locator('[data-span]').textContent(), '始まりの画面では時間を進めない').toBe(before);
+  await page.locator('[data-start]').focus();
+  await page.keyboard.press('Enter');
+  await expect(page.locator('[data-opening-question]')).toBeHidden();
+  await expect(page.locator('[data-play]')).toBeFocused();
+  // はじめは大事な操作を一つだけ出し、ほかは押すと開く。
+  await expect(page.locator('#lab-speed')).toBeVisible();
+  await expect(page.locator('#lab-sun')).toBeHidden();
+  await page.locator('[data-more]').click();
+  await expect(page.locator('#lab-sun')).toBeVisible();
+});
+
+for (const [id, place, name] of [['orbit', 'mars', '火星'], ['gas', 'marked', 'しるしの粒'], ['wave', 'probe', '観測点'], ['life', 'fox', 'キツネ']]) {
+  test(`${id}：名前の札を押すと寄って説明が出て、全体にもどれる`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await start(page, `/lab/${id}/?engine=cpu`);
+    const label = page.locator(`[data-place="${place}"]`);
+    await expect(label).toBeVisible();
+    await label.focus();
+    await page.keyboard.press('Enter');
+    await expect(page.locator('[data-place-name]')).toHaveText(name);
+    await expect(page.locator('[data-leave]')).toBeFocused();
+    await expect(label).toBeHidden();
+    await page.locator('[data-leave]').click();
+    await expect(page.locator('[data-place-card]')).toBeHidden();
+    await expect(label).toBeVisible();
+  });
+}
+
+test('大きさだけを変えて A と B を比べられる', async ({ page }) => {
+  await start(page);
   await expect(page.locator('[data-save="a"]')).toBeDisabled();
   await page.locator('[data-save="a"]').click();
   await page.locator('#lab-volume').fill('50');
@@ -23,7 +68,7 @@ test('大きさだけを変えて A と B を比べられる', async ({ page }) 
 });
 
 test('止める・動かす・最初にもどすが働き、キーボードでも操作できる', async ({ page }) => {
-  await page.goto(PAGE);
+  await start(page);
   await expect.poll(() => seconds(page)).toBeGreaterThan(0.5);
   await page.locator('[data-play]').focus();
   await page.keyboard.press('Space');
@@ -45,7 +90,7 @@ test('止める・動かす・最初にもどすが働き、キーボードで�
 });
 
 test('レベルで問いと情報量が変わり、案内の手順を進められる', async ({ page }) => {
-  await page.goto(PAGE);
+  await start(page);
   await expect(page.locator('[data-level="junior"]')).toBeVisible();
   await expect(page.locator('[data-level="high"]')).toBeHidden();
   await expect(page.locator('[data-chart="volume"]')).toBeHidden();
@@ -70,8 +115,7 @@ test('レベルで問いと情報量が変わり、案内の手順を進めら�
 test('画面の大きさや連続した操作で、条件や測定がこわれない', async ({ page }) => {
   const errors: string[] = [];
   page.on('pageerror', (error) => errors.push(error.message));
-  await page.goto(PAGE);
-  await expect(lab(page)).toHaveAttribute('data-backend', 'cpu');
+  await start(page);
   for (const width of [390, 820, 1280]) {
     await page.setViewportSize({ width, height: 800 });
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
@@ -96,8 +140,7 @@ for (const w of worlds) {
     test.setTimeout(60_000);
     const errors: string[] = [];
     page.on('pageerror', (error) => errors.push(error.message));
-    await page.goto(`/lab/${w.id}/?engine=cpu`);
-    await expect(lab(page)).toHaveAttribute('data-backend', 'cpu');
+    await start(page, `/lab/${w.id}/?engine=cpu`);
     await w.wait?.(page);
     await page.locator('[data-save="a"]').click({ timeout: 20_000 });
     await page.locator(`#lab-${w.control}`).fill(w.value);
@@ -121,8 +164,9 @@ for (const w of worlds) {
 }
 
 test('波の観測点を画面の上でつかんで動かせる', async ({ page }) => {
-  await page.goto('/lab/wave/?engine=cpu');
-  await expect(lab(page)).toHaveAttribute('data-backend', 'cpu');
+  // カメラが飛ばず、水面も止まった状態で、つかむ場所を決める
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await start(page, '/lab/wave/?engine=cpu');
   await page.locator('.lab-player').scrollIntoViewIfNeeded();
   const from = await page.evaluate(async () => {
     const { OrbitCamera } = await import(/* @vite-ignore */ '/src/scripts/lab/core/camera.ts' as string);
@@ -141,8 +185,7 @@ test('波の観測点を画面の上でつかんで動かせる', async ({ page 
 });
 
 test('森の地面をおすと動物を放せて、条件を変えると放した記録が消える', async ({ page }) => {
-  await page.goto('/lab/life/?engine=cpu');
-  await expect(lab(page)).toHaveAttribute('data-backend', 'cpu');
+  await start(page, '/lab/life/?engine=cpu');
   await page.locator('#lab-tool').selectOption('fox');
   const box = (await page.locator('[data-stage]').boundingBox())!;
   await page.locator('[data-stage] canvas').click({ position: { x: box.width * 0.35, y: box.height * 0.6 } });
@@ -152,8 +195,7 @@ test('森の地面をおすと動物を放せて、条件を変えると放し�
 });
 
 test('大きく表示にすると画面いっぱいになり、Escape でもどる', async ({ page }) => {
-  await page.goto('/lab/orbit/?engine=cpu');
-  await expect(lab(page)).toHaveAttribute('data-backend', 'cpu');
+  await start(page, '/lab/orbit/?engine=cpu');
   await page.locator('[data-large]').click();
   const box = (await page.locator('[data-bench]').boundingBox())!, size = page.viewportSize()!;
   expect([box.x, box.y, box.width, box.height]).toEqual([0, 0, size.width, size.height]);
@@ -166,7 +208,7 @@ test('GPU の準備に失敗したら、理由を示して軽量版で続ける'
   await page.addInitScript(() => {
     Object.defineProperty(navigator, 'gpu', { configurable: true, value: { requestAdapter: async () => null } });
   });
-  await page.goto('/lab/gas/');
+  await start(page, '/lab/gas/');
   await expect(lab(page)).toHaveAttribute('data-backend', 'cpu');
   await expect(page.locator('[data-engine]')).toContainText('使える GPU が見つかりません');
   await expect.poll(() => seconds(page)).toBeGreaterThan(0);
@@ -174,7 +216,7 @@ test('GPU の準備に失敗したら、理由を示して軽量版で続ける'
 
 test('動きをへらす設定では、止まった状態で始まり、印も出さない', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.goto(PAGE);
+  await start(page);
   await expect(page.locator('[data-play]')).toHaveText('動かす');
   await expect(page.locator('[data-effect]')).not.toBeChecked();
   await page.waitForTimeout(800);
@@ -184,7 +226,7 @@ test('動きをへらす設定では、止まった状態で始まり、印も�
 });
 
 test('タブが見えないあいだは計算を止める', async ({ page }) => {
-  await page.goto(PAGE);
+  await start(page);
   await expect.poll(() => seconds(page)).toBeGreaterThan(0);
   const setHidden = (hidden: boolean) => page.evaluate((value) => {
     Object.defineProperty(document, 'hidden', { configurable: true, value });

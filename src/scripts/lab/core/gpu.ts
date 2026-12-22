@@ -14,6 +14,8 @@ struct Frame {
   view: mat4x4f,
   eye: vec3f, time: f32,
   size: vec2f, focus: f32, aspect: f32,
+  // 操作のぶん中心をずらした量。背景の向きを合わせるのに使う
+  shift: f32,
 }
 @group(0) @binding(0) var<uniform> frame: Frame;
 fn corner(vertex: u32) -> vec2f { return vec2f(f32(vertex & 1u), f32(vertex >> 1u)) * 2.0 - 1.0; }
@@ -30,6 +32,23 @@ fn fbm(p: vec2f) -> f32 {
   for (var i = 0; i < 4; i++) { sum += gain * noise(q); q = q * 2.03 + 17.0; gain *= 0.5; }
   return sum;
 }`;
+
+/** 立体の中の模様。使うシェーダーだけに足す */
+export const NOISE3_WGSL = /* wgsl */ `
+fn hash3(p: vec3f) -> f32 { let q = fract(p * vec3f(0.1031, 0.1030, 0.0973)); let r = q + dot(q, q.yzx + 33.33); return fract((r.x + r.y) * r.z); }
+fn noise3(p: vec3f) -> f32 {
+  let i = floor(p); let f = fract(p); let u = f * f * f * (f * (f * 6.0 - 15.0) + 10.0);
+  return mix(
+    mix(mix(hash3(i), hash3(i + vec3f(1.0, 0.0, 0.0)), u.x), mix(hash3(i + vec3f(0.0, 1.0, 0.0)), hash3(i + vec3f(1.0, 1.0, 0.0)), u.x), u.y),
+    mix(mix(hash3(i + vec3f(0.0, 0.0, 1.0)), hash3(i + vec3f(1.0, 0.0, 1.0)), u.x), mix(hash3(i + vec3f(0.0, 1.0, 1.0)), hash3(i + vec3f(1.0, 1.0, 1.0)), u.x), u.y), u.z);
+}
+/** 細かさの違う模様を重ねる。octaves は、画面での大きさに合わせて減らす */
+fn fbm3(p: vec3f, octaves: i32) -> f32 {
+  var q = p + 31.7; var sum = 0.0; var gain = 0.5; var total = 0.0;
+  for (var i = 0; i < octaves; i++) { sum += gain * noise3(q); total += gain; q = q.yzx * 2.03 + 11.3; gain *= 0.5; }
+  return sum / total;
+}
+`;
 
 export type Blend = 'none' | 'over' | 'add';
 const BLENDS: Record<Blend, GPUBlendState | undefined> = {
@@ -171,10 +190,10 @@ async function build(canvas: HTMLCanvasElement, device: GPUDevice, onFailure: (r
     layout, entries: buffers.map((b, binding) => ({ binding, resource: 'buffer' in b ? b : { buffer: b } })),
   });
 
-  const frame = buffer(160, UNIFORM | COPY_DST);
+  const frame = buffer(176, UNIFORM | COPY_DST);
   const frameLayout = bindings(['uniform'], GPUShaderStage.VERTEX | GPUShaderStage.FRAGMENT);
   const frameGroup = bind(frameLayout, [frame]);
-  const frameData = new Float32Array(40);
+  const frameData = new Float32Array(44);
 
   // ---- 光のにじみと仕上げ ----
   const lookBuffer = buffer(16, UNIFORM | COPY_DST);
@@ -248,7 +267,7 @@ async function build(canvas: HTMLCanvasElement, device: GPUDevice, onFailure: (r
       camera.aspect = t.width / t.height;
       frameData.set(camera.viewProjection, 0);
       frameData.set(camera.view, 16);
-      frameData.set([...camera.eye, seconds, t.width, t.height, look.focus ?? camera.distance, camera.aspect], 32);
+      frameData.set([...camera.eye, seconds, t.width, t.height, look.focus ?? camera.distance, camera.aspect, camera.shift * 2], 32);
       device.queue.writeBuffer(frame, 0, frameData);
       device.queue.writeBuffer(lookBuffer, 0, new Float32Array([look.bloom, look.exposure, 0, 0]));
       const encoder = device.createCommandEncoder();
