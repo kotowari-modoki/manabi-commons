@@ -28,7 +28,7 @@ sidebar:
 
 このハンカチのもようで、まっ先に目が止まったのはどこですか？ そこを指でさしてみましょう。
 
-![四角いハンカチの見本。青い波のような線が三本ならび、黄色い丸が一つある。](/manabi-commons/images/art/grade-3-4-handkerchief.svg)
+![四角いハンカチの見本。青い波のような線が三本ならび、黄色い丸が一つある。](/images/art/grade-3-4-handkerchief.svg)
 
 ## 同じもようを見た二人の話
 

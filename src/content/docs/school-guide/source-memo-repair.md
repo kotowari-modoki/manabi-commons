@@ -168,9 +168,9 @@ content_status:
 
 ## 関連ページ
 
-- [自学ノートをおもしろくする調べ方・まとめ方](/manabi-commons/school-guide/self-study-notebook-guide/)　8の「事実・出典・考え」の三つのらん
-- [本の言葉と自分の考えを、メモに分けよう](/manabi-commons/japanese/grade-3-4/citations/)　一文を正しく写す練習
-- [ことばを変えて、公式ページをさがそう](/manabi-commons/integrated-studies/grade-3-6/search-words/)　Webページの発信者と閲覧日
-- [Webの文や絵を、どう紹介しよう？](/manabi-commons/japanese/grade-5-6/online-sources/)　引用と出典の書き方
-- [本さがしから発表まで　調べ学習の道あんない](/manabi-commons/school-guide/research-path/)　ほかの一歩も練習したいとき
-- [調べたカードを、相手に合わせて一枚にまとめ直そう](/manabi-commons/integrated-studies/grade-3-6/one-sheet/)　直したカードを使って、まとめ直す
+- [自学ノートをおもしろくする調べ方・まとめ方](/school-guide/self-study-notebook-guide/)　8の「事実・出典・考え」の三つのらん
+- [本の言葉と自分の考えを、メモに分けよう](/japanese/grade-3-4/citations/)　一文を正しく写す練習
+- [ことばを変えて、公式ページをさがそう](/integrated-studies/grade-3-6/search-words/)　Webページの発信者と閲覧日
+- [Webの文や絵を、どう紹介しよう？](/japanese/grade-5-6/online-sources/)　引用と出典の書き方
+- [本さがしから発表まで　調べ学習の道あんない](/school-guide/research-path/)　ほかの一歩も練習したいとき
+- [調べたカードを、相手に合わせて一枚にまとめ直そう](/integrated-studies/grade-3-6/one-sheet/)　直したカードを使って、まとめ直す

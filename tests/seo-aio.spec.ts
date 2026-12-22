@@ -6,20 +6,20 @@ test.describe("SEO & AIO metadata", () => {
   test("pages link icons under the base path so browsers do not probe the domain root", async ({
     page,
   }) => {
-    await page.goto("/manabi-commons/");
+    await page.goto("/");
 
     const touchIcon = page.locator('link[rel="apple-touch-icon"]');
-    await expect(touchIcon).toHaveAttribute("href", "/manabi-commons/apple-touch-icon.png");
+    await expect(touchIcon).toHaveAttribute("href", "/apple-touch-icon.png");
     const icoIcon = page.locator('link[rel="icon"][href$=".ico"]');
-    await expect(icoIcon).toHaveAttribute("href", "/manabi-commons/favicon.ico");
+    await expect(icoIcon).toHaveAttribute("href", "/favicon.ico");
 
-    const png = await page.request.get("/manabi-commons/apple-touch-icon.png");
+    const png = await page.request.get("/apple-touch-icon.png");
     expect(png.status()).toBe(200);
     const pngBody = await png.body();
     expect(pngBody.subarray(0, 8).toString("hex")).toBe("89504e470d0a1a0a");
     expect(pngBody.readUInt32BE(16)).toBe(180);
 
-    const ico = await page.request.get("/manabi-commons/favicon.ico");
+    const ico = await page.request.get("/favicon.ico");
     expect(ico.status()).toBe(200);
     expect((await ico.body()).subarray(0, 4).toString("hex")).toBe("00000100");
   });
@@ -27,7 +27,7 @@ test.describe("SEO & AIO metadata", () => {
   test("homepage has Japanese lang, OGP, deduplicated title, and WebSite JSON-LD", async ({
     page,
   }) => {
-    await page.goto("/manabi-commons/");
+    await page.goto("/");
 
     await expect(page.locator("html")).toHaveAttribute("lang", "ja");
     await expect(page).toHaveTitle("まなびコモンズ | 小中高生のための無料教科書");
@@ -35,7 +35,7 @@ test.describe("SEO & AIO metadata", () => {
     await expect(page.locator('meta[property="og:locale"]')).toHaveAttribute("content", "ja_JP");
     await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
       "content",
-      "https://kotowari-modoki.github.io/manabi-commons/og/index.png"
+      "https://manabi.geeknees.com/og/index.png"
     );
 
     const jsonLdScripts = await page
@@ -47,7 +47,7 @@ test.describe("SEO & AIO metadata", () => {
   });
 
   test("textbook page has LearningResource and BreadcrumbList JSON-LD", async ({ page }) => {
-    await page.goto("/manabi-commons/japanese/hyakunin-isshu/");
+    await page.goto("/japanese/hyakunin-isshu/");
 
     await expect(page.locator("html")).toHaveAttribute("lang", "ja");
     await expect(page.locator('meta[property="og:type"]')).toHaveAttribute("content", "article");
@@ -71,7 +71,7 @@ test.describe("SEO & AIO metadata", () => {
   });
 
   test("nested drill page shows 4-level breadcrumb navigation", async ({ page }) => {
-    await page.goto("/manabi-commons/japanese/grade-3-kanji-aquarium/area-01/");
+    await page.goto("/japanese/grade-3-kanji-aquarium/area-01/");
 
     const visualBreadcrumb = page.getByRole("navigation", { name: "パンくずリスト" });
     await expect(visualBreadcrumb).toBeVisible();
@@ -81,17 +81,17 @@ test.describe("SEO & AIO metadata", () => {
   });
 
   test("robots.txt, llms.txt, and llms-full.txt are served", async ({ request }) => {
-    const robots = await request.get("/manabi-commons/robots.txt");
+    const robots = await request.get("/robots.txt");
     expect(robots.status()).toBe(200);
     expect(await robots.text()).toContain("Sitemap:");
 
-    const llms = await request.get("/manabi-commons/llms.txt");
+    const llms = await request.get("/llms.txt");
     expect(llms.status()).toBe(200);
     const llmsText = await llms.text();
     expect(llmsText).toContain("# まなびコモンズ");
     expect(llmsText).toContain("llms-full.txt");
 
-    const llmsFull = await request.get("/manabi-commons/llms-full.txt");
+    const llmsFull = await request.get("/llms-full.txt");
     expect(llmsFull.status()).toBe(200);
     expect(await llmsFull.text()).toContain("# まなびコモンズ 全文コンテンツ");
   });

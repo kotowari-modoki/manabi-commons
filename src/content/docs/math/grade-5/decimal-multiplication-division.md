@@ -98,4 +98,4 @@ sidebar:
 
 </details>
 
-[コスモクエストの練習問題（MISSION 02〜05）](/manabi-commons/math/grade-5-cosmo-quest/#バイバインの燃料計算)
+[コスモクエストの練習問題（MISSION 02〜05）](/math/grade-5-cosmo-quest/#バイバインの燃料計算)

@@ -11,8 +11,8 @@ sidebar:
 
 ## このカテゴリーのページ
 
-- [できた日を見つける 1か月記録シート](/manabi-commons/parent-guide/habit-tracking-sheet/) — 生活習慣やちいさな取り組みを、○△いの印でゆるやかに記録する、A4横向きの記録シートです。
-- [本との出会いを残す 読書記録ノート](/manabi-commons/parent-guide/reading-log-notebook/) — 読んだ本の記憶を、絵や気持ち、ひとことで残す、A4縦向きの読書記録ノートです。
+- [できた日を見つける 1か月記録シート](/parent-guide/habit-tracking-sheet/) — 生活習慣やちいさな取り組みを、○△いの印でゆるやかに記録する、A4横向きの記録シートです。
+- [本との出会いを残す 読書記録ノート](/parent-guide/reading-log-notebook/) — 読んだ本の記憶を、絵や気持ち、ひとことで残す、A4縦向きの読書記録ノートです。
 
 ## 使い方の共通ルール
 

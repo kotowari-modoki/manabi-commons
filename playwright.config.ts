@@ -8,11 +8,11 @@ export default defineConfig({
   // content-smoke.spec.ts は1ファイルに全ページ分のテストがあるため、ファイルの中でも並列に流す。
   fullyParallel: true,
   use: {
-    baseURL: 'http://localhost:4321/manabi-commons',
+    baseURL: 'http://localhost:4321',
   },
   webServer: {
     command: 'pnpm dev',
-    url: 'http://localhost:4321/manabi-commons/',
+    url: 'http://localhost:4321/',
     reuseExistingServer: !process.env.CI,
   },
   projects: [

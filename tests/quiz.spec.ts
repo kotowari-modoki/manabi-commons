@@ -2,7 +2,7 @@
 // ABOUTME: Verifies correct/incorrect answer flows, retry behavior, and localStorage persistence.
 import { test, expect } from '@playwright/test';
 
-const PAGE_URL = '/manabi-commons/test/interactive';
+const PAGE_URL = '/test/interactive';
 
 test.describe('Quiz component', () => {
   test.beforeEach(async ({ page }) => {

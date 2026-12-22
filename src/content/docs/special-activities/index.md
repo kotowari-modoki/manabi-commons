@@ -30,13 +30,13 @@ content_status:
 
 | やってみたいこと | 活動の場 |
 | --- | --- |
-| [みんなで議題を選び、決めたことを試す](/manabi-commons/special-activities/grade-3-6/class-meeting/) | 学級会 |
-| [安全や食事など、毎日の行動を選ぶ](/manabi-commons/special-activities/grade-3-6/class-life/) | 学級で話し合い、一人ひとりが決める時間 |
-| [学び方や仕事をふり返り、次の目標を決める](/manabi-commons/special-activities/grade-3-6/goals/) | 自分のこれからを考える時間 |
-| [学級の声を集め、全校で活動する](/manabi-commons/special-activities/grade-3-6/student-council/) | 児童会 |
-| [ちがう学年の仲間と、好きなことに取り組む](/manabi-commons/special-activities/grade-4-6/clubs/) | クラブ（主に4年生以上） |
-| [班の仕事が一人に集まる流れを調べ、分け方を見直す](/manabi-commons/special-activities/grade-4-6/teamwork/) | 学級の班や係（4〜6年生） |
-| [行事のねらいを知り、自分の役割を見つける](/manabi-commons/special-activities/grade-3-6/events/) | 学校行事 |
+| [みんなで議題を選び、決めたことを試す](/special-activities/grade-3-6/class-meeting/) | 学級会 |
+| [安全や食事など、毎日の行動を選ぶ](/special-activities/grade-3-6/class-life/) | 学級で話し合い、一人ひとりが決める時間 |
+| [学び方や仕事をふり返り、次の目標を決める](/special-activities/grade-3-6/goals/) | 自分のこれからを考える時間 |
+| [学級の声を集め、全校で活動する](/special-activities/grade-3-6/student-council/) | 児童会 |
+| [ちがう学年の仲間と、好きなことに取り組む](/special-activities/grade-4-6/clubs/) | クラブ（主に4年生以上） |
+| [班の仕事が一人に集まる流れを調べ、分け方を見直す](/special-activities/grade-4-6/teamwork/) | 学級の班や係（4〜6年生） |
+| [行事のねらいを知り、自分の役割を見つける](/special-activities/grade-3-6/events/) | 学校行事 |
 
 この教材は小学3〜6年生向けです。学校によって行事や役割は少しずつちがいます。自分の学校の予定を先生に聞いて、一つ選んでみましょう。
 

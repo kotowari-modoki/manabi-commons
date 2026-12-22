@@ -63,4 +63,4 @@ sidebar:
 
 英語は声で示し、聞き慣れた表現から選べるようにします。聞き手が絵を選ぶまで少し待ち、必要に応じて身ぶりを添える時間を取ってください。 題材と順番は活動の一例です。英文の読み書きは求めません。
 
-[小学校の外国語って何を学ぶの？](/manabi-commons/english/elementary-foreign-language-summary/) ／ [文部科学省『小学校学習指導要領解説 外国語活動・外国語編』](https://www.mext.go.jp/content/20220614-mxt_kyoiku02-100002607_11.pdf)
+[小学校の外国語って何を学ぶの？](/english/elementary-foreign-language-summary/) ／ [文部科学省『小学校学習指導要領解説 外国語活動・外国語編』](https://www.mext.go.jp/content/20220614-mxt_kyoiku02-100002607_11.pdf)

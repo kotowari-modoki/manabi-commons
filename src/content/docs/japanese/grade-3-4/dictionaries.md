@@ -58,4 +58,4 @@ sidebar:
 
 </details>
 
-たくさんのことがらを調べる<ruby>百科事典<rt>ひゃっかじてん</rt></ruby>の、目次とさくいんの使い分けは、[百科事典の目次とさくいんを使い分けよう](/manabi-commons/japanese/grade-3-4/encyclopedia/)で練習できます。
+たくさんのことがらを調べる<ruby>百科事典<rt>ひゃっかじてん</rt></ruby>の、目次とさくいんの使い分けは、[百科事典の目次とさくいんを使い分けよう](/japanese/grade-3-4/encyclopedia/)で練習できます。

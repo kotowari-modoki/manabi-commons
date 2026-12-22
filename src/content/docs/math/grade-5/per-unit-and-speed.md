@@ -74,4 +74,4 @@ sidebar:
 
 </details>
 
-[コスモクエストの練習問題（MISSION 10〜12）](/manabi-commons/math/grade-5-cosmo-quest/#デコボコンの足あと)
+[コスモクエストの練習問題（MISSION 10〜12）](/math/grade-5-cosmo-quest/#デコボコンの足あと)
