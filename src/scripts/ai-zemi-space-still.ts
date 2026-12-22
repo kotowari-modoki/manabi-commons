@@ -1,8 +1,10 @@
 // ABOUTME: Paints still 2D pictures of the space trip when WebGL is unavailable or lost.
-// ABOUTME: The Moon diagram, the star chart and the planet row keep every learning activity usable without 3D.
+// ABOUTME: The Moon diagram, the star chart, the day's sky and the planet row keep every learning activity usable without 3D.
 import {
   CONSTELLATIONS, PLANETS, STARS, equatorialVector, normalizeDeg, toSky, type Planet,
 } from './ai-zemi-space-model';
+import type { SkyMoment } from './ai-zemi-space-sky';
+import { sunAt } from './ai-zemi-sky-almanac';
 import type { Vec3 } from './ai-zemi-space-math';
 
 function prepare(canvas: HTMLCanvasElement): { ctx: CanvasRenderingContext2D; w: number; h: number } | null {
@@ -250,4 +252,43 @@ export function paintPlanetsStill(canvas: HTMLCanvasElement, current: Planet['id
     label(ctx, p.name, x, h / 2 + r + 20, '#e2e8f0', 12);
   });
   label(ctx, '太陽', sunR * 0.3, h / 2 + 5, '#78350f', 15);
+}
+
+/** The southern sky from east to west with the sun's path of the day, the sun and the moon. */
+export function paintSkyStill(canvas: HTMLCanvasElement, { day, city, sun, moon, moonAngle }: SkyMoment, free = 1): void {
+  const c = prepare(canvas);
+  if (!c) return;
+  const { ctx, w: fullW, h } = c, w = fullW * free, floor = h * 0.74;
+  const [top, low, ground] = sun.alt > 6 ? ['#3b82d6', '#cfe8fb', '#4d8b4a'] : sun.alt > -8 ? ['#2b3a78', '#f3a468', '#2f5136'] : ['#050a1c', '#1e293b', '#13221a'];
+  const grad = ctx.createLinearGradient(0, 0, 0, floor);
+  grad.addColorStop(0, top);
+  grad.addColorStop(1, low);
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, fullW, h);
+  const at = (alt: number, az: number): [number, number] => [w / 2 + ((az - 180) / 130) * (w / 2), floor - (alt / 90) * (floor - 24)];
+  ctx.strokeStyle = '#fde047';
+  ctx.lineWidth = 2.5;
+  ctx.beginPath();
+  for (let i = 0; i <= 96; i += 1) {
+    const p = sunAt(day, i / 4, city);
+    if (p.alt > -4) ctx.lineTo(...at(p.alt, p.az));
+  }
+  ctx.stroke();
+  const [sx, sy] = at(sun.alt, sun.az), [mx, my] = at(moon.alt, moon.az);
+  if (moon.alt > -3) {
+    drawPhaseDisc(ctx, mx, my, 13, moonAngle);
+    label(ctx, '月', mx, my - 19, '#fff');
+  }
+  if (sun.alt > -3) {
+    ctx.fillStyle = '#fff3b0';
+    ctx.beginPath();
+    ctx.arc(sx, sy, 15, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = '#f59e0b';
+    ctx.stroke();
+    label(ctx, '太陽', sx, sy - 22, '#fff');
+  }
+  ctx.fillStyle = ground;
+  ctx.fillRect(0, floor, fullW, h - floor);
+  for (const [name, az] of [['東', 90], ['南', 180], ['西', 270]] as const) label(ctx, name, at(0, az)[0], floor + 22, '#fde68a', 15);
 }

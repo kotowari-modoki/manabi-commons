@@ -1,6 +1,7 @@
 ---
-// ABOUTME: Markup for the space trip window: the big WebGL space view, the crew, and the panel with three activities.
-// ABOUTME: ai-zemi-space-trip.ts draws the scene and runs 太陽系めぐり・月の満ち欠け・星の動き; every 3D action has a button.
+// ABOUTME: Markup for the space trip window: the big WebGL space view, the crew, and the panel with four activities.
+// ABOUTME: ai-zemi-space-trip.ts draws the scene and runs each activity; its main controls stay in view while the rest of the pane scrolls.
+import { CITIES, YEARS } from '../scripts/ai-zemi-sky-almanac';
 const base = '';
 ---
 <div class="az-space" data-az-space>
@@ -8,7 +9,7 @@ const base = '';
     <div class="az-space-crew" data-az-space-crew aria-hidden="true"></div>
     <div class="az-space-head-text">
       <p class="az-space-title">🚀 アバターと<ruby>相棒<rt>あいぼう</rt></ruby>で宇宙旅行</p>
-      <p class="az-space-note">ロケットに乗って、太陽系・月の<ruby>満<rt>み</rt></ruby>ち<ruby>欠<rt>か</rt></ruby>け・星の動きをたんけんしよう。</p>
+      <p class="az-space-note">ロケットに乗って、太陽系・月の<ruby>満<rt>み</rt></ruby>ち<ruby>欠<rt>か</rt></ruby>け・星の動き・今日の空をたんけんしよう。</p>
     </div>
     <button type="button" class="az-reset-btn az-space-close" data-az-space-close hidden>このウィンドウをとじる</button>
   </header>
@@ -18,7 +19,7 @@ const base = '';
       <canvas class="az-space-canvas" data-az-space-canvas role="img" tabindex="0" aria-label="宇宙の3D画面"></canvas>
       <div class="az-space-labels" data-az-space-labels></div>
       <div class="az-space-inset" data-az-space-inset hidden>
-        <span class="az-space-inset-title">地球（日本）から見た月</span>
+        <span class="az-space-inset-title" data-az-space-inset-title>地球（日本）から見た月</span>
         <span class="az-space-inset-phase" data-az-space-inset-phase></span>
       </div>
       <p class="az-space-hint" data-az-space-hint></p>
@@ -34,78 +35,159 @@ const base = '';
 
     <aside class="az-space-panel" aria-label="宇宙たんけんのパネル">
       <div class="az-space-tabs" role="group" aria-label="たんけんをえらぶ">
-        <button type="button" data-az-space-mode="planets" aria-pressed="true">🪐 太陽系めぐり<span data-az-space-done="planets"></span></button>
-        <button type="button" data-az-space-mode="moon" aria-pressed="false">🌙 月の満ち欠け<span data-az-space-done="moon-phase"></span></button>
-        <button type="button" data-az-space-mode="stars" aria-pressed="false">✨ 星の動き<span data-az-space-done="stars"></span></button>
+        <button type="button" data-az-space-mode="planets" aria-pressed="true"><span aria-hidden="true">🪐</span><span>太陽系<span data-az-space-done="planets"></span></span></button>
+        <button type="button" data-az-space-mode="moon" aria-pressed="false"><span aria-hidden="true">🌙</span><span>月の形<span data-az-space-done="moon-phase"></span></span></button>
+        <button type="button" data-az-space-mode="stars" aria-pressed="false"><span aria-hidden="true">✨</span><span>星の動き<span data-az-space-done="stars"></span></span></button>
+        <button type="button" data-az-space-mode="sky" aria-pressed="false"><span aria-hidden="true">📅</span><span>今日の空</span></button>
       </div>
-      <p class="az-space-live" data-az-space-live aria-live="polite"></p>
 
       <section class="az-space-pane" data-az-space-pane="planets">
-        <h2 tabindex="-1">🪐 太陽系めぐり</h2>
-        <p>行き先をえらぶと、ロケットが飛んでいくよ。<ruby>惑星<rt>わくせい</rt></ruby>を4つ以上たずねてから、クイズにちょうせんしよう。</p>
-        <div class="az-space-dests" data-az-space-dests role="group" aria-label="行き先"></div>
-        <div class="az-space-card" data-az-space-card></div>
-        <label class="az-space-toggle"><input type="checkbox" data-az-space-lineup /> 本当の大きさでならべてくらべる</label>
-        <div class="az-space-scale" data-az-space-scale></div>
-        <p class="az-space-status" data-az-space-visits></p>
-        <div class="az-space-quiz" data-az-space-quiz hidden></div>
-        <div class="az-space-takeaway" data-az-space-takeaway="planets" hidden></div>
+        <h2 class="az-space-sr" tabindex="-1">太陽系めぐり</h2>
+        <div class="az-space-controls">
+          <div class="az-space-dests" data-az-space-dests role="group" aria-label="行き先"></div>
+          <div class="az-space-line">
+            <p class="az-space-status" data-az-space-visits></p>
+            <button type="button" class="az-reset-btn" data-az-space-quiz-jump hidden>クイズへ ↓</button>
+          </div>
+        </div>
+        <div class="az-space-body">
+          <div class="az-space-card" data-az-space-card></div>
+          <div class="az-space-quiz" data-az-space-quiz hidden></div>
+          <div class="az-space-takeaway" data-az-space-takeaway="planets" hidden></div>
+          <label class="az-space-toggle"><input type="checkbox" data-az-space-lineup /> 本当の大きさでならべてくらべる</label>
+          <details class="az-space-more"><summary>太陽からのきょりをくらべる</summary>
+            <div class="az-space-scale" data-az-space-scale></div>
+          </details>
+          <details class="az-space-more"><summary>たんけんのしかた</summary>
+            <p>行き先をえらぶと、ロケットが飛んでいくよ。<ruby>惑星<rt>わくせい</rt></ruby>を4つ以上たずねてから、クイズにちょうせんしよう。</p>
+          </details>
+        </div>
       </section>
 
       <section class="az-space-pane" data-az-space-pane="moon" hidden>
-        <h2 tabindex="-1">🌙 月の満ち欠け</h2>
-        <p>宇宙の上から、地球のまわりを回る月を見ているよ。月をドラッグするか、ボタンで動かして、「地球から見た月」の形とくらべよう。</p>
-        <label class="az-space-range"><span>月の<ruby>位置<rt>いち</rt></ruby></span>
-          <input type="range" min="0" max="355" step="5" value="45" data-az-space-moon-range /></label>
-        <div class="az-space-row">
-          <button type="button" class="az-reset-btn" data-az-space-moon-step="-1">◀ もどす</button>
-          <button type="button" class="az-reset-btn" data-az-space-moon-step="1">すすめる ▶</button>
+        <h2 class="az-space-sr" tabindex="-1">月の満ち欠け</h2>
+        <div class="az-space-controls">
+          <div class="az-space-slide">
+            <button type="button" class="az-reset-btn" data-az-space-moon-step="-1" aria-label="月をもどす">◀</button>
+            <label class="az-space-range"><span>月の<ruby>位置<rt>いち</rt></ruby></span>
+              <input type="range" min="0" max="355" step="5" value="45" data-az-space-moon-range /></label>
+            <button type="button" class="az-reset-btn" data-az-space-moon-step="1" aria-label="月をすすめる">▶</button>
+          </div>
+          <p class="az-space-status" data-az-space-moon-status></p>
         </div>
-        <p class="az-space-status" data-az-space-moon-status></p>
-        <p><strong>ちょうせん</strong>：次の月の形を、じゅんに作ろう。</p>
-        <ol class="az-space-targets" data-az-space-targets></ol>
-        <div class="az-space-question" data-az-space-moon-question hidden></div>
-        <div class="az-space-takeaway" data-az-space-takeaway="moon-phase" hidden></div>
-        <p class="az-space-safety">本物の太陽は、ぜったいに<ruby>直接<rt>ちょくせつ</rt></ruby>見ないでね。</p>
-        <a href={`${base}/science/grade-6/moon-phases/`} target="_blank" rel="noopener">📘 教科書：月の形の見え方と太陽との<ruby>位置<rt>いち</rt></ruby><ruby>関係<rt>かんけい</rt></ruby></a>
+        <div class="az-space-body">
+          <div class="az-space-question" data-az-space-moon-question hidden></div>
+          <div class="az-space-takeaway" data-az-space-takeaway="moon-phase" hidden></div>
+          <p><strong>ちょうせん</strong>：次の月の形を、じゅんに作ろう。</p>
+          <ol class="az-space-targets" data-az-space-targets></ol>
+          <button type="button" class="az-reset-btn" data-az-space-moon-today>📅 今日の月の形にする</button>
+          <details class="az-space-more"><summary>たんけんのしかた</summary>
+            <p>宇宙の上から、地球のまわりを回る月を見ているよ。月をドラッグするか、ボタンで動かして、「地球から見た月」の形とくらべよう。</p>
+          </details>
+          <p class="az-space-safety">本物の太陽は、ぜったいに<ruby>直接<rt>ちょくせつ</rt></ruby>見ないでね。</p>
+          <a href={`${base}/science/grade-6/moon-phases/`} target="_blank" rel="noopener">📘 教科書：月の形の見え方と太陽との<ruby>位置<rt>いち</rt></ruby><ruby>関係<rt>かんけい</rt></ruby></a>
+        </div>
       </section>
 
       <section class="az-space-pane" data-az-space-pane="stars" hidden>
-        <h2 tabindex="-1">✨ 星の動き</h2>
-        <p>冬の夜、日本（東京あたり）の地上に立って空を見ているよ。家や木を目じるしにして、時間をすすめると星の集まりの<ruby>位置<rt>いち</rt></ruby>と形がどうなるか調べよう。</p>
-        <div class="az-space-row" role="group" aria-label="見る方角">
-          <button type="button" class="az-reset-btn" data-az-space-look="south" aria-pressed="true">南の空</button>
-          <button type="button" class="az-reset-btn" data-az-space-look="north" aria-pressed="false">北の空</button>
-        </div>
-        <label class="az-space-range"><span><ruby>時刻<rt>じこく</rt></ruby> <output data-az-space-clock>19時</output></span>
-          <input type="range" min="18" max="29" step="0.5" value="19" data-az-space-time /></label>
-        <div class="az-space-row">
-          <button type="button" class="az-reset-btn" data-az-space-play>▶ 時間をはやおくり</button>
-          <button type="button" class="az-reset-btn" data-az-space-hour>＋1時間</button>
-          <button type="button" class="az-reset-btn" data-az-space-record>📍 今の位置を記録</button>
-        </div>
-        <p class="az-space-status" data-az-space-stars-status></p>
-        <fieldset class="az-space-question" data-az-space-shape-q hidden>
-          <legend>① <ruby>記録<rt>きろく</rt></ruby>してから2時間たったよ。星の集まりの形はどうなった？</legend>
-          <div class="az-space-row">
-            <button type="button" class="az-reset-btn" data-az-space-shape="same">形は変わらない</button>
-            <button type="button" class="az-reset-btn" data-az-space-shape="changed">形が変わった</button>
+        <h2 class="az-space-sr" tabindex="-1">星の動き</h2>
+        <div class="az-space-controls">
+          <div class="az-space-pair" role="group" aria-label="見る方角">
+            <button type="button" class="az-reset-btn" data-az-space-look="south" aria-pressed="true">南の空</button>
+            <button type="button" class="az-reset-btn" data-az-space-look="north" aria-pressed="false">北の空</button>
           </div>
-          <p class="az-space-result" data-az-space-shape-result></p>
-        </fieldset>
-        <fieldset class="az-space-question">
-          <legend>② 北の空で時間をすすめよう。ほとんど動かない星はどれ？</legend>
-          <div class="az-space-row">
-            <button type="button" class="az-reset-btn" data-az-space-still-star="alkaid">北斗七星のはしの星</button>
-            <button type="button" class="az-reset-btn" data-az-space-still-star="polaris">北極星</button>
-            <button type="button" class="az-reset-btn" data-az-space-still-star="schedar">カシオペヤ座の星</button>
+          <div class="az-space-slide">
+            <label class="az-space-range"><span><ruby>時刻<rt>じこく</rt></ruby> <output data-az-space-clock>19時</output></span>
+              <input type="range" min="18" max="29" step="0.5" value="19" data-az-space-time /></label>
+            <button type="button" class="az-reset-btn" data-az-space-hour>＋1時間</button>
           </div>
-          <p class="az-space-result" data-az-space-still-result></p>
-        </fieldset>
-        <div class="az-space-takeaway" data-az-space-takeaway="stars" hidden></div>
-        <p class="az-space-safety">本物の星を見るときは、<ruby>必<rt>かなら</rt></ruby>ず大人といっしょに、安全な場所で見よう。</p>
-        <a href={`${base}/science/grade-4/night-sky/`} target="_blank" rel="noopener">📘 教科書：月と星の<ruby>位置<rt>いち</rt></ruby>の<ruby>変化<rt>へんか</rt></ruby>・星の色と明るさ</a>
+          <div class="az-space-pair">
+            <button type="button" class="az-reset-btn" data-az-space-play>▶ はやおくり</button>
+            <button type="button" class="az-reset-btn" data-az-space-record>📍 今の位置を記録</button>
+          </div>
+        </div>
+        <div class="az-space-body">
+          <p class="az-space-status" data-az-space-stars-status></p>
+          <fieldset class="az-space-question" data-az-space-shape-q hidden>
+            <legend>① <ruby>記録<rt>きろく</rt></ruby>してから2時間たったよ。星の集まりの形はどうなった？</legend>
+            <div class="az-space-row">
+              <button type="button" class="az-reset-btn" data-az-space-shape="same">形は変わらない</button>
+              <button type="button" class="az-reset-btn" data-az-space-shape="changed">形が変わった</button>
+            </div>
+            <p class="az-space-result" data-az-space-shape-result></p>
+          </fieldset>
+          <fieldset class="az-space-question">
+            <legend>② 北の空で時間をすすめよう。ほとんど動かない星はどれ？</legend>
+            <div class="az-space-row">
+              <button type="button" class="az-reset-btn" data-az-space-still-star="alkaid">北斗七星のはしの星</button>
+              <button type="button" class="az-reset-btn" data-az-space-still-star="polaris">北極星</button>
+              <button type="button" class="az-reset-btn" data-az-space-still-star="schedar">カシオペヤ座の星</button>
+            </div>
+            <p class="az-space-result" data-az-space-still-result></p>
+          </fieldset>
+          <div class="az-space-takeaway" data-az-space-takeaway="stars" hidden></div>
+          <details class="az-space-more"><summary>たんけんのしかた</summary>
+            <p>冬の夜、日本（東京あたり）の地上に立って空を見ているよ。家や木を目じるしにして、時間をすすめると星の集まりの<ruby>位置<rt>いち</rt></ruby>と形がどうなるか調べよう。</p>
+          </details>
+          <p class="az-space-safety">本物の星を見るときは、<ruby>必<rt>かなら</rt></ruby>ず大人といっしょに、安全な場所で見よう。</p>
+          <a href={`${base}/science/grade-4/night-sky/`} target="_blank" rel="noopener">📘 教科書：月と星の<ruby>位置<rt>いち</rt></ruby>の<ruby>変化<rt>へんか</rt></ruby>・星の色と明るさ</a>
+        </div>
       </section>
+
+      <section class="az-space-pane" data-az-space-pane="sky" hidden>
+        <h2 class="az-space-sr" tabindex="-1">今日の空</h2>
+        <div class="az-space-controls">
+          <div class="az-sky-day">
+            <button type="button" class="az-reset-btn" data-az-sky-step="-1" aria-label="前の日">◀</button>
+            <input type="date" data-az-sky-date min={`${YEARS.min}-01-01`} max={`${YEARS.max}-12-31`} aria-label="日付" />
+            <button type="button" class="az-reset-btn" data-az-sky-step="1" aria-label="次の日">▶</button>
+            <button type="button" class="az-reset-btn" data-az-sky-today>今日</button>
+          </div>
+          <div class="az-space-slide">
+            <select data-az-sky-city aria-label="場所">
+              {CITIES.map(c => <option value={c.id} selected={c.id === 'tokyo'}>{c.name}</option>)}
+            </select>
+            <label class="az-space-range"><span><ruby>時刻<rt>じこく</rt></ruby> <output data-az-sky-clock></output></span>
+              <input type="range" min="0" max="24" step="0.25" data-az-sky-time /></label>
+            <button type="button" class="az-reset-btn" data-az-sky-play aria-label="時間をすすめる">▶</button>
+          </div>
+          <div class="az-sky-times" data-az-sky-sun role="group" aria-label="太陽の時刻（めやす）"></div>
+        </div>
+        <div class="az-space-body">
+          <div class="az-sky-moon">
+            <canvas width="128" height="128" data-az-sky-disc aria-hidden="true"></canvas>
+            <div>
+              <p class="az-space-status" data-az-sky-moon></p>
+              <div class="az-sky-times" data-az-sky-moon-times role="group" aria-label="月の時刻（めやす）"></div>
+            </div>
+          </div>
+          <figure class="az-sky-graph">
+            <figcaption>一日の太陽の高さ <span data-az-sky-length></span></figcaption>
+            <div data-az-sky-graph></div>
+          </figure>
+          <fieldset class="az-space-question">
+            <legend><ruby>予想<rt>よそう</rt></ruby>：<ruby>冬至<rt>とうじ</rt></ruby>（12月）の日の正午ごろ、太陽の高さは<ruby>夏至<rt>げし</rt></ruby>（6月）の日とくらべてどうなる？</legend>
+            <div class="az-space-row">
+              <button type="button" class="az-reset-btn" data-az-sky-guess="higher">高くなる</button>
+              <button type="button" class="az-reset-btn" data-az-sky-guess="same">同じ</button>
+              <button type="button" class="az-reset-btn" data-az-sky-guess="lower">低くなる</button>
+            </div>
+            <p class="az-space-result" data-az-sky-guess-result aria-live="polite"></p>
+          </fieldset>
+          <div>
+            <p><strong>季節で昼の長さをくらべる</strong>（おすと、その日の空になるよ）</p>
+            <div class="az-sky-seasons" data-az-sky-seasons></div>
+          </div>
+          <p class="az-space-safety">⚠️ 本物の太陽は、ぜったいに<ruby>直接<rt>ちょくせつ</rt></ruby>見ないでね。目をいためて、見えなくなることがあるよ。</p>
+          <details class="az-space-more"><summary>この時刻は「めやす」だよ</summary>
+            <p>太陽と月の動きから、この<ruby>機器<rt>きき</rt></ruby>の中で計算しているよ。国立天文台が発表している時刻とくらべると、ちがいは1分くらいだったよ（2026年の4つの場所で調べたよ）。</p>
+            <p>平らな所で見たときの時刻だから、山や建物があると、出るのはおそく、しずむのは早く見えるよ。天気によっては見えないこともあるよ。正かくな時刻は、国立天文台の「こよみ」で調べよう。</p>
+            <p>3Dの画面の太陽と月は、見やすいように本当より大きくかいているよ。季節で太陽の高さが変わるわけは、中学校でくわしく学ぶよ。</p>
+          </details>
+          <a href={`${base}/science/grade-6/moon-phases/`} target="_blank" rel="noopener">📘 教科書：月の形の見え方と太陽との<ruby>位置<rt>いち</rt></ruby><ruby>関係<rt>かんけい</rt></ruby></a>
+        </div>
+      </section>
+      <p class="az-space-live" data-az-space-live aria-live="polite"></p>
     </aside>
   </div>
 </div>

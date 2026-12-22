@@ -1,5 +1,5 @@
 // ABOUTME: Runs the space trip window: the child's avatar and pet fly a rocket through a WebGL solar system,
-// ABOUTME: move the Moon to see its phases from Earth, and speed up a winter night sky; each activity is recorded.
+// ABOUTME: move the Moon to see its phases from Earth, and speed up a winter night sky, and look at the sun and moon of any day.
 import { buildAvatarSvg } from './ai-zemi-avatar';
 import { renderAvatarPicture } from './ai-zemi-avatar-scene';
 import { parseRuby } from './ai-zemi-map-skills';
@@ -18,7 +18,9 @@ import {
   orbitSpeed, planetsCleared, skyRotation, starsCleared, sunSideAsSeen, toSky, type MoonTarget, type Planet,
   type StarsProgress,
 } from './ai-zemi-space-model';
-import { paintMoonStill, paintPlanetsStill, paintStarsStill } from './ai-zemi-space-still';
+import { createSkyPane, type SkyMoment } from './ai-zemi-space-sky';
+import { hourInJapan, moonAngle, siderealHours, todayInJapan } from './ai-zemi-sky-almanac';
+import { paintMoonStill, paintPlanetsStill, paintSkyStill, paintStarsStill } from './ai-zemi-space-still';
 
 export type SpaceActivity = 'moon-phase' | 'stars' | 'planets';
 
@@ -28,7 +30,7 @@ export interface SpaceTripDeps {
   record: (activity: SpaceActivity) => boolean;
 }
 
-type Mode = 'planets' | 'moon' | 'stars';
+type Mode = 'planets' | 'moon' | 'stars' | 'sky';
 type Dest = Planet['id'] | 'sun' | 'comet';
 
 const POPUP_NAME = 'az-space-trip';
@@ -274,6 +276,7 @@ export function initSpaceTrip(deps: SpaceTripDeps): void {
   let unitLine: LineHandle | null = null;
   let moonOrbitLine: LineHandle | null = null;
   let sunRays: LineHandle | null = null;
+  let dayCircle: LineHandle | null = null;
   const constellationLines = new Map<string, LineHandle>();
   let beltHandle: PointHandle | null = null;
   let exhaustHandle: PointHandle | null = null;
@@ -318,6 +321,10 @@ export function initSpaceTrip(deps: SpaceTripDeps): void {
       }
       constellationLines.set(c.id, r.uploadLines(pos, dash));
     }
+    // The sun's daily circle: a ring around the pole, moved along the axis and resized for each day.
+    const ring: number[] = [];
+    for (let i = 0; i < 180; i += 1) for (const a of [i, i + 1]) ring.push(Math.cos((a * Math.PI) / 90), Math.sin((a * Math.PI) / 90), 0);
+    dayCircle = r.uploadLines(ring, ring.filter((_, i) => i % 3 === 0).map((_, i) => Math.ceil(i / 2) * 2));
     const rnd = seeded(77);
     const belt: number[] = [];
     for (let i = 0; i < 900; i += 1) {
@@ -557,6 +564,13 @@ export function initSpaceTrip(deps: SpaceTripDeps): void {
         target, up: [0, 1, 0], fovY,
       };
     }
+    if (mode === 'sky') {
+      // Turns most of the way towards the sun, or the moon at night, and keeps the horizon in view.
+      const fovY = Math.min(1.75, Math.max(1.5, 2 * Math.atan(Math.tan(0.66) / Math.min(1, free)))) * groundCam.zoom;
+      const pitch = Math.max(0.1, Math.min(1.4, Math.max(fovY / 2 - 0.12, skyAim.alt - 0.55) + groundCam.pitch));
+      const az = skyAim.az + groundCam.yaw;
+      return { eye: [0, 0, 0], target: [Math.sin(az) * Math.cos(pitch), Math.sin(pitch), Math.cos(az) * Math.cos(pitch)], up: [0, 1, 0], fovY };
+    }
     if (mode === 'stars') {
       const fovY = Math.min(1.75, Math.max(1.42, 2 * Math.atan(Math.tan(0.62) / Math.min(1, free)))) * groundCam.zoom;
       // Keep the houses and trees on the horizon in view at the bottom.
@@ -602,6 +616,16 @@ export function initSpaceTrip(deps: SpaceTripDeps): void {
     return orbitCamera(planets.at, simTime);
   }
 
+  // Where the 今日の空 camera looks: radians from south, east positive, and height.
+  const skyAim = { az: 0, alt: 0.5 };
+  function aimSky(ease: number) {
+    const { sun, moon: m } = skyPane.moment();
+    const at = sun.alt > -8 ? sun : m.alt > 0 ? m : null;
+    const az = at ? Math.max(-2.2, Math.min(2.2, ((180 - at.az) * Math.PI) / 180 * 0.8)) : 0;
+    skyAim.az += (az - skyAim.az) * ease;
+    skyAim.alt += (((at?.alt ?? 30) * Math.PI) / 180 - skyAim.alt) * ease;
+  }
+
   /** Share of the view's width covered by the side panel on wide screens (it floats over the 3D view). */
   let panelShift = 0;
   const panelEl = root.querySelector<HTMLElement>('.az-space-panel')!;
@@ -611,8 +635,8 @@ export function initSpaceTrip(deps: SpaceTripDeps): void {
   }
 
   function matrices(cam: Camera, aspect: number, shift = panelShift) {
-    const far = mode === 'planets' && !planets.lineup ? 400 : mode === 'stars' ? 400 : 200;
-    const near = mode === 'stars' ? 0.1 : planets.lineup && mode === 'planets' ? 0.5 : 0.08;
+    const far = (mode === 'planets' && planets.lineup) || mode === 'moon' ? 200 : 400;
+    const near = mode === 'stars' || mode === 'sky' ? 0.1 : planets.lineup && mode === 'planets' ? 0.5 : 0.08;
     const proj = perspective(cam.fovY, aspect, near, far);
     // Move the picture left so the look-at point sits in the middle of the uncovered part.
     proj[8] = shift;
@@ -716,6 +740,8 @@ export function initSpaceTrip(deps: SpaceTripDeps): void {
       }
     } else if (mode === 'moon') {
       drawMoonScene(r, vp, viewM, cam, now, w, h, starPx);
+    } else if (mode === 'sky') {
+      drawSkyScene(r, vp, viewM, cam, now, w, h, starPx);
     } else {
       drawSolarScene(r, vp, cam, now, starPx);
     }
@@ -832,28 +858,85 @@ export function initSpaceTrip(deps: SpaceTripDeps): void {
     placeLabel('moon-earth', '地球', vp, [0, -1.6, 0.9], { className: 'az-space-label--planet' });
     placeLabel('moon-moon', '月', vp, add(mp, [0, 0.7, 0]), { className: 'az-space-label--planet az-space-label--moon' });
 
-    // Inset: the Moon as seen from Japan, framed by the HTML box.
+    drawInset(r, moon.theta, { vp, view: viewM, cam, h, w }, now, starPx);
+  }
+
+  /** The Moon as seen from Japan, framed by the HTML box. */
+  function drawInset(r: SpaceRenderer, theta: number, main: { vp: Mat4; view: Mat4; cam: Camera; w: number; h: number }, now: number, starPx: number) {
     const box = inset.getBoundingClientRect();
     const cv = canvas.getBoundingClientRect();
-    if (!inset.hidden && box.width > 10) {
-      const k = w / Math.max(1, cv.width);
-      const rect: [number, number, number, number] = [
-        Math.round((box.left - cv.left) * k), Math.round((cv.bottom - box.bottom) * k),
-        Math.round(box.width * k), Math.round(box.height * k),
-      ];
-      r.viewport(rect);
-      r.clear([0.01, 0.02, 0.06]);
-      const toMoon = normalize(mp);
-      const eye = scale(toMoon, 1.02);
-      const icam: Camera = { eye, target: mp, up: [0, 1, 0], fovY: 0.3 };
-      const im = matrices(icam, rect[2] / Math.max(1, rect[3]), 0);
-      r.setCamera(im.vp, im.view, eye, rect[3], icam.fovY);
-      r.drawStars(starsHandle!, SKY_FIXED, now * 0.001, 0.8, 0, starPx);
-      r.drawGlow(sunDir, 0.06, [1, 0.75, 0.35], 0.8, t, true);
-      r.drawBody('moon', placement(mp, MOON_RADIUS, thetaRad + Math.PI), mp, MOON_RADIUS, sunDir, t);
-      r.viewport();
-      r.setCamera(vp, viewM, cam.eye, h, cam.fovY);
+    if (inset.hidden || box.width <= 10) return;
+    const sunDir: Vec3 = [1, 0, 0], mp = moonPosition(theta, MOON_ORBIT);
+    const k = main.w / Math.max(1, cv.width);
+    const rect: [number, number, number, number] = [
+      Math.round((box.left - cv.left) * k), Math.round((cv.bottom - box.bottom) * k),
+      Math.round(box.width * k), Math.round(box.height * k),
+    ];
+    r.viewport(rect);
+    r.clear([0.01, 0.02, 0.06]);
+    const eye = scale(normalize(mp), 1.02);
+    const icam: Camera = { eye, target: mp, up: [0, 1, 0], fovY: 0.3 };
+    const im = matrices(icam, rect[2] / Math.max(1, rect[3]), 0);
+    r.setCamera(im.vp, im.view, eye, rect[3], icam.fovY);
+    r.drawStars(starsHandle!, SKY_FIXED, now * 0.001, 0.8, 0, starPx);
+    r.drawGlow(sunDir, 0.06, [1, 0.75, 0.35], 0.8, simTime, true);
+    r.drawBody('moon', placement(mp, MOON_RADIUS, (theta * Math.PI) / 180 + Math.PI), mp, MOON_RADIUS, sunDir, simTime);
+    r.viewport();
+    r.setCamera(main.vp, main.view, main.cam.eye, main.h, main.cam.fovY);
+  }
+
+  /** The ground in the light of the hour, with the sun's path of the day and of the longest and shortest day. */
+  function drawSkyScene(r: SpaceRenderer, vp: Mat4, viewM: Mat4, cam: Camera, now: number, w: number, h: number, starPx: number) {
+    const { sun, moon: m, city, day, hour, declination, moonAngle: theta } = skyPane.moment();
+    const ramp = (from: number, to: number) => smootherstep((sun.alt - from) / (to - from));
+    const dusk = ramp(-14, -4), light = ramp(-5, 11);
+    const blend = (night: Vec3, low: Vec3, high: Vec3): Vec3 => [0, 1, 2]
+      .map((i) => (night[i] * (1 - dusk) + low[i] * dusk) * (1 - light) + high[i] * light) as Vec3;
+    r.clear([0.01, 0.015, 0.04]);
+    r.drawSkyGradient(blend([0.09, 0.11, 0.2], [0.85, 0.42, 0.2], [0.5, 0.72, 0.92]), blend([0.005, 0.008, 0.03], [0.07, 0.11, 0.3], [0.09, 0.28, 0.66]));
+    const turned = skyRotation(siderealHours(day, hour, city), city.lat);
+    if (dusk < 1) r.drawStars(starsHandle!, mat3To4(turned), now * 0.001, 1.1 * (1 - dusk), reduced ? 0 : 0.18, starPx);
+    const FAR = 100, axis: Vec3 = [turned[6], turned[7], turned[8]];
+    const circle = (dec: number) => {
+      const c = Math.cos((dec * Math.PI) / 180) * FAR, d = Math.sin((dec * Math.PI) / 180) * FAR;
+      return new Float32Array([turned[0] * c, turned[1] * c, turned[2] * c, 0, turned[3] * c, turned[4] * c, turned[5] * c, 0,
+        axis[0], axis[1], axis[2], 0, axis[0] * d, axis[1] * d, axis[2] * d, 1]);
+    };
+    r.drawLines(dayCircle!, circle(23.44), [1, 0.45, 0.35, 0.75], 1.2);
+    r.drawLines(dayCircle!, circle(-23.44), [0.55, 0.8, 1, 0.75], 1.2);
+    r.drawLines(dayCircle!, circle(declination), [1, 0.92, 0.45, 0.95], 0);
+    const sunAtSky = scale(sun.dir, 95), moonAtSky = scale(m.dir, 92);
+    if (m.alt > -3) {
+      r.drawBody('moon', placement(moonAtSky, 2.6, 0), moonAtSky, 2.6, sun.dir, simTime);
+      if (light < 1) r.drawGlow(moonAtSky, 5, scale([0.2, 0.2, 0.25], 1 - light), 0, simTime);
+      placeLabel('sky-moon', '月', vp, moonAtSky, { className: 'az-space-label--planet', dy: -26 });
     }
+    if (sun.alt > -3) {
+      r.drawBody('sun', placement(sunAtSky, 3, simTime * 0.03), sunAtSky, 3, [0, 1, 0], simTime);
+      r.drawGlow(sunAtSky, 14, [1, 0.62, 0.25], 0.7, simTime);
+      placeLabel('sky-sun', '太陽', vp, sunAtSky, { className: 'az-space-label--planet', dy: -34 });
+    }
+    const low = normalize([sun.dir[0], Math.max(0.12, sun.dir[1]), sun.dir[2]]), night = normalize([-0.3, 0.6, -0.5]);
+    const dir = dusk > 0.4 ? low : night;
+    r.drawMesh(groundMesh!, placement([0, 0, 0], 1), {
+      dir, color: blend([0.25, 0.27, 0.35], [1.6, 0.9, 0.6], [2.3, 2.2, 1.9]), ambient: blend([0.45, 0.5, 0.65], [0.8, 0.7, 0.8], [1.5, 1.7, 1.8]), rim: [0.02, 0.03, 0.06],
+    });
+    const landed = placement([Math.sin(skyAim.az) * 7.5 - Math.cos(skyAim.az) * 0.9, -1.3, Math.cos(skyAim.az) * 7.5 + Math.sin(skyAim.az) * 0.9], 0.8, skyAim.az + 2.5);
+    r.drawMesh(crewMesh!, landed, {
+      dir, color: blend([0.5, 0.52, 0.65], [0.95, 0.7, 0.55], [1.05, 1, 0.92]), ambient: blend([0.3, 0.32, 0.45], [0.4, 0.38, 0.45], [0.5, 0.55, 0.62]), rim: [0.1, 0.12, 0.2],
+    });
+    drawDomes(r, landed, dir);
+    for (const [id, text, v] of [['east', '東', [60, 0.4, 0]], ['west', '西', [-60, 0.4, 0]], ['south', '南', [0, 0.4, 60]], ['north', '北', [0, 0.4, -60]]] as Array<[string, string, Vec3]>) {
+      placeLabel(`dir-${id}`, text, vp, v, { className: 'az-space-label--dir' });
+    }
+    // The names sit where each path crosses the south.
+    const highest = (dec: number): Vec3 => {
+      const a = ((90 - city.lat + dec) * Math.PI) / 180;
+      return [0, Math.sin(a) * 90, Math.cos(a) * 90];
+    };
+    placeLabel('sky-summer', '夏至の通り道', vp, highest(23.44), { className: 'az-space-label--star az-space-label--betelgeuse', dy: 28 });
+    placeLabel('sky-winter', '冬至の通り道', vp, highest(-23.44), { className: 'az-space-label--star az-space-label--rigel', dy: 28 });
+    drawInset(r, theta, { vp, view: viewM, cam, h, w }, now, starPx);
   }
 
   // ---------- loop ----------
@@ -868,7 +951,7 @@ export function initSpaceTrip(deps: SpaceTripDeps): void {
   }
   document.addEventListener('visibilitychange', () => { if (!document.hidden) { last = performance.now(); invalidate(); } });
 
-  const animating = () => !reduced || Boolean(flight) || stars.playing;
+  const animating = () => !reduced || Boolean(flight) || stars.playing || skyPane.playing();
 
   function invalidate() {
     if (still) { paintStill(); return; }
@@ -913,6 +996,10 @@ export function initSpaceTrip(deps: SpaceTripDeps): void {
       if (stars.clock >= CLOCK_RANGE.max) { stars.playing = false; announceStars(true); }
       syncStarsUi(false);
     }
+    if (mode === 'sky') {
+      skyPane.step(dt);
+      aimSky(reduced ? 1 : Math.min(1, dt * 4));
+    }
     if (mode !== 'planets') return;
     let rate = 18;
     if (flight) {
@@ -945,6 +1032,7 @@ export function initSpaceTrip(deps: SpaceTripDeps): void {
     canvas.replaceWith(fresh);
     canvas = fresh;
     labelLayer.hidden = true;
+    hint.hidden = true;
     inset.hidden = true;
     $('[data-az-space-still]').hidden = false;
     root.querySelector<HTMLElement>('.az-space-cam')!.hidden = true;
@@ -957,6 +1045,7 @@ export function initSpaceTrip(deps: SpaceTripDeps): void {
     measurePanel();
     const free = 1 - panelShift;
     if (mode === 'moon') paintMoonStill(canvas, moon.theta, free);
+    else if (mode === 'sky') paintSkyStill(canvas, skyPane.moment(), free);
     else if (mode === 'stars') {
       paintStarsStill(canvas, {
         free,
@@ -973,6 +1062,7 @@ export function initSpaceTrip(deps: SpaceTripDeps): void {
 
   // ---------- describing the scene ----------
   function describe(): string {
+    if (mode === 'sky') return skyPane.describe();
     if (mode === 'moon') {
       const ph = moonPhase(moon.theta);
       return `宇宙の上から見た地球と月。太陽は右がわ。月は地球のまわりの${moon.theta}度の位置。地球から見ると${plain(ph.name)}。`;
@@ -1163,13 +1253,15 @@ export function initSpaceTrip(deps: SpaceTripDeps): void {
     planets: 'ドラッグで回す・ピンチやホイールで近づく・惑星の名前をタップすると飛んでいくよ',
     moon: '月をドラッグして、地球のまわりを動かそう（矢印キーでも動くよ）',
     stars: 'ドラッグで空を見回そう。時間をすすめて、星の動きを見てみよう',
+    sky: '黄色い線が、その日の太陽の通り道。日付や時刻を動かしてみよう',
   };
 
   // The hint pill moves out of the way of star names once the child starts using the view.
   let hintTimer = 0;
   function showHint(text: string) {
     hint.textContent = text;
-    hint.hidden = false;
+    // The still picture has its own notice in this place.
+    hint.hidden = still;
     window.clearTimeout(hintTimer);
     hintTimer = window.setTimeout(() => { hint.hidden = true; }, 9000);
   }
@@ -1178,6 +1270,7 @@ export function initSpaceTrip(deps: SpaceTripDeps): void {
     planets: '太陽系にもどってきたよ。行き先をえらぼう。',
     moon: '宇宙の上から、地球と月と太陽を見ているよ。月を動かして、地球から見た形をくらべよう。',
     stars: '冬の夜の地上におりたよ。まず南の空のオリオン{座|ざ}をさがしてみよう。',
+    sky: '今日の空だよ。日付と場所をえらぶと、日の出・日の入りの時刻と月の形がわかるよ。',
   };
 
   function setMode(next: Mode, focus = true) {
@@ -1186,9 +1279,12 @@ export function initSpaceTrip(deps: SpaceTripDeps): void {
       b.setAttribute('aria-pressed', String(b.dataset.azSpaceMode === next));
     });
     root.querySelectorAll<HTMLElement>('[data-az-space-pane]').forEach((p) => { p.hidden = p.dataset.azSpacePane !== next; });
-    inset.hidden = next !== 'moon' || still;
+    inset.hidden = (next !== 'moon' && next !== 'sky') || still;
+    $('[data-az-space-inset-title]').textContent = next === 'sky' ? 'この日の月の形' : '地球（日本）から見た月';
+    $('.az-space-panel').scrollTop = 0;
     showHint(HINTS[next]);
     if (stars.playing && next !== 'stars') stars.playing = false;
+    if (skyPane.playing() && next !== 'sky') skyPane.stop();
     labels.forEach((el) => { el.hidden = true; });
     if (focus) {
       root.querySelector<HTMLElement>(`[data-az-space-pane="${next}"] h2`)?.focus({ preventScroll: true });
@@ -1197,6 +1293,8 @@ export function initSpaceTrip(deps: SpaceTripDeps): void {
     canvas.setAttribute('aria-label', describe());
     if (next === 'moon') syncMoonUi();
     if (next === 'stars') syncStarsUi(true);
+    if (next === 'sky') { Object.assign(groundCam, { yaw: 0, pitch: 0, zoom: 1 }); skyPane.sync(); aimSky(1); syncSkyInset(); }
+    if (next === 'stars') Object.assign(groundCam, { yaw: 0, pitch: 0, zoom: 1 });
     invalidate();
   }
   root.querySelectorAll<HTMLButtonElement>('[data-az-space-mode]').forEach((b) => {
@@ -1239,10 +1337,15 @@ export function initSpaceTrip(deps: SpaceTripDeps): void {
   const visitsEl = $('[data-az-space-visits]');
   const quizEl = $('[data-az-space-quiz]');
   const lineupBox = $<HTMLInputElement>('[data-az-space-lineup]');
+  const quizJump = $<HTMLButtonElement>('[data-az-space-quiz-jump]');
+  quizJump.addEventListener('click', () => {
+    quizEl.scrollIntoView({ block: 'nearest', behavior: reduced ? 'auto' : 'smooth' });
+    quizEl.querySelector<HTMLElement>('button')?.focus({ preventScroll: true });
+  });
   const DESTS: Array<{ id: Dest; label: string }> = [
-    { id: 'sun', label: '☀️ 太陽' },
-    ...PLANETS.map((p) => ({ id: p.id as Dest, label: `${p.order}. ${p.name}` })),
-    { id: 'comet', label: '☄️ すい星' },
+    { id: 'sun', label: '太陽' },
+    ...PLANETS.map((p) => ({ id: p.id as Dest, label: p.name })),
+    { id: 'comet', label: 'すい星' },
   ];
   const destButtons = new Map<Dest, HTMLButtonElement>();
   for (const d of DESTS) {
@@ -1323,6 +1426,7 @@ export function initSpaceTrip(deps: SpaceTripDeps): void {
       ? `{惑星|わくせい}を${n}つたずねたよ。クイズにちょうせんしよう！`
       : `たずねた{惑星|わくせい}：${n} / ${PLANET_VISITS_TO_CLEAR}`);
     quizEl.hidden = n < PLANET_VISITS_TO_CLEAR;
+    quizJump.hidden = quizEl.hidden || planets.quizIndex >= PLANET_QUIZ.length;
     if (!quizEl.hidden && !quizEl.childElementCount) renderQuiz();
   }
 
@@ -1330,6 +1434,7 @@ export function initSpaceTrip(deps: SpaceTripDeps): void {
     quizEl.textContent = '';
     if (planets.quizIndex >= PLANET_QUIZ.length) {
       quizEl.append(rich('p', '✨ クイズ全問クリア！'));
+      quizJump.hidden = true;
       return;
     }
     const q = PLANET_QUIZ[planets.quizIndex];
@@ -1464,6 +1569,26 @@ export function initSpaceTrip(deps: SpaceTripDeps): void {
     b.addEventListener('click', () => setMoon(moon.theta + Number(b.dataset.azSpaceMoonStep) * 15, true));
   });
 
+  $('[data-az-space-moon-today]').addEventListener('click', () => {
+    const today = todayInJapan();
+    setMoon(moonAngle(today, hourInJapan()), false);
+    say(`今日（${today.month}月${today.day}日）の月は${moonPhase(moon.theta).name}だよ。「今日の空」で、ほかの日の月も見られるよ。`);
+  });
+
+  // ---------- sky pane ----------
+  const skyPane = createSkyPane(root, {
+    rich: setRich, say,
+    changed: () => {
+      if (mode !== 'sky') return;
+      syncSkyInset();
+      canvas.setAttribute('aria-label', describe());
+      invalidate();
+    },
+  });
+  function syncSkyInset() {
+    setRich(insetPhase, skyPane.moonName(skyPane.moment().moonAngle));
+  }
+
   // ---------- stars pane ----------
   const timeRange = $<HTMLInputElement>('[data-az-space-time]');
   const clockOut = $('[data-az-space-clock]');
@@ -1475,7 +1600,7 @@ export function initSpaceTrip(deps: SpaceTripDeps): void {
   function syncStarsUi(full: boolean) {
     timeRange.value = String(Math.round(stars.clock * 2) / 2);
     setRich(clockOut, clockLabel(Math.floor(stars.clock * 2 + 1e-6) / 2));
-    playBtn.textContent = stars.playing ? '⏸ 止める' : '▶ 時間をはやおくり';
+    playBtn.textContent = stars.playing ? '⏸ 止める' : '▶ はやおくり';
     if (!full) return;
     root.querySelectorAll<HTMLButtonElement>('[data-az-space-look]').forEach((b) => {
       b.setAttribute('aria-pressed', String(b.dataset.azSpaceLook === stars.view));
