@@ -109,9 +109,9 @@ export async function startLab(root: HTMLElement, world: World): Promise<void> {
     const { opening } = info, shift = wide.matches ? info.camera.shift ?? 0 : 0;
     const at = focus ? placeNow(focus) : undefined;
     if (!opened && opening && at) {
-      // せまい画面では、文字の上に主役がくるように、見る点を下げる。
+      // せまい画面では、文字の上に主役がくるように、見る点を下げる。水面や地面の下にもぐらないように、そのぶん高い所から見る。
       const low = wide.matches ? 0 : opening.distance * 0.2;
-      return { target: [at.at[0], at.at[1] - low, at.at[2]], yaw: opening.yaw, pitch: opening.pitch, distance: opening.distance, shift: wide.matches ? opening.shift : 0 };
+      return { target: [at.at[0], at.at[1] - low, at.at[2]], yaw: opening.yaw, pitch: opening.pitch + (wide.matches ? 0 : 0.2), distance: opening.distance, shift: wide.matches ? opening.shift : 0 };
     }
     // 光の当たっている側が見える向きから寄る。
     if (at) return { target: at.at, yaw: Math.hypot(at.at[0], at.at[2]) > 0.01 ? Math.atan2(-at.at[0], -at.at[2]) + 0.8 : from.yaw, pitch: 0.24, distance: at.size * (at.wide ?? 5.2), shift };
