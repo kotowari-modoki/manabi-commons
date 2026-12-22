@@ -1,5 +1,5 @@
-// ABOUTME: 気体の実験室が使う、二次元の理想気体モデルです。CPU版の計算と、GPU版の答え合わせの基準になります。
-// ABOUTME: 画面やボタンのことは知らず、条件・粒・かべに伝わった力積・理論値だけをあつかいます。
+// ABOUTME: 分子の世界が使う、立体の理想気体モデルです。CPU版の計算と、GPU版の答え合わせの基準になります。
+// ABOUTME: 画面やボタンのことは知らず、条件・粒・壁に伝わった力積・理論値だけをあつかいます。
 
 /** 速さの決め方。maxwell は熱平衡の分布、single はどの粒も同じ速さ（向きだけばらばら） */
 export type Distribution = 'maxwell' | 'single';
@@ -17,30 +17,31 @@ export interface Conditions {
 /** 計算に使う、モデルの長さ・速さに直した条件 */
 export interface GasConditions extends Conditions {
   width: number;
-  height: number;
+  /** 高さと奥行きは、いつも1 */
+  area: { x: number; y: number; z: number };
   /** 速度の一方向の成分のばらつき（標準偏差）。粒の質量を1とする */
   speed: number;
 }
 
 /**
- * 粒の状態。state は一粒あたり [x, y, vx, vy] の4つ。
- * 位置は入れ物のはばと高さを1とした割合、速度は thermal speed を1とした値で持つ。
+ * 粒の状態。一粒あたり4つずつの数を持つ。
+ * place は [x, y, z, 壁に当たってからの秒]。位置は入れ物の横はば・高さ・奥行きを1とした割合。
+ * motion は [vx, vy, vz, 0]。速度は thermal speed を1とした値。
+ * marks は、最後に壁へ当たった場所 [x, y, z, 壁の向き 0〜2]。
  * 温度や大きさを変えても配列は書きかえず、条件だけを変えればよいので、くり返しても誤差がたまらない。
- * marks は、最後にかべへ当たった場所と、それからの時間 [x, y, 秒, 強さ]。
  */
 export interface Particles {
   count: number;
-  state: Float32Array;
+  place: Float32Array;
+  motion: Float32Array;
   marks: Float32Array;
 }
 
 export interface Tally {
   steps: number;
   hits: number;
-  /** 左右のかべに伝わった力積の合計 */
-  impulseX: number;
-  /** 上下のかべに伝わった力積の合計 */
-  impulseY: number;
+  /** 左右・上下・前後の壁に伝わった力積の合計 */
+  impulse: [number, number, number];
 }
 
 /** ある時間のあいだにはかった値。圧力とエネルギーは基準の条件の理論値を1とする */
@@ -63,7 +64,7 @@ export const DT = 1 / 120;
 /** 基準の温度での、速度の一方向の成分のばらつき（入れ物の高さ／秒） */
 export const THERMAL_SPEED = 0.35;
 /** 高さを1としたときの、基準の大きさでの横はば */
-export const BASE_WIDTH = 1.1;
+export const BASE_WIDTH = 1.5;
 /** 印が消えるまでの時間（秒） */
 export const MARK_SECONDS = 0.35;
 /** まだ当たっていない粒の印に入れておく、十分に古い時間 */
@@ -80,7 +81,7 @@ export function gasConditions(c: Conditions): GasConditions {
   return {
     ...c,
     width: BASE_WIDTH * c.volume,
-    height: 1,
+    area: { x: 1, y: BASE_WIDTH * c.volume, z: BASE_WIDTH * c.volume },
     speed: THERMAL_SPEED * Math.sqrt(c.temperature / BASE.temperature),
   };
 }
@@ -99,94 +100,105 @@ export function randomFrom(seed: number): () => number {
 
 /**
  * 位置は一様に、速度は正規分布（マクスウェル分布）から決める。single では速さをそろえ、向きだけを一様にする。
- * そのあと全部の粒に同じ倍率をかけ、二乗平均をちょうど2（一方向あたり1）にそろえる。
+ * そのあと全部の粒に同じ倍率をかけ、二乗平均をちょうど3（一方向あたり1）にそろえる。
  * これで粒が少なくても「平均の運動エネルギー ＝ 温度で決まる値」がぴったり成り立つ。
  */
 export function createParticles(count: number, seed: number, distribution: Distribution = 'maxwell'): Particles {
   const random = randomFrom(seed);
-  const state = new Float32Array(count * 4);
-  const marks = new Float32Array(count * 4);
+  const normal = () => Math.sqrt(-2 * Math.log(1 - random())) * Math.cos(2 * Math.PI * random());
+  const place = new Float32Array(count * 4), motion = new Float32Array(count * 4), marks = new Float32Array(count * 4);
   let sum = 0;
   for (let i = 0; i < count; i++) {
-    const draw = random();
-    const radius = distribution === 'single' ? Math.SQRT2 : Math.sqrt(-2 * Math.log(1 - draw));
-    const angle = 2 * Math.PI * random();
-    const vx = radius * Math.cos(angle);
-    const vy = radius * Math.sin(angle);
-    state.set([random(), random(), vx, vy], i * 4);
-    marks[i * 4 + 2] = MARK_NEVER;
-    sum += vx * vx + vy * vy;
+    const v = [normal(), normal(), normal()];
+    if (distribution === 'single') {
+      const scale = Math.sqrt(3) / Math.hypot(...v);
+      v.forEach((_, k) => { v[k] *= scale; });
+    }
+    place.set([random(), random(), random(), MARK_NEVER], i * 4);
+    motion.set(v, i * 4);
+    sum += v[0] ** 2 + v[1] ** 2 + v[2] ** 2;
   }
-  const scale = Math.sqrt((2 * count) / sum);
-  for (let i = 0; i < count; i++) {
-    state[i * 4 + 2] *= scale;
-    state[i * 4 + 3] *= scale;
-  }
-  return { count, state, marks };
+  const scale = Math.sqrt((3 * count) / sum);
+  for (let i = 0; i < motion.length; i++) motion[i] *= scale;
+  return { count, place, motion, marks };
 }
 
-export const emptyTally = (): Tally => ({ steps: 0, hits: 0, impulseX: 0, impulseY: 0 });
+export const emptyTally = (): Tally => ({ steps: 0, hits: 0, impulse: [0, 0, 0] });
 
 /**
- * 粒を steps 回進め、かべに伝わった力積を tally に足す。粒どうしの衝突は計算しない。
- * WGSL 版（gas-webgpu.ts の step）と同じ順序の計算にしてある。片方を変えるときは両方を変える。
+ * 粒を steps 回進め、壁に伝わった力積を tally に足す。粒どうしの衝突は計算しない。
+ * WGSL 版（webgpu.ts の step）と同じ順序の計算にしてある。片方を変えるときは両方を変える。
  */
 export function stepParticles(p: Particles, c: GasConditions, steps: number, tally: Tally): void {
-  const { state, marks, count } = p;
-  const dx = (c.speed * DT) / c.width;
-  const dy = (c.speed * DT) / c.height;
+  const { place, motion, marks, count } = p;
   const { speed } = c;
-  let hits = 0, impulseX = 0, impulseY = 0;
+  const dx = (speed * DT) / c.width, dy = speed * DT;
+  let hits = 0, ix = 0, iy = 0, iz = 0;
   for (let i = 0; i < count; i++) {
     const o = i * 4;
-    let x = state[o], y = state[o + 1], vx = state[o + 2], vy = state[o + 3], age = marks[o + 2];
+    let x = place[o], y = place[o + 1], z = place[o + 2], age = place[o + 3];
+    let vx = motion[o], vy = motion[o + 1], vz = motion[o + 2];
     for (let s = 0; s < steps; s++) {
       age += DT;
       x = fround(x + vx * dx);
       y = fround(y + vy * dy);
+      z = fround(z + vz * dy);
       if (x < 0 || x > 1) {
         x = x < 0 ? -x : 2 - x;
         vx = -vx;
-        impulseX += 2 * abs(vx) * speed;
+        ix += 2 * abs(vx) * speed;
         hits++;
-        marks[o] = x < 0.5 ? 0 : 1; marks[o + 1] = y; marks[o + 3] = abs(vx) * speed; age = 0;
+        marks[o] = x < 0.5 ? 0 : 1; marks[o + 1] = y; marks[o + 2] = z; marks[o + 3] = 0; age = 0;
       }
       if (y < 0 || y > 1) {
         y = y < 0 ? -y : 2 - y;
         vy = -vy;
-        impulseY += 2 * abs(vy) * speed;
+        iy += 2 * abs(vy) * speed;
         hits++;
-        marks[o] = x; marks[o + 1] = y < 0.5 ? 0 : 1; marks[o + 3] = abs(vy) * speed; age = 0;
+        marks[o] = x; marks[o + 1] = y < 0.5 ? 0 : 1; marks[o + 2] = z; marks[o + 3] = 1; age = 0;
+      }
+      if (z < 0 || z > 1) {
+        z = z < 0 ? -z : 2 - z;
+        vz = -vz;
+        iz += 2 * abs(vz) * speed;
+        hits++;
+        marks[o] = x; marks[o + 1] = y; marks[o + 2] = z < 0.5 ? 0 : 1; marks[o + 3] = 2; age = 0;
       }
     }
-    state[o] = x; state[o + 1] = y; state[o + 2] = vx; state[o + 3] = vy; marks[o + 2] = age;
+    place[o] = x; place[o + 1] = y; place[o + 2] = z; place[o + 3] = age;
+    motion[o] = vx; motion[o + 1] = vy; motion[o + 2] = vz;
   }
-  tally.hits += hits;
-  tally.impulseX += impulseX;
-  tally.impulseY += impulseY;
   tally.steps += steps;
+  tally.hits += hits;
+  tally.impulse[0] += ix;
+  tally.impulse[1] += iy;
+  tally.impulse[2] += iz;
 }
 
 /** 速度の二乗平均（thermal speed を1とした値）。粒の状態から実際に計算する */
-export function meanSquareSpeed(p: Particles): number {
+export function meanSquareSpeed({ motion, count }: Particles): number {
   let sum = 0;
-  for (let i = 0; i < p.count; i++) sum += p.state[i * 4 + 2] ** 2 + p.state[i * 4 + 3] ** 2;
-  return sum / p.count;
+  for (let i = 0; i < count; i++) sum += motion[i * 4] ** 2 + motion[i * 4 + 1] ** 2 + motion[i * 4 + 2] ** 2;
+  return sum / count;
 }
 
 /** 粒の状態から、速さの分布を数える */
 export function speedHistogram(p: Particles): Uint32Array {
   const bins = new Uint32Array(SPEED_BINS);
   for (let i = 0; i < p.count; i++) {
-    const v = sqrt(p.state[i * 4 + 2] ** 2 + p.state[i * 4 + 3] ** 2);
+    const v = sqrt(p.motion[i * 4] ** 2 + p.motion[i * 4 + 1] ** 2 + p.motion[i * 4 + 2] ** 2);
     bins[Math.min(SPEED_BINS - 1, Math.floor(v / SPEED_BIN_WIDTH))]++;
   }
   return bins;
 }
 
-/** 二次元のマクスウェル分布で、速さが区間 [from, to) に入る割合（thermal speed を1とした値） */
+/** 三次元のマクスウェル分布の、速さ v での密度（thermal speed を1とした値） */
+export const maxwellDensity = (v: number) => Math.sqrt(2 / Math.PI) * v * v * Math.exp((-v * v) / 2);
+
+/** 速さが区間 [from, to] に入る割合。シンプソンの公式で積分する */
 export function maxwellShare(from: number, to: number): number {
-  return Math.exp(-(from ** 2) / 2) - Math.exp(-(to ** 2) / 2);
+  const middle = (from + to) / 2;
+  return ((to - from) / 6) * (maxwellDensity(from) + 4 * maxwellDensity(middle) + maxwellDensity(to));
 }
 
 /**
@@ -195,17 +207,15 @@ export function maxwellShare(from: number, to: number): number {
  */
 export function pressureSpread(c: GasConditions, seconds: number): number {
   const single = c.distribution === 'single';
-  // 単位の長さ・時間あたりに壁へ来る粒の割合と、壁へ来る粒の法線方向の速さの <v²>/<v>²
-  const flux = single ? Math.SQRT2 / Math.PI : 1 / Math.sqrt(2 * Math.PI);
-  const ratio = single ? 32 / (3 * Math.PI ** 2) : 4 / Math.PI;
-  const rate = (c.count / (c.width * c.height)) * c.speed * flux * seconds;
-  return Math.sqrt((ratio / 4) * (1 / (rate * 2 * c.height) + 1 / (rate * 2 * c.width)));
+  // 単位の面積・時間あたりに壁へ来る粒の割合と、壁へ来る粒の法線方向の速さの <v²>/<v>²
+  const flux = single ? Math.sqrt(3) / 4 : 1 / Math.sqrt(2 * Math.PI);
+  const ratio = single ? 9 / 8 : 4 / Math.PI;
+  const rate = (c.count / c.width) * c.speed * flux * seconds;
+  return Math.sqrt((ratio / 9) * (1 / (2 * c.area.x) + 1 / (2 * c.area.y) + 1 / (2 * c.area.z)) / rate);
 }
 
-/** 二次元の理想気体の圧力 P = N kT / A（kT = 質量 × speed²） */
-function idealPressure(c: GasConditions): number {
-  return (c.count * c.speed * c.speed) / (c.width * c.height);
-}
+/** 理想気体の圧力 P = N kT / V（kT = 質量 × speed²） */
+const idealPressure = (c: GasConditions) => (c.count * c.speed * c.speed) / c.width;
 
 const BASE_PRESSURE = idealPressure(gasConditions(BASE));
 
@@ -215,19 +225,19 @@ export function theoryPressure(c: Conditions): number {
 }
 
 /**
- * 力積の合計から圧力を求める。圧力 ＝ 力積 ÷（時間 × かべの長さ）。
- * 左右のかべと上下のかべで別々に求めて、平均する。理論値は使わない。
+ * 力積の合計から圧力を求める。圧力 ＝ 力積 ÷（時間 × 壁の面積）。
+ * 左右・上下・前後の壁で別々に求めて、平均する。理論値は使わない。
  */
 export function sampleFromTally(tally: Tally, c: GasConditions, meanSquare: number, histogram = new Uint32Array(SPEED_BINS)): Sample {
   const seconds = tally.steps * DT;
-  const horizontal = tally.impulseX / (seconds * 2 * c.height);
-  const vertical = tally.impulseY / (seconds * 2 * c.width);
+  const [x, y, z] = tally.impulse;
+  const pressure = (x / c.area.x + y / c.area.y + z / c.area.z) / (3 * 2 * seconds);
   return {
     seconds,
     hits: tally.hits,
     hitsPerSecond: tally.hits / seconds,
-    pressure: (horizontal + vertical) / 2 / BASE_PRESSURE,
-    energy: (meanSquare * c.speed * c.speed) / (2 * THERMAL_SPEED * THERMAL_SPEED),
+    pressure: pressure / BASE_PRESSURE,
+    energy: (meanSquare * c.speed * c.speed) / (3 * THERMAL_SPEED * THERMAL_SPEED),
     histogram,
   };
 }

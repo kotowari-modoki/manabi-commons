@@ -1,8 +1,8 @@
-// ABOUTME: はかった値の平均・ゆらぎ・条件が変わったときの区切り・A/B の比べ方を確かめるユニットテストです。
+// ABOUTME: はかった値の平均・ゆらぎ・条件が変わったときの区切りを確かめるユニットテストです。
 // ABOUTME: 画面を使わず、決まった値を入れて結果を確認します。
 import { describe, expect, it } from 'vitest';
-import { BASE, type Sample } from './gas-model';
-import { Observation, STEPS_PER_SAMPLE, StepClock, compareRecords, describeComparison } from './gas-observation';
+import type { Sample } from './model';
+import { Observation, STEPS_PER_SAMPLE, StepClock } from './observation';
 
 const sample = (over: Partial<Sample> = {}): Sample => ({
   seconds: 0.5, hits: 100, hitsPerSecond: 200, pressure: 1, energy: 1, histogram: new Uint32Array([1, 2]), ...over,
@@ -67,28 +67,5 @@ describe('StepClock', () => {
 
   it('長く止まっていたあとでも、一度に進みすぎない', () => {
     expect(new StepClock().advance(30, 1).reduce((a, b) => a + b.steps, 0)).toBeLessThanOrEqual(12);
-  });
-});
-
-describe('A と B の比べ方', () => {
-  const record = (over: object, pressure = 1) => ({
-    conditions: { ...BASE, ...over },
-    summary: { seconds: 5, hitsPerSecond: 100, pressure, energy: 1, spread: null, histogram: new Uint32Array(2) },
-  });
-
-  it('変えた条件が一つなら、その名前と倍率を返す', () => {
-    const c = compareRecords(record({}), record({ volume: 0.5 }, 2));
-    expect(c.changed).toEqual(['volume']);
-    expect(c.pressure).toBe(2);
-    expect(describeComparison(c)).toContain('変えたのは「大きさ」だけ');
-  });
-
-  it('二つ以上変えたときは、どちらの影響か分からないと伝える', () => {
-    const c = compareRecords(record({}), record({ volume: 0.5, temperature: 600 }, 4));
-    expect(describeComparison(c)).toContain('二つ以上');
-  });
-
-  it('同じ条件どうしなら、差はばらつきだと伝える', () => {
-    expect(describeComparison(compareRecords(record({}), record({}, 1.02)))).toContain('同じ条件');
   });
 });

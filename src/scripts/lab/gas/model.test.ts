@@ -19,7 +19,8 @@ import {
   SPEED_BINS,
   stepParticles,
   theoryPressure,
-} from './gas-model';
+  type Particles,
+} from './model';
 
 function measure(conditions: Partial<typeof BASE>, seconds: number, seed = 20261223) {
   const c = gasConditions({ ...BASE, ...conditions });
@@ -30,27 +31,28 @@ function measure(conditions: Partial<typeof BASE>, seconds: number, seed = 20261
   return sampleFromTally(tally, c, meanSquareSpeed(p));
 }
 
+function expectInside({ place, count }: Particles) {
+  for (let i = 0; i < count * 4; i++) {
+    if (i % 4 === 3) continue;
+    if (place[i] < 0 || place[i] > 1) throw new Error(`粒 ${Math.floor(i / 4)} が入れ物の外にいます: ${place[i]}`);
+  }
+}
+
 describe('初期状態', () => {
   it('同じ種なら同じ粒、ちがう種ならちがう粒になる', () => {
-    expect(createParticles(100, 7).state).toEqual(createParticles(100, 7).state);
-    expect(createParticles(100, 7).state).not.toEqual(createParticles(100, 8).state);
+    expect(createParticles(100, 7)).toEqual(createParticles(100, 7));
+    expect(createParticles(100, 7).place).not.toEqual(createParticles(100, 8).place);
   });
 
   it('粒はすべて入れ物の中から始まる', () => {
-    const { state, count } = createParticles(5000, 1);
-    for (let i = 0; i < count; i++) {
-      expect(state[i * 4]).toBeGreaterThanOrEqual(0);
-      expect(state[i * 4]).toBeLessThanOrEqual(1);
-      expect(state[i * 4 + 1]).toBeGreaterThanOrEqual(0);
-      expect(state[i * 4 + 1]).toBeLessThanOrEqual(1);
-    }
+    expectInside(createParticles(5000, 1));
   });
 
   it('速度の一方向の成分は、平均0・分散1の正規分布に従う（4次のモーメントは3）', () => {
-    const { state, count } = createParticles(50_000, 3);
+    const { motion, count } = createParticles(50_000, 3);
     let m1 = 0, m2 = 0, m4 = 0;
     for (let i = 0; i < count; i++) {
-      const v = state[i * 4 + 2];
+      const v = motion[i * 4];
       m1 += v / count; m2 += v ** 2 / count; m4 += v ** 4 / count;
     }
     expect(Math.abs(m1)).toBeLessThan(0.02);
@@ -59,7 +61,7 @@ describe('初期状態', () => {
   });
 
   it('粒が少なくても、二乗平均が温度の決まりとぴったり合うようにそろえる', () => {
-    for (const count of [2, 50, 400]) expect(meanSquareSpeed(createParticles(count, 5))).toBeCloseTo(2, 4);
+    for (const count of [2, 50, 400]) expect(meanSquareSpeed(createParticles(count, 5))).toBeCloseTo(3, 4);
   });
 });
 
@@ -71,36 +73,31 @@ describe('温度と平均の運動エネルギー', () => {
     expect(at(150)).toBeCloseTo(0.5, 4);
   });
 
-  it('かべではね返っても運動エネルギーは変わらない（600秒ぶん）', () => {
+  it('壁ではね返っても運動エネルギーは変わらない（600秒ぶん）', () => {
     const p = createParticles(400, 11);
     stepParticles(p, gasConditions(BASE), 72_000, emptyTally());
-    expect(meanSquareSpeed(p)).toBeCloseTo(2, 4);
+    expect(meanSquareSpeed(p)).toBeCloseTo(3, 4);
   });
 });
 
-describe('かべに伝わる力積', () => {
+describe('壁に伝わる力積', () => {
   it('一つの粒が往復するとき、力積と回数が手計算と合う', () => {
     const c = gasConditions({ ...BASE, count: 1 });
-    // 横向きだけに動く粒。10秒で進む道のり ÷ 横はば が、かべに当たる回数になる。
-    const p = { count: 1, state: new Float32Array([0.5, 0.5, 1, 0]), marks: new Float32Array(4) };
+    // 横向きだけに動く粒。10秒で進む道のり ÷ 横はば が、壁に当たる回数になる。
+    const p = { count: 1, place: new Float32Array([0.5, 0.5, 0.5, 0]), motion: new Float32Array([1, 0, 0, 0]), marks: new Float32Array(4) };
     const tally = emptyTally();
     stepParticles(p, c, Math.round(10 / DT), tally);
     const hits = Math.floor((10 * THERMAL_SPEED) / c.width + 0.5);
     expect(tally.hits).toBe(hits);
-    expect(tally.impulseX).toBeCloseTo(2 * THERMAL_SPEED * hits, 5);
-    expect(tally.impulseY).toBe(0);
+    expect(tally.impulse[0]).toBeCloseTo(2 * THERMAL_SPEED * hits, 5);
+    expect(tally.impulse.slice(1)).toEqual([0, 0]);
   });
 
   it('粒は極端な条件でも入れ物の外へ出ない', () => {
     const c = gasConditions({ ...BASE, temperature: TEMPERATURE.max, volume: VOLUME.min, count: 5000 });
     const p = createParticles(c.count, 13);
     stepParticles(p, c, 2400, emptyTally());
-    for (let i = 0; i < c.count; i++) {
-      expect(p.state[i * 4]).toBeGreaterThanOrEqual(0);
-      expect(p.state[i * 4]).toBeLessThanOrEqual(1);
-      expect(p.state[i * 4 + 1]).toBeGreaterThanOrEqual(0);
-      expect(p.state[i * 4 + 1]).toBeLessThanOrEqual(1);
-    }
+    expectInside(p);
   });
 });
 
@@ -136,7 +133,7 @@ describe('P・V・T の関係（はかった値と理論値）', () => {
     const values = Array.from({ length: 80 }, () => {
       const tally = emptyTally();
       stepParticles(p, c, 60, tally);
-      return sampleFromTally(tally, c, 2).pressure;
+      return sampleFromTally(tally, c, 3).pressure;
     });
     const mean = values.reduce((a, b) => a + b, 0) / values.length;
     return Math.sqrt(values.reduce((a, b) => a + (b - mean) ** 2, 0) / values.length) / mean;

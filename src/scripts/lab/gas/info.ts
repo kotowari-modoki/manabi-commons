@@ -1,23 +1,17 @@
-// ABOUTME: 気体の実験室の、レベルごとの問い・手順・予想の選択肢・ヒントをまとめます。
+// ABOUTME: 分子の世界の、問い・手順・操作・はかる値・グラフの一覧です。
 // ABOUTME: 物理モデルは全レベル共通です。ここの文章はビルド時に静的な HTML になり、JavaScript がなくても読めます。
+import type { Level, WorldInfo } from '../core/types';
 
-export type LevelId = 'junior' | 'high' | 'undergraduate' | 'graduate';
+/** 選べる粒の数。軽量版では MAX_LIGHT_COUNT までにする */
+const COUNTS = [50, 400, 4000, 40_000];
+export const MAX_COUNT = 40_000;
+export const MAX_LIGHT_COUNT = 4000;
 
-export interface Level {
-  id: LevelId;
-  label: string;
-  question: string;
-  choices: string[];
-  /** 予想・実験・観察・説明・もう一度試す、の五つ */
-  steps: string[][];
-  hints: string[];
-}
+const fixed = (digits: number) => (v: number) => v.toLocaleString('ja-JP', { minimumFractionDigits: digits, maximumFractionDigits: digits });
+const pressure = (v: number) => fixed(v >= 100 ? 0 : v >= 10 ? 1 : 2)(v);
+const percent = (v: number) => `${fixed(v < 0.1 ? 1 : 0)(v * 100)}%`;
 
-/** 選べる粒の数。軽量版では MAX_CPU_COUNT までにする */
-export const COUNTS = [50, 400, 4000, 40_000];
-export const MAX_CPU_COUNT = 4000;
-
-export const LEVELS: Level[] = [
+const levels: Level[] = [
   {
     id: 'junior',
     label: '中学生',
@@ -59,7 +53,7 @@ export const LEVELS: Level[] = [
         'ほかの大きさでも測定し、「大きさと圧力」のグラフで点の位置を見ましょう。',
       ],
       [
-        'はかった圧力は、壁が受けた力積の合計を、時間と壁の長さでわって求めています。理論値（<ruby>破線<rt>はせん</rt></ruby>）は使っていません。',
+        'はかった圧力は、壁が受けた力積の合計を、時間と壁の面積でわって求めています。理論値（<ruby>破線<rt>はせん</rt></ruby>）は使っていません。',
         '測定時間がのびると、はかった平均は理論値に近づきますか。大きさと圧力の積は、AとBで変わりましたか。',
       ],
       ['一つの粒子が壁に<ruby>与<rt>あた</rt></ruby>える力積と、壁に当たる<ruby>頻度<rt>ひんど</rt></ruby>の両方を使って、圧力が（粒子の数）×（絶対温度）÷（体積）に比例するわけを説明しましょう。'],
@@ -83,11 +77,11 @@ export const LEVELS: Level[] = [
       ],
       ['速さの分布の形、壁に当たった回数、圧力を比べましょう。AとBで変わった量と、変わらなかった量はどれですか。'],
       ['圧力を ⟨<i>v</i><sub><i>x</i></sub>²⟩ で、衝突の回数を ⟨|<i>v</i><sub><i>x</i></sub>|⟩ で表し、結果を説明しましょう。どこで等方性を使いましたか。'],
-      ['分布をもどして温度を変え、ヒストグラムの山がどう動くか調べましょう。同じ考え方を三次元に広げると、分布の形と、圧力とエネルギー密度の関係はどう変わりますか。'],
+      ['分布をもどして温度を変え、ヒストグラムの山がどう動くか調べましょう。最も多い速さ・平均の速さ・二乗平均の平方根は、それぞれ絶対温度とどう結びつきますか。'],
     ],
     hints: [
-      '法線方向の速度が <i>v<sub>x</sub></i> の粒子は、単位時間に単位長さの壁へ <i>n</i>|<i>v<sub>x</sub></i>| に比例して届き、一個あたり 2<i>m</i>|<i>v<sub>x</sub></i>| の力積を与えます。',
-      '二次元では、マクスウェル分布の速さの分布は <i>f</i>(<i>v</i>) = (<i>mv</i>/<i>kT</i>) exp(−<i>mv</i>²/2<i>kT</i>) です。圧力は、単位面積あたりの運動エネルギーに等しくなります。',
+      '法線方向の速度が <i>v<sub>x</sub></i> の粒子は、単位時間に単位面積の壁へ <i>n</i>|<i>v<sub>x</sub></i>| に比例して届き、一個あたり 2<i>m</i>|<i>v<sub>x</sub></i>| の力積を与えます。',
+      '圧力は <i>P</i> = <i>nm</i>⟨<i>v</i><sub><i>x</i></sub>²⟩ = (2/3) × 単位体積あたりの運動エネルギー、と書けます。速さの分布の形は、どこにも出てきません。',
     ],
   },
   {
@@ -107,7 +101,39 @@ export const LEVELS: Level[] = [
     ],
     hints: [
       '測定時間のあいだの衝突数を <i>M</i> とすると、力積の和の相対ゆらぎは、<i>M</i><sup>−1/2</sup> に「一回の力積の二次モーメント比」の平方根をかけた値になります。',
-      'このモデルでは、|<i>v<sub>x</sub></i>| と |<i>v<sub>y</sub></i>| が粒子ごとに保存されます。保存量が粒子数だけある系に、等重率の原理や分子カオスの仮定をそのまま当てはめられるでしょうか。',
+      'このモデルでは、|<i>v<sub>x</sub></i>|・|<i>v<sub>y</sub></i>|・|<i>v<sub>z</sub></i>| が粒子ごとに保存されます。保存量が粒子数だけある系に、等重率の原理や分子カオスの仮定をそのまま当てはめられるでしょうか。',
     ],
   },
 ];
+
+export const info: WorldInfo = {
+  id: 'gas',
+  title: '分子の世界',
+  scene: '立体の入れ物の中を、ガラス玉のような粒が飛び回り、壁ではね返っています。',
+  legend: '青い粒はおそく、だいだい色の粒は速く動いています。輪のついた粒は、通り道が線で残ります。',
+  basis: '運動エネルギーと圧力は、300 K・大きさ100%・400個のときの理論値を1としています。',
+  waiting: '条件を決めて4秒以上はかると、結果を残せます。',
+  light: `粒は${MAX_LIGHT_COUNT.toLocaleString('ja-JP')}個までです。`,
+  effect: '壁に当たった印を光らせる',
+  camera: { target: [0, 0.46, 0], yaw: 0.55, pitch: 0.24, distance: 2.75, pitchRange: [-0.05, 1.3], distanceRange: [1.2, 6], shift: 0.13 },
+  levels,
+  controls: [
+    { key: 'temperature', label: '温度', base: 300, range: { min: 150, max: 600, step: 50 }, format: (v) => `${v} K（${v - 273}℃）` },
+    { key: 'volume', label: '入れ物の大きさ', base: 100, range: { min: 50, max: 150, step: 10 }, format: (v) => `${v}%` },
+    { key: 'count', label: '粒の数', base: 400, guidedFrom: 2, options: COUNTS.map((value) => ({ value, label: `${value.toLocaleString('ja-JP')}個`, heavy: value > MAX_LIGHT_COUNT })) },
+    { key: 'distribution', label: '速さの決め方', base: 'maxwell', from: 2, options: [{ value: 'maxwell', label: 'マクスウェル分布' }, { value: 'single', label: '全部同じ速さ' }] },
+  ],
+  readings: [
+    { key: 'pressure', label: '圧力', note: '基準を1', format: pressure, main: true, ratio: true },
+    { key: 'hits', label: '壁に当たった回数', note: '1秒あたり', format: (v) => `${fixed(0)(v)}回`, main: true, ratio: true },
+    { key: 'energy', label: '平均の運動エネルギー', note: '基準を1', format: fixed(2), ratio: true },
+    { key: 'theory', label: '圧力の理論値', note: '計算で出した値', from: 1, format: pressure },
+    { key: 'spread', label: '圧力のゆらぎ', note: '0.5秒ごと・標準偏差÷平均', from: 3, format: percent, ratio: true },
+    { key: 'estimate', label: 'ゆらぎの見積もり', note: '独立な衝突とみなした値', from: 3, format: percent },
+  ],
+  charts: [
+    { id: 'pressure', title: '圧力の時間変化', keys: [{ name: '0.5秒ごと', kind: 'each' }, { name: '平均', kind: 'mean' }, { name: '条件を変えた時', kind: 'cut' }, { name: '理論値（高校生から）', kind: 'theory' }] },
+    { id: 'volume', title: '大きさと圧力', note: '粒の数と絶対温度でわった値', from: 1, keys: [{ name: 'はかった値', kind: 'now' }, { name: '理論値', kind: 'theory' }] },
+    { id: 'speed', title: '粒の速さの分布', from: 2, keys: [{ name: '数えた割合', kind: 'bar' }, { name: 'マクスウェル分布', kind: 'theory' }] },
+  ],
+};

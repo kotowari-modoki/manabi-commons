@@ -1,6 +1,6 @@
-// ABOUTME: 気体の実験で、はかった値をためて平均・ゆらぎを出し、二つの記録を比べます。
+// ABOUTME: 気体の実験で、はかった値をためて平均とゆらぎを出します。
 // ABOUTME: 画面の更新と物理の時間刻みを切りはなす時計も、ここで受け持ちます。
-import { DT, type Conditions, type Sample } from './gas-model';
+import { DT, type Sample } from './model';
 
 /** 一回の測定にまとめる計算の回数。1/120 秒 × 60 ＝ 0.5 秒 */
 export const STEPS_PER_SAMPLE = 60;
@@ -29,11 +29,6 @@ export interface Summary {
   /** 0.5秒ごとの圧力の、標準偏差 ÷ 平均。回数が足りないうちは null */
   spread: number | null;
   histogram: Uint32Array;
-}
-
-export interface GasRecord {
-  conditions: Conditions;
-  summary: Summary;
 }
 
 export class Observation {
@@ -115,37 +110,4 @@ export class StepClock {
   restartSample(): void {
     this.sinceSample = 0;
   }
-}
-
-export const CONDITION_NAMES: Record<keyof Conditions, string> = {
-  temperature: '温度',
-  volume: '大きさ',
-  count: '粒の数',
-  distribution: '速さの決め方',
-};
-
-export interface Comparison {
-  changed: (keyof Conditions)[];
-  hitsPerSecond: number;
-  energy: number;
-  pressure: number;
-}
-
-/** B が A の何倍かを求める */
-export function compareRecords(a: GasRecord, b: GasRecord): Comparison {
-  const keys = Object.keys(CONDITION_NAMES) as (keyof Conditions)[];
-  return {
-    changed: keys.filter((key) => a.conditions[key] !== b.conditions[key]),
-    hitsPerSecond: b.summary.hitsPerSecond / a.summary.hitsPerSecond,
-    energy: b.summary.energy / a.summary.energy,
-    pressure: b.summary.pressure / a.summary.pressure,
-  };
-}
-
-export function describeComparison({ changed }: Comparison): string {
-  if (changed.length === 0) return 'AとBは同じ条件です。値の差は、測定のたびに出るばらつきです。';
-  const names = changed.map((key) => `「${CONDITION_NAMES[key]}」`).join('と');
-  return changed.length === 1
-    ? `変えたのは${names}だけです。値のちがいを、この条件と結びつけて考えられます。`
-    : `${names}の二つ以上が変わっています。どちらの影響かを確かめるには、一つだけ変えて比べましょう。`;
 }
