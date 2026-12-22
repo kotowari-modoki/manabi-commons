@@ -1,6 +1,8 @@
 ---
 // ABOUTME: Accessible controls and visual models for Day 3 experiments.
 // ABOUTME: Time series use a timeline, single trials show recent results for comparison.
+import AiZemiGuideMap from './AiZemiGuideMap.astro';
+import { GUESSES, type GuessLab } from '../scripts/ai-zemi-lab-guide';
 import { TOWN_GOAL_YEARS, TOWN_LANDFILL_LONGEST_YEARS } from '../scripts/ai-zemi-lab-models';
 
 interface Props { lab: 'eco-power' | 'ecosystem' | 'garden' | 'lever' | 'town-systems' | 'pattern' }
@@ -43,7 +45,12 @@ const fields = pattern ? [] : townSystems ? [
   { key: 'rabbits', name: 'はじめのウサギ', unit: '匹', max: 16, value: 6 },
   { key: 'foxes', name: 'はじめのキツネ', unit: '匹', max: 8, value: 2 },
 ];
-const stageName = town ? '発電するまち' : '草・ウサギ・キツネの島';
+const guess = lab === 'pattern' ? null : GUESSES[lab as GuessLab];
+const stageName = {
+  'eco-power': '発電するまち', ecosystem: '草・ウサギ・キツネの島', garden: 'さくでかこんだ花だん', lever: 'てこの実験',
+  'town-systems': '水とごみの行き先がわかるまち', pattern: '数を調べる図',
+}[lab];
+const canvasLabel = stageName + '。矢印キーで回転、スペースキーで動きを止められます。';
 // The landfill bar is full when every family sorts; the red line marks the 15-year goal.
 const landfillBar = { x: 110, width: 170, goalX: Math.round(110 + 170 * TOWN_GOAL_YEARS / TOWN_LANDFILL_LONGEST_YEARS) };
 ---
@@ -84,6 +91,8 @@ const landfillBar = { x: 110, width: 170, goalX: Math.round(110 + 170 * TOWN_GOA
     </label>}
   </div>
   {townSystems && <div class="az-sim-stage">
+    <div class="az-lab-view"><canvas class="az-lab-canvas" data-lab-webgl hidden role="img" aria-label={canvasLabel}></canvas></div>
+    <p class="az-lab-key">青い屋根＝水を大切に使う家　緑の箱＝分別する家</p>
     <svg class="az-trial az-town-flow" viewBox="0 0 290 372" role="img" aria-label="水は、ダム、浄水場、家、下水処理場、川の順に流れます。ごみは家から清掃工場とリサイクルのしせつに分かれ、燃やした灰などはうめ立て地へ運ばれます。">
       <defs>
         <marker id="az-town-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto">
@@ -133,7 +142,8 @@ const landfillBar = { x: 110, width: 170, goalX: Math.round(110 + 170 * TOWN_GOA
     <span>数は、しくみを考えるための「目もり」と「ふくろ」だよ。本当のまちの量ではないよ。</span>
   </div>}
   {pattern && <div class="az-sim-stage">
-    <svg class="az-trial" viewBox="0 0 340 136" role="img" data-pattern-picture aria-label="正方形を横にならべたマッチぼう">
+    <div class="az-lab-view"><canvas class="az-lab-canvas" data-lab-webgl hidden role="img" aria-label={canvasLabel}></canvas></div>
+    <svg data-lab-fallback class="az-trial" viewBox="0 0 340 136" role="img" data-pattern-picture aria-label="正方形を横にならべたマッチぼう">
       <g data-scene="matches"></g>
       <g data-scene="water" style="display:none">
         <path d="M136 6H180V14H172V20" fill="none" stroke="#6b7280" stroke-width="6" stroke-linejoin="round" />
@@ -151,7 +161,8 @@ const landfillBar = { x: 110, width: 170, goalX: Math.round(110 + 170 * TOWN_GOA
     <span data-pattern-caption></span>
   </div>}
   {lab === 'garden' && <div class="az-sim-stage">
-    <svg class="az-trial" viewBox="0 0 300 244" aria-hidden="true">
+    <div class="az-lab-view"><canvas class="az-lab-canvas" data-lab-webgl hidden role="img" aria-label={canvasLabel}></canvas></div>
+    <svg data-lab-fallback class="az-trial" viewBox="0 0 300 244" aria-hidden="true">
       <defs>
         <pattern id="az-plot" width="22" height="22" patternUnits="userSpaceOnUse">
           <rect width="22" height="22" fill="#d9f9bc" stroke="#518a5a" />
@@ -169,7 +180,8 @@ const landfillBar = { x: 110, width: 170, goalX: Math.round(110 + 170 * TOWN_GOA
     <span>1マスは 1 m²。茶色の線がさくだよ。</span>
   </div>}
   {lab === 'lever' && <div class="az-sim-stage">
-    <svg class="az-trial" viewBox="0 0 340 192" aria-hidden="true">
+    <div class="az-lab-view"><canvas class="az-lab-canvas" data-lab-webgl hidden role="img" aria-label={canvasLabel}></canvas></div>
+    <svg data-lab-fallback class="az-trial" viewBox="0 0 340 192" aria-hidden="true">
       <path d="M170 58 145 149H195Z" fill="#7297B5" />
       <path d="M170 58 170 149H195Z" fill="#425f83" />
       <path d="M15 58H325" stroke="currentColor" stroke-dasharray="4 4" />
@@ -201,8 +213,21 @@ const landfillBar = { x: 110, width: 170, goalX: Math.round(110 + 170 * TOWN_GOA
     </svg>
     <span>左は3こ、まん中から2目もり。ボタンをおすと、ぼうから手をはなすよ。</span>
   </div>}
+  {guess && <div class="az-predict-box">
+    <strong>実験の前に予想しよう（点数には関係ないよ）</strong>
+    <span id="az-guess-question">{guess.question}</span>
+    {lab === 'garden' && <small data-garden-other></small>}
+    <div class="az-predict-row" role="group" aria-labelledby="az-guess-question">
+      {Object.entries(guess.choices).map(([id, text]) => <button type="button" class="az-predict-btn" data-guess={id} aria-pressed="false">{text}</button>)}
+    </div>
+  </div>}
+  {pattern && <label class="az-predict-box">
+    <strong>実験の前に予想しよう（点数には関係ないよ）</strong>
+    <span><span data-pattern-guess-name>マッチぼうの本数</span>は、いくつになると思う？　<input type="number" name="guess" min="0" max="99" inputmode="numeric" class="az-guess-number" /></span>
+  </label>}
   <button type="button" class="az-sim-btn" data-lab-run>{timeline ? (town ? '1日分を実験する' : '20ターン実験する') : townSystems ? 'この計画で1日ためす' : pattern ? '数えて表に書く' : 'この形で実験する'}</button>
   <p data-lab-result aria-live="polite"></p>
+  <div class="az-predict-result" data-guess-result hidden aria-live="polite"></div>
   {pattern && <div class="az-pattern-find">
     <div class="az-pattern-scroll">
       <table class="az-pattern-table" data-pattern-table>
@@ -230,7 +255,8 @@ const landfillBar = { x: 110, width: 170, goalX: Math.round(110 + 170 * TOWN_GOA
     <ol></ol>
   </div>}
   {timeline && <div class="az-sim-stage">
-    <canvas class="az-lab-canvas" data-lab-webgl hidden role="img" aria-label={stageName + '。矢印キーで回転、スペースキーで動きを止められます。'}></canvas>
+    <div class="az-lab-view"><canvas class="az-lab-canvas" data-lab-webgl hidden role="img" aria-label={canvasLabel}></canvas></div>
+    {town && <p class="az-lab-key">黄色い光＝パネルと風車の電気　緑の光＝電池に出入りする電気</p>}
     <canvas class="az-lab-canvas" data-lab-fallback width="440" height="220" role="img" aria-label={stageName + 'の見取り図'}></canvas>
     <label class="az-sim-field">
       <span>{town ? '見たい時間' : '見たいターン'}　<strong data-lab-time></strong></span>
@@ -265,4 +291,5 @@ const landfillBar = { x: 110, width: 170, goalX: Math.round(110 + 170 * TOWN_GOA
       </g>
     </svg>
   </figure>}
+  {!pattern && <AiZemiGuideMap lab={lab} />}
 </section>

@@ -1,6 +1,7 @@
 // ABOUTME: Runs the space trip window: the child's avatar and pet fly a rocket through a WebGL solar system,
 // ABOUTME: move the Moon to see its phases from Earth, and speed up a winter night sky; each activity is recorded.
 import { buildAvatarSvg } from './ai-zemi-avatar';
+import { renderAvatarPicture } from './ai-zemi-avatar-scene';
 import { parseRuby } from './ai-zemi-map-skills';
 import { CREW_ANCHORS, buildCrewMesh, type CrewEquipped } from './ai-zemi-space-crew';
 import {
@@ -221,7 +222,8 @@ export function initSpaceTrip(deps: SpaceTripDeps): void {
 
   const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
   const crew = deps.getCrew();
-  root.querySelector<HTMLElement>('[data-az-space-crew]')!.innerHTML = buildAvatarSvg(crew.equipped, crew.petId);
+  const portrait = root.querySelector<HTMLElement>('[data-az-space-crew]')!;
+  if (!renderAvatarPicture(portrait, { ...crew, theme: 'space' })) portrait.innerHTML = buildAvatarSvg(crew.equipped, crew.petId);
 
   const close = root.querySelector<HTMLButtonElement>('[data-az-space-close]');
   if (close && window.opener) {
@@ -717,6 +719,7 @@ export function initSpaceTrip(deps: SpaceTripDeps): void {
     } else {
       drawSolarScene(r, vp, cam, now, starPx);
     }
+    r.present();
     finishLabels();
   }
 

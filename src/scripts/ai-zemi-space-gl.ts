@@ -1,14 +1,13 @@
-// ABOUTME: Zero-dependency WebGL renderer for the space trip: twinkling star field and Milky Way, a glowing Sun,
+// ABOUTME: Zero-dependency WebGL2 renderer for the space trip: twinkling star field and Milky Way, a glowing Sun,
 // ABOUTME: procedural planet surfaces, Saturn's shadowed rings, atmospheres, glass domes, particles and comet tails.
+import { getWebGL2 } from './ai-zemi-gl2';
 import type { MeshBuilder } from './ai-zemi-mesh';
 import type { Mat4, Vec3 } from './ai-zemi-space-math';
+import { createSpacePost } from './ai-zemi-space-post';
 
 const FRAG_HEAD = `
-#ifdef GL_FRAGMENT_PRECISION_HIGH
 precision highp float;
-#else
-precision mediump float;
-#endif
+out vec4 outColor;
 `;
 
 const NOISE = `
@@ -40,12 +39,12 @@ float fbm(vec3 p) {
 
 // ---------- Planet and Sun surfaces ----------
 const BODY_VS = `
-attribute vec3 aPos;
+in vec3 aPos;
 uniform mat4 uModel;
 uniform mat4 uViewProj;
-varying vec3 vObj;
-varying vec3 vWorld;
-varying vec3 vNormal;
+out vec3 vObj;
+out vec3 vWorld;
+out vec3 vNormal;
 void main() {
   vObj = aPos;
   vec4 w = uModel * vec4(aPos, 1.0);
@@ -61,9 +60,9 @@ export const BODY_KIND = {
 export type BodyKind = keyof typeof BODY_KIND;
 
 const BODY_FS = FRAG_HEAD + NOISE + `
-varying vec3 vObj;
-varying vec3 vWorld;
-varying vec3 vNormal;
+in vec3 vObj;
+in vec3 vWorld;
+in vec3 vNormal;
 uniform float uKind;
 uniform vec3 uSunDir;
 uniform vec3 uEye;
@@ -92,6 +91,16 @@ float craters(vec3 p) {
   return s;
 }
 
+// Tilts the surface by a height pattern, so that crater walls catch the light and cast a dark side.
+vec3 relief(vec3 N, float height, float amount) {
+  vec3 dx = dFdx(vWorld), dy = dFdy(vWorld);
+  vec3 a = cross(dy, N), b = cross(N, dx);
+  float det = dot(dx, a);
+  vec3 slope = sign(det) * (dFdx(height) * a + dFdy(height) * b);
+  float calm = 1.0 - smoothstep(0.15, 0.5, fwidth(height));
+  return normalize(max(abs(det), 1e-9) * N - amount * uRadius * calm * slope);
+}
+
 void main() {
   vec3 n = normalize(vObj);
   vec3 N = normalize(vNormal);
@@ -106,7 +115,7 @@ void main() {
     float spots = smoothstep(0.69, 0.74, fbm(n * 3.2 + vec3(5.0, uTime * 0.01, 0.0)));
     vec3 base = mix(vec3(1.0, 0.42, 0.08), vec3(1.0, 0.95, 0.75), pow(mu, 0.55));
     float limb = 0.3 + 0.7 * pow(mu, 0.45);
-    gl_FragColor = vec4(base * limb * (0.82 + 0.36 * gran) * (1.0 - 0.55 * spots) * 1.25, 1.0);
+    outColor = vec4(base * limb * (0.82 + 0.36 * gran) * (1.0 - 0.55 * spots) * 1.25, 1.0);
     return;
   }
 
@@ -120,7 +129,8 @@ void main() {
 
   if (k < 1.5) {
     float c = craters(n * 6.0) + 0.6 * craters(n * 13.0 + 4.0);
-    col = mix(vec3(0.55, 0.52, 0.48), vec3(0.36, 0.33, 0.31), fbm(n * 3.0)) * (1.0 + c);
+    col = mix(vec3(0.55, 0.52, 0.48), vec3(0.36, 0.33, 0.31), fbm(n * 3.0)) * (1.0 + 0.6 * c);
+    N = relief(N, c, 0.05);
   } else if (k < 2.5) {
     float sw = fbm(n * 2.5 + vec3(fbm(n * 3.0 + uTime * 0.01)) * 1.5);
     col = mix(vec3(0.86, 0.72, 0.45), vec3(0.98, 0.92, 0.74), sw);
@@ -146,7 +156,8 @@ void main() {
   } else if (k < 4.5) {
     float maria = smoothstep(0.47, 0.6, fbm(n * 1.6 + 20.0));
     float c = craters(n * 5.0) + 0.5 * craters(n * 12.0 + 9.0);
-    col = mix(vec3(0.8, 0.79, 0.76), vec3(0.42, 0.42, 0.44), maria * 0.85) * (1.0 + c);
+    col = mix(vec3(0.8, 0.79, 0.76), vec3(0.42, 0.42, 0.44), maria * 0.85) * (1.0 + 0.6 * c);
+    N = relief(N, c, 0.05);
     soft = 0.02;
   } else if (k < 5.5) {
     float h = fbm(n * 2.4 + 2.0);
@@ -194,19 +205,21 @@ void main() {
     col = vec3(0.3, 0.28, 0.27) * (0.8 + 0.4 * fbm(n * 6.0));
   }
 
+  // Relief must not light the night side: that edge is what the Moon lesson is about.
+  ndl = mix(ndl, dot(N, L), smoothstep(0.0, 0.12, ndl));
   float light = smoothstep(-soft, soft, ndl) * max(ndl + soft, 0.0) / (1.0 + soft);
   vec3 lit = col * (light * shadow * 1.05 + 0.012) + vec3(shine) * shadow + emit;
   float rim = pow(1.0 - mu, 3.0) * rimAmt;
   lit += rimCol * rim * smoothstep(-0.3, 0.45, ndl) * 0.9;
-  gl_FragColor = vec4(lit, 1.0);
+  outColor = vec4(lit, 1.0);
 }
 `;
 
 // Back faces of a slightly bigger shell glow just outside the limb, brighter on the day side.
 const ATMO_FS = FRAG_HEAD + `
-varying vec3 vObj;
-varying vec3 vWorld;
-varying vec3 vNormal;
+in vec3 vObj;
+in vec3 vWorld;
+in vec3 vNormal;
 uniform vec3 uSunDir;
 uniform vec3 uEye;
 uniform vec3 uColor;
@@ -218,15 +231,15 @@ void main() {
   float edge = -dot(N, V);
   float k = smoothstep(0.0, uLimb, edge);
   float lit = smoothstep(-0.35, 0.4, dot(N, normalize(uSunDir)));
-  gl_FragColor = vec4(uColor * k * k * lit * uStrength, 1.0);
+  outColor = vec4(uColor * k * k * lit * uStrength, 1.0);
 }
 `;
 
 // Front faces of a glass dome: clear in the middle, bright at the edges, with one highlight.
 const GLASS_FS = FRAG_HEAD + `
-varying vec3 vObj;
-varying vec3 vWorld;
-varying vec3 vNormal;
+in vec3 vObj;
+in vec3 vWorld;
+in vec3 vNormal;
 uniform vec3 uSunDir;
 uniform vec3 uEye;
 void main() {
@@ -234,17 +247,17 @@ void main() {
   vec3 V = normalize(uEye - vWorld);
   float f = pow(1.0 - max(dot(N, V), 0.0), 2.5);
   float spec = pow(max(dot(reflect(-normalize(uSunDir), N), V), 0.0), 40.0);
-  gl_FragColor = vec4(vec3(0.55, 0.8, 1.0) * (0.05 + f * 0.55) + vec3(spec * 0.8), 1.0);
+  outColor = vec4(vec3(0.55, 0.8, 1.0) * (0.05 + f * 0.55) + vec3(spec * 0.8), 1.0);
 }
 `;
 
 // ---------- Saturn's rings ----------
 const RING_VS = `
-attribute vec3 aPos;
+in vec3 aPos;
 uniform mat4 uModel;
 uniform mat4 uViewProj;
-varying vec3 vWorld;
-varying float vR;
+out vec3 vWorld;
+out float vR;
 void main() {
   vR = length(aPos.xz);
   vec4 w = uModel * vec4(aPos, 1.0);
@@ -254,8 +267,8 @@ void main() {
 `;
 
 const RING_FS = FRAG_HEAD + NOISE + `
-varying vec3 vWorld;
-varying float vR;
+in vec3 vWorld;
+in float vR;
 uniform vec3 uSunDir;
 uniform vec3 uCenter;
 uniform float uRadius;
@@ -274,21 +287,21 @@ void main() {
   float c = dot(oc, oc) - uRadius * uRadius;
   float shadow = (b < 0.0 && b * b - c > 0.0) ? 0.12 : 1.0;
   float light = 0.45 + 0.55 * abs(dot(uRingN, L));
-  gl_FragColor = vec4(col * shadow * light, dens * 0.9);
+  outColor = vec4(col * shadow * light, dens * 0.9);
 }
 `;
 
 // ---------- Stars, sky and lines (directions at infinity use w = 0) ----------
 const STAR_VS = `
-attribute vec3 aPos;
-attribute vec3 aColor;
-attribute vec2 aSize;
+in vec3 aPos;
+in vec3 aColor;
+in vec2 aSize;
 uniform mat4 uMvp;
 uniform float uTime;
 uniform float uPx;
 uniform float uBright;
 uniform float uTwinkle;
-varying vec3 vColor;
+out vec3 vColor;
 void main() {
   vec4 p = uMvp * vec4(aPos, 0.0);
   p.z = p.w * 0.99999;
@@ -300,20 +313,20 @@ void main() {
 `;
 
 const STAR_FS = FRAG_HEAD + `
-varying vec3 vColor;
+in vec3 vColor;
 void main() {
   vec2 d = gl_PointCoord * 2.0 - 1.0;
   float r2 = dot(d, d);
   if (r2 > 1.0) discard;
   float a = exp(-r2 * 4.5) + 0.25 * exp(-r2 * 1.2);
-  gl_FragColor = vec4(vColor * a, 1.0);
+  outColor = vec4(vColor * a, 1.0);
 }
 `;
 
 const SKY_VS = `
-attribute vec3 aPos;
+in vec3 aPos;
 uniform mat4 uMvp;
-varying float vUp;
+out float vUp;
 void main() {
   vUp = aPos.y;
   vec4 p = uMvp * vec4(aPos, 0.0);
@@ -323,20 +336,20 @@ void main() {
 `;
 
 const SKY_FS = FRAG_HEAD + `
-varying float vUp;
+in float vUp;
 uniform vec3 uHorizon;
 uniform vec3 uZenith;
 void main() {
-  gl_FragColor = vec4(mix(uHorizon, uZenith, smoothstep(-0.02, 0.45, vUp)), 1.0);
+  outColor = vec4(mix(uHorizon, uZenith, smoothstep(-0.02, 0.45, vUp)), 1.0);
 }
 `;
 
 const LINE_VS = `
-attribute vec3 aPos;
-attribute float aDash;
+in vec3 aPos;
+in float aDash;
 uniform mat4 uMvp;
 uniform float uW;
-varying float vDash;
+out float vDash;
 void main() {
   vDash = aDash;
   vec4 p = uMvp * vec4(aPos, uW);
@@ -346,25 +359,25 @@ void main() {
 `;
 
 const LINE_FS = FRAG_HEAD + `
-varying float vDash;
+in float vDash;
 uniform vec4 uColor;
 uniform float uDash;
 void main() {
   if (uDash > 0.0 && fract(vDash / uDash) > 0.55) discard;
-  gl_FragColor = uColor;
+  outColor = uColor;
 }
 `;
 
 // ---------- Glow sprites ----------
 const GLOW_VS = `
-attribute vec2 aCorner;
+in vec2 aCorner;
 uniform mat4 uViewProj;
 uniform vec3 uCenter;
 uniform vec3 uRight;
 uniform vec3 uUp;
 uniform float uSize;
 uniform float uW;
-varying vec2 vUv;
+out vec2 vUv;
 void main() {
   vUv = aCorner;
   vec3 p = uCenter + (uRight * aCorner.x + uUp * aCorner.y) * uSize;
@@ -375,7 +388,7 @@ void main() {
 `;
 
 const GLOW_FS = FRAG_HEAD + `
-varying vec2 vUv;
+in vec2 vUv;
 uniform vec3 uColor;
 uniform float uRays;
 uniform float uTime;
@@ -389,19 +402,19 @@ void main() {
     rays += pow(abs(sin(a * 11.0 - uTime * 0.07)), 30.0) * 0.6;
     g += rays * pow(1.0 - r, 3.0) * uRays;
   }
-  gl_FragColor = vec4(uColor * g, 1.0);
+  outColor = vec4(uColor * g, 1.0);
 }
 `;
 
 // ---------- Particles (exhaust, asteroid belt, comet dust) ----------
 const POINT_VS = `
-attribute vec3 aPos;
-attribute vec4 aColor;
-attribute float aSize;
+in vec3 aPos;
+in vec4 aColor;
+in float aSize;
 uniform mat4 uViewProj;
 uniform mat4 uModel;
 uniform float uPx;
-varying vec4 vColor;
+out vec4 vColor;
 void main() {
   vec4 c = uViewProj * (uModel * vec4(aPos, 1.0));
   gl_Position = c;
@@ -411,23 +424,23 @@ void main() {
 `;
 
 const POINT_FS = FRAG_HEAD + `
-varying vec4 vColor;
+in vec4 vColor;
 uniform float uSoft;
 void main() {
   vec2 d = gl_PointCoord * 2.0 - 1.0;
   float r2 = dot(d, d);
   if (r2 > 1.0) discard;
   float a = mix(1.0, exp(-r2 * 3.5), uSoft);
-  gl_FragColor = vec4(vColor.rgb * vColor.a * a, vColor.a * a);
+  outColor = vec4(vColor.rgb * vColor.a * a, vColor.a * a);
 }
 `;
 
 // ---------- Comet tails ----------
 const RIBBON_VS = `
-attribute vec3 aPos;
-attribute vec2 aUv;
+in vec3 aPos;
+in vec2 aUv;
 uniform mat4 uViewProj;
-varying vec2 vUv;
+out vec2 vUv;
 void main() {
   vUv = aUv;
   gl_Position = uViewProj * vec4(aPos, 1.0);
@@ -435,27 +448,27 @@ void main() {
 `;
 
 const RIBBON_FS = FRAG_HEAD + NOISE + `
-varying vec2 vUv;
+in vec2 vUv;
 uniform vec3 uColor;
 uniform float uTime;
 void main() {
   float along = pow(1.0 - vUv.x, 1.6);
   float across = 1.0 - vUv.y * vUv.y;
   float streak = 0.75 + 0.25 * vnoise(vec3(vUv.x * 6.0 - uTime * 0.6, vUv.y * 5.0, 0.0));
-  gl_FragColor = vec4(uColor * along * across * streak, 1.0);
+  outColor = vec4(uColor * along * across * streak, 1.0);
 }
 `;
 
-// ---------- Flat-shaded meshes (rocket crew, ground, houses) ----------
+// ---------- Meshes (rocket crew, ground, houses) ----------
 const MESH_VS = `
-attribute vec3 aPos;
-attribute vec3 aNormal;
-attribute vec3 aColor;
+in vec3 aPos;
+in vec3 aNormal;
+in vec3 aColor;
 uniform mat4 uModel;
 uniform mat4 uViewProj;
-varying vec3 vN;
-varying vec3 vC;
-varying vec3 vW;
+out vec3 vN;
+out vec3 vC;
+out vec3 vW;
 void main() {
   vec4 w = uModel * vec4(aPos, 1.0);
   vW = w.xyz;
@@ -466,9 +479,9 @@ void main() {
 `;
 
 const MESH_FS = FRAG_HEAD + `
-varying vec3 vN;
-varying vec3 vC;
-varying vec3 vW;
+in vec3 vN;
+in vec3 vC;
+in vec3 vW;
 uniform vec3 uLightDir;
 uniform vec3 uLightColor;
 uniform vec3 uAmbient;
@@ -478,7 +491,10 @@ void main() {
   vec3 N = normalize(vN);
   float d = max(dot(N, normalize(uLightDir)), 0.0);
   float rim = pow(1.0 - max(dot(N, normalize(uEye - vW)), 0.0), 3.0);
-  gl_FragColor = vec4(vC * (uAmbient + uLightColor * d) + uRim * rim, 1.0);
+  vec3 H = normalize(normalize(uLightDir) + normalize(uEye - vW));
+  float shine = 0.35 * pow(max(dot(N, H), 0.0), 60.0) * step(0.001, d);
+  vec3 ambient = uAmbient * (0.8 + 0.35 * N.y);
+  outColor = vec4(vC * (ambient + uLightColor * d) + uRim * rim + uLightColor * shine, 1.0);
 }
 `;
 
@@ -526,10 +542,10 @@ type Program = {
   uni: Record<string, WebGLUniformLocation | null>;
 };
 
-function compile(gl: WebGLRenderingContext, type: number, src: string): WebGLShader {
+function compile(gl: WebGL2RenderingContext, type: number, src: string): WebGLShader {
   const sh = gl.createShader(type);
   if (!sh) throw new Error('shader');
-  gl.shaderSource(sh, src);
+  gl.shaderSource(sh, `#version 300 es\n${src}`);
   gl.compileShader(sh);
   if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS) && !gl.isContextLost()) {
     const log = gl.getShaderInfoLog(sh);
@@ -539,7 +555,7 @@ function compile(gl: WebGLRenderingContext, type: number, src: string): WebGLSha
   return sh;
 }
 
-function program(gl: WebGLRenderingContext, vs: string, fs: string, attrs: string[], uniforms: string[]): Program {
+function program(gl: WebGL2RenderingContext, vs: string, fs: string, attrs: string[], uniforms: string[]): Program {
   const prog = gl.createProgram();
   if (!prog) throw new Error('program');
   const v = compile(gl, gl.VERTEX_SHADER, vs);
@@ -581,7 +597,7 @@ export interface StarData {
 }
 
 export interface SpaceRenderer {
-  gl: WebGLRenderingContext;
+  gl: WebGL2RenderingContext;
   /** Resizes the drawing buffer to the canvas size times the pixel ratio; returns the buffer size. */
   resize: (pixelRatio: number) => { w: number; h: number };
   clear: (rgb: Vec3, rect?: [number, number, number, number]) => void;
@@ -604,18 +620,15 @@ export interface SpaceRenderer {
   uploadStars: (stars: StarData) => PointHandle;
   /** Restricts drawing to a pixel rectangle (x, y from the bottom-left) or the whole canvas. */
   viewport: (rect?: [number, number, number, number]) => void;
+  /** Puts the finished frame, with its glow, on the canvas. */
+  present: () => void;
   dispose: () => void;
 }
 
 const IDENTITY = new Float32Array([1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]);
 
 export function createSpaceRenderer(canvas: HTMLCanvasElement): SpaceRenderer | null {
-  let gl: WebGLRenderingContext | null = null;
-  try {
-    gl = canvas.getContext('webgl', { antialias: true, alpha: false, powerPreference: 'high-performance' }) as WebGLRenderingContext | null;
-  } catch {
-    gl = null;
-  }
+  const gl = getWebGL2(canvas);
   if (!gl) return null;
   const g = gl;
 
@@ -644,6 +657,9 @@ export function createSpaceRenderer(canvas: HTMLCanvasElement): SpaceRenderer | 
     return null;
   }
 
+  const post = createSpacePost(g);
+  if (!post) return null;
+
   const buffers: WebGLBuffer[] = [];
   const makeBuffer = (data: ArrayBufferView, target: number = g.ARRAY_BUFFER, usage: number = g.STATIC_DRAW) => {
     const b = g.createBuffer()!;
@@ -653,10 +669,10 @@ export function createSpaceRenderer(canvas: HTMLCanvasElement): SpaceRenderer | 
     return b;
   };
 
-  const sphere = sphereGeometry(48, 32);
+  const sphere = sphereGeometry(96, 64);
   const sphereBuf = makeBuffer(sphere.pos);
   const sphereIdx = makeBuffer(sphere.index, g.ELEMENT_ARRAY_BUFFER);
-  const sphereLow = sphereGeometry(24, 12);
+  const sphereLow = sphereGeometry(48, 24);
   const sphereLowBuf = makeBuffer(sphereLow.pos);
   const sphereLowIdx = makeBuffer(sphereLow.index, g.ELEMENT_ARRAY_BUFFER);
   const ringVerts = ringGeometry(RING_LOCAL.inner, RING_LOCAL.outer, 128);
@@ -711,8 +727,10 @@ export function createSpaceRenderer(canvas: HTMLCanvasElement): SpaceRenderer | 
       }
       fullW = w;
       fullH = h;
+      post.begin(w, h);
       return { w, h };
     },
+    present: () => post.present(),
     viewport(rect) {
       if (rect) {
         g.viewport(rect[0], rect[1], rect[2], rect[3]);
@@ -955,6 +973,7 @@ export function createSpaceRenderer(canvas: HTMLCanvasElement): SpaceRenderer | 
     },
     dispose() {
       if (g.isContextLost()) return;
+      post.dispose();
       for (const b of buffers) g.deleteBuffer(b);
       for (const p of Object.values(progs)) g.deleteProgram(p.prog);
     },

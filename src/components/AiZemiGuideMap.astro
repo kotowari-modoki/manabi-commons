@@ -1,0 +1,23 @@
+---
+// ABOUTME: Shows how one amount changes the next in a Day 3 simulator, with the numbers of the last run.
+// ABOUTME: Stays hidden until an experiment has been run, so that learners look and guess first.
+import { GUIDE_MAPS, type GuideMap } from '../scripts/ai-zemi-lab-guide';
+
+interface Props { lab: keyof typeof GUIDE_MAPS }
+const map: GuideMap = GUIDE_MAPS[Astro.props.lab];
+---
+<div class="az-guide-map" data-guide-map hidden>
+  <strong>つながりを見てみよう</strong>
+  {map.chains.map(chain => (
+    <ol>
+      {chain.map(step => (
+        <li>
+          <span class="az-guide-step"><span>{step.name}</span><strong data-guide-value={step.key}></strong></span>
+          {step.next && <span class="az-guide-next"><span aria-hidden="true">→</span>{step.next}</span>}
+        </li>
+      ))}
+    </ol>
+  ))}
+  {map.back && <p>↺ {map.back}</p>}
+  <p><strong>考えよう</strong>　{map.question}</p>
+</div>

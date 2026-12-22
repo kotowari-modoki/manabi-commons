@@ -21,6 +21,7 @@ import {
 import { renderWebGLBaseScene } from './ai-zemi-webgl';
 import { battleQuestionIndexes } from './ai-zemi-rotation';
 import { buildAvatarSvg } from './ai-zemi-avatar';
+import { renderAvatarScene } from './ai-zemi-avatar-scene';
 import {
   createStudyTimer,
   loadStudyTimer,
@@ -108,7 +109,9 @@ export function renderPhase3BaseAndAvatar(profile: AiZemiProfileV2): void {
   });
 
   document.querySelectorAll<HTMLElement>('[data-az-avatar-preview]').forEach((el) => {
-    el.innerHTML = buildAvatarSvg(profile.avatar.equipped, profile.pet.activePetId);
+    const drawing = () => { el.innerHTML = buildAvatarSvg(profile.avatar.equipped, profile.pet.activePetId); };
+    const state = { equipped: profile.avatar.equipped, petId: profile.pet.activePetId, theme: profile.settings.theme };
+    if (!renderAvatarScene(el, state, drawing)) drawing();
   });
 
   document.querySelectorAll<HTMLElement>('[data-az-avatar-equip]').forEach((el) => {

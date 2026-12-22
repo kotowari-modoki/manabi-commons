@@ -28,13 +28,14 @@ import {
   OVERVIEW_CAMERA,
   STATIONS,
   buildLabMesh,
-  paintFallback,
+  buildLabParts,
   screenAnchors,
   stationCamera,
   type LabSceneState,
   type StationId,
 } from './ai-zemi-base-lab-scene';
 import type { ThemeId } from './ai-zemi-core';
+import { paintScene } from './ai-zemi-paint';
 import { createGLScene, type GLScene, type SceneCamera } from './ai-zemi-webgl';
 
 export interface BaseLabDeps {
@@ -167,11 +168,22 @@ export function initBaseLab(deps: BaseLabDeps): void {
     return `3Dの研究ラボ。真ん中にLv.${state.base.level}の基地、まわりに実験台がある。`;
   }
 
+  let drawnKey = '';
   function draw(): void {
-    const { mesh, bg } = buildLabMesh(state);
     canvas.setAttribute('aria-label', describe());
-    if (scene) scene.setMesh(mesh, bg, true);
-    else if (still) paintFallback(canvas, mesh, bg, camera);
+    if (scene) {
+      const parts = buildLabParts(state);
+      if (parts.key !== drawnKey) {
+        const { mesh, bg } = parts.still();
+        scene.setMesh(mesh, bg, false);
+        drawnKey = parts.key;
+      }
+      scene.setMoving(parts.moving());
+      scene.renderOnce();
+    } else if (still) {
+      const { mesh, bg } = buildLabMesh(state);
+      paintScene(canvas, mesh, bg, camera);
+    }
   }
 
   // ---- camera ----

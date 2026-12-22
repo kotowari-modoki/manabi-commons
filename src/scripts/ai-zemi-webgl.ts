@@ -1,7 +1,6 @@
 // ABOUTME: Zero-dependency WebGL 3D renderers for AI-Zemi Adventure Map and 5-stage Explorer Base.
 // ABOUTME: Gracefully falls back to static SVG when WebGL is unavailable and respects prefers-reduced-motion.
 
-import type { ThemeId } from './ai-zemi-core';
 import {
   bladeAngle, boatPosition, buildIslands, homeView, hub, islands, mapCamera, mapPins,
   pickIsland, project, visitorCamera, windmillBlades, type WebGLMapState,
@@ -11,15 +10,13 @@ import {
   visitorPosition, visitorStroke,
 } from './ai-zemi-map-art';
 import { bindMapControls } from './ai-zemi-map-controls';
+import { THEME_PALETTE, buildBaseFloating, buildBaseStill, type WebGLBaseState } from './ai-zemi-base-models';
+import { createShadowMap, createStage, getWebGL2, linkProgram, sunMatrix, type SceneLook } from './ai-zemi-gl2';
 import { createBuilder, pushBox, type MeshBuilder, type Vec3 } from './ai-zemi-mesh';
+import { smoothNormals, type Prop } from './ai-zemi-shapes';
 export { createBuilder, pushBox, type MeshBuilder } from './ai-zemi-mesh';
 export type { WebGLMapState } from './ai-zemi-islands';
 
-export interface WebGLBaseState {
-  theme: ThemeId;
-  level: 1 | 2 | 3 | 4 | 5;
-  placedItems: string[];
-}
 
 function mat4Multiply(a: Float32Array, b: Float32Array): Float32Array {
   const out = new Float32Array(16);
@@ -89,53 +86,6 @@ function mat4LookAt(
   return out;
 }
 
-const VERT_SRC = `
-  attribute vec3 aPos;
-  attribute vec3 aNormal;
-  attribute vec3 aColor;
-  uniform mat4 uMvp;
-  varying vec3 vNormal;
-  varying vec3 vColor;
-  void main() {
-    vNormal = aNormal;
-    vColor = aColor;
-    gl_Position = uMvp * vec4(aPos, 1.0);
-  }
-`;
-
-const FRAG_SRC = `
-  precision mediump float;
-  varying vec3 vNormal;
-  varying vec3 vColor;
-  uniform vec3 uLightDir;
-  uniform vec3 uAmbient;
-  void main() {
-    float diff = max(dot(normalize(vNormal), normalize(uLightDir)), 0.0);
-    vec3 lit = vColor * (uAmbient + vec3(0.68) * diff);
-    gl_FragColor = vec4(lit, 1.0);
-  }
-`;
-
-function getWebGL(canvas: HTMLCanvasElement) {
-  try {
-    return canvas.getContext('webgl', { antialias: true, alpha: false });
-  } catch {
-    return null;
-  }
-}
-
-function compileShader(gl: WebGLRenderingContext, type: number, src: string): WebGLShader | null {
-  const sh = gl.createShader(type);
-  if (!sh) return null;
-  gl.shaderSource(sh, src);
-  gl.compileShader(sh);
-  if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) {
-    gl.deleteShader(sh);
-    return null;
-  }
-  return sh;
-}
-
 export interface SceneCamera {
   yaw: number;
   pitch: number;
@@ -175,18 +125,33 @@ export interface GLSceneOptions {
   pitchRange?: [number, number];
   onTap?: (x: number, y: number) => void;
   onCamera?: (camera: SceneCamera) => void;
+  /** Called after every picture, for labels that follow the scene. */
+  onRender?: () => void;
 }
 
 export interface GLScene {
   canvas: HTMLCanvasElement;
-  gl: WebGLRenderingContext;
-  setMesh: (mesh: MeshBuilder, bg: [number, number, number], redraw?: boolean) => void;
-  setAngles: (yaw: number, pitch: number, dist: number) => void;
+  setMesh: (mesh: MeshBuilder, bg: Vec3, redraw?: boolean) => void;
+  /** Like setMesh with its own light, and without drawing yet. */
+  setBase: (mesh: MeshBuilder, look: SceneLook) => void;
+  /** Parts that change shape while they move. Everything else belongs in setMesh or setProps. */
+  setMoving: (mesh: MeshBuilder) => void;
+  setProps: (props: Prop[]) => void;
+  /** False while paused, under reduced motion or before the loop starts. */
+  animating: () => boolean;
   setCamera: (camera: SceneCamera) => void;
   getCamera: () => SceneCamera;
   startLoop: (onFrame: (t: number) => void, orbit?: boolean) => void;
   renderOnce: () => void;
   dispose: () => void;
+}
+
+/** Ordinary daylight, or moonlight when the background is dark. */
+export function lookFor(bg: Vec3): SceneLook {
+  const dark = (bg[0] + bg[1] + bg[2]) / 3 < 0.35;
+  return dark
+    ? { sky: bg, sun: [0.55, 0.85, 0.45], sunColor: [0.82, 0.86, 1], sunPower: 0.8, ambient: 6 }
+    : { sky: bg, sun: [0.55, 0.85, 0.45] };
 }
 
 export function createGLScene(
@@ -197,32 +162,10 @@ export function createGLScene(
   onContextLost?: () => void,
   options: GLSceneOptions = {},
 ): GLScene | null {
-  const gl = getWebGL(canvas);
-  if (!gl) return null;
+  const stage = createStage(canvas);
+  if (!stage) return null;
 
-  const vs = compileShader(gl, gl.VERTEX_SHADER, VERT_SRC);
-  const fs = compileShader(gl, gl.FRAGMENT_SHADER, FRAG_SRC);
-  if (!vs || !fs) return null;
-
-  const prog = gl.createProgram();
-  if (!prog) return null;
-  gl.attachShader(prog, vs);
-  gl.attachShader(prog, fs);
-  gl.linkProgram(prog);
-  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return null;
-
-  const posBuf = gl.createBuffer();
-  const normBuf = gl.createBuffer();
-  const colBuf = gl.createBuffer();
-  const aPos = gl.getAttribLocation(prog, 'aPos');
-  const aNormal = gl.getAttribLocation(prog, 'aNormal');
-  const aColor = gl.getAttribLocation(prog, 'aColor');
-  const uMvp = gl.getUniformLocation(prog, 'uMvp');
-  const uLightDir = gl.getUniformLocation(prog, 'uLightDir');
-  const uAmbient = gl.getUniformLocation(prog, 'uAmbient');
-
-  let vertexCount = 0;
-  let bgColor: [number, number, number] = [0.88, 0.96, 1.0];
+  let seconds = 0;
   let yaw = initialYaw;
   let pitch = initialPitch;
   let dist = initialDist;
@@ -242,65 +185,28 @@ export function createGLScene(
   });
   visibility?.observe(canvas);
 
-  function resize(): void {
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const w = Math.max(240, Math.floor(canvas.clientWidth * dpr));
-    const h = Math.max(140, Math.floor(canvas.clientHeight * dpr));
-    if (canvas.width !== w || canvas.height !== h) {
-      canvas.width = w;
-      canvas.height = h;
-    }
-    gl.viewport(0, 0, canvas.width, canvas.height);
-  }
-
   function renderOnce(): void {
-    if (disposed || gl.isContextLost()) return;
-    resize();
-    gl.enable(gl.DEPTH_TEST);
-    gl.clearColor(bgColor[0], bgColor[1], bgColor[2], 1.0);
-    gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-    if (vertexCount === 0) return;
-
-    gl.useProgram(prog);
-    const aspect = canvas.width / Math.max(1, canvas.height);
-    const mvp = cameraMatrix({ yaw, pitch, dist, target }, aspect);
-    gl.uniformMatrix4fv(uMvp, false, mvp);
-    gl.uniform3f(uLightDir, 0.55, 0.85, 0.45);
-    gl.uniform3f(uAmbient, 0.44, 0.46, 0.52);
-
-    gl.bindBuffer(gl.ARRAY_BUFFER, posBuf);
-    gl.enableVertexAttribArray(aPos);
-    gl.vertexAttribPointer(aPos, 3, gl.FLOAT, false, 0, 0);
-
-    gl.bindBuffer(gl.ARRAY_BUFFER, normBuf);
-    gl.enableVertexAttribArray(aNormal);
-    gl.vertexAttribPointer(aNormal, 3, gl.FLOAT, false, 0, 0);
-
-    gl.bindBuffer(gl.ARRAY_BUFFER, colBuf);
-    gl.enableVertexAttribArray(aColor);
-    gl.vertexAttribPointer(aColor, 3, gl.FLOAT, false, 0, 0);
-
-    gl.drawArrays(gl.TRIANGLES, 0, vertexCount);
+    if (disposed) return;
+    const aspect = canvas.clientWidth / Math.max(1, canvas.clientHeight);
+    const camera = { yaw, pitch, dist, target };
+    stage!.render({ matrix: cameraMatrix(camera, aspect), eye: cameraEye(camera, aspect) }, seconds);
+    options.onRender?.();
   }
 
   function dispose(): void {
     if (disposed) return;
     disposed = true;
     visibility?.disconnect();
-    if (rafId !== null) {
-      window.cancelAnimationFrame(rafId);
-      rafId = null;
-    }
+    sizes?.disconnect();
+    if (rafId !== null) window.cancelAnimationFrame(rafId);
+    rafId = null;
     frameCb = null;
-    if (!gl.isContextLost()) {
-      gl.deleteBuffer(posBuf);
-      gl.deleteBuffer(normBuf);
-      gl.deleteBuffer(colBuf);
-      gl.deleteProgram(prog);
-      gl.deleteShader(vs);
-      gl.deleteShader(fs);
-    }
+    stage!.dispose();
   }
+
+  // The first size can arrive after the first drawing, for example when a hidden panel opens.
+  const sizes = 'ResizeObserver' in window ? new ResizeObserver(() => renderOnce()) : null;
+  sizes?.observe(canvas);
 
   canvas.addEventListener('webglcontextlost', (e) => {
     e.preventDefault();
@@ -410,40 +316,33 @@ export function createGLScene(
     }, { passive: false });
   }
 
-  function setMesh(mesh: MeshBuilder, bg: [number, number, number], redraw = true): void {
-    if (disposed || gl.isContextLost()) return;
-    bgColor = bg;
-    vertexCount = mesh.positions.length / 3;
-    gl.bindBuffer(gl.ARRAY_BUFFER, posBuf);
-    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(mesh.positions), gl.DYNAMIC_DRAW);
-    gl.bindBuffer(gl.ARRAY_BUFFER, normBuf);
-    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(mesh.normals), gl.DYNAMIC_DRAW);
-    gl.bindBuffer(gl.ARRAY_BUFFER, colBuf);
-    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(mesh.colors), gl.DYNAMIC_DRAW);
-    if (redraw) renderOnce();
-  }
-
   function startLoop(onFrame: (t: number) => void, orbit = true): void {
     frameCb = onFrame;
-    const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-    if (reduced) {
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
       onFrame(0);
       renderOnce();
       return;
     }
     if (rafId !== null) return;
-    let lastFrame = -Infinity;
+    let last = -Infinity;
     const tick = (t: number) => {
       if (disposed || !canvas.isConnected) {
         dispose();
         return;
       }
-      if (visible && !document.hidden && frameCb && (orbit || (!paused && t - lastFrame >= 50))) {
-        lastFrame = t;
-        if (orbit && !dragging && !paused) yaw += 0.0022;
-        frameCb(t * 0.001);
-        renderOnce();
-      }
+      if (visible && !document.hidden && frameCb && !paused) {
+        const gap = t - last;
+        // Fast displays do not need more than 60 pictures a second.
+        if (gap >= 14) {
+          last = t;
+          if (Number.isFinite(gap)) stage!.noteFrame(gap);
+          const step = Number.isFinite(gap) ? Math.min(gap, 100) / 1000 : 0;
+          seconds += step;
+          if (orbit && !dragging) yaw += 0.13 * step;
+          frameCb(seconds);
+          renderOnce();
+        }
+      } else last = -Infinity;
       rafId = window.requestAnimationFrame(tick);
     };
     rafId = window.requestAnimationFrame(tick);
@@ -451,14 +350,20 @@ export function createGLScene(
 
   return {
     canvas,
-    gl,
-    setMesh,
-    setAngles(y, p, d) {
-      yaw = y;
-      pitch = p;
-      dist = d;
-      renderOnce();
+    setMesh(mesh, bg, redraw = true) {
+      if (disposed) return;
+      stage.setBase(mesh);
+      stage.setLook(lookFor(bg));
+      if (redraw) renderOnce();
     },
+    setMoving: mesh => { if (!disposed) stage.setMoving(mesh); },
+    setProps: props => { if (!disposed) stage.setProps(props); },
+    setBase(mesh, look) {
+      if (disposed) return;
+      stage.setBase(mesh);
+      stage.setLook(look);
+    },
+    animating: () => rafId !== null && !paused,
     setCamera(camera) {
       yaw = camera.yaw;
       pitch = Math.max(minPitch, Math.min(maxPitch, camera.pitch));
@@ -473,34 +378,6 @@ export function createGLScene(
   };
 }
 
-const THEME_PALETTE: Record<
-  ThemeId,
-  {
-    bg: [number, number, number];
-    water: [number, number, number];
-    ground: [number, number, number];
-    accent: [number, number, number];
-  }
-> = {
-  lab: {
-    bg: [0.86, 0.95, 0.99],
-    water: [0.22, 0.72, 0.88],
-    ground: [0.55, 0.9, 0.75],
-    accent: [0.06, 0.46, 0.43],
-  },
-  space: {
-    bg: [0.1, 0.11, 0.27],
-    water: [0.2, 0.18, 0.48],
-    ground: [0.42, 0.36, 0.82],
-    accent: [0.99, 0.82, 0.28],
-  },
-  nature: {
-    bg: [0.85, 0.98, 0.89],
-    water: [0.2, 0.76, 0.76],
-    ground: [0.42, 0.82, 0.46],
-    accent: [0.85, 0.47, 0.05],
-  },
-};
 
 // ============================================================================
 // 1. WebGL Adventure Map (5 islands + sailing boat + beacon for review areas)
@@ -509,45 +386,38 @@ const THEME_PALETTE: Record<
 const mapControllers = new WeakMap<HTMLElement, { update: (state: WebGLMapState) => void }>();
 const failedMaps = new WeakSet<HTMLElement>();
 
-function createMapPainter(gl: WebGLRenderingContext, metVisitors: readonly string[] = []) {
-  const vs = compileShader(gl, gl.VERTEX_SHADER, mapVertex);
-  const fs = compileShader(gl, gl.FRAGMENT_SHADER, mapFragment);
-  const program = gl.createProgram();
+const MAP_SUN: Vec3 = [-0.56, 0.86, 0.48];
+const MAP_SHADOW_RADIUS = 5.6;
+
+function createMapPainter(gl: WebGL2RenderingContext, metVisitors: readonly string[] = []) {
+  const program = linkProgram(gl, mapVertex, mapFragment);
   const buffer = gl.createBuffer();
-  if (!vs || !fs || !program || !buffer) {
-    gl.deleteShader(vs);
-    gl.deleteShader(fs);
-    gl.deleteProgram(program);
-    gl.deleteBuffer(buffer);
-    return null;
-  }
-  gl.attachShader(program, vs);
-  gl.attachShader(program, fs);
-  gl.linkProgram(program);
-  gl.deleteShader(vs);
-  gl.deleteShader(fs);
-  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
-    gl.deleteBuffer(buffer);
-    gl.deleteProgram(program);
-    return null;
-  }
+  if (!program || !buffer) return null;
+  const shadow = createShadowMap(gl, 1536);
 
   gl.useProgram(program);
   gl.enable(gl.DEPTH_TEST);
   gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
-  ['aPos', 'aNormal', 'aColor'].forEach((name, i) => {
-    const loc = gl.getAttribLocation(program, name);
-    gl.enableVertexAttribArray(loc);
-    gl.vertexAttribPointer(loc, 3, gl.FLOAT, false, 36, i * 12);
-  });
+  for (let i = 0; i < 3; i += 1) {
+    gl.enableVertexAttribArray(i);
+    gl.vertexAttribPointer(i, 3, gl.FLOAT, false, 36, i * 12);
+  }
   const uniform = (name: string) => gl.getUniformLocation(program, name);
   const camera = uniform('uMvp'), time = uniform('uTime'), boat = uniform('uBoat');
-  const part = uniform('uPart'), water = uniform('uWater'), rotor = uniform('uRotor');
+  const part = uniform('uPart'), water = uniform('uWater'), rotor = uniform('uRotor'), view = uniform('uView');
   gl.uniform3fv(uniform('uCoast[0]'), islands.flatMap(i => [i.x, i.z, i.radius]));
+  const sunView = sunMatrix(MAP_SUN, [0, 0.2, -0.3], MAP_SHADOW_RADIUS);
+  gl.uniformMatrix4fv(uniform('uShadowMatrix'), false, sunView);
+  gl.uniform1f(uniform('uShadowTexel'), 2 * MAP_SHADOW_RADIUS / shadow.size);
+  gl.uniform3fv(uniform('uSun'), MAP_SUN);
+  gl.uniform3f(uniform('uSunColor'), 1.62, 1.5, 1.28);
+  gl.uniform3f(uniform('uSkyColor'), 0.84, 0.92, 0.97);
+  gl.uniform1f(uniform('uAmbient'), 0.68);
   const ranges: Array<{ first: number; count: number }> = [];
   // Roll once per map, independent of changes to progress, camera and theme.
   const visitor = chooseSeaVisitor(Math.random(), metVisitors);
   const swimmer = visitor && seaVisitorMesh(visitor);
+  if (swimmer) smoothNormals(swimmer, 0, 0.4);
   const location = uniform('uVisitor');
   if (visitor) gl.uniform3fv(uniform('uStroke'), visitorStroke(visitor));
 
@@ -581,22 +451,37 @@ function createMapPainter(gl: WebGLRenderingContext, metVisitors: readonly strin
   }
 
   function draw(matrix: Float32Array, seconds: number, unlocked: boolean, position: Vec3 | null, observing: boolean, onlyExtra = false) {
-    gl.viewport(0, 0, gl.drawingBufferWidth, gl.drawingBufferHeight);
-    gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-    gl.uniformMatrix4fv(camera, false, matrix);
     gl.uniform1f(time, seconds);
     gl.uniform3fv(boat, boatPosition(unlocked, seconds));
     const angle = bladeAngle(seconds);
     gl.uniform4f(rotor, hub[0], hub[1], Math.cos(angle), Math.sin(angle));
     if (position) gl.uniform4f(location, ...position, observing ? 2 : 1);
     else if (visitor) gl.uniform4f(location, 0, 0, 0, 0);
-    ranges.forEach(({ first, count }, i) => {
+    const show = (casting: boolean) => ranges.forEach(({ first, count }, i) => {
+      if (casting && (i === 0 || i === 4)) return;
       if (observing && i !== 0 && i !== 6) return;
       if (onlyExtra && i !== 0 && i !== 7) return;
       if (i === 6 && !position) return;
       gl.uniform1i(part, i);
       gl.drawArrays(gl.TRIANGLES, first, count);
     });
+
+    // First the scene as the sun sees it, then as the learner sees it. A texture must not be read while it is written.
+    gl.bindTexture(gl.TEXTURE_2D, null);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, shadow.frame);
+    gl.viewport(0, 0, shadow.size, shadow.size);
+    gl.clear(gl.DEPTH_BUFFER_BIT);
+    gl.uniformMatrix4fv(camera, false, sunView);
+    show(true);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+    gl.bindTexture(gl.TEXTURE_2D, shadow.image);
+    gl.viewport(0, 0, gl.drawingBufferWidth, gl.drawingBufferHeight);
+    gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+    gl.uniformMatrix4fv(camera, false, matrix);
+    // The map camera has no perspective, so every point is seen from the same direction.
+    const length = Math.hypot(matrix[2], matrix[6], matrix[10]) || 1;
+    gl.uniform3f(view, -matrix[2] / length, -matrix[6] / length, -matrix[10] / length);
+    show(false);
   }
 
   return {
@@ -604,6 +489,8 @@ function createMapPainter(gl: WebGLRenderingContext, metVisitors: readonly strin
     dispose() {
       gl.deleteBuffer(buffer);
       gl.deleteProgram(program);
+      gl.deleteFramebuffer(shadow.frame);
+      gl.deleteTexture(shadow.image);
     },
   };
 }
@@ -640,7 +527,7 @@ export function renderWebGLAdventureMap(
   if (failedMaps.has(container)) return false;
   const canvas = container.querySelector('canvas');
   if (!canvas) return false;
-  const gl = getWebGL(canvas);
+  const gl = getWebGL2(canvas, { antialias: true });
   const painter = gl && createMapPainter(gl, hooks.metVisitors);
   if (!gl || !painter) {
     failedMaps.add(container);
@@ -663,11 +550,14 @@ export function renderWebGLAdventureMap(
   const extra = hooks.extraMeshes ?? [];
   painter.upload(models, state, extra);
 
+  // Lowered when frames keep arriving late.
+  let sharpness = 2;
+  let late = 0;
   // Position the labels in CSS pixels only when the projection changes.
   const resize = () => {
     const width = canvas.clientWidth, height = canvas.clientHeight;
     if (!width || !height) return;
-    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    const dpr = Math.min(window.devicePixelRatio || 1, sharpness);
     const w = Math.round(width * dpr), h = Math.round(height * dpr);
     if (canvas.width !== w) canvas.width = w;
     if (canvas.height !== h) canvas.height = h;
@@ -709,6 +599,12 @@ export function renderWebGLAdventureMap(
       const step = paused || motion.matches ? 0 : Math.min(elapsed, 100) / 1000;
       seconds += step;
       last = now;
+      late = step && elapsed > 55 && elapsed < 400 ? late + 1 : Math.max(0, late - 0.5);
+      if (late > 25 && sharpness > 1) {
+        sharpness = sharpness > 1.5 ? 1.5 : 1;
+        late = 0;
+        resize();
+      }
       if (painter.visitor && foregroundVisible && !savedMap) {
         // Show a still, surfaced pose even when the map starts with animation disabled.
         visitSeconds = motion.matches && visitSeconds === 0 ? 9 : visitSeconds + step;
@@ -864,86 +760,6 @@ export function renderWebGLAdventureMap(
 
 const baseControllers = new WeakMap<HTMLElement, { update: (state: WebGLBaseState) => void }>();
 
-export function buildBaseMesh(state: WebGLBaseState, t: number): { mesh: MeshBuilder; bg: [number, number, number] } {
-  const pal = THEME_PALETTE[state.theme] ?? THEME_PALETTE.lab;
-  const b = createBuilder();
-
-  // Base platform island
-  pushBox(b, 0, -0.35, 0, 5.2, 0.42, 5.2, [0.74, 0.6, 0.42]);
-  pushBox(b, 0, -0.08, 0, 5.0, 0.16, 5.0, pal.ground);
-
-  // 5-stage building
-  if (state.level === 1) {
-    // Tent
-    pushBox(b, 0, 0.35, 0, 1.5, 0.7, 1.4, [0.97, 0.46, 0.12]);
-    pushBox(b, 0, 0.85, 0, 1.0, 0.35, 1.2, [0.98, 0.58, 0.2]);
-    pushBox(b, 0, 1.15, 0, 0.5, 0.25, 1.0, [0.99, 0.78, 0.2]);
-    pushBox(b, 0, 0.28, 0.72, 0.42, 0.54, 0.06, [0.99, 0.88, 0.72]);
-  } else if (state.level === 2) {
-    // Wooden cabin
-    pushBox(b, 0, 0.52, 0, 1.85, 1.0, 1.55, [0.84, 0.5, 0.16]);
-    pushBox(b, 0, 1.15, 0, 2.05, 0.3, 1.75, [0.68, 0.32, 0.1]);
-    pushBox(b, 0, 1.4, 0, 1.35, 0.25, 1.25, [0.74, 0.36, 0.12]);
-    pushBox(b, 0, 0.35, 0.79, 0.45, 0.65, 0.06, [0.99, 0.94, 0.75]);
-    pushBox(b, -0.55, 0.6, 0.79, 0.32, 0.32, 0.06, [0.65, 0.88, 0.98]);
-    pushBox(b, 0.55, 0.6, 0.79, 0.32, 0.32, 0.06, [0.65, 0.88, 0.98]);
-  } else if (state.level === 3) {
-    // Science Lab
-    pushBox(b, 0, 0.62, 0, 2.2, 1.2, 1.7, [0.96, 0.98, 1.0]);
-    pushBox(b, 0, 1.35, 0, 1.7, 0.32, 1.3, [0.06, 0.48, 0.44]);
-    pushBox(b, 0, 1.65, 0, 0.12, 0.35, 0.12, [0.98, 0.82, 0.2]);
-    pushBox(b, -0.65, 0.72, 0.87, 0.42, 0.36, 0.06, [0.22, 0.74, 0.96]);
-    pushBox(b, 0.65, 0.72, 0.87, 0.42, 0.36, 0.06, [0.22, 0.74, 0.96]);
-    pushBox(b, 0, 0.38, 0.87, 0.5, 0.72, 0.06, [0.78, 0.98, 0.94]);
-  } else if (state.level === 4) {
-    // Observatory Dome
-    pushBox(b, 0, 0.56, 0, 2.3, 1.08, 1.85, [0.96, 0.98, 1.0]);
-    pushBox(b, 0, 1.28, 0, 1.55, 0.55, 1.45, [0.78, 0.88, 1.0]);
-    pushBox(b, 0, 1.68, 0, 1.0, 0.3, 0.95, [0.62, 0.78, 0.98]);
-    pushBox(b, 0, 1.98, 0, 0.1, 0.36, 0.1, [0.96, 0.62, 0.12]);
-    pushBox(b, -0.7, 0.62, 0.94, 0.36, 0.36, 0.06, [0.22, 0.72, 0.96]);
-    pushBox(b, 0.7, 0.62, 0.94, 0.36, 0.36, 0.06, [0.22, 0.72, 0.96]);
-  } else {
-    // Future Floating Base (Lv.5)
-    const hover = Math.sin(t * 2.0) * 0.08;
-    pushBox(b, 0, 0.12, 0, 2.0, 0.08, 2.0, [0.2, 0.75, 0.98]);
-    pushBox(b, 0, 0.75 + hover, 0, 2.5, 0.85, 2.0, [0.96, 0.98, 1.0]);
-    pushBox(b, 0, 1.38 + hover, 0, 1.5, 0.52, 1.4, [0.62, 0.92, 0.98]);
-    pushBox(b, -0.85, 0.75 + hover, 1.02, 0.3, 0.3, 0.08, [0.98, 0.78, 0.2]);
-    pushBox(b, 0, 0.75 + hover, 1.02, 0.36, 0.36, 0.08, [0.2, 0.86, 0.62]);
-    pushBox(b, 0.85, 0.75 + hover, 1.02, 0.3, 0.3, 0.08, [0.98, 0.78, 0.2]);
-  }
-
-  // Placed base equipment items around the yard (up to 6 slots)
-  const slots: Array<[number, number]> = [
-    [-1.8, 1.5],
-    [1.8, 1.5],
-    [-1.85, -1.4],
-    [1.85, -1.4],
-    [0.0, 1.9],
-    [0.0, -1.85],
-  ];
-  const itemColors: Record<string, [number, number, number]> = {
-    'base-telescope': [0.22, 0.54, 0.96],
-    'base-workbench': [0.94, 0.54, 0.16],
-    'base-bookshelf': [0.64, 0.38, 0.18],
-    'base-garden': [0.96, 0.44, 0.62],
-    'base-solar': [0.16, 0.34, 0.68],
-    'base-globe': [0.2, 0.78, 0.68],
-    'base-rocket': [0.94, 0.28, 0.28],
-  };
-
-  state.placedItems.slice(0, 6).forEach((id, i) => {
-    const [sx, sz] = slots[i];
-    const col = itemColors[id] ?? pal.accent;
-    const bob = id === 'base-rocket' ? Math.sin(t * 3 + i) * 0.08 : 0;
-    pushBox(b, sx, 0.24 + bob, sz, 0.42, 0.48, 0.42, col);
-    pushBox(b, sx, 0.58 + bob, sz, 0.26, 0.22, 0.26, [0.98, 0.92, 0.42]);
-  });
-
-  return { mesh: b, bg: pal.bg };
-}
-
 export function renderWebGLBaseScene(
   container: HTMLElement,
   state: WebGLBaseState,
@@ -958,7 +774,7 @@ export function renderWebGLBaseScene(
     container.textContent = '';
     container.appendChild(canvas);
 
-    const scene = createGLScene(canvas, 0.48, 0.52, 6.2, () => {
+    const scene = createGLScene(canvas, 0.48, 0.5, 6.7, () => {
       baseControllers.delete(container);
       container.textContent = '';
       onContextLost?.();
@@ -969,17 +785,23 @@ export function renderWebGLBaseScene(
     }
 
     let currentState = state;
+    let seconds = 0;
+    const show = () => {
+      const { mesh, bg } = buildBaseStill(currentState);
+      scene.setMoving(buildBaseFloating(currentState, seconds));
+      scene.setMesh(mesh, bg, true);
+    };
+    show();
     scene.startLoop((t) => {
-      const built = buildBaseMesh(currentState, t);
-      scene.setMesh(built.mesh, built.bg, false);
+      seconds = t;
+      scene.setMoving(buildBaseFloating(currentState, t));
     });
 
     ctrl = {
       update(next) {
         currentState = next;
         canvas.setAttribute('aria-label', `3D探検ベース レベル${next.level}（ドラッグまたは矢印キーで回転、スペースキーで一時停止できます）`);
-        const built = buildBaseMesh(currentState, 0);
-        scene.setMesh(built.mesh, built.bg, true);
+        show();
       },
     };
     baseControllers.set(container, ctrl);

@@ -55,9 +55,10 @@ import { metSeaVisitors, recordSeaVisitor, SEA_VISITOR_ICONS, seaZukanEntries, t
 
 import { mountLabScene } from './ai-zemi-lab-scenes';
 import {
-  JUICE_DAY_MAX_LEFTOVER, JUICE_START, JUICE_WEATHER, JUICE_WEEK, JUICE_WEEK_MAX_LOSS_RATE,
+  JUICE_DAY_MAX_LEFTOVER, JUICE_ECO_EXTRA, JUICE_START, JUICE_UNIT_COST, JUICE_WEATHER, JUICE_WEEK, JUICE_WEEK_MAX_LOSS_RATE,
   describeJuiceOutcome, simulateJuiceDay, simulateJuiceWeek, type JuiceDay, type JuicePrediction,
 } from './ai-zemi-juice-model';
+import { showMap, signed } from './ai-zemi-lab-guide';
 import { initDayThreeLabs } from './ai-zemi-labs';
 import { dailyRotationStart } from './ai-zemi-rotation';
 import { initBaseLab } from './ai-zemi-base-lab';
@@ -3288,7 +3289,7 @@ function initJuiceSimulator(): void {
   // so the prediction above the run buttons still means something.
   function updateStageVisual(
     weather: keyof typeof JUICE_WEATHER = state.weatherMode,
-    sales: { demand: number; revenue: number } | null = null,
+    sales: JuiceDay | null = null,
     caption = '',
   ): void {
     const skyMap: Record<string, string> = { sunny: '#bae6fd', cloudy: '#cbd5e1', rainy: '#94a3b8' };
@@ -3305,7 +3306,10 @@ function initJuiceSimulator(): void {
     if (stageEco) stageEco.textContent = state.ecoCup ? '🌱 エコ容器' : '🥤 ふつう容器';
     if (stageCrowd) stageCrowd.textContent = sales ? `買いたい人 ${sales.demand}人` : '買いたい人 ？人';
     revenueLabel.textContent = sales ? `${caption}・売上 ${sales.revenue}円` : '開店前：売上とお客さんの数は、うごかすまでひみつ';
-    scene({ kind: 'juice', weather, people: sales?.demand ?? 0, revenue: sales?.revenue ?? 0, eco: state.ecoCup });
+    scene({
+      kind: 'juice', weather, people: sales?.demand ?? 0, revenue: sales?.revenue ?? 0, eco: state.ecoCup,
+      sold: sales?.sold ?? 0, leftover: sales?.leftover ?? 0,
+    });
   }
 
   function hidePrediction(): void {
@@ -3313,6 +3317,16 @@ function initJuiceSimulator(): void {
       predictResultBox.hidden = true;
       predictResultBox.replaceChildren();
     }
+    showMap(root!, null);
+  }
+
+  /** The chain of causes with the numbers of this run. */
+  function showJuiceMap(run: { demand: number; leftover: number; profit: number }): void {
+    const unitCost = JUICE_UNIT_COST + (state.ecoCup ? JUICE_ECO_EXTRA : 0);
+    showMap(root!, {
+      price: `${state.price}円`, demand: `${run.demand}人`, leftover: `${run.leftover}杯`,
+      waste: `${run.leftover * unitCost}円`, profit: `${signed(run.profit)}円`,
+    });
   }
 
   function syncLabels(): void {
@@ -3411,6 +3425,7 @@ function initJuiceSimulator(): void {
     renderBars([{ ...res, label: `1日テスト（${weather.label}）` }]);
     renderPredictionFeedback(describeJuiceOutcome(res, 'day'));
     updateStageVisual(state.weatherMode, res, '1日テストの結果');
+    showJuiceMap(res);
 
     const { ok: simSaved, profile } = updateProfile((p) => recordSimulatorRun(p, 'juice-1day', res.achieved).profile);
     renderAll(profile);
@@ -3456,6 +3471,7 @@ function initJuiceSimulator(): void {
     renderBars(rows);
     updateStageVisual('sunny', rows[4], '5日間実験の最終日');
     renderPredictionFeedback(describeJuiceOutcome(week, 'week'));
+    showJuiceMap({ demand: rows.reduce((sum, day) => sum + day.demand, 0), leftover: week.totalLeftover, profit: week.totalProfit });
 
     let simRes: ReturnType<typeof recordSimulatorRun> | null = null;
     const { ok, profile } = updateProfile((p) => {

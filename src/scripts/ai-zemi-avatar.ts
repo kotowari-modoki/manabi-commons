@@ -119,14 +119,13 @@ const PETS: Record<string, string> = {
     + '<ellipse cx="-7" cy="148" rx="6" ry="2.8" fill="#fb923c"/><ellipse cx="7" cy="148" rx="6" ry="2.8" fill="#fb923c"/>',
 };
 
-function kidSvg(equipped: AvatarEquipped): { svg: string; parts: string[] } {
+function kidSvg(equipped: AvatarEquipped): string {
   const outfitId = OUTFITS[equipped.outfit] ? equipped.outfit : 'starter';
   const o = OUTFITS[outfitId];
   const hat = equipped.hat ? HATS[equipped.hat] : undefined;
   const item = equipped.item ? ITEMS[equipped.item] : undefined;
-  const parts = [...(hat ? [equipped.hat!] : []), outfitId, ...(item ? [equipped.item!] : [])];
 
-  const svg = [
+  return [
     '<ellipse cx="0" cy="150" rx="30" ry="5" fill="#0f172a" opacity="0.13"/>',
     // legs and shoes
     '<rect x="-13" y="124" width="10" height="20" rx="5" fill="#475569"/>',
@@ -158,17 +157,24 @@ function kidSvg(equipped: AvatarEquipped): { svg: string; parts: string[] } {
     hat ? `<g data-az-part="${equipped.hat}">${hat.front}</g>` : '',
     item ? `<g data-az-part="${equipped.item}">${item}</g>` : '',
   ].join('');
-  return { svg, parts };
+}
+
+/** Names the worn parts and the companion for screen readers. */
+export function avatarLabel(equipped: AvatarEquipped, petId: string | null): string {
+  const ids = [
+    equipped.hat && HATS[equipped.hat] ? equipped.hat : null,
+    OUTFITS[equipped.outfit] ? equipped.outfit : 'starter',
+    equipped.item && ITEMS[equipped.item] ? equipped.item : null,
+    petId && PETS[petId] ? petId : null,
+  ];
+  return ['探検家のアバター', ...ids.map(id => id && SHOP_ITEM_MAP.get(id)?.label).filter(Boolean)].join('・');
 }
 
 export function buildAvatarSvg(equipped: AvatarEquipped, petId: string | null): string {
   const pet = petId ? PETS[petId] : undefined;
-  const { svg: kid, parts } = kidSvg(equipped);
+  const kid = kidSvg(equipped);
   const kidX = pet ? 72 : 100;
-  const labelParts = [...parts, ...(pet ? [petId!] : [])]
-    .map((id) => SHOP_ITEM_MAP.get(id)?.label)
-    .filter(Boolean);
-  const label = ['探検家のアバター', ...labelParts].join('・');
+  const label = avatarLabel(equipped, petId);
 
   const sparkles = '<g class="az-av-sparkles" fill="#fde047">'
     + '<path d="M22 26l1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5z"/>'

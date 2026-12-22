@@ -7335,6 +7335,18 @@ main:has(.bench-memo) h1 {
   line-height: 0;
 }
 
+.az-avatar-stage--3d {
+  padding: 0;
+}
+
+.az-avatar-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: pan-y;
+  cursor: grab;
+}
+
 .az-avatar-svg {
   display: block;
   width: auto;
@@ -8326,6 +8338,127 @@ a.az-unit-card:hover {
   touch-action: pan-y;
 }
 
+.az-lab-view {
+  position: relative;
+  overflow: hidden;
+  border-radius: 0.65rem;
+}
+
+/* 図の中の目じるし：3Dの場所に合わせてスクリプトが動かす */
+.az-lab-labels {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.az-lab-labels[hidden] {
+  display: none;
+}
+
+.az-lab-labels > span {
+  position: absolute;
+  top: 0;
+  left: 0;
+  padding: 0.1rem 0.35rem;
+  border-radius: 0.35rem;
+  background: rgba(255, 255, 255, 0.82);
+  color: #1b2b3f;
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+@media (max-width: 599.98px) {
+  .az-lab-labels > span { padding: 0.05rem 0.2rem; font-size: 0.68rem; }
+}
+
+.az-lab-labels > [data-strong] {
+  background: #14365c;
+  color: #fff;
+}
+
+.az-lab-key {
+  margin: 0;
+  font-size: 0.85rem;
+}
+
+.az-predict-cell > strong {
+  display: block;
+}
+
+.az-guess-number {
+  width: 5rem;
+  min-height: 44px;
+  padding: 0.25rem 0.5rem;
+  font-size: 1.05rem;
+}
+
+/* 実験のあとに見せる「つながり」：左から右へ、せまい画面では上から下へ読む */
+.az-guide-map {
+  display: grid;
+  gap: 0.6rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid color-mix(in srgb, var(--mc-rule-strong) 45%, transparent);
+}
+
+.az-guide-map[hidden] {
+  display: none;
+}
+
+.az-guide-map > p {
+  margin: 0;
+}
+
+.az-guide-map > ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.az-guide-map li {
+  display: flex;
+  align-items: center;
+  margin: 0;
+}
+
+.az-guide-step {
+  display: grid;
+  gap: 0.1rem;
+  align-content: center;
+  min-height: 3.6rem;
+  padding: 0.4rem 0.7rem;
+  border-radius: 0.6rem;
+  background: color-mix(in srgb, var(--sl-color-accent) 12%, var(--sl-color-bg));
+  font-size: 0.85rem;
+  text-align: center;
+
+  strong { font-size: 1.05rem; }
+}
+
+.az-guide-next {
+  display: grid;
+  justify-items: center;
+  max-width: 8.5rem;
+  padding-inline: 0.5rem;
+  font-size: 0.8rem;
+  line-height: 1.35;
+  text-align: center;
+
+  > [aria-hidden] { font-size: 1.2rem; line-height: 1; }
+}
+
+@media (max-width: 599.98px) {
+  .az-guide-map > ol { display: grid; gap: 0; }
+  .az-guide-map li { display: grid; }
+  .az-guide-step { display: flex; justify-content: space-between; align-items: center; min-height: 2.75rem; text-align: left; }
+  .az-guide-next { display: flex; gap: 0.4rem; max-width: none; padding-block: 0.25rem; text-align: left; }
+  .az-guide-next > [aria-hidden] { transform: rotate(90deg); }
+}
+
 .az-lab-canvas[hidden], [data-lab-fallback][hidden], [data-lab-result]:empty {
   display: none;
 }
@@ -8464,7 +8597,7 @@ a.az-unit-card:hover {
   }
 
   /* グラフのような広い結果は、左右2列の下に全幅で置く */
-  :is([data-az-lab], [data-az-simulator]):has(> .az-sim-stage) > :is(.az-meadow-chart, .az-pattern-find) {
+  :is([data-az-lab], [data-az-simulator]):has(> .az-sim-stage) > :is(.az-meadow-chart, .az-pattern-find, .az-guide-map) {
     grid-column: 1 / -1;
   }
 }
@@ -9700,6 +9833,9 @@ a.az-unit-card:hover {
   :is([data-az-lab=lever], [data-az-lab=garden], [data-az-lab=pattern]) > .az-sim-stage .az-trial {
     max-height: 32vh;
   }
+  :is([data-az-lab=lever], [data-az-lab=garden], [data-az-lab=pattern]) > .az-sim-stage .az-lab-canvas {
+    height: clamp(10rem, 30vh, 15rem);
+  }
 }
 
 /* ===== このあとの学習：いちばん大事な「つぎへ進む」ボタンを大きく、ほかは控えめに ===== */
@@ -9765,6 +9901,14 @@ a.az-unit-card:hover {
 .az-space-crew {
   width: 104px;
   flex: none;
+}
+
+.az-space-crew canvas,
+.az-space-crew img {
+  display: block;
+  width: 104px;
+  height: 88px;
+  border-radius: 14px;
 }
 
 .az-space-crew svg {
@@ -10045,7 +10189,6 @@ button.az-space-label:hover {
 .az-space-live {
   min-height: 2.6em;
   padding: 0.4rem 0.6rem;
-  border-left: 4px solid #4f46e5;
   border-radius: 8px;
   background: color-mix(in srgb, #4f46e5 10%, var(--sl-color-bg));
   font-size: 0.88rem;
@@ -10082,7 +10225,7 @@ button.az-space-label:hover {
 
 .az-space-row .az-reset-btn[aria-pressed='true'] {
   border-color: #4f46e5;
-  background: color-mix(in srgb, #4f46e5 16%, var(--sl-color-bg));
+  background: #4f46e5;
 }
 
 .az-space-dests {

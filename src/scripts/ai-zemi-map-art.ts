@@ -2,21 +2,25 @@
 // ABOUTME: Uses world coordinates and shader uniforms so animation never rebuilds the landscape.
 
 import { SEA_VISITOR_CLUES, SEA_VISITORS, type SeaVisitor } from './ai-zemi-core';
+import { LIGHT_GLSL } from './ai-zemi-gl2';
 import { band, createBuilder, oval, pushBox, rgb, ring, triangle, type Vec3 } from './ai-zemi-mesh';
+import { ball } from './ai-zemi-shapes';
 
-export const mapVertex = `
-  attribute vec3 aPos;
-  attribute vec3 aNormal;
-  attribute vec3 aColor;
+export const mapVertex = `#version 300 es
+  precision highp float;
+  layout(location = 0) in vec3 aPos;
+  layout(location = 1) in vec3 aNormal;
+  layout(location = 2) in vec3 aColor;
   uniform mat4 uMvp;
-  uniform mediump float uTime;
+  uniform highp float uTime;
   uniform vec3 uBoat;
   uniform vec4 uRotor;
-  uniform mediump vec4 uVisitor;
+  uniform highp vec4 uVisitor;
   uniform vec3 uStroke;
-  uniform mediump int uPart;
-  varying vec3 vColor;
-  varying vec2 vSea;
+  uniform highp int uPart;
+  out vec3 vColor;
+  out vec3 vNormal;
+  out vec3 vPos;
   void main() {
     vec3 p = aPos;
     if (uPart == 2) {
@@ -37,23 +41,28 @@ export const mapVertex = `
       p.y += uStroke.z * limb * sin(3.1 * uTime + 3.0 * p.x);
       p += uVisitor.xyz;
     }
-    float sun = max(0.0, dot(aNormal, normalize(vec3(-0.56, 0.86, 0.48))));
-    vec3 sky = vec3(0.58, 0.61, 0.70) + 0.055 * aNormal.y;
-    vColor = uPart == 4 ? vec3(1.0) : aColor * (sky + vec3(0.51, 0.49, 0.41) * sun);
-    vSea = p.xz;
+    vNormal = aNormal;
+    vColor = uPart == 4 ? vec3(1.0) : aColor;
+    vPos = p;
     gl_Position = uMvp * vec4(p, 1.0);
   }
 `;
 
-export const mapFragment = `
-  precision mediump float;
-  uniform mediump float uTime;
-  uniform mediump int uPart;
+export const mapFragment = `#version 300 es
+  precision highp float;
+  precision highp int;
+  precision highp sampler2DShadow;
+  ${LIGHT_GLSL}
+  uniform highp float uTime;
+  uniform highp int uPart;
   uniform vec3 uWater;
-  uniform mediump vec4 uVisitor;
+  uniform highp vec4 uVisitor;
   uniform vec3 uCoast[5];
-  varying vec3 vColor;
-  varying vec2 vSea;
+  uniform vec3 uView;
+  in vec3 vColor;
+  in vec3 vNormal;
+  in vec3 vPos;
+  out vec4 outColor;
 
   vec3 water(vec2 p) {
     float t = uTime;
@@ -84,7 +93,31 @@ export const mapFragment = `
     return mix(sea, vec3(0.93, 1.0, 1.0), max(0.78 * foam, 0.84 * glint));
   }
   void main() {
-    gl_FragColor = vec4(uPart == 0 ? water(vSea) : vColor, 1.0);
+    vec3 sun = normalize(uSun), n = normalize(vNormal), color = vColor;
+    float shine = 0.0;
+    if (uPart == 0) {
+      vec2 q = vPos.xz * 2.6;
+      float e = 0.2, t = uTime * 0.45;
+      #define WAVE(at) (noise((at) + vec2(t, 0.6 * t)) + 0.5 * noise((at) * 2.3 - vec2(0.9 * t, t)))
+      n = normalize(vec3(WAVE(q - vec2(e, 0)) - WAVE(q + vec2(e, 0)), 2.6, WAVE(q - vec2(0, e)) - WAVE(q + vec2(0, e))));
+      color = water(vPos.xz);
+      shine = 1.0;
+    } else {
+      if (dot(n, uView) < 0.0) n = -n;
+      if (uPart == 1 && n.y > 0.8) color *= 0.93 + 0.14 * noise(vPos.xz * 17.0);
+    }
+    float facing = max(dot(n, sun), 0.0), lit = sunlight(vPos, n);
+    vec3 base = toLinear(color);
+    vec3 light = uSunColor * facing * lit + skyLight(n) * uAmbient;
+    vec3 result = base * light;
+    if (shine > 0.0) {
+      float fresnel = 0.03 + 0.5 * pow(1.0 - max(dot(n, uView), 0.0), 4.0);
+      result = mix(result, skyLight(reflect(-uView, n)), fresnel);
+      result += uSunColor * lit * 1.6 * pow(max(dot(n, normalize(sun + uView)), 0.0), 420.0);
+    } else {
+      result += uSunColor * 0.1 * pow(1.0 - max(dot(n, uView), 0.0), 3.0) * lit;
+    }
+    outColor = vec4(finish(result), 1.0);
   }
 `;
 
@@ -111,9 +144,9 @@ export function sailboat(unlocked: boolean) {
 export function clouds() {
   const mesh = createBuilder();
   for (const [x, y, z] of [[-3.78, 1.54, -2.15], [3.77, 1.9, -1.68]]) {
-    oval(mesh, x, y, z, 0.7, 0.14, 0.31, rgb(0xe3f5ff));
-    oval(mesh, x - 0.14, y + 0.12, z, 0.32, 0.26, 0.26, rgb(0xffffff));
-    oval(mesh, x + 0.24, y + 0.1, z, 0.24, 0.2, 0.24, rgb(0xffffff));
+    ball(mesh, x, y, z, 0.7, 0.14, 0.31, rgb(0xe3f5ff));
+    ball(mesh, x - 0.14, y + 0.12, z, 0.32, 0.26, 0.26, rgb(0xffffff));
+    ball(mesh, x + 0.24, y + 0.1, z, 0.24, 0.2, 0.24, rgb(0xffffff));
   }
   return mesh;
 }

@@ -12,9 +12,11 @@ import {
   type V3,
 } from './ai-zemi-base-lab-logic';
 import {
-  band, oval, pushBox, pushOrientedBox, pushSegment, ring, tower, type MeshBuilder,
+  createBuilder, pushBox, pushOrientedBox, pushSegment, type MeshBuilder,
 } from './ai-zemi-mesh';
-import { buildBaseMesh, cameraEye, cameraMatrix, projectPoint, type SceneCamera, type WebGLBaseState } from './ai-zemi-webgl';
+import { buildBaseFloating, buildBaseStill, type WebGLBaseState } from './ai-zemi-base-models';
+import { append, ball, lathe, post, rod, softBox, surface } from './ai-zemi-shapes';
+import { cameraMatrix, projectPoint, type SceneCamera } from './ai-zemi-webgl';
 
 export type StationId = 'magnet' | 'light' | 'pendulum' | 'moon' | 'electro';
 type Color = [number, number, number];
@@ -111,20 +113,22 @@ function mute(c: Color, locked: boolean): Color {
 
 const at = (o: V3, p: V3): V3 => [o[0] + p[0], o[1] + p[1], o[2] + p[2]];
 
-// The shared shader multiplies colors by at least the ambient light (about 0.45), so colors above 1
-// come out at full brightness from every side: used for light rays, the sun and lit spots.
+// Colours above 1 are light sources in the shader: used for light rays, the sun and lit spots.
 const glow = (c: Color): Color => [c[0] / 0.45, c[1] / 0.45, c[2] / 0.45];
 
 function table(b: MeshBuilder, o: V3, w: number, d: number, h: number, top: Color) {
-  pushBox(b, o[0], o[1] + h - 0.06, o[2], w, 0.12, d, top);
+  surface(b, 'wood');
+  softBox(b, o[0], o[1] + h - 0.06, o[2], w, 0.12, d, top, 0.03);
+  surface(b, 'metal');
   for (const sx of [-1, 1]) {
-    for (const sz of [-1, 1]) pushBox(b, o[0] + sx * (w / 2 - 0.12), o[1] + (h - 0.12) / 2, o[2] + sz * (d / 2 - 0.12), 0.1, h - 0.12, 0.1, DARK);
+    for (const sz of [-1, 1]) post(b, o[0] + sx * (w / 2 - 0.14), o[1], o[2] + sz * (d / 2 - 0.14), 0.04, 0.055, h - 0.1, DARK, 12);
   }
+  surface(b, 'matte');
 }
 
 function sign(b: MeshBuilder, o: V3, color: Color, locked: boolean) {
-  pushBox(b, o[0], o[1] + 0.7, o[2], 0.08, 1.4, 0.08, DARK);
-  pushBox(b, o[0], o[1] + 1.45, o[2], 0.7, 0.42, 0.08, color);
+  rod(b, [o[0], o[1], o[2]], [o[0], o[1] + 1.4, o[2]], 0.035, DARK);
+  softBox(b, o[0], o[1] + 1.45, o[2], 0.7, 0.42, 0.08, color, 0.035);
   if (locked) {
     // A padlock on the sign board.
     pushBox(b, o[0], o[1] + 1.4, o[2] + 0.07, 0.24, 0.2, 0.06, [0.98, 0.78, 0.2]);
@@ -135,7 +139,7 @@ function sign(b: MeshBuilder, o: V3, color: Color, locked: boolean) {
 }
 
 function mat(b: MeshBuilder, o: V3, w: number, d: number, color: Color) {
-  pushBox(b, o[0], o[1] - 0.005, o[2], w, 0.03, d, color);
+  softBox(b, o[0], o[1] - 0.005, o[2], w, 0.05, d, color, 0.02);
 }
 
 function barMagnet(b: MeshBuilder, x: number, y: number, z: number, rightPole: Pole | null, showLetters: boolean) {
@@ -143,7 +147,7 @@ function barMagnet(b: MeshBuilder, x: number, y: number, z: number, rightPole: P
   const half = MAGNET_LEN / 2;
   if (rightPole === null) {
     // Taped all over: the marks are hidden.
-    pushBox(b, x, y, z, MAGNET_LEN, h, 0.3, TAPE);
+    softBox(b, x, y, z, MAGNET_LEN, h, 0.3, TAPE, 0.02);
     if (showLetters) {
       glyph(b, '?', [x - half / 2, y + h / 2 + 0.006, z], 0.045, 'top', DARK);
       glyph(b, '?', [x + half / 2, y + h / 2 + 0.006, z], 0.045, 'top', DARK);
@@ -152,8 +156,10 @@ function barMagnet(b: MeshBuilder, x: number, y: number, z: number, rightPole: P
   }
   const leftPole: Pole = rightPole === 'N' ? 'S' : 'N';
   const color = (p: Pole) => (p === 'N' ? RED : BLUE);
-  pushBox(b, x - half / 2, y, z, half, h, 0.3, color(leftPole));
-  pushBox(b, x + half / 2, y, z, half, h, 0.3, color(rightPole));
+  surface(b, 'gloss');
+  softBox(b, x - half / 2, y, z, half, h, 0.3, color(leftPole), 0.02);
+  softBox(b, x + half / 2, y, z, half, h, 0.3, color(rightPole), 0.02);
+  surface(b, 'matte');
   if (showLetters) {
     glyph(b, leftPole, [x - half / 2, y + h / 2 + 0.006, z], 0.045, 'top', WHITE);
     glyph(b, rightPole, [x + half / 2, y + h / 2 + 0.006, z], 0.045, 'top', WHITE);
@@ -167,7 +173,7 @@ function magnetStation(b: MeshBuilder, s: LabSceneState, close: boolean) {
   table(b, o, TABLE_HALF * 2 + 0.3, 1.2, 0.85, WOOD);
   const y = o[1] + 0.85 + 0.09;
   // Stoppers at both ends of the track.
-  for (const sx of [-1, 1]) pushBox(b, o[0] + sx * (TABLE_HALF + 0.05), y, o[2], 0.1, 0.2, 0.5, DARK);
+  for (const sx of [-1, 1]) softBox(b, o[0] + sx * (TABLE_HALF + 0.05), y, o[2], 0.1, 0.2, 0.5, DARK, 0.03);
   // A ruler along the front edge to make the distance visible.
   pushBox(b, o[0], o[1] + 0.85 + 0.005, o[2] + 0.4, TABLE_HALF * 2, 0.012, 0.1, [0.98, 0.94, 0.7]);
   for (let i = -8; i <= 8; i += 1) pushBox(b, o[0] + i * 0.2, o[1] + 0.85 + 0.014, o[2] + 0.37, 0.012, 0.008, i % 5 === 0 ? 0.08 : 0.04, DARK);
@@ -192,7 +198,7 @@ function lightStation(b: MeshBuilder, s: LabSceneState, close: boolean) {
   const traces = LIGHT_RIG.mirrors.map((_, i) => traceMirror(i, s.light.steps[i]));
   const lit = locked ? 0 : traces.filter(t => t.hit).length;
   // Shade roof and board on a stand.
-  pushBox(b, boardAt[0], boardAt[1] + halfH + 0.55, boardAt[2] - 0.15, 1.9, 0.08, 0.9, mute([0.3, 0.55, 0.5], locked));
+  softBox(b, boardAt[0], boardAt[1] + halfH + 0.55, boardAt[2] - 0.15, 1.9, 0.08, 0.9, mute([0.3, 0.55, 0.5], locked));
   for (const sx of [-1, 1]) pushBox(b, boardAt[0] + sx * 0.9, (boardAt[1] + halfH + 0.55) / 2, boardAt[2] - 0.5, 0.08, boardAt[1] + halfH + 0.55, 0.08, DARK);
   pushBox(b, boardAt[0], boardAt[1] / 2, boardAt[2] - 0.08, 0.1, boardAt[1], 0.1, DARK);
   const boardColors: Color[] = [[0.6, 0.64, 0.7], [0.93, 0.88, 0.62], [0.98, 0.9, 0.48], [1, 0.9, 0.3]];
@@ -207,7 +213,7 @@ function lightStation(b: MeshBuilder, s: LabSceneState, close: boolean) {
   const tx = boardAt[0] + halfW + 0.28;
   const ty = boardAt[1] - halfH;
   pushBox(b, tx, ty + 0.5, boardAt[2], 0.1, 1.0, 0.06, WHITE);
-  oval(b, tx, ty, boardAt[2] + 0.01, 0.08, 0.08, 0.06, RED);
+  ball(b, tx, ty, boardAt[2] + 0.01, 0.08, 0.08, 0.06, RED);
   const column = 0.2 + s.light.rise * 0.1;
   pushBox(b, tx, ty + column / 2, boardAt[2] + 0.035, 0.045, column, 0.02, RED);
   for (let i = 0; i <= 8; i += 1) pushBox(b, tx + 0.07, ty + 0.2 + i * 0.1, boardAt[2] + 0.02, 0.04, 0.008, 0.01, DARK);
@@ -215,17 +221,19 @@ function lightStation(b: MeshBuilder, s: LabSceneState, close: boolean) {
   const d = LIGHT_RIG.sunDir;
   const mid = LIGHT_RIG.mirrors[1].position;
   const sunAt = at(o, [mid[0] - d[0] * 7.5, mid[1] - d[1] * 7.5, mid[2] - d[2] * 7.5]);
-  oval(b, sunAt[0], sunAt[1], sunAt[2], 0.55, 0.55, 0.55, glow(SUN));
+  ball(b, sunAt[0], sunAt[1], sunAt[2], 0.55, 0.55, 0.55, glow(SUN));
   LIGHT_RIG.mirrors.forEach((mirror, i) => {
     const p = at(o, mirror.position);
     const t = traces[i];
-    pushBox(b, p[0], p[1] / 2 - 0.1, p[2], 0.06, p[1] - 0.2, 0.06, DARK);
-    pushBox(b, p[0], 0.02, p[2], 0.34, 0.04, 0.34, DARK);
+    surface(b, 'metal');
+    lathe(b, [p[0], 0.02, p[2]], [[0.19, 0], [0.18, 0.03], [0.035, 0.05], [0.03, Math.max(0.1, p[1] - 0.1)]], DARK, 20);
     const n = t.normal as V3;
     const helper: V3 = Math.abs(n[1]) < 0.9 ? [0, 1, 0] : [1, 0, 0];
     const u = norm(cross(helper, n));
     const v = norm(cross(n, u));
+    surface(b, 'gloss');
     pushOrientedBox(b, p, [u, v, n], [0.5, 0.5, 0.035], mute(MIRROR, locked));
+    surface(b, 'matte');
     pushOrientedBox(b, [p[0] - n[0] * 0.025, p[1] - n[1] * 0.025, p[2] - n[2] * 0.025], [u, v, n], [0.56, 0.56, 0.02], [0.5, 0.56, 0.66]);
     glyph(b, String(i + 1), [p[0], 0.24, p[2] + 0.2], 0.05, 'front', WHITE);
     pushBox(b, p[0], 0.24, p[2] + 0.18, 0.24, 0.32, 0.02, [0.15, 0.5, 0.75]);
@@ -247,13 +255,13 @@ function pendulumStation(b: MeshBuilder, s: LabSceneState) {
   mat(b, o, 3.4, 2.0, mute([0.75, 0.93, 0.88], locked));
   table(b, o, 2.4, 1.1, 0.4, WOOD);
   const frame = mute([0.25, 0.45, 0.5], locked);
-  for (const sx of [-1, 1]) pushBox(b, o[0] + sx * 1.05, o[1] + 0.4 + (PIVOT[1] - 0.3) / 2, o[2] - 0.35, 0.1, PIVOT[1] - 0.3, 0.1, frame);
-  pushBox(b, o[0], o[1] + PIVOT[1] + 0.06, o[2] - 0.35, 2.3, 0.1, 0.1, frame);
+  for (const sx of [-1, 1]) rod(b, [o[0] + sx * 1.05, o[1] + 0.4, o[2] - 0.35], [o[0] + sx * 1.05, o[1] + PIVOT[1] + 0.1, o[2] - 0.35], 0.05, frame, 14);
+  softBox(b, o[0], o[1] + PIVOT[1] + 0.06, o[2] - 0.35, 2.3, 0.1, 0.1, frame, 0.03);
   pushBox(b, o[0], o[1] + PIVOT[1] + 0.06, o[2] - 0.15, 0.1, 0.08, 0.5, frame);
   // Ten lamps on the top bar light up as swings are counted.
   for (let i = 0; i < 10; i += 1) {
     const on = i < s.pendulum.swings;
-    pushBox(b, o[0] - 0.9 + i * 0.2, o[1] + PIVOT[1] + 0.17, o[2] - 0.35, 0.12, 0.08, 0.12, on ? [0.2, 0.85, 0.45] : [0.75, 0.78, 0.8]);
+    pushBox(b, o[0] - 0.9 + i * 0.2, o[1] + PIVOT[1] + 0.17, o[2] - 0.35, 0.12, 0.08, 0.12, on ? glow([0.25, 0.9, 0.45]) : [0.75, 0.78, 0.8]);
   }
   const { setup, angle } = s.pendulum;
   const pivot = at(o, PIVOT);
@@ -274,17 +282,19 @@ function pendulumStation(b: MeshBuilder, s: LabSceneState) {
     for (const f of [1, 0.5, 0, -0.5, -1]) {
       const g = at(o, bobPosition(setup.lengthCm, f * amp));
       pushSegment(b, pivot, [g[0], g[1], g[2] - 0.06], 0.008, [0.8, 0.82, 0.85]);
-      oval(b, g[0], g[1], g[2] - 0.06, 0.07, 0.07, 0.07, [0.99, 0.86, 0.6]);
+      ball(b, g[0], g[1], g[2] - 0.06, 0.07, 0.07, 0.07, [0.99, 0.86, 0.6]);
     }
   }
   const bob = at(o, bobPosition(setup.lengthCm, angle));
-  pushSegment(b, pivot, bob, 0.018, DARK);
+  rod(b, pivot, bob, 0.009, DARK, 8);
   // Weights hang side by side at the same point so the length stays the same.
   const count = Math.max(1, Math.round(setup.weightG / 10));
   pushSegment(b, [bob[0], bob[1], bob[2] - 0.1 * count], [bob[0], bob[1], bob[2] + 0.1 * count], 0.025, DARK);
   for (let i = 0; i < count; i += 1) {
     const z = bob[2] + (i - (count - 1) / 2) * 0.19;
-    oval(b, bob[0], bob[1], z, 0.09, 0.09, 0.09, mute([0.95, 0.6, 0.12], locked));
+    surface(b, 'metal');
+    ball(b, bob[0], bob[1], z, 0.09, 0.09, 0.09, mute([0.95, 0.6, 0.12], locked));
+    surface(b, 'matte');
   }
   sign(b, at(o, [1.45, 0, -0.75]), [0.1, 0.6, 0.55], locked);
 }
@@ -294,9 +304,9 @@ function moonStation(b: MeshBuilder, s: LabSceneState) {
   // Lv.4 and Lv.5 stations are previews only, so they always stay grey.
   const locked = true;
   mat(b, o, 2.4, 2.0, mute([0.78, 0.82, 0.98], locked));
-  pushBox(b, o[0], o[1] + 0.3, o[2], 1.2, 0.6, 1.2, mute([0.3, 0.35, 0.6], locked));
-  oval(b, o[0] - 0.35, o[1] + 0.85, o[2], 0.14, 0.14, 0.14, mute([1, 0.85, 0.3], locked));
-  oval(b, o[0] + 0.3, o[1] + 0.8, o[2] + 0.1, 0.18, 0.18, 0.18, mute([0.9, 0.9, 0.86], locked));
+  softBox(b, o[0], o[1] + 0.3, o[2], 1.2, 0.6, 1.2, mute([0.3, 0.35, 0.6], locked));
+  ball(b, o[0] - 0.35, o[1] + 0.85, o[2], 0.14, 0.14, 0.14, mute([1, 0.85, 0.3], locked));
+  ball(b, o[0] + 0.3, o[1] + 0.8, o[2] + 0.1, 0.18, 0.18, 0.18, mute([0.9, 0.9, 0.86], locked));
   sign(b, at(o, [0.95, 0, -0.7]), [0.35, 0.45, 0.85], s.base.level < 4);
 }
 
@@ -304,27 +314,57 @@ function electroStation(b: MeshBuilder, s: LabSceneState) {
   const o = STATIONS.electro.origin;
   const locked = true;
   mat(b, o, 2.4, 2.0, mute([0.95, 0.85, 0.98], locked));
-  pushBox(b, o[0], o[1] + 0.3, o[2], 1.2, 0.6, 1.0, mute([0.55, 0.35, 0.6], locked));
+  softBox(b, o[0], o[1] + 0.3, o[2], 1.2, 0.6, 1.0, mute([0.55, 0.35, 0.6], locked));
   for (let i = 0; i < 5; i += 1) {
-    band(b, ring(o[0], o[1] + 0.65 + i * 0.07, o[2], 0.16, 0.16), ring(o[0], o[1] + 0.71 + i * 0.07, o[2], 0.16, 0.16), mute([0.85, 0.5, 0.2], locked));
+    lathe(b, [o[0], o[1] + 0.65 + i * 0.07, o[2]], [[0.14, 0], [0.17, 0.03], [0.14, 0.06]], mute([0.85, 0.5, 0.2], locked), 20);
   }
-  tower(b, o[0], o[1] + 0.6, o[2], 0.05, 0.05, 0.55, mute([0.7, 0.72, 0.75], locked), 6);
+  post(b, o[0], o[1] + 0.6, o[2], 0.05, 0.05, 0.55, mute([0.7, 0.72, 0.75], locked), 12);
   pushBox(b, o[0] + 0.4, o[1] + 0.7, o[2] + 0.2, 0.25, 0.2, 0.15, mute([0.2, 0.2, 0.2], locked));
   sign(b, at(o, [-0.95, 0, -0.7]), [0.7, 0.4, 0.8], s.base.level < 5);
 }
 
-export function buildLabMesh(s: LabSceneState): { mesh: MeshBuilder; bg: Color } {
-  const { mesh, bg } = buildBaseMesh(s.base, 0);
-  // The lab yard around the base island: soil (top at y=-0.03) under a lawn whose top sits higher at
-  // y=-0.025, so the two never share a height and flicker as the camera turns.
-  pushBox(mesh, 0, -0.22, 1.3, 13, 0.38, 11.4, [0.74, 0.6, 0.42]);
-  pushBox(mesh, 0, -0.055, 1.3, 12.8, 0.06, 11.2, [0.8, 0.9, 0.72]);
+/** Splits the scene: only the station in use is rebuilt while an experiment runs. */
+export function buildLabParts(s: LabSceneState) {
   const close = s.focus !== null;
-  magnetStation(mesh, s, close && s.focus === 'magnet');
-  lightStation(mesh, s, close && s.focus === 'light');
-  pendulumStation(mesh, s);
-  moonStation(mesh, s);
-  electroStation(mesh, s);
+  const still: Array<(b: MeshBuilder) => void> = [], moving: typeof still = [];
+  const add = (id: StationId, build: (b: MeshBuilder) => void) => (s.focus === id ? moving : still).push(build);
+  add('magnet', b => magnetStation(b, s, close && s.focus === 'magnet'));
+  add('light', b => lightStation(b, s, close && s.focus === 'light'));
+  add('pendulum', b => pendulumStation(b, s));
+  still.push(b => moonStation(b, s), b => electroStation(b, s));
+  const resting = {
+    magnet: s.focus !== 'magnet' && s.magnet, light: s.focus !== 'light' && s.light, pendulum: s.focus !== 'pendulum' && s.pendulum,
+  };
+  const build = (parts: typeof still, b = createBuilder()) => {
+    for (const part of parts) {
+      part(b);
+      surface(b, 'matte');
+    }
+    return b;
+  };
+  return {
+    /** The still part looks the same for as long as this text stays the same. */
+    key: JSON.stringify([s.base, [...s.unlocked].sort(), s.focus, resting]),
+    still() {
+      const { mesh, bg } = buildBaseStill(s.base);
+      // The lab yard around the base island: soil (top at y=-0.03) under a lawn whose top sits higher at
+      // y=-0.025, so the two never share a height and flicker as the camera turns.
+      surface(mesh, 'soil');
+      softBox(mesh, 0, -0.22, 1.3, 13, 0.38, 11.4, [0.66, 0.49, 0.33], 0.08);
+      surface(mesh, 'grass');
+      softBox(mesh, 0, -0.085, 1.3, 13.1, 0.12, 11.5, [0.62, 0.8, 0.5], 0.05);
+      surface(mesh, 'matte');
+      append(mesh, buildBaseFloating(s.base, 0));
+      surface(mesh, 'matte');
+      return { mesh: build(still, mesh), bg };
+    },
+    moving: () => build(moving),
+  };
+}
+
+export function buildLabMesh(s: LabSceneState): { mesh: MeshBuilder; bg: Color } {
+  const parts = buildLabParts(s), { mesh, bg } = parts.still();
+  append(mesh, parts.moving());
   return { mesh, bg };
 }
 
@@ -351,66 +391,6 @@ export function screenAnchors(s: LabSceneState, camera: SceneCamera, width: numb
     const q = projectPoint(matrix, p);
     return q ? [{ id, x: (q[0] + 1) / 2 * width, y: (1 - q[1]) / 2 * height }] : [];
   });
-}
-
-// Paints the scene with the 2D canvas API, far triangles first, using the same camera as WebGL.
-export function paintFallback(canvas: HTMLCanvasElement, mesh: MeshBuilder, bg: Color, camera: SceneCamera) {
-  const ctx = canvas.getContext('2d');
-  if (!ctx) return;
-  const dpr = Math.min(window.devicePixelRatio || 1, 2);
-  canvas.width = Math.max(240, Math.floor(canvas.clientWidth * dpr));
-  canvas.height = Math.max(160, Math.floor(canvas.clientHeight * dpr));
-  const { width, height } = canvas;
-  const css = (c: number[]) => `rgb(${c.map(v => Math.round(Math.min(1, v) * 255)).join(',')})`;
-  ctx.fillStyle = css(bg);
-  ctx.fillRect(0, 0, width, height);
-  const matrix = cameraMatrix(camera, width / height);
-  const eye = cameraEye(camera, width / height);
-  const light = norm([0.55, 0.85, 0.45]);
-  const ground: { pts: number[]; depth: number; color: string }[] = [];
-  const tris: { pts: number[]; depth: number; color: string }[] = [];
-  const P = mesh.positions;
-  for (let i = 0; i < P.length; i += 9) {
-    const pts: number[] = [];
-    let depth = 0;
-    let ok = true;
-    for (let k = 0; k < 3; k += 1) {
-      const q = projectPoint(matrix, [P[i + k * 3], P[i + k * 3 + 1], P[i + k * 3 + 2]]);
-      if (!q) {
-        ok = false;
-        break;
-      }
-      pts.push((q[0] + 1) / 2 * width, (1 - q[1]) / 2 * height);
-      depth += q[2];
-    }
-    if (!ok) continue;
-    const area = (pts[2] - pts[0]) * (pts[5] - pts[1]) - (pts[4] - pts[0]) * (pts[3] - pts[1]);
-    if (Math.abs(area) < 0.01) continue;
-    const n = [mesh.normals[i], mesh.normals[i + 1], mesh.normals[i + 2]];
-    const facing = n[0] * (eye[0] - P[i]) + n[1] * (eye[1] - P[i + 1]) + n[2] * (eye[2] - P[i + 2]);
-    if (facing <= 0) continue;
-    const diff = Math.max(0, n[0] * light[0] + n[1] * light[1] + n[2] * light[2]);
-    const c = [mesh.colors[i], mesh.colors[i + 1], mesh.colors[i + 2]];
-    // Floors and mats are huge, so sorting them with small objects would paint them on top: draw them first.
-    const flat = Math.max(P[i + 1], P[i + 4], P[i + 7]) <= 0.012;
-    (flat ? ground : tris).push({ pts, depth, color: css([c[0] * (0.44 + 0.68 * diff), c[1] * (0.46 + 0.68 * diff), c[2] * (0.52 + 0.68 * diff)]) });
-  }
-  ground.sort((a, b) => b.depth - a.depth);
-  tris.sort((a, b) => b.depth - a.depth);
-  tris.unshift(...ground);
-  ctx.lineWidth = 0.8;
-  ctx.lineJoin = 'round';
-  for (const t of tris) {
-    ctx.beginPath();
-    ctx.moveTo(t.pts[0], t.pts[1]);
-    ctx.lineTo(t.pts[2], t.pts[3]);
-    ctx.lineTo(t.pts[4], t.pts[5]);
-    ctx.closePath();
-    ctx.fillStyle = t.color;
-    ctx.strokeStyle = t.color;
-    ctx.fill();
-    ctx.stroke();
-  }
 }
 
 function cross(a: V3, b: V3): V3 {

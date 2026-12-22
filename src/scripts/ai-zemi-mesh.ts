@@ -7,6 +7,8 @@ export interface MeshBuilder {
   positions: number[];
   normals: number[];
   colors: number[];
+  /** Where each surface starts: [first vertex, surface id]. Without it the whole mesh is matte. */
+  surfaces?: Array<[number, number]>;
 }
 
 export function createBuilder(): MeshBuilder {

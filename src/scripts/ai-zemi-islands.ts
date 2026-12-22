@@ -2,7 +2,8 @@
 // ABOUTME: Shares one orthographic projection between rendering, label placement and triangle picking.
 
 import type { CurriculumCategoryId, ThemeId } from './ai-zemi-core';
-import { band, createBuilder, oval, pushBox, rgb, ring, tower, triangle, type MeshBuilder, type Vec3 } from './ai-zemi-mesh';
+import { band, createBuilder, rgb, triangle, type MeshBuilder, type Vec3 } from './ai-zemi-mesh';
+import { ball as oval, post as tower, smoothNormals, softBox as pushBox } from './ai-zemi-shapes';
 
 export interface WebGLMapState {
   theme: ThemeId;
@@ -146,9 +147,16 @@ const cream = rgb(0xfff5db), navy = rgb(0x203558), coral = rgb(0xff493e), gold =
 function terrain(mesh: MeshBuilder, island: Island, phase: number) {
   const { x, height: y, z, radius, grass } = island;
   // Reuse the same irregular coastline at each elevation so adjacent strata meet exactly.
-  const coast = ring(0, 0, 0, radius, radius * 0.94, 18).map(([dx, , dz], i) => {
-    const size = 1 + 0.065 * Math.cos(i * 1.9 + phase) + 0.05 * Math.sin(i * 0.75 - phase);
-    return { dx: dx * size, dz: dz * size, rise: 0.04 * Math.sin(i + phase) };
+  const CORNERS = 18, SIDES = 72, first = mesh.positions.length / 3;
+  const size = Array.from({ length: CORNERS }, (_, i) => 1 + 0.065 * Math.cos(i * 1.9 + phase) + 0.05 * Math.sin(i * 0.75 - phase));
+  const between = (values: number[], at: number) => {
+    const i = Math.floor(at), f = at - i, e = f * f * (3 - 2 * f);
+    return values[i % CORNERS] * (1 - e) + values[(i + 1) % CORNERS] * e;
+  };
+  const rise = Array.from({ length: CORNERS }, (_, i) => 0.04 * Math.sin(i + phase));
+  const coast = Array.from({ length: SIDES }, (_, k) => {
+    const a = k * 2 * Math.PI / SIDES, at = k * CORNERS / SIDES, r = radius * between(size, at);
+    return { dx: r * Math.cos(a), dz: 0.94 * r * Math.sin(a), rise: between(rise, at) };
   });
   const layer = (size: number, h: number, roughness: number): Vec3[] =>
     coast.map(({ dx, dz, rise }) => [x + dx * size, h + rise * roughness, z + dz * size]);
@@ -166,15 +174,13 @@ function terrain(mesh: MeshBuilder, island: Island, phase: number) {
   add(0.79, y - 0.09, 0.6, 0x257961);
   add(0.74, y, 0, grass);
   add(0, y, 0, grass);
+  smoothNormals(mesh, first);
 
-  const shadow = rgb(grass).map((v, i) => v * [0.52, 0.72, 0.85][i]) as Vec3;
-  oval(mesh, x + 0.08, y + 0.005, z + 0.04, 0.5, 0.009, 0.34, shadow);
   for (const [dx, dz, size] of [[-0.62, -0.23, 1], [-0.68, 0.16, 0.72], [0.57, -0.35, 0.9]]) {
     const tx = x + dx, tz = z + dz;
-    oval(mesh, tx + 0.05, y + 0.006, tz, 0.2, 0.008, 0.12, shadow);
-    tower(mesh, tx, y, tz, 0.05, 0.04, 0.26 * size, rgb(0x8c4727), 5);
-    tower(mesh, tx, y + 0.14 * size, tz, 0.24 * size, 0, 0.43 * size, rgb(0x13865a), 6);
-    tower(mesh, tx, y + 0.32 * size, tz, 0.18 * size, 0, 0.38 * size, rgb(0x32bf68), 6);
+    tower(mesh, tx, y, tz, 0.05, 0.04, 0.26 * size, rgb(0x8c4727), 12);
+    tower(mesh, tx, y + 0.14 * size, tz, 0.24 * size, 0, 0.43 * size, rgb(0x13865a), 12);
+    tower(mesh, tx, y + 0.32 * size, tz, 0.18 * size, 0, 0.38 * size, rgb(0x32bf68), 12);
   }
   for (const [dx, dz, size] of [[-0.47, 0.93, 0.13], [-0.64, 0.87, 0.086], [0.9, 0.52, 0.14]]) {
     oval(mesh, x + dx, 0.12, z + dz, size, size, size * 0.8, rgb(0x978b86));
@@ -294,7 +300,7 @@ export function buildIslands(state: WebGLMapState) {
     landmark(mesh, island, state.growthStage);
     if (state.completedAreas.includes(id)) {
       const px = x + 0.6, pz = z + 0.35;
-      tower(mesh, px, y, pz, 0.036, 0.03, 1.21, navy, 5);
+      tower(mesh, px, y, pz, 0.036, 0.03, 1.21, navy, 10);
       oval(mesh, px, y + 1.23, pz, 0.06, 0.06, 0.06, gold);
       triangle(mesh, [px, y + 0.81, pz], [px + 0.54, y + 1.01, pz - 0.08], [px, y + 1.18, pz], coral);
     }

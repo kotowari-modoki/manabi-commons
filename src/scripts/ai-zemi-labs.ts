@@ -7,10 +7,11 @@ import {
   type TownPlan, type MeadowPopulation, type MeadowTurn,
 } from './ai-zemi-core';
 import { mountLabScene } from './ai-zemi-lab-scenes';
+import { comparison, gardenGuess, initGuess, showMap, signed, townGuess } from './ai-zemi-lab-guide';
 import {
   PATTERN_SCENES, checkPatternRule, patternValue,
   type PatternRuleId, type PatternScene,
-  TOWN_GOAL_YEARS, TOWN_LANDFILL_LONGEST_YEARS, simulateTownSystems, type TownSeason,
+  TOWN_GOAL_YEARS, TOWN_LANDFILL_CAPACITY, TOWN_LANDFILL_LONGEST_YEARS, simulateTownSystems, type TownSeason,
 } from './ai-zemi-lab-models';
 import {
   ECOSYSTEM_LONG_RUN_TURNS, GARDEN_FENCES, checkEcoPowerAllWeather, checkEcosystemDryDays, checkLeverTwoHooks, gardenHeightRange, gardenWithFence, labMissionId,
@@ -101,6 +102,8 @@ export function initDayThreeLabs(record: (lab: string, cleared: boolean) => bool
   };
   challengeSelect?.addEventListener('input', applyChallenge);
   applyChallenge();
+  const scene = mountLabScene(root);
+  const guess = lab === 'pattern' ? null : initGuess(root, lab as Parameters<typeof initGuess>[1]);
   const recordRun = (cleared: boolean) => record(labMissionId(lab, challenge()), cleared);
   root.addEventListener('input', (event) => {
     const input = event.target as HTMLInputElement;
@@ -108,19 +111,28 @@ export function initDayThreeLabs(record: (lab: string, cleared: boolean) => bool
     const reading = root.querySelector(`[data-reading="${input.name}"]`);
     if (reading) reading.textContent = input.value;
     result.textContent = '';
+    guess?.clear();
+    showMap(root, null);
   });
 
   if (lab === 'pattern') {
-    initPatternLab(root, result, runButton, record);
+    initPatternLab(root, result, runButton, record, scene);
     return;
   }
 
   if (lab === 'garden' || lab === 'lever' || lab === 'town-systems') {
     const history = root.querySelector<HTMLElement>('[data-trials]')!;
     const list = history.querySelector('ol')!;
+    let tried: { height: number; width: number; challenge: LabChallenge } | null = null;
+    let rival = 0;
+    const showLever = (down: 'left' | 'right' | 'level' | null) => scene({
+      kind: 'lever', weights: count('weights'), arm: count('arm'), down,
+      second: challenge() === 2 ? { weights: count('weights2'), arm: count('arm2') } : null,
+    });
     const preview = () => {
       if (lab === 'town-systems') {
         previewTown(root, count('savers'), count('sorters'));
+        scene({ kind: 'flow', savers: count('savers'), sorters: count('sorters'), dry: field('season').value === 'dry', outcome: null });
       } else if (lab === 'garden') {
         // The fence length is fixed, so the height slider alone decides the shape.
         const slider = field('height') as HTMLInputElement;
@@ -144,6 +156,11 @@ export function initDayThreeLabs(record: (lab: string, cleared: boolean) => bool
         horizontal.setAttribute('x', String(width * 11));
         horizontal.setAttribute('y', String(height * 22 + 22));
         horizontal.textContent = `${width} m`;
+        // The first run is compared with the thinnest bed, later ones with the run before.
+        const other = tried && tried.challenge === challenge() ? tried : { height: min, width: max, challenge: challenge() };
+        root.querySelector('[data-garden-other]')!.textContent = `くらべる形：たて${other.height} m・横${other.width} m（${other.height * other.width} m²）`;
+        rival = other.height * other.width;
+        scene({ kind: 'garden', height, width });
       } else {
         root.style.setProperty('--az-angle', '0deg');
         root.querySelector('[data-hook="left"]')!.setAttribute('transform', 'translate(122 0)');
@@ -161,18 +178,23 @@ export function initDayThreeLabs(record: (lab: string, cleared: boolean) => bool
         second.querySelectorAll('rect').forEach((weight, index) => {
           weight.style.display = index < count('weights2') ? '' : 'none';
         });
+        showLever(null);
       }
     };
     preview();
     root.addEventListener('input', preview);
     runButton.addEventListener('click', () => {
       const trial = lab === 'town-systems'
-        ? townTrial(root, count('savers'), count('sorters'), field('season').value as TownSeason)
+        ? townTrial(root, count('savers'), count('sorters'), field('season').value as TownSeason, scene)
         : lab === 'garden'
-        ? gardenTrial(count('height'), challenge())
+        ? gardenTrial(count('height'), challenge(), rival)
         : challenge() === 2
         ? leverTwoHookTrial(root, count('weights'), count('arm'), count('weights2'), count('arm2'))
         : leverTrial(root, count('weights'), count('arm'));
+      if (lab === 'garden') tried = { ...gardenWithFence(challenge(), count('height')), challenge: challenge() };
+      if (lab === 'lever') showLever(trial.actual as 'left' | 'right' | 'level');
+      guess?.compare(trial.actual);
+      showMap(root, trial.map);
       const saved = recordRun(trial.cleared);
       result.textContent = trial.message + (saved ? '' : ' この端末に記録を保存できませんでした。');
       const row = document.createElement('li');
@@ -184,7 +206,6 @@ export function initDayThreeLabs(record: (lab: string, cleared: boolean) => bool
     return;
   }
 
-  const scene = mountLabScene(root);
   const time = root.querySelector<HTMLInputElement>('[name="time"]')!;
   const label = root.querySelector<HTMLElement>('[data-lab-time]')!;
   const readout = root.querySelector<HTMLElement>('[data-lab-readout]')!;
@@ -208,7 +229,13 @@ export function initDayThreeLabs(record: (lab: string, cleared: boolean) => bool
       + (allWeather.cleared ? 'クリア！ 同じ組み合わせで、3つの天気とも停電ゼロ！'
         : allWeather.cost > TOWN_BUDGET ? '予算をこえているよ。どれかを1つ小さくできるかな？'
         : '足りない天気がある。「この日の天気」をその天気にして、足りなくなる時間を見よう。'));
+    const firstShort = run.periods.findIndex(period => period.unmet > 0);
     return {
+      actual: firstShort < 0 ? 'none' : String(firstShort),
+      map(index: number) {
+        const period = run.periods[index];
+        return { generated: `${period.generated}`, stored: `${period.stored}`, used: `${period.used}`, unmet: `${period.unmet}` };
+      },
       cleared: allWeather ? allWeather.cleared : run.cleared,
       message: allWeatherMessage ?? `1日の発電 ${run.generated}、必要 ${run.demand}、家で使えた電気 ${run.demand - run.unmet}、ためきれず余った電気 ${run.wasted}（目もり）。`
         + `減らせたCO₂は ${run.co2Saved} ポイント。費用は ${run.cost} / ${TOWN_BUDGET} コイン。${outcome}`,
@@ -220,7 +247,10 @@ export function initDayThreeLabs(record: (lab: string, cleared: boolean) => bool
           `行き先：家で使った ${period.used} ＋ 電池にためた ${period.toBattery} ＋ ためきれず余った ${period.wasted}`,
           `家に必要 ${period.demand} → 足りない ${period.unmet} ／ この時間のあとの電池の残り ${period.stored}（目もり）`,
         ].join("\n");
-        scene({ kind: 'town', ...plan, stored: period.stored, unmet: period.unmet, period: index });
+        scene({
+          kind: 'town', ...plan, stored: period.stored, unmet: period.unmet, period: index,
+          generated: period.generated, toBattery: period.toBattery, fromBattery: period.fromBattery,
+        });
       },
     };
   };
@@ -233,7 +263,14 @@ export function initDayThreeLabs(record: (lab: string, cleared: boolean) => bool
     drawChart(root, run.history);
     const marker = root.querySelector('[data-chart-time]')!;
     const events = root.querySelector<HTMLElement>('[data-lab-events]');
+    const dry = Boolean(dryCheck) || field('rain').value === 'dry';
     return {
+      actual: run.firstZero ? run.firstZero.kind : 'none',
+      map(index: number) {
+        const now = run.history[index], before = run.history[Math.max(0, index - 1)];
+        const text = (key: keyof MeadowPopulation, unit: string) => `${now[key]} ${unit}` + (index ? `（${signed(now[key] - before[key])}）` : '');
+        return { grass: text('grass', '区画'), rabbits: text('rabbits', '匹'), foxes: text('foxes', '匹') };
+      },
       cleared: run.cleared,
       message: `${ECOSYSTEM_TURNS}ターン後は草 ${last.grass} 区画、ウサギ ${last.rabbits} 匹、キツネ ${last.foxes} 匹。`
         + meadowOutcome(run, challenge(), dryCheck?.lastsLongRun ?? true),
@@ -244,7 +281,7 @@ export function initDayThreeLabs(record: (lab: string, cleared: boolean) => bool
         if (events) events.textContent = index === 0 ? 'はじめの様子' : `このターン：${describeMeadowTurn(run.steps[index - 1])}`;
         marker.setAttribute('x1', String(chartX(index)));
         marker.setAttribute('x2', String(chartX(index)));
-        scene({ kind: 'meadow', ...s });
+        scene({ kind: 'meadow', ...s, dry });
       },
     };
   };
@@ -252,9 +289,11 @@ export function initDayThreeLabs(record: (lab: string, cleared: boolean) => bool
   const prepare = lab === 'eco-power' ? prepareTown : prepareMeadow;
   let experiment = prepare();
   let timer: number | undefined;
+  let tried = false;
   function show(index: number) {
     time.value = String(index);
     experiment.show(index);
+    if (tried) showMap(root, experiment.map(index));
     time.setAttribute('aria-valuetext', label.textContent ?? '');
   }
   root.addEventListener('input', (event) => {
@@ -264,6 +303,7 @@ export function initDayThreeLabs(record: (lab: string, cleared: boolean) => bool
       return;
     }
     experiment = prepare();
+    tried = false;
     show(0);
   });
   const stage = time.closest<HTMLElement>('.az-sim-stage');
@@ -271,6 +311,8 @@ export function initDayThreeLabs(record: (lab: string, cleared: boolean) => bool
     window.clearInterval(timer);
     const saved = recordRun(experiment.cleared);
     result.textContent = experiment.message + (saved ? '' : ' この端末に記録を保存できませんでした。');
+    guess?.compare(experiment.actual);
+    tried = true;
     const end = Number(time.max);
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     // On narrow screens the picture sits above the controls; bring it back into view to watch the run.
@@ -289,14 +331,19 @@ export function initDayThreeLabs(record: (lab: string, cleared: boolean) => bool
   show(0);
 }
 
-function gardenTrial(requestedHeight: number, challenge: LabChallenge) {
+function gardenTrial(requestedHeight: number, challenge: LabChallenge, rival: number) {
   const fence = GARDEN_FENCES[challenge];
   const { height, width, perimeter, area, cleared } = gardenWithFence(challenge, requestedHeight);
   const summary = `さく${fence} m・たて${height} m、横${width} m。面積${area} m²。`;
   const tip = cleared ? 'クリア！ 正方形でいちばん広くなったよ。'
     : `さくは${fence} mのまま。たてを1 mずつ変えて、面積がふえるほうをさがそう。`;
-  return { cleared, summary, message: `周りは（${height}＋${width}）×2＝${perimeter} m。面積は${height}×${width}＝${area} m²。${tip}` };
+  return {
+    actual: gardenGuess(area, rival), map: { height: `${height} m`, width: `${width} m`, area: `${area} m²` },
+    cleared, summary, message: `周りは（${height}＋${width}）×2＝${perimeter} m。面積は${height}×${width}＝${area} m²。${tip}`,
+  };
 }
+
+const DOWN_NAMES = { left: '左が下がる', right: '右が下がる', level: '水平' };
 
 function leverTrial(root: HTMLElement, weights: number, arm: number) {
   const { left, right, down, cleared } = simulateLever(weights, arm);
@@ -306,7 +353,7 @@ function leverTrial(root: HTMLElement, weights: number, arm: number) {
   const tip = cleared ? 'クリア！ 右のおもりのほうが少ないね。'
     : down === 'level' ? '次は右を1こか2こにしてみよう。'
     : '右のかけ算の答えを、左と同じにできるかな？';
-  return { cleared, summary, message: summary + tip };
+  return { actual: down, map: { plan: `${weights}×${arm}`, right: `${right}`, down: DOWN_NAMES[down] }, cleared, summary, message: summary + tip };
 }
 
 function leverTwoHookTrial(root: HTMLElement, weights: number, arm: number, weights2: number, arm2: number) {
@@ -317,7 +364,7 @@ function leverTwoHookTrial(root: HTMLElement, weights: number, arm: number, weig
   const tip = samePlace ? '2つが同じ目もりにつるしてあるよ。ちがう目もりに分けてみよう。'
     : cleared ? 'クリア！ 2か所に分けても、右の「おもり×目もり」をたした数が左と同じならつり合うね。'
     : '右の2つのかけ算をたした答えを、左と同じにできるかな？';
-  return { cleared, summary, message: summary + tip };
+  return { actual: down, map: { plan: `${weights}×${arm}＋${weights2}×${arm2}`, right: `${right}`, down: DOWN_NAMES[down] }, cleared, summary, message: summary + tip };
 }
 
 function previewTown(root: HTMLElement, savers: number, sorters: number) {
@@ -330,8 +377,13 @@ function previewTown(root: HTMLElement, savers: number, sorters: number) {
   root.querySelector('[data-landfill]')!.setAttribute('width', '0');
 }
 
-function townTrial(root: HTMLElement, savers: number, sorters: number, season: TownSeason) {
-  const { water, waste, cleared } = simulateTownSystems({ savers, sorters, season });
+function townTrial(root: HTMLElement, savers: number, sorters: number, season: TownSeason, scene: ReturnType<typeof mountLabScene>) {
+  const run = simulateTownSystems({ savers, sorters, season });
+  const { water, waste, cleared } = run;
+  scene({
+    kind: 'flow', savers, sorters, dry: season === 'dry',
+    outcome: { short: water.short, burned: waste.burned, recycled: waste.recycled, landfillAfterGoal: waste.landfillPerYear * TOWN_GOAL_YEARS / TOWN_LANDFILL_CAPACITY },
+  });
   const text = (key: string, value: string) => {
     root.querySelector(`[data-flow="${key}"]`)!.textContent = value;
   };
@@ -356,7 +408,14 @@ function townTrial(root: HTMLElement, savers: number, sorters: number, season: T
     : '次は「雨が少ない夏の日」でもためしてみよう。';
   const message = `浄水場が送れる水は${water.supply}目もり、家で使いたい水は${water.used}目もり。`
     + `燃やすごみ${waste.burned}ふくろ、資源${waste.recycled}ふくろ。うめ立て地はあと約${waste.landfillYears}年。${tip}`;
-  return { cleared, summary, message };
+  return {
+    actual: townGuess(run, TOWN_GOAL_YEARS),
+    map: {
+      savers: `${savers}けん`, used: `${water.used}目もり`, short: `${water.short}目もり`,
+      sorters: `${sorters}けん`, burned: `${waste.burned}ふくろ`, years: `約${waste.landfillYears}年`,
+    },
+    cleared, summary, message,
+  };
 }
 
 const PATTERN_WORDS = {
@@ -386,8 +445,10 @@ function drawMatches(group: Element, squares: number) {
 
 function initPatternLab(
   root: HTMLElement, result: HTMLElement, runButton: HTMLButtonElement,
-  record: (lab: string, cleared: boolean) => boolean,
+  record: (lab: string, cleared: boolean) => boolean, show: ReturnType<typeof mountLabScene>,
 ) {
+  const guess = root.querySelector<HTMLInputElement>('[name="guess"]')!;
+  const guessResult = root.querySelector<HTMLElement>('[data-guess-result]')!;
   const sceneChoices = root.querySelectorAll<HTMLInputElement>('[name="scene"]');
   const amount = root.querySelector<HTMLInputElement>('[name="n"]')!;
   const ruleSelect = root.querySelector<HTMLSelectElement>('[name="rule"]')!;
@@ -428,6 +489,10 @@ function initPatternLab(
     const n = amount.valueAsNumber;
     const words = PATTERN_WORDS[key];
     root.querySelector('[data-pattern-x]')!.textContent = words.x;
+    root.querySelector('[data-pattern-guess-name]')!.textContent = words.y;
+    show(key === 'matches' ? { kind: 'matches', squares: n } : { kind: 'water', depth: patternValue('water', n) });
+    guess.value = '';
+    guessResult.hidden = true;
     root.querySelector('[data-pattern-unit]')!.textContent = words.xUnit;
     root.querySelector('[data-reading="n"]')!.textContent = String(n);
     root.querySelectorAll<SVGGElement>('[data-scene]').forEach(g => {
@@ -466,6 +531,9 @@ function initPatternLab(
     const words = PATTERN_WORDS[key];
     measured[key].add(n);
     showTable();
+    const actual = patternValue(key, n);
+    guessResult.hidden = guess.value === '';
+    if (guess.value !== '') guessResult.replaceChildren(...comparison(`${guess.valueAsNumber}${words.yUnit}`, `${actual}${words.yUnit}`, guess.valueAsNumber === actual, '表'));
     const left = Math.max(0, 3 - measured[key].size);
     result.textContent = `${words.x}が${n}${words.xUnit}のとき、${words.y}は${patternValue(key, n)}${words.yUnit}。`
       + (left ? `ちがう数で、あと${left}回しらべよう。` : '表からきまりを見つけて、下でえらぼう。');
