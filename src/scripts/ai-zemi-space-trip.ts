@@ -1,9 +1,9 @@
 // ABOUTME: Runs the space trip window: the child's avatar and pet fly a rocket through a WebGL solar system,
 // ABOUTME: move the Moon to see its phases from Earth, and speed up a winter night sky, and look at the sun and moon of any day.
-import { buildAvatarSvg } from './ai-zemi-avatar';
+import { buildAvatarSvg, type AvatarEquipped } from './ai-zemi-avatar';
 import { renderAvatarPicture } from './ai-zemi-avatar-scene';
 import { parseRuby } from './ai-zemi-map-skills';
-import { CREW_ANCHORS, buildCrewMesh, type CrewEquipped } from './ai-zemi-space-crew';
+import { CREW_ANCHORS, buildCrewMesh } from './ai-zemi-space-crew';
 import {
   RING_LOCAL, createSpaceRenderer, type BodyKind, type LineHandle, type MeshHandle, type PointHandle, type SpaceRenderer,
 } from './ai-zemi-space-gl';
@@ -25,7 +25,7 @@ import { paintMoonStill, paintPlanetsStill, paintSkyStill, paintStarsStill } fro
 export type SpaceActivity = 'moon-phase' | 'stars' | 'planets';
 
 export interface SpaceTripDeps {
-  getCrew: () => { equipped: CrewEquipped; petId: string | null };
+  getCrew: () => { equipped: AvatarEquipped; petId: string | null };
   isCleared: (activity: SpaceActivity) => boolean;
   record: (activity: SpaceActivity) => boolean;
 }
@@ -218,8 +218,9 @@ function buildGround() {
 // ---------- Main ----------
 
 export function initSpaceTrip(deps: SpaceTripDeps): void {
-  const root = document.querySelector<HTMLElement>('[data-az-space]');
-  if (!root || root.dataset.azBound === 'true') return;
+  const found = document.querySelector<HTMLElement>('[data-az-space]');
+  if (!found || found.dataset.azBound === 'true') return;
+  const root: HTMLElement = found;
   root.dataset.azBound = 'true';
 
   const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;

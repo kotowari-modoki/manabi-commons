@@ -709,7 +709,7 @@ function pruneOldLogs(profile: AiZemiProfileV2, currentWeekKey: string): AiZemiP
     carriedStreak = computeConsecutiveWeeks(profile.streak.settledWeeks, minSettledWeek, carriedStreak);
   }
 
-  const nextStreak: StreakState = {
+  const nextStreak: AiZemiProfileV2['streak'] = {
     ...profile.streak,
     activityLog: nextActivity,
     settledWeeks: nextSettled,
@@ -2343,7 +2343,7 @@ export function simulateGarden(height: number, width: number) {
 export function simulateLever(weights: number, arm: number) {
   const left = 3 * 2;
   const right = weights * arm;
-  const down = left === right ? 'level' : left > right ? 'left' : 'right';
+  const down: 'left' | 'right' | 'level' = left === right ? 'level' : left > right ? 'left' : 'right';
   return { left, right, down, cleared: down === 'level' && weights < 3 };
 }
 

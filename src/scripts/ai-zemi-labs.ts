@@ -71,8 +71,9 @@ function meadowOutcome(run: ReturnType<typeof simulateEcosystemCycles>, challeng
 }
 
 export function initDayThreeLabs(record: (lab: string, cleared: boolean) => boolean) {
-  const root = document.querySelector<HTMLElement>('[data-az-lab]');
-  if (!root || root.dataset.azBound) return;
+  const found = document.querySelector<HTMLElement>('[data-az-lab]');
+  if (!found || found.dataset.azBound) return;
+  const root: HTMLElement = found;
   root.dataset.azBound = 'true';
   const lab = root.dataset.azLab!;
   const field = (name: string) => root.querySelector<HTMLInputElement | HTMLSelectElement>(`[name="${name}"]`)!;

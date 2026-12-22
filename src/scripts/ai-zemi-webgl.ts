@@ -613,7 +613,7 @@ export function renderWebGLAdventureMap(
       const swimmer = painter.visitor && visitorPosition(visitSeconds, observing);
       painter.draw(matrix, seconds, state.boatUnlocked, swimmer, observing, Boolean(hooks.onlyExtras?.()));
       // The encounter stays available on this page even once the animal has dived.
-      if (swimmer && observe?.hidden) {
+      if (painter.visitor && swimmer && observe?.hidden) {
         observe.hidden = false;
         if (status) status.textContent = painter.visitor + 'が来たよ！';
         hooks.onVisitor?.(painter.visitor, 'seen');

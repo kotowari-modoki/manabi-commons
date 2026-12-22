@@ -48,7 +48,7 @@ export interface TwoHookPlan {
 export function checkLeverTwoHooks(plan: TwoHookPlan) {
   const left = 3 * 2;
   const right = plan.weights * plan.arm + plan.weights2 * plan.arm2;
-  const down = left === right ? 'level' : left > right ? 'left' : 'right';
+  const down: 'left' | 'right' | 'level' = left === right ? 'level' : left > right ? 'left' : 'right';
   const samePlace = plan.arm === plan.arm2;
   return { left, right, down, samePlace, cleared: down === 'level' && !samePlace };
 }
