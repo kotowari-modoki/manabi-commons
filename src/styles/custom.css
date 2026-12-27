@@ -1430,7 +1430,7 @@ main:has(.bench-memo) h1 {
   margin-block: 0.8rem;
 }
 
-.rn-field h4 {
+.rn-field h3 {
   margin-block: 0 0.35rem;
   font-size: 0.95rem;
 }
@@ -2807,7 +2807,7 @@ main:has(.bench-memo) h1 {
     margin-block: 0.7mm;
   }
 
-  .rn-field h4 {
+  .rn-field h3 {
     font-size: 8pt;
   }
 
