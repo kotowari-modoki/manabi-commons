@@ -11,7 +11,8 @@ export default defineConfig({
     baseURL: 'http://localhost:4321',
   },
   webServer: {
-    command: 'pnpm dev',
+    // AIエージェントから起動すると Astro は開発サーバーを裏に回してすぐ終わるため、--ignore-lock で前面に残す。
+    command: 'pnpm dev --ignore-lock',
     url: 'http://localhost:4321/',
     reuseExistingServer: !process.env.CI,
   },
