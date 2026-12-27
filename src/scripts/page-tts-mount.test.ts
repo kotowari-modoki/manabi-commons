@@ -4,22 +4,21 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import { mountPageTts } from './page-tts-core.js';
 
 function createSpeechHarness() {
-  const events = [];
-  let activeUtterance = null;
+  const events: { type: string; text?: string; lang?: string }[] = [];
 
   class TestSpeechSynthesisUtterance {
-    constructor(text) {
-      this.text = text;
-      this.lang = '';
-      this.voice = null;
-      this.rate = 1;
-      this.pitch = 1;
-      this.onend = null;
-      this.onpause = null;
-      this.onresume = null;
-      this.onerror = null;
-    }
+    lang = '';
+    voice: unknown = null;
+    rate = 1;
+    pitch = 1;
+    onend: (() => void) | null = null;
+    onpause: (() => void) | null = null;
+    onresume: (() => void) | null = null;
+    onerror: (() => void) | null = null;
+    constructor(public text: string) {}
   }
+
+  let activeUtterance: TestSpeechSynthesisUtterance | null = null;
 
   const speechSynthesis = {
     speaking: false,
@@ -27,7 +26,7 @@ function createSpeechHarness() {
     getVoices() {
       return [{ name: 'Google 日本語', lang: 'ja-JP' }];
     },
-    speak(utterance) {
+    speak(utterance: TestSpeechSynthesisUtterance) {
       this.speaking = true;
       this.paused = false;
       activeUtterance = utterance;
@@ -59,7 +58,7 @@ function createSpeechHarness() {
       speechSynthesis,
       SpeechSynthesisUtterance: TestSpeechSynthesisUtterance,
       addEventListener() {},
-    },
+    } as unknown as Window & typeof globalThis,
   };
 }
 

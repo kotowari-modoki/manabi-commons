@@ -21,7 +21,7 @@ describe('print QR code', () => {
         <section class="km-mission"></section>
       </main>
     `;
-    const windowObj = { location: { href: 'https://example.com/lesson/?print=1#part' } } as Window;
+    const windowObj = { location: { href: 'https://example.com/lesson/?print=1#part' } } as unknown as Window & typeof globalThis;
 
     expect(mountPrintQr(document, windowObj)).toBe(2);
     expect(mountPrintQr(document, windowObj)).toBe(0);
@@ -38,7 +38,7 @@ describe('print QR code', () => {
         <section class="rn-notebook-page"></section>
       </main>
     `;
-    const windowObj = { location: { href: 'https://example.com/parent-guide/habit-tracking-sheet/' } } as Window;
+    const windowObj = { location: { href: 'https://example.com/parent-guide/habit-tracking-sheet/' } } as unknown as Window & typeof globalThis;
 
     expect(mountPrintQr(document, windowObj)).toBe(2);
     const links = [...document.querySelectorAll<HTMLAnchorElement>('.print-page-qr')];
@@ -52,7 +52,7 @@ describe('print QR code', () => {
         <section class="mu-practice-sheet"></section>
       </main>
     `;
-    const windowObj = { location: { href: 'https://example.com/art/kouzu-wo-tamesu/' } } as Window;
+    const windowObj = { location: { href: 'https://example.com/art/kouzu-wo-tamesu/' } } as unknown as Window & typeof globalThis;
 
     expect(mountPrintQr(document, windowObj)).toBe(2);
     expect(document.querySelectorAll('.print-page-qr')).toHaveLength(2);

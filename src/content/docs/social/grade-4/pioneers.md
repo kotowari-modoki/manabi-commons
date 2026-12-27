@@ -10,7 +10,7 @@ review:
   source_ref:
     - "文部科学省「小学校学習指導要領（平成29年告示）解説 社会編」第4学年 https://www.mext.go.jp/content/20230308-mxt_kyoiku02-100002607_003.pdf"
     - "京都市上下水道局「キッズページ 京都市の水道の歴史―琵琶湖疏水」 https://www.city.kyoto.lg.jp/suido/page/0000116325.html"
-    - "京都市上京区「琵琶湖疏水事業」 https://www.city.kyoto.lg.jp/kamigyo/page/0000012545.html"
+    - "京都市上下水道局「琵琶湖疏水」パンフレット（たて穴の工事、わき水、殉職者の碑） https://www.city.kyoto.lg.jp/suido/cmsfiles/contents/0000108/108414/sosui.pdf"
   ai_process: [structure, fact_check, synthesize]
   confidence: medium
   human_review: required
@@ -18,7 +18,7 @@ review:
   age_level_review: required
 content_status:
   claim_status: tentative
-  update_note: 初版。京都の琵琶湖疏水で、工事を計画した人と現場で働いた人の仕事を調べます。
+  update_note: 初版。京都の琵琶湖疏水で、工事を計画した人と現場で働いた人の仕事を調べます。 2026-12-27 上京区のページが公開されなくなったため、参考資料を京都市上下水道局のパンフレットに替えた（説明は変えていない）。
 sidebar:
   order: 70
 ---
@@ -65,5 +65,5 @@ sidebar:
 先人は開発・教育・医療・文化・産業などから選びます。ここでは開発の例として第1疏水と舟運・発電を扱い、後年の第2疏水完成後に始まる上水道とは時期を区別しています。
 
 - [京都市上下水道局「キッズページ 京都市の水道の歴史―琵琶湖疏水」](https://www.city.kyoto.lg.jp/suido/page/0000116325.html)
-- [京都市上京区「琵琶湖疏水事業」](https://www.city.kyoto.lg.jp/kamigyo/page/0000012545.html)
+- [京都市上下水道局「琵琶湖疏水」パンフレット（PDF）](https://www.city.kyoto.lg.jp/suido/cmsfiles/contents/0000108/108414/sosui.pdf)
 - [文部科学省「小学校学習指導要領（平成29年告示）解説 社会編」第4学年](https://www.mext.go.jp/content/20230308-mxt_kyoiku02-100002607_003.pdf)

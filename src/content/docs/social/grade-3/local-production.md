@@ -10,7 +10,7 @@ review:
   source_ref:
     - 文部科学省『小学校学習指導要領（平成29年告示）解説 社会編』第3学年
     - 江戸川区「区内農家で小松菜の収穫が最盛期」（2026年12月8日）
-    - 江戸川区教育委員会『みんなの給食』（令和5年度）
+    - 江戸川区教育委員会『みんなの給食〜給食からSDGsを考える〜』（年度の表示なし） https://www.city.edogawa.tokyo.jp/documents/53157/minnanokyuusyoku.pdf
   ai_process: [structure, synthesize, critique]
   confidence: medium
   human_review: required
@@ -20,7 +20,7 @@ content_status:
   claim_status: tentative
   related_pages:
     - /social/field-trip-notebook/
-  update_note: 初版。江戸川区の農家と学校給食の資料を使った読み取りを追加。2026-12 に折りたたみの見出しのルビをやめてひらがなにした（T354）。
+  update_note: 初版。江戸川区の農家と学校給食の資料を使った読み取りを追加。2026-12 に折りたたみの見出しのルビをやめてひらがなにした（T354）。 2026-12-27 資料イの令和5年度版が公開されなくなったため、区が今公開している資料に替え、「2023年度の」を外した。地元の農家から小松菜を直接買うという内容は、新しい資料でも確かめた。
 sidebar:
   order: 20
 ---
@@ -44,7 +44,7 @@ sidebar:
 
 ## しりょうイ　学校はどこから買うのかな
 
-江戸川区の教育委員会がまとめた2023年度の給食の<ruby>資料<rt>しりょう</rt></ruby>には、区内で育った小松菜を、地元の農家から<ruby>学校給食<rt>がっこうきゅうしょく</rt></ruby>のために直接（ちょくせつ）買って使うことがのっています。
+江戸川区の教育委員会がまとめた給食の<ruby>資料<rt>しりょう</rt></ruby>には、区内で育った小松菜を、地元の農家から<ruby>学校給食<rt>がっこうきゅうしょく</rt></ruby>のために直接（ちょくせつ）買って使うことがのっています。
 
 ## 畑の先には、だれがいる？
 
@@ -65,8 +65,8 @@ sidebar:
 
 ## 先生・保護者の方へ
 
-生産の事例は地域に合わせて農家、工場などから選びます。資料アとイは異なる年の記録です。資料アの農家の出荷先と、資料イの学校が仕入れる農家は区別して扱ってください。
+生産の事例は地域に合わせて農家、工場などから選びます。資料イには、いつの年度のものかが書かれていません。資料アと同じ年の記録とは限らないものとして扱ってください。資料アの農家の出荷先と、資料イの学校が仕入れる農家は区別して扱ってください。
 
 - [江戸川区「区内農家で小松菜の収穫が最盛期」](https://www.city.edogawa.tokyo.jp/e004/kuseijoho/kohokocho/press/2026/12/1208.html)
-- [江戸川区教育委員会『みんなの給食』2ページ](https://www.city.edogawa.tokyo.jp/documents/53157/r5minkyu.pdf#page=2)
+- [江戸川区教育委員会『みんなの給食〜給食からSDGsを考える〜』](https://www.city.edogawa.tokyo.jp/documents/53157/minnanokyuusyoku.pdf)
 - [文部科学省『小学校学習指導要領（平成29年告示）解説 社会編』](https://www.mext.go.jp/content/20230308-mxt_kyoiku02-100002607_003.pdf)
