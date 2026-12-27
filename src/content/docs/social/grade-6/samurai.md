@@ -10,7 +10,7 @@ learning_context:
   curriculum_ref: 平成29年告示 小学校学習指導要領 社会 第6学年 2 内容 (2) ア(エ)(オ)(シ)、イ(ア)
 review:
   source_ref:
-    - "鎌倉市「日本の中心が変わった！」 https://www.city.kamakura.kanagawa.jp/sekaiisan/documents/p8_27.pdf"
+    - "東京外国語大学「日本史」教材（鎌倉幕府のしくみ、守護・地頭、御恩と奉公） https://www.tufs.ac.jp/documents/institutions/ojec/projects/jsl/japanese-history/japanese_403.pdf"
     - "文化庁「古都京都の文化財・慈照寺」 https://online.bunka.go.jp/suisensyo/kyoto/MAINTEXT/3b-N-j.html"
     - "文部科学省『小学校学習指導要領（平成29年告示）解説 社会編』第6学年 https://www.mext.go.jp/content/20230308-mxt_kyoiku02-100002607_003.pdf#page=118"
   ai_process: [structure, compare, synthesize, fact_check]
@@ -20,7 +20,7 @@ review:
   age_level_review: required
 content_status:
   claim_status: tentative
-  update_note: 新規教材。幕府成立の段階と、銀閣と東求堂の違いを確認する。2026-12-21 T380で、学習指導要領解説（第6学年 内容の取扱い(2)ウ）の人物例のうち未掲載だった平清盛・源義経・北条時宗・足利義満・雪舟を追加。平氏滅亡の文は、義経と壇ノ浦の戦いを入れる形に書き直した（年は1185年のまま）。同日、元との戦いのあとの問い（表のどちらの働きに応えにくくなったか）に答えの例を加えた。 2026-12-21 T344 ルビ：小学校で習わない漢字の本文初出にルビを追加（説明は変えていない）。
+  update_note: 新規教材。幕府成立の段階と、銀閣と東求堂の違いを確認する。2026-12-21 T380で、学習指導要領解説（第6学年 内容の取扱い(2)ウ）の人物例のうち未掲載だった平清盛・源義経・北条時宗・足利義満・雪舟を追加。平氏滅亡の文は、義経と壇ノ浦の戦いを入れる形に書き直した（年は1185年のまま）。同日、元との戦いのあとの問い（表のどちらの働きに応えにくくなったか）に答えの例を加えた。 2026-12-21 T344 ルビ：小学校で習わない漢字の本文初出にルビを追加（説明は変えていない）。 2026-12-27 鎌倉市の資料が公開されなくなったため、参考資料を替えた（説明は変えていない）。新しい資料で確かめたのは守護・地頭と御恩・奉公のところ。
 ---
 
 平安時代の終わりごろ、各地で土地を守る武士たちが力をつけました。武士はどのように仲間を結び付けたのでしょう。また、武士が政治を進めた時代の文化は、今の生活のどこに見られるでしょう。
@@ -54,6 +54,6 @@ content_status:
 
 ## 資料を見てみよう
 
-- [鎌倉市「日本の中心が変わった！」](https://www.city.kamakura.kanagawa.jp/sekaiisan/documents/p8_27.pdf)
+- [東京外国語大学の日本史教材「鎌倉幕府のしくみ」（PDF）](https://www.tufs.ac.jp/documents/institutions/ojec/projects/jsl/japanese-history/japanese_403.pdf)
 - [文化庁「古都京都の文化財・慈照寺」](https://online.bunka.go.jp/suisensyo/kyoto/MAINTEXT/3b-N-j.html)
 - [文部科学省『小学校学習指導要領（平成29年告示）解説 社会編』第6学年](https://www.mext.go.jp/content/20230308-mxt_kyoiku02-100002607_003.pdf#page=118)

@@ -14,8 +14,7 @@ review:
     - "文部科学省『小学校学習指導要領（平成29年告示）解説 国語編』第3章 第2節 C 読むこと https://www.mext.go.jp/content/20220606-mxt_kyoiku02-100002607_002.pdf#page=117"
     - "文部科学省『学校図書館ガイドライン』学校司書と図書館資料の整理・配架 https://www.mext.go.jp/a_menu/shotou/dokusho/link/1380599.htm"
     - "国立国会図書館『分類、件名、ジャンル・形式用語』日本十進分類法（NDC）分類基準 https://www.ndl.go.jp/data/catstandards/classification_subject"
-    - "国立国会図書館 国際子ども図書館『図書館へ行こう』NDCの読み方、分類記号と請求記号、館ごとの違い https://www.kodomo.go.jp/guide/kids/research/library.html"
-    - "滋賀県立図書館 児童室「分類記号とは」4・48・486・488の区分 https://www.pref.shiga.lg.jp/file/attachment/5393527.pdf#page=11"
+    - "国立国会図書館 国際子ども図書館『図書館へ行こう』NDCの読み方、486（昆虫）・488（鳥）の例、分類記号と請求記号、館ごとの違い https://www.kodomo.go.jp/guide/kids/research/library.html"
     - "島根県立図書館掲載『6年生の図書館講ざ』鳥の本のラベル例 https://www.library.pref.shimane.lg.jp/kodomodokushoken/files/upload_id_4446.pdf#page=1"
     - "春日井市『郷土誌かすがい』第45号「バードトラッキング」足跡を追って（カモの足指と水かき） https://www.city.kasugai.lg.jp/bunka/bunkazai/1023948/kyodoshikasugai/1004429/kyodoshi45.html"
   ai_process: [structure, compare, synthesize, fact_check]
@@ -28,7 +27,7 @@ content_status:
   related_pages:
     - /japanese/grade-3-4/reading/
     - /school-guide/self-study-notebook-guide/
-  update_note: 本選びの教材を補い、案内から背ラベル、隣の本、別置の図鑑へとたどる例を追加。各館の配架の違い、略図と説明の対応、小3での用語の負担を要確認。
+  update_note: 本選びの教材を補い、案内から背ラベル、隣の本、別置の図鑑へとたどる例を追加。各館の配架の違い、略図と説明の対応、小3での用語の負担を要確認。 2026-12-27 滋賀県立図書館の資料が公開されなくなったため外した。486と488の例は、前から載せている国際子ども図書館のページで確かめられる（説明は変えていない）。
 sidebar:
   order: 10
 ---
@@ -109,5 +108,5 @@ sidebar:
 
 - 文部科学省 [小学校学習指導要領](https://www.mext.go.jp/content/20230120-mxt_kyoiku02-100002604_01.pdf)・[解説 国語編](https://www.mext.go.jp/content/20220606-mxt_kyoiku02-100002607_002.pdf#page=117)・[学校図書館ガイドライン](https://www.mext.go.jp/a_menu/shotou/dokusho/link/1380599.htm)
 - 国立国会図書館 [NDC分類基準の案内](https://www.ndl.go.jp/data/catstandards/classification_subject)・国際子ども図書館 [図書館へ行こう](https://www.kodomo.go.jp/guide/kids/research/library.html)
-- 滋賀県立図書館 [分類記号の例](https://www.pref.shiga.lg.jp/file/attachment/5393527.pdf#page=11)、島根県立図書館 [ラベルの例](https://www.library.pref.shimane.lg.jp/kodomodokushoken/files/upload_id_4446.pdf#page=1)
+- 島根県立図書館 [ラベルの例](https://www.library.pref.shimane.lg.jp/kodomodokushoken/files/upload_id_4446.pdf#page=1)
 - 春日井市 [『郷土誌かすがい』第45号「バードトラッキング」足跡を追って](https://www.city.kasugai.lg.jp/bunka/bunkazai/1023948/kyodoshikasugai/1004429/kyodoshi45.html)
