@@ -1,7 +1,7 @@
 // ABOUTME: 教材のタイトルと教科から、共有用の日本語OGP画像とメタデータを作ります。
 // ABOUTME: 同梱フォントとSharpで描画し、公開ビルド中に外部サービスへ接続しません。
 import { resolve } from 'node:path';
-import sharp from 'sharp';
+import sharp, { type OverlayOptions } from 'sharp';
 
 const WIDTH = 1200;
 const HEIGHT = 630;
@@ -185,7 +185,7 @@ export async function renderOgImage({ id, title, grade, subject }: {
     sharp(resolve('public/favicon.svg')).resize(60, 60).png().toBuffer(),
   ]);
   const badgeWidth = label.info.width + 60;
-  const layers: sharp.OverlayOptions[] = [
+  const layers: OverlayOptions[] = [
     { input: icon, left: 58, top: 52 },
     { input: brand.data, left: 132, top: 69 },
     { input: wordmark.data, left: 1136 - wordmark.info.width, top: 77 },
