@@ -1116,7 +1116,7 @@ describe('Manapiko growth', () => {
 });
 
 describe('mastery rule: first-try correct or a correct review on another day', () => {
-  const base = { band: '3-4', area: 'day-1', tags: ['calc'], choiceCount: 3 } as const;
+  const base = { band: '3-4' as const, area: 'day-1', tags: ['calc'], choiceCount: 3 };
   const day1 = new Date(2026, 11, 7, 10, 0, 0);
   const day2 = new Date(2026, 11, 8, 10, 0, 0);
 
@@ -1165,7 +1165,7 @@ describe('mastery rule: first-try correct or a correct review on another day', (
 });
 
 describe('review queue spacing 1 -> 3 -> 7 -> 14 days (T361)', () => {
-  const base = { band: '3-4', area: 'day-1', tags: ['calc'], choiceCount: 3, questionId: 'az-words-3-1' } as const;
+  const base = { band: '3-4' as const, area: 'day-1', tags: ['calc'], choiceCount: 3, questionId: 'az-words-3-1' };
   const at = (day: number) => new Date(2026, 11, day, 10, 0, 0);
   const queued = (p: ReturnType<typeof createEmptyProfile>, day: number) =>
     deriveReviewQueue(p, at(day)).some((q) => q.questionId === base.questionId);
