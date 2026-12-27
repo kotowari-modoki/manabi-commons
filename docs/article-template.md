@@ -39,6 +39,15 @@
 - related_pages:
 - update_note:
 
+## 公開日と更新日の frontmatter
+
+```yaml
+published: 2026-12-27 # 公開する日
+# updated: 説明・問題・答えを変えたときだけ、その日を書く
+```
+
+書き方は[コンテンツ作成ガイド](content-authoring.md)の「公開日と更新日」を見てください。
+
 ## optional frontmatter
 
 ```yaml

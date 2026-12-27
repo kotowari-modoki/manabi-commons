@@ -9,6 +9,8 @@ export const collections = {
 		loader: docsLoader(),
 		schema: docsSchema({
 			extend: z.object({
+				published: z.date().optional(),
+				updated: z.date().optional(),
 				learning_context: z
 					.object({
 						grade: z.string().optional(),

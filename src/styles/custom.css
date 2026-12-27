@@ -4254,8 +4254,29 @@ main:has(.bench-memo) h1 {
   font-weight: 600;
 }
 
+/* ===== 見出し下の公開日・更新日 ===== */
+.page-dates {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  margin: 0.75rem 0 0;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--sl-color-gray-3, #64748b);
+}
+
+.page-dates div {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.page-dates dd {
+  margin: 0;
+}
+
 @media print {
-  .site-breadcrumb {
+  .site-breadcrumb,
+  .page-dates {
     display: none;
   }
 }
