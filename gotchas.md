@@ -34,3 +34,5 @@
 - 日本語の文の太字 `**…**` は、閉じる `**` が「）」などの記号のあとで、すぐ後ろに文字が続くと、CommonMark の決まりで太字にならず記号のまま出る（例：`**子葉（しよう）**といいます`）。`src/lib/remark-cjk-strong.mjs` が太字に直すので、本文の書き方は変えなくてよい。
 - frontmatter の `learning_context.grade` は「小学5年」「小学5〜6年」の形にそろえる（「年生」「小学校」「・」「小5〜6」や、かっこの補足は付けない）。OG画像にもこの文字がそのまま出る。帯フォルダ（`grade-3-6/` など）のページは、特定の学年を中心にしていても帯と同じ範囲を書き、中心の学年は本文や `update_note` で伝える。小学校の外にまたがるページ（例：「幼稚園〜小学校中学年」）だけは例外。`content_status.related_pages` は、ブロック形式のリストで、先頭と末尾に `/` を付け、`/manabi-commons` を付けないサイト内パスで書く（例：`- /math/grade-4/angles/`）。
 - `@astrojs/markdown-remark` は `astro.config.mjs` の `markdown.processor: unified({...})` のために直接の依存にしている。版は Astro が使う版（`node_modules/.pnpm/astro@*/node_modules/@astrojs/markdown-remark`）と同じにそろえて固定する。Astro を上げるときは、この版もいっしょに上げる。`markdown.remarkPlugins` に直接書くのは Astro 6.4 から非推奨。
+- Astro 7 は、AIエージェントから `astro dev`・`astro preview` を起動すると、自動でバックグラウンドに回してコマンドをすぐ終わらせる。止めるときは `astro dev stop`・`astro preview stop` を使う。`playwright.config.ts` の `webServer` は、前面に残すために `--ignore-lock` を付けている。
+- 依存関係を `pnpm up` で上げた直後は、sharp のライブラリが読みこめずビルドが失敗することがある。できた `pnpm-lock.yaml` のまま、`node_modules` のない場所で `pnpm install --frozen-lockfile` し直すと直る。

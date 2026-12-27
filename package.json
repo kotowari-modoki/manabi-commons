@@ -17,15 +17,15 @@
     "test": "pnpm test:unit && pnpm test:e2e"
   },
   "dependencies": {
-    "@astrojs/markdown-remark": "7.2.0",
-    "@astrojs/starlight": "^0.40.0",
-    "astro": "^6.4.8",
-    "sharp": "^0.34.2"
+    "@astrojs/markdown-remark": "7.4.0",
+    "@astrojs/starlight": "^0.43.4",
+    "astro": "^7.5.3",
+    "sharp": "^0.35.6"
   },
   "devDependencies": {
-    "@playwright/test": "^1.48.0",
-    "@vitest/coverage-v8": "^3.2.7",
-    "jsdom": "^25.0.0",
-    "vitest": "^3.2.7"
+    "@playwright/test": "^1.66.1",
+    "@vitest/coverage-v8": "^5.1.2",
+    "jsdom": "^31.3.0",
+    "vitest": "^5.1.2"
   }
 }
