@@ -1,6 +1,7 @@
 ---
 title: 鉄棒のきほん ─ ツバメ・前回り下り・足かけ回り
 description: 小学生向けに、鉄棒のにぎり方と下り方から、前回り下りや片ひざをかける技までを図で学びます。
+published: 2026-12-07
 sidebar:
   order: 5
 learning_context:

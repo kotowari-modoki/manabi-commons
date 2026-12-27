@@ -1,6 +1,7 @@
 ---
 title: 種子の発芽と植物の成長に必要な条件
 description: インゲンマメの種子が根を出す条件を記録から読み取り、苗の育ち方を比べる実験を考えます。
+published: 2026-12-10
 learning_context:
   grade: 小学5年
   subject: 理科

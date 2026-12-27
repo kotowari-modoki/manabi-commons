@@ -1,6 +1,7 @@
 ---
 title: 短距離走・リレーとハードル走のリズム
 description: 走り出し、バトンを渡す合図、ハードルの間の歩数を試し、自分に合う走り方を見つけます。
+published: 2026-12-10
 learning_context:
   grade: 小学5〜6年
   subject: 体育

@@ -3,6 +3,7 @@
 # ABOUTME: 底面と同じ形の1 cm分の層を重ねて、三角柱と円柱の体積を求めよう。
 title: 角柱・円柱の体積と底面積
 description: 底面と同じ形の1 cm分の層を重ねて、三角柱と円柱の体積を求めよう。
+published: 2026-12-10
 learning_context:
   grade: 小学6年
   subject: 算数

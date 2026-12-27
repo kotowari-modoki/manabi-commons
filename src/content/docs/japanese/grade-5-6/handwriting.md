@@ -3,6 +3,7 @@
 # ABOUTME: 同じお知らせを手元のメモと教室の掲示に書き分け、字形・行の配列・筆記具を試します。
 title: メモと掲示で、字の大きさや速さを変えよう
 description: 同じお知らせを手元のメモと教室の掲示に書き分け、字形・行の配列・筆記具を試します。
+published: 2026-12-10
 sidebar:
   order: 10
 learning_context:

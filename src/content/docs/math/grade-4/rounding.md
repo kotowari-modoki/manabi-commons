@@ -1,6 +1,7 @@
 ---
 title: 概数と四捨五入・見積もり
 description: どの位に目をつけるかを決め、買い物の目的に合う見積もりを考えよう。
+published: 2026-12-10
 learning_context:
   grade: 小学4年
   subject: 算数

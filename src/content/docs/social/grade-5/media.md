@@ -1,6 +1,7 @@
 ---
 title: 放送・新聞などの情報産業と受け手
 description: 架空のラジオ局の取材メモを読み、どの事実を確かめて放送するか、聞く人がどう判断するかを考えます。
+published: 2026-12-10
 learning_context:
   grade: 小学5年
   subject: 社会

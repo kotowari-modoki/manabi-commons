@@ -1,6 +1,7 @@
 ---
 title: 店の工夫と消費者の願い
 description: りんごを一つずつでも売るのはなぜでしょう。客の話、売り場の様子、仕入れの記録を手がかりに、店の工夫を読みときます。
+published: 2026-12-10
 learning_context:
   grade: 小学3年
   subject: 社会

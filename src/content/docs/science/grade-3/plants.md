@@ -1,6 +1,7 @@
 ---
 title: 植物の育ち方と根・茎・葉の観察
 description: ホウセンカとヒマワリを種から観察し、体のつくりと育つ順番の同じところをさがします。
+published: 2026-12-10
 learning_context:
   grade: 小学3年
   subject: 理科

@@ -1,6 +1,8 @@
 ---
 title: 百人一首100首まとめ
 description: 百人一首の全100首を、歌人名つきで1ページにまとめました。
+published: 2026-03-31
+updated: 2026-12-21
 sidebar:
   order: 4
 review:

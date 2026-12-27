@@ -1,6 +1,7 @@
 ---
 title: 母体内での人の子どもの成長
 description: 子宮内での成長を資料から読み取り、胎盤とへその緒を通して養分が届く道すじをたどります。
+published: 2026-12-10
 learning_context:
   grade: 小学5年
   subject: 理科

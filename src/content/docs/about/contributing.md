@@ -1,6 +1,7 @@
 ---
 title: 教材づくりに参加する
 description: まなびコモンズは、教材の追加や修正のプルリクエスト（PR）を GitHub で受け付けています。参加のしかたをまとめています。
+published: 2026-12-27
 sidebar:
   order: 5
 review:

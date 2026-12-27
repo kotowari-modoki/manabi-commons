@@ -1,6 +1,7 @@
 ---
 title: 暑さ・寒さや明るさに合わせた住まい方
 description: 夏の日差し、冬の冷気、机に落ちる影を手がかりに、過ごしやすい部屋を考えよう。
+published: 2026-12-10
 sidebar:
   order: 11
 learning_context:

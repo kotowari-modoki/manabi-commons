@@ -1,6 +1,7 @@
 ---
 title: かけ算のきまりと筆算
 description: 1箱に24本の色えんぴつ。箱が12箱になっても、九九を使って本数を出せるよ。
+published: 2026-12-10
 learning_context:
   grade: 小学3年
   subject: 算数

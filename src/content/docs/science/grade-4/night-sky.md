@@ -1,6 +1,7 @@
 ---
 title: 月と星の位置の変化・星の色と明るさ
 description: 空と地上の目じるしをいっしょに記録し、月や星の何が変わり、何が変わらないかを調べます。
+published: 2026-12-10
 learning_context:
   grade: 小学4年
   subject: 理科

@@ -1,6 +1,7 @@
 ---
 title: きまりの意味を考えて、みんなの場所を使う
 description: 公園の「ボール遊びは広場だけ」という看板。だれもいない芝生を前に、きまりは何のためにあるのかを考えます。
+published: 2026-12-21
 sidebar:
   order: 7.5
 learning_context:

@@ -1,6 +1,7 @@
 ---
 title: 題材になりきる表現とリズムダンス
 description: 風にまう葉っぱになったり、音のはずみに合わせて友達とおどったりします。
+published: 2026-12-10
 learning_context:
   grade: 小学3〜4年
   subject: 体育

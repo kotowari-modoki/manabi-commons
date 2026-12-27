@@ -1,6 +1,7 @@
 ---
 title: 風やゴムで物が動く距離を比べる
 description: 風の強さやゴムをのばす長さを変えて、車が止まるまでのきょりを調べます。
+published: 2026-12-10
 learning_context:
   grade: 小学3年
   subject: 理科

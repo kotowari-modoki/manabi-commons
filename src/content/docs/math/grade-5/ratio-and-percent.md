@@ -3,6 +3,8 @@
 # ABOUTME: 本の冊数と代金の表からきまりを探し、貸し出した冊数の割合を百分率で表します。
 title: 簡単な比例・割合と百分率
 description: 本の冊数と代金の表からきまりを探し、貸し出した冊数の割合を百分率で表します。
+published: 2026-12-10
+updated: 2026-12-22
 learning_context:
   grade: 小学5年
   subject: 算数

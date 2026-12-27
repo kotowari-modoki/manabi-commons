@@ -1,6 +1,8 @@
 ---
 title: 狩猟・採集、稲作と古墳・国の形成
 description: 三内丸山、登呂、百舌鳥の遺跡を比べ、食べ物を得る工夫と各地の結び付きを考えます。
+published: 2026-12-10
+updated: 2026-12-21
 sidebar:
   order: 3
 learning_context:

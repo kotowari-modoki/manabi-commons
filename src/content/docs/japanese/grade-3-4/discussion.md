@@ -1,6 +1,7 @@
 ---
 title: 司会を決めて、みんなの考えをまとめよう
 description: 雨の日の遊びを話題に、同じところとちがうところを見つけ、みんなで決め方を考えます。
+published: 2026-12-10
 learning_context:
   grade: 小学3〜4年
   subject: 国語

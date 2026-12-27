@@ -1,6 +1,8 @@
 ---
 title: 2けたでわる筆算と商の見当
 description: ひとまず立てた商を、かけ算とあまりの大きさで確かめよう。
+published: 2026-12-10
+updated: 2026-12-21
 learning_context:
   grade: 小学4年
   subject: 算数

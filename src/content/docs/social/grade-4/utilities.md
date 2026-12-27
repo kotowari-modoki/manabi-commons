@@ -1,6 +1,7 @@
 ---
 title: 水・電気・ガスなどを届ける事業を調べる
 description: 横浜の水道をたどり、遠くの森を手入れする人と学校のじゃ口がどのようにつながるかを説明します。
+published: 2026-12-10
 learning_context:
   grade: 小学4年
   subject: 社会

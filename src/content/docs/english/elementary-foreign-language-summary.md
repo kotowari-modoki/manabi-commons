@@ -1,6 +1,7 @@
 ---
 title: 小学校の外国語って何を学ぶの？
 description: 小学校の外国語活動と外国語で学ぶことを、小学生にもわかる言葉でまとめたページです。
+published: 2026-03-28
 sidebar:
   order: 1
 review:

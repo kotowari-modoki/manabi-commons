@@ -1,6 +1,7 @@
 ---
 title: どの言葉につながる？　文と段落を読もう
 description: かざる言葉、指し示す言葉、つなぐ言葉を使って、読み手に伝わるように文を組み立てます。
+published: 2026-12-10
 learning_context:
   grade: 小学3〜4年
   subject: 国語

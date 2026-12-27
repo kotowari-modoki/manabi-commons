@@ -1,6 +1,7 @@
 ---
 title: 豆電球がつく回路と電気を通す物
 description: 豆電球がつくつなぎ方をたしかめ、通り道のとちゅうにいろいろな材料を入れてくらべます。
+published: 2026-12-10
 learning_context:
   grade: 小学3年
   subject: 理科

@@ -1,6 +1,8 @@
 ---
 title: くらしの願いが政治に届くまで・税と行政
 description: 北九州市の公園を例に、子どもの声、予算案、実現した仕事を別々の資料で確かめます。架空の市の公園の二つの案を、住民の立場から比べます。
+published: 2026-12-10
+updated: 2026-12-22
 sidebar:
   order: 2
 learning_context:

@@ -1,6 +1,7 @@
 ---
 title: 秒と、時こく・時間
 description: 時計の長いはりが12を通るとき、あと何分かな。ちょうどの時こくを通って、進んだりもどったりしよう。
+published: 2026-12-10
 learning_context:
   grade: 小学3年
   subject: 算数

@@ -1,6 +1,7 @@
 ---
 title: 億・兆と整数の十進法
 description: 右から4けたずつ区切って、大きな数を読んだり書いたりしよう。
+published: 2026-12-10
 learning_context:
   grade: 小学4年
   subject: 算数

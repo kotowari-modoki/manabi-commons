@@ -1,6 +1,7 @@
 ---
 title: 調理の計画・用具の扱いとゆでる・いためる調理
 description: キャベツの葉を二通りの方法で調理して、道具、手順、仕上がりの違いを比べよう。
+published: 2026-12-10
 sidebar:
   order: 5
 learning_context:

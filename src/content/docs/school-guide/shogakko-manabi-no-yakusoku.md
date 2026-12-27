@@ -1,6 +1,7 @@
 ---
 title: 小学校の学びのやくそく
 description: 小学校でどんなことを大切にして学ぶのかを、やさしいことばでまとめたページです。
+published: 2026-03-28
 sidebar:
   order: 1
 review:

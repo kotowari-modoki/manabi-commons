@@ -1,6 +1,7 @@
 ---
 title: 文化財・年中行事を受け継ぐ人々
 description: 京都の祇園祭を例に、祭りの前や祭りが終わった後の仕事から、何をどのように次の人に伝えるのかを考えます。
+published: 2026-12-10
 learning_context:
   grade: 小学4年
   subject: 社会

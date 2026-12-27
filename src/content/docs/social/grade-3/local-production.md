@@ -1,6 +1,8 @@
 ---
 title: 地域の生産の仕事と人々の工夫
 description: 江戸川区の小松菜を畑から給食までたどり、農家の工夫が、まちでくらす人とどうつながっているかを考えます。
+published: 2026-12-10
+updated: 2026-12-27
 learning_context:
   grade: 小学3年
   subject: 社会

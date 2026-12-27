@@ -1,6 +1,8 @@
 ---
 title: 幅跳び・高跳びで踏切りと着地を試す
 description: 短い助走から片足で地面をおし、遠くへ跳ぶときと高く跳ぶときの動きをくらべます。
+published: 2026-12-10
+updated: 2026-12-21
 learning_context:
   grade: 小学3〜4年
   subject: 体育

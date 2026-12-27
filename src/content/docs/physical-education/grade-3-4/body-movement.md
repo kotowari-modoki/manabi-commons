@@ -1,6 +1,7 @@
 ---
 title: 体ほぐしと多様な動き（バランス・移動・用具操作・力試し）
 description: 友達の動きをまねて心と体の変化に気づき、四つの動きを組み合わせます。
+published: 2026-12-10
 learning_context:
   grade: 小学3〜4年
   subject: 体育

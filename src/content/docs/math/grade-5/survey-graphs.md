@@ -3,6 +3,8 @@
 # ABOUTME: 図書係のアンケートをもとに、人数のちがう二つの組の希望をくらべます。
 title: 調査から帯グラフ・円グラフを作り結論を確かめる
 description: 図書係のアンケートをもとに、人数のちがう二つの組の希望をくらべます。
+published: 2026-12-10
+updated: 2026-12-21
 learning_context:
   grade: 小学5年
   subject: 算数

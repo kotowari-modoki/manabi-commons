@@ -1,6 +1,7 @@
 ---
 title: 保護者のための準備ガイド
 description: 小学生のおうちアート活動を安心してサポートするための道具・場所・声かけのガイドです。
+published: 2026-04-04
 sidebar:
   order: 3
 review:

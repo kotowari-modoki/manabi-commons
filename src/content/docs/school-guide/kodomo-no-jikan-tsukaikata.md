@@ -1,6 +1,7 @@
 ---
 title: 子どもの時間のつかい方
 description: 宿題、遊び、休けいのバランスをとりながら、自分で時間をつかうコツを子ども向けにまとめたページです。
+published: 2026-04-04
 sidebar:
   order: 4
 review:

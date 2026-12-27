@@ -1,6 +1,7 @@
 ---
 title: 垂直・平行と四角形のかき方
 description: 辺の向きと長さを調べて四角形を見分け、平行な線を使って平行四辺形をかこう。
+published: 2026-12-10
 learning_context:
   grade: 小学4年
   subject: 算数

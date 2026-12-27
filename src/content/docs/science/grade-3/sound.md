@@ -1,6 +1,7 @@
 ---
 title: 音と物の震え・伝わり方
 description: たいこの上の紙の動きと糸電話の聞こえ方から、音と物のふるえのつながりを調べます。
+published: 2026-12-10
 learning_context:
   grade: 小学3年
   subject: 理科

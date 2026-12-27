@@ -1,6 +1,7 @@
 ---
 title: 工業地域・製品づくりと運輸・貿易
 description: 愛知県の自動車工業と名古屋港の貨物を例に、部品工場、組み立て工場、港のつながりを説明します。
+published: 2026-12-10
 learning_context:
   grade: 小学5年
   subject: 社会

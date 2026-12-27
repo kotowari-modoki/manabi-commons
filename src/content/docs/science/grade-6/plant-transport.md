@@ -3,6 +3,8 @@
 # ABOUTME: 日光とでんぷんの関係、水の通り道、蒸散を異なる証拠から考えます。
 title: 葉でできるでんぷん・根から吸った水の行方
 description: 葉に日光が当たると何ができるでしょう。葉の色の変化と、根から葉まで水が通った跡を読み取ります。
+published: 2026-12-10
+updated: 2026-12-21
 sidebar:
   order: 6
 learning_context:

@@ -1,6 +1,7 @@
 ---
 title: ベースボール型で打球に応じた走塁・守備を選ぶ
 description: 打球が転がった場所を手がかりに、走者が止まる塁と、守備がボールを集める場所を選びます。
+published: 2026-12-10
 learning_context:
   grade: 小学5〜6年
   subject: 体育

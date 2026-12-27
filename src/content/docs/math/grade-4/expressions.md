@@ -1,6 +1,7 @@
 ---
 title: 計算のじゅんじょと式の読み方
 description: 買い物の式を読んで、何をひとまとまりにして計算したのか説明しよう。
+published: 2026-12-10
 learning_context:
   grade: 小学4年
   subject: 算数

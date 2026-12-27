@@ -1,6 +1,7 @@
 ---
 title: 場面をくらべて、気持ちの動きを読もう
 description: 短い物語を読み、会話や手の動きから、主人公の気持ちがどう変わったかを考えます。
+published: 2026-12-10
 learning_context:
   grade: 小学3〜4年
   subject: 国語

@@ -1,6 +1,7 @@
 ---
 title: 分数で長さを表そう
 description: 1 mを同じ長さに分けてものさしを作ろう。分数のたし算やひき算にも使えるよ。
+published: 2026-12-10
 learning_context:
   grade: 小学3年
   subject: 算数

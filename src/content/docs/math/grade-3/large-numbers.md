@@ -1,6 +1,8 @@
 ---
 title: 一万をこえる数 — 万の位を見つけよう
 description: 千が10こ集まるといくつかな。位取り表を使って、一万をこえる数を読んだり、数字で書いたり、くらべたりしよう。
+published: 2026-12-10
+updated: 2026-12-21
 learning_context:
   grade: 小学3年
   subject: 算数

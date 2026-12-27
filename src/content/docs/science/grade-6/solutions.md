@@ -3,6 +3,8 @@
 # ABOUTME: 試験紙で分かることと、別の観察が必要なことを区別します。
 title: 水溶液の分類と性質
 description: 見た目が同じ透明な水溶液を、試験紙の色、溶けている物、金属との反応から見分けます。
+published: 2026-12-10
+updated: 2026-12-21
 sidebar:
   order: 2
 learning_context:

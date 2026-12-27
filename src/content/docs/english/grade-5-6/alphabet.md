@@ -1,6 +1,7 @@
 ---
 title: 大文字・小文字の見分け方と書き方、音と文字の出会い
 description: 文字の名前を聞いて大文字と小文字を選び、四線に書きます。知っていることばの初めの音にも耳をすませます。
+published: 2026-12-10
 learning_context:
   grade: 小学5〜6年
   subject: 外国語

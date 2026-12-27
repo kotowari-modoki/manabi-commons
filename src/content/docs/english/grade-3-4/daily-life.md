@@ -1,6 +1,8 @@
 ---
 title: いつ、何を持っていく？ 聞き返してたしかめよう
 description: 小学3・4年生の外国語活動。遊びの予定を聞き、曜日・時こく・持ち物のうち、もう一度たしかめたいことを聞き返します。
+published: 2026-12-10
+updated: 2026-12-22
 learning_context:
   grade: 小学3〜4年
   subject: 外国語活動

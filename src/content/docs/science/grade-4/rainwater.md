@@ -1,6 +1,7 @@
 ---
 title: 雨水の流れ方と土へのしみこみ方
 description: 校庭の水たまりを手がかりに、地面のかたむきと土のつぶの大きさを別々に調べます。
+published: 2026-12-10
 learning_context:
   grade: 小学4年
   subject: 理科

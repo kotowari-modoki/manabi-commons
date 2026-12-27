@@ -1,6 +1,8 @@
 ---
 title: 使う目的と相手から考え、機能を試して工作を改良する
 description: 読みかけの本のページを見つけやすくするには？　使う人の話を聞き、しおりを試作して、一か所変えた効果を確かめます。
+published: 2026-12-10
+updated: 2026-12-21
 learning_context:
   grade: 小学5〜6年
   subject: 図画工作

@@ -1,6 +1,8 @@
 ---
 title: ベースボール型ゲームの攻めと守り
 description: 止まったボールを打って走る役と、ボールをとって送る役を交代して作戦を試します。
+published: 2026-12-10
+updated: 2026-12-21
 learning_context:
   grade: 小学3〜4年
   subject: 体育

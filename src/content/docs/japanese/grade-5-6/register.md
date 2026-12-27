@@ -3,6 +3,8 @@
 # ABOUTME: 道具を片づける場面で、方言の意味を聞き、会話や掲示に合う言葉を選びます。
 title: 相手と場面に合う言葉で案内しよう
 description: 道具を片づける場面で、方言の意味を聞き、会話や掲示に合う言葉を選びます。
+published: 2026-12-10
+updated: 2026-12-21
 sidebar:
   order: 8
 learning_context:

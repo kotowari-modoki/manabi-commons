@@ -1,6 +1,8 @@
 ---
 title: 健康な生活の一日・身体の清潔と生活環境
 description: ある子の一日をたどって、運動、食事、画面を使う日の休み方や、すごしやすい教室の工夫を考えます。
+published: 2026-12-10
+updated: 2026-12-22
 learning_context:
   grade: 小学3年
   subject: 体育

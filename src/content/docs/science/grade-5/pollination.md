@@ -1,6 +1,7 @@
 ---
 title: 花のつくり・受粉と結実
 description: ヘチマのおばなとめばなを見分け、花粉を付けた花と付けなかった花の記録から、実のでき方を考えます。
+published: 2026-12-10
 learning_context:
   grade: 小学5年
   subject: 理科

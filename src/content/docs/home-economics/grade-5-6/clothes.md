@@ -1,6 +1,8 @@
 ---
 title: 目的に応じた着方と洗濯・手入れ
 description: 活動に合わせて重ね着を工夫し、衣服の表示を手がかりに小物を手洗いしてみよう。
+published: 2026-12-10
+updated: 2026-12-21
 sidebar:
   order: 8
 learning_context:

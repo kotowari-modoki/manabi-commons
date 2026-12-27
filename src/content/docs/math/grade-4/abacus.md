@@ -1,6 +1,7 @@
 ---
 title: そろばんで大きな数と小数を表そう
 description: 一の位を決めて、同じ珠の動きで億の計算と小数の計算をしよう。
+published: 2026-12-10
 learning_context:
   grade: 小学4年
   subject: 算数

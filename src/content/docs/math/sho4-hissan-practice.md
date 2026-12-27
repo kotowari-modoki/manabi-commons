@@ -1,6 +1,8 @@
 ---
 title: 4年生からの筆算練習
 description: 小学4年生で大切なわり算の筆算と、4年生で学ぶ「小数×整数」「小数÷整数」を、3年生のかけ算の筆算のふりかえりとあわせて練習できるページです。
+published: 2026-03-31
+updated: 2026-12-21
 review:
   source_ref:
     - "文部科学省「第2章 各教科 第3節 算数」 https://www.mext.go.jp/a_menu/shotou/new-cs/youryou/syo/san.htm"

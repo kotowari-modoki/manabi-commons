@@ -1,6 +1,8 @@
 ---
 title: こんにちは！ 名前と気持ちを聞き合おう
 description: 小学3・4年生の外国語活動。出会った相手の名前と気持ちを聞いて、聞こえた名前であいさつを返します。
+published: 2026-12-10
+updated: 2026-12-22
 learning_context:
   grade: 小学3〜4年
   subject: 外国語活動

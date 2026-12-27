@@ -1,6 +1,7 @@
 ---
 title: 聞いた言葉から、次のしつもんを作ろう
 description: 係の人へのインタビューでくふうを聞き、わけとれいをそえて友だちに話します。
+published: 2026-12-10
 learning_context:
   grade: 小学3〜4年
   subject: 国語

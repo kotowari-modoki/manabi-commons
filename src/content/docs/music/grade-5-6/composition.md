@@ -1,6 +1,7 @@
 ---
 title: 音楽の仕組みを選び、まとまりのある音楽に組み直す
 description: 四拍の音を材料に、反復や呼びかけとこたえを選びます。二つの案を鳴らし、伝えたい感じに合わせて作品を仕上げます。
+published: 2026-12-10
 learning_context:
   grade: 小学5〜6年
   subject: 音楽

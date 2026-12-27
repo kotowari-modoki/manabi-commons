@@ -1,6 +1,8 @@
 ---
 title: 侵食・運搬・堆積と川の増水
 description: 砂に水を流した記録と川原の石を手がかりに、流れる水が土地を変える働きと増水の危険を調べます。
+published: 2026-12-10
+updated: 2026-12-21
 learning_context:
   grade: 小学5年
   subject: 理科

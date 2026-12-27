@@ -1,6 +1,7 @@
 ---
 title: 自分の学び方と仕事をふり返り、次の目標を決めよう
 description: 学級で経験を聞き合い、自分が工夫した学び方やだれかの役に立った仕事から、次に試す小さな目標を選びます。
+published: 2026-12-10
 sidebar:
   order: 3
 learning_context:

@@ -1,6 +1,7 @@
 ---
 title: 形・材質と物の重さ
 description: 同じねんどの形を変えたときと、同じ大きさで材料がちがうときの重さを予想し、はかりでたしかめます。
+published: 2026-12-10
 learning_context:
   grade: 小学3年
   subject: 理科

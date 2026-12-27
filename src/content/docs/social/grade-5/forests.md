@@ -1,6 +1,7 @@
 ---
 title: 森林のはたらきと国土を守る人々
 description: 高知県と大阪府の森林率を比べ、人工林で木を間引く仕事が下流のくらしにどうつながるのかを考えます。
+published: 2026-12-10
 learning_context:
   grade: 小学5年
   subject: 社会

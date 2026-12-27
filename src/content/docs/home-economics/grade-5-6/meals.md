@@ -1,6 +1,7 @@
 ---
 title: 食事の役割と楽しく食べる工夫
 description: 食事が体や心、くらしにどのように役立つかを考え、安心して食べられる食卓を工夫しよう。
+published: 2026-12-10
 sidebar:
   order: 4
 learning_context:

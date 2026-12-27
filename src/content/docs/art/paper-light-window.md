@@ -1,6 +1,7 @@
 ---
 title: 光をあつめる紙のまど
 description: 二つ折りの画用紙をはさみで切って、色の重なりが楽しめるステンドグラス風のかざりを作ろう。
+published: 2026-12-06
 sidebar:
   order: 1.1
 learning_context:

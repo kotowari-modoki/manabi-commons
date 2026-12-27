@@ -1,6 +1,8 @@
 ---
 title: 江戸幕府の政治と対外関係・町人の文化と学問
 description: 大名の移動、四つの交流の窓口、本や芝居に目を向け、江戸時代に人や知識がどう動いたかを考えます。
+published: 2026-12-10
+updated: 2026-12-21
 sidebar:
   order: 8
 learning_context:

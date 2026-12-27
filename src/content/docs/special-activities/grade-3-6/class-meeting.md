@@ -1,6 +1,7 @@
 ---
 title: 学級会で、みんなが参加できる遊びを考えよう
 description: 学級会で議題を選び、理由を聞き合って案をまとめ、係を決めて試したあとにふり返ります。
+published: 2026-12-10
 sidebar:
   order: 1
 learning_context:

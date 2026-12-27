@@ -3,6 +3,7 @@
 # ABOUTME: カードの枚数と代金を文字で表し、一つの式から買い方を読み取ろう。
 title: 文字を使った式と数量の関係
 description: カードの枚数と代金を文字で表し、一つの式から買い方を読み取ろう。
+published: 2026-12-10
 learning_context:
   grade: 小学6年
   subject: 算数

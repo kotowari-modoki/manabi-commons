@@ -3,6 +3,7 @@
 # ABOUTME: 酸素と養分が血液で運ばれる道に沿って、主な臓器の働きを整理します。
 title: 呼吸・消化吸収・血液の循環と臓器のつながり
 description: 走るときに使う足の筋肉に、酸素と養分はどう届くのでしょう。入口の違う二つの道をたどります。
+published: 2026-12-10
 sidebar:
   order: 5
 learning_context:
