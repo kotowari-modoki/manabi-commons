@@ -66,6 +66,7 @@ public/
 - 公開先 URL の基準は `astro.config.mjs` の `site` と `base` にあります
 - GitHub リポジトリへの編集リンクも `astro.config.mjs` の `editLink.baseUrl` で管理します
 - `.github/workflows/` に GitHub Pages 用ワークフローがあります
+- PRでは `.github/workflows/check.yml` が、ユニットテスト・ビルド・E2E を走らせます。WebGPU のテストは、GPU のない環境ではスキップされます
 
 ## OGP画像
 
