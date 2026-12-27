@@ -3,6 +3,11 @@
 小学生から高校生までを対象にした、無料で使える日本語教科書サイトです。
 Astro + Starlight で構築し、GitHub Pages で公開します。
 
+## 教材のPRを受け付けています
+
+誤字の修正から新しい教材の追加まで、プルリクエスト（PR）を歓迎します。
+送り方は [CONTRIBUTING.md](CONTRIBUTING.md) を見てください。
+
 ## このリポジトリでできること
 
 - `src/content/docs/` に教材ページを追加する
