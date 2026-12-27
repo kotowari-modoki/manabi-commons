@@ -21,9 +21,10 @@ test('GPU と CPU で、粒の位置・力積・回数・分布が合う', async
     const { createGasGpu } = await load('gas/webgpu');
     const { openGpu } = await load('core/gpu');
     const out = [];
-    for (const [temperature, volume, count, distribution] of [
+    const cases: [number, number, number, string][] = [
       [300, 1, 400, 'maxwell'], [600, 0.5, 4000, 'maxwell'], [150, 1.5, 50, 'single'], [300, 1, 20000, 'maxwell'],
-    ]) {
+    ];
+    for (const [temperature, volume, count, distribution] of cases) {
       const conditions = model.gasConditions({ temperature, volume, count, distribution });
       const samples: any[] = [];
       let failure = '';
