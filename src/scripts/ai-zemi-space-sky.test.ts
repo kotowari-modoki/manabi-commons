@@ -1,6 +1,6 @@
 // ABOUTME: Checks the 今日の空 pane on a small page: changing the day, the city and the hour changes what is shown.
 // ABOUTME: The clock is fixed, so "today" is always 23 December 2026 in Japan.
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { beforeEach, describe, expect, it, vi, type Mock } from 'vitest';
 import { createSkyPane } from './ai-zemi-space-sky';
 
 const PAGE = `<div><button data-az-sky-step="-1"></button><input type="date" data-az-sky-date><button data-az-sky-step="1"></button>
@@ -11,7 +11,7 @@ const PAGE = `<div><button data-az-sky-step="-1"></button><input type="date" dat
 <p data-az-sky-guess-result></p><div data-az-sky-seasons></div></div>`;
 
 const plain = (t: string) => t.replace(/\{([^{}|]+)\|[^{}|]+\}/g, '$1');
-let root: HTMLElement, pane: ReturnType<typeof createSkyPane>, changed: ReturnType<typeof vi.fn>, say: ReturnType<typeof vi.fn>;
+let root: HTMLElement, pane: ReturnType<typeof createSkyPane>, changed: Mock<() => void>, say: Mock<(text: string) => void>;
 const $ = <T extends HTMLElement = HTMLElement>(name: string) => root.querySelector<T>(`[data-az-sky-${name}]`)!;
 const sunTimes = () => [...$('sun').querySelectorAll('strong')].map(e => e.textContent);
 const change = (name: string, value: string, type = 'change') => {
