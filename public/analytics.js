@@ -1,7 +1,7 @@
 // ABOUTME: 公開サイトでだけ Google アナリティクスを読みこみ、広告向けの機能は止めます。
 // ABOUTME: 測定 ID が空のときと、手元や家庭内での起動では、何も送りません。
 (() => {
-  const MEASUREMENT_ID = '';
+  const MEASUREMENT_ID = 'G-15TMF29CEV';
   if (!MEASUREMENT_ID || location.hostname !== 'manabi.geeknees.com') return;
 
   window.dataLayer = window.dataLayer || [];
