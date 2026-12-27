@@ -216,6 +216,10 @@ export default defineConfig({
       ],
       head: [
         {
+          tag: "script",
+          attrs: { src: "/analytics.js", defer: true },
+        },
+        {
           tag: "meta",
           attrs: {
             name: "google-site-verification",
