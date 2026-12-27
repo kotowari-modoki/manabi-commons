@@ -5,14 +5,14 @@ README は入口、ここでは実作業に必要な情報をまとめます。
 
 ## 技術スタック
 
-- Astro 6
+- Astro 7
 - Starlight
 - pnpm
 - GitHub Pages
 
 ## 前提環境
 
-- Node.js 22.12 以上を推奨
+- Node.js 22.23.4 以上（Astro 7 が必要とする版）
 - `pnpm` が使えること
 
 `pnpm-lock.yaml` があるため、パッケージマネージャーは `pnpm` を前提にします。
@@ -66,6 +66,7 @@ public/
 - 公開先 URL の基準は `astro.config.mjs` の `site` と `base` にあります
 - GitHub リポジトリへの編集リンクも `astro.config.mjs` の `editLink.baseUrl` で管理します
 - `.github/workflows/` に GitHub Pages 用ワークフローがあります
+- PRでは `.github/workflows/check.yml` が、ユニットテスト・ビルド・E2E を走らせます。WebGPU のテストは、GPU のない環境ではスキップされます
 
 ## OGP画像
 

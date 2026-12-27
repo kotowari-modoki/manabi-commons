@@ -16,6 +16,10 @@ test.describe('page text-to-speech controls', () => {
   });
 
   test('play and stop update the control state when speech synthesis is available', async ({ page }) => {
+    // 声の入っていない環境（CI の Linux など）では再生がすぐエラーで終わるため、声を出す部分だけを止めておく。
+    await page.addInitScript(() => {
+      if ('SpeechSynthesis' in window) window.SpeechSynthesis.prototype.speak = () => {};
+    });
     await page.goto(PAGE_URL);
 
     const supported = await page.evaluate(
