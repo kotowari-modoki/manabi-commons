@@ -3,6 +3,8 @@
 # ABOUTME: 方眼の上で点を写し、折って重なる形と半回転で重なる形をかき分けよう。
 title: 線対称と点対称・対称な図形の作図
 description: 方眼の上で点を写し、折って重なる形と半回転で重なる形をかき分けよう。
+published: 2026-12-10
+updated: 2026-12-21
 learning_context:
   grade: 小学6年
   subject: 算数

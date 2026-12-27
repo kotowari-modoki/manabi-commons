@@ -1,6 +1,7 @@
 ---
 title: ことばを変えて、公式ページをさがそう
 description: 科学館は何時に開くかな？　検索語を足したり言いかえたりして、だれが、いつのことを知らせているかをくらべます。
+published: 2026-12-14
 sidebar:
   order: 2
 learning_context:

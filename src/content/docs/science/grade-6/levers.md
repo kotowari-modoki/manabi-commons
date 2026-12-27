@@ -3,6 +3,7 @@
 # ABOUTME: 支点からの距離とおもりの重さの関係を、実験用てことはさみで考えます。
 title: てこのつり合いと道具の工夫
 description: 軽いおもりで重いおもりとつり合う位置を予想し、はさみで厚紙を切る場所を考えます。
+published: 2026-12-10
 sidebar:
   order: 3
 learning_context:

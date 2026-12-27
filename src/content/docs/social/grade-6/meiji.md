@@ -1,6 +1,8 @@
 ---
 title: 黒船の来航と明治維新・近代国家への歩み
 description: 黒船の来航から学校や鉄道の登場までをたどり、政治の変化が各地のくらしにどう届いたかを考えます。
+published: 2026-12-10
+updated: 2026-12-21
 sidebar:
   order: 9
 learning_context:

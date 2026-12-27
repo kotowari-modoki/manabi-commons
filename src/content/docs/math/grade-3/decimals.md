@@ -1,6 +1,7 @@
 ---
 title: 小数で表そう — 0.1がいくつ分？
 description: 1 Lにたりない水のかさを小数で表し、0.1のまとまりを数えてたしたりひいたりしよう。
+published: 2026-12-10
 learning_context:
   grade: 小学3年
   subject: 算数

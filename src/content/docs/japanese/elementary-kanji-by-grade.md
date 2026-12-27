@@ -1,6 +1,7 @@
 ---
 title: 小学校で習う漢字一覧
 description: 小学校1年生から6年生までに習う漢字を、学年別漢字配当表にもとづいて一覧にしました。
+published: 2026-03-31
 sidebar:
   order: 2
 review:

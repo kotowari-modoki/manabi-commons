@@ -1,6 +1,7 @@
 ---
 title: 体ほぐし・体の動きを高める運動の組み合わせ
 description: 動いたときの気持ちに気づき、自分が高めたい動きに合わせて二つの運動を組み合わせます。
+published: 2026-12-10
 learning_context:
   grade: 小学5〜6年
   subject: 体育

@@ -1,6 +1,8 @@
 ---
 title: 詩のひびきを、声でとどけよう
 description: 雨の音をえがいた詩を読み、くり返しやたとえから思いうかべた様子を音読で伝えます。
+published: 2026-12-10
+updated: 2026-12-21
 learning_context:
   grade: 小学3〜4年
   subject: 国語

@@ -1,6 +1,7 @@
 ---
 title: そろばんの玉を動かそう
 description: そろばんのはりに寄せた玉を読もう。一の位と十の位を決めて、たしたりひいたりしてみよう。
+published: 2026-12-10
 learning_context:
   grade: 小学3年
   subject: 算数

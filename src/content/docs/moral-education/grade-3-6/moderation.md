@@ -1,6 +1,8 @@
 ---
 title: 自分の生活を見直し、節度ある選択を考える
 description: 作りかけの積み木の町を前に、遊びを続けたい気持ちと帰る時刻の両方から、区切りのつけ方を考えます。
+published: 2026-12-10
+updated: 2026-12-21
 sidebar:
   order: 2
 learning_context:

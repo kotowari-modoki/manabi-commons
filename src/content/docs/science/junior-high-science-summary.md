@@ -1,6 +1,8 @@
 ---
 title: 中学校理科で学ぶこと
 description: 中学校の理科で1年生から3年生までに学ぶ内容を、中学生にもわかる言葉でまとめたページです。
+published: 2026-03-31
+updated: 2026-12-21
 sidebar:
   order: 3
 review:

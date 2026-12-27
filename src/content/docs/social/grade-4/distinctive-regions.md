@@ -1,6 +1,8 @@
 ---
 title: 伝統産業・自然や国際交流を生かす地域
 description: 京都府の三つの市を地図でさがし、職人の仕事、松林を守る活動、海外の中学生との交流から、まちの特色を説明します。
+published: 2026-12-10
+updated: 2026-12-21
 learning_context:
   grade: 小学4年
   subject: 社会

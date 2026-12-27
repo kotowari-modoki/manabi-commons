@@ -1,6 +1,7 @@
 ---
 title: 運動会の直前にできること、前日に気をつけること
 description: 小学生が運動会の前日と当日に、安全と体調を大切にしながら準備するためのガイドです。
+published: 2026-05-21
 sidebar:
   order: 4
 learning_context:

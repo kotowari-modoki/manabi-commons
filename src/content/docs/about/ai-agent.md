@@ -1,6 +1,8 @@
 ---
 title: AI Agentと執筆方針
 description: まなびコモンズがAI Agentを土台に教材を作る考え方を説明します。
+published: 2026-03-28
+updated: 2026-12-27
 sidebar:
   order: 2
 content_status:

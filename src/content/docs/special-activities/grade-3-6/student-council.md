@@ -1,6 +1,7 @@
 ---
 title: 学級の声は、どうやって全校にとどく？
 description: 児童会の代表や委員会の役割を知り、全校から意見を集め、試した結果を学級に返すまでを考えます。
+published: 2026-12-10
 sidebar:
   order: 4
 learning_context:

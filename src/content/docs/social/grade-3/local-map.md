@@ -1,6 +1,8 @@
 ---
 title: 地図記号と方位で読みとく、まちの土地の使い方
 description: 小学3年の社会。地図と駅前のかんさつメモを使って、学校のまわりでは場所によって土地の使い方がどうちがうかを説明します。
+published: 2026-12-10
+updated: 2026-12-21
 learning_context:
   grade: 小学3年
   subject: 社会

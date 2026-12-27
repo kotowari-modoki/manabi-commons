@@ -1,6 +1,8 @@
 ---
 title: かけがえのない命を大切にする
 description: 教室で育ててきたカブトムシの動きが、だんだんゆっくりになってきました。もっと遊びたい気持ちと、そっとしておきたい気持ちの間で、命について考えます。
+published: 2026-12-10
+updated: 2026-12-21
 sidebar:
   order: 13
 learning_context:

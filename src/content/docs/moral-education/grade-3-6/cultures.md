@@ -1,6 +1,8 @@
 ---
 title: 郷土の伝統と文化を大切にする
 description: 町のお祭りのおどりを発表会でおどることになった四年生。今の曲に合わせたいという声と、昔から伝えてきた人の思いの間で考えます。
+published: 2026-12-10
+updated: 2026-12-21
 sidebar:
   order: 12
 learning_context:

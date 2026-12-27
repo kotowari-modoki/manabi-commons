@@ -1,6 +1,7 @@
 ---
 title: 光の進み方と明るさ・暖かさ
 description: かがみではね返した日光の通り道をさがし、光を重ねた場所の明るさと温度をくらべます。
+published: 2026-12-10
 learning_context:
   grade: 小学3年
   subject: 理科

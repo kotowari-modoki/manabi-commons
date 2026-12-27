@@ -1,6 +1,8 @@
 ---
 title: 温度による水の状態変化
 description: 水がこおるとき、ふっとうするときの温度と様子を読み取り、氷や湯気の正体を考えます。
+published: 2026-12-10
+updated: 2026-12-21
 learning_context:
   grade: 小学4年
   subject: 理科

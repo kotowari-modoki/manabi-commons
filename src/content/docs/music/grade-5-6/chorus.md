@@ -1,6 +1,8 @@
 ---
 title: 呼吸・発音と声部の役割を意識して合唱する
 description: 短い歌を二つの声部で歌い、息つぎ、言葉の始まり、声の重なりを聴いて歌い方を工夫します。
+published: 2026-12-10
+updated: 2026-12-22
 learning_context:
   grade: 小学5〜6年
   subject: 音楽

@@ -1,6 +1,8 @@
 ---
 title: 互いの響きを聴き、旋律と伴奏を合わせて合奏する
 description: 二小節の旋律と伴奏を重ね、友達の音を手がかりに強さやフレーズの終わり方を調整します。
+published: 2026-12-10
+updated: 2026-12-22
 learning_context:
   grade: 小学5〜6年
   subject: 音楽

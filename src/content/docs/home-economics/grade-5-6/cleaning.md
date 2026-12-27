@@ -1,6 +1,7 @@
 ---
 title: 整理・整頓と清掃で住まいを整える
 description: 共用の棚を例に、物の置き場所と、汚れに合ったそうじの方法を考えよう。
+published: 2026-12-10
 sidebar:
   order: 10
 learning_context:

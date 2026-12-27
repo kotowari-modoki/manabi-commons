@@ -1,6 +1,8 @@
 ---
 title: 相手の立場に立って親切にする
 description: 一年生と折り紙をする時間。なかなか折れない子を手伝いたい気持ちと、「自分でやる」という声の間で、本当の親切を考えます。
+published: 2026-12-10
+updated: 2026-12-21
 sidebar:
   order: 5
 learning_context:

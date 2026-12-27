@@ -1,6 +1,7 @@
 ---
 title: 事故・犯罪によるけがの防止と簡単な手当
 description: 通学路や校内の危険を予想し、助けの求め方と、軽いけがで自分にできる手当を確かめます。
+published: 2026-12-10
 learning_context:
   grade: 小学5年
   subject: 体育

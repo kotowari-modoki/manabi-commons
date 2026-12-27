@@ -1,6 +1,7 @@
 ---
 title: 行事の思い出・将来の希望を伝える
 description: 行事で心に残ったことや、これからやってみたいことを、絵を手がかりに短く話します。
+published: 2026-12-10
 learning_context:
   grade: 小学5〜6年
   subject: 外国語

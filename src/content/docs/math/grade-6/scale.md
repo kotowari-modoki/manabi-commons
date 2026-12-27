@@ -3,6 +3,7 @@
 # ABOUTME: 三角形を方眼にかいて形の保ち方を調べ、縮尺から地図と実際の長さを求めよう。
 title: 拡大図・縮図と縮尺の利用
 description: 三角形を方眼にかいて形の保ち方を調べ、縮尺から地図と実際の長さを求めよう。
+published: 2026-12-10
 learning_context:
   grade: 小学6年
   subject: 算数

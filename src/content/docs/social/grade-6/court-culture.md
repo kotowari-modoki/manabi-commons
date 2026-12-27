@@ -1,6 +1,7 @@
 ---
 title: 貴族の生活と日本風の文化
 description: かなの成り立ちと平安時代の作品を比べ、貴族の生活からどんな表現が生まれたかを考えます。
+published: 2026-12-10
 sidebar:
   order: 5
 learning_context:

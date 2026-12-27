@@ -1,6 +1,8 @@
 ---
 title: 予算・表示・選び方と売買の仕組み
 description: 巾着袋のひもを選び、売り買いの約束を考えよう。ゲーム内の買い物では、円とコインを分けて、支払う合計と予算の残りを確かめよう。
+published: 2026-12-10
+updated: 2026-12-14
 sidebar:
   order: 12
 learning_context:

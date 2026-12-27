@@ -3,6 +3,8 @@
 # ABOUTME: 三つの辺を写して同じ三角形を作り、三角形を手がかりに五角形の角の和を求めます。
 title: 合同な図形と作図・多角形の角
 description: 三つの辺を写して同じ三角形を作り、三角形を手がかりに五角形の角の和を求めます。
+published: 2026-12-10
+updated: 2026-12-21
 learning_context:
   grade: 小学5年
   subject: 算数

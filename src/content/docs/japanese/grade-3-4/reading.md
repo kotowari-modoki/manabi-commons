@@ -1,6 +1,7 @@
 ---
 title: 図書館で本をえらび、読んだことをしょうかいしよう
 description: 知りたいことを決め、目次やさくいんで本をえらび、分かったことを友だちに話します。
+published: 2026-12-10
 learning_context:
   grade: 小学3〜4年
   subject: 国語

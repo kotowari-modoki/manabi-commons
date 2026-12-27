@@ -1,6 +1,8 @@
 ---
 title: 初めて自転車に乗るれんしゅうのやり方
 description: 小学校低学年ごろの子どもが、安全をたしかめながら少しずつ自転車に慣れるためのれんしゅうの進め方です。
+published: 2026-04-04
+updated: 2026-12-21
 sidebar:
   order: 2
 review:

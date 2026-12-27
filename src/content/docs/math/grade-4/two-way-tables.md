@@ -1,6 +1,7 @@
 ---
 title: 二つの見方で分けて表に整理しよう
 description: 一つひとつの記録を行と列が出会う場所に入れて、組み合わせの数を調べよう。
+published: 2026-12-10
 learning_context:
   grade: 小学4年
   subject: 算数

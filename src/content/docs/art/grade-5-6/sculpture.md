@@ -1,6 +1,7 @@
 ---
 title: 材料と接合方法を選び、表したい立体を構成する
 description: 「風にふくらむ」「ぐっとふんばる」など、表したい感じを決め、材料のつなぎ方と見る向きを試して立体にします。
+published: 2026-12-10
 learning_context:
   grade: 小学5〜6年
   subject: 図画工作

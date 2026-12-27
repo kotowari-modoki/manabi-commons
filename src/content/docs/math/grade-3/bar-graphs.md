@@ -1,6 +1,8 @@
 ---
 title: 調べたことを表とぼうグラフにしよう
 description: クラスで遊びを一つ選ぶなら？ 答えを整理して、人数をくらべられるぼうグラフをかこう。
+published: 2026-12-10
+updated: 2026-12-21
 learning_context:
   grade: 小学3年
   subject: 算数

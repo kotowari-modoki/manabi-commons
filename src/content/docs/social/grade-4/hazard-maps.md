@@ -1,6 +1,7 @@
 ---
 title: 防災地図の凡例と発行日をくらべよう
 description: 小学4年の社会。架空の町の洪水と土砂災害の地図をくらべて、同じ黄色が何を表すか、発行日の新しい地図で何が分かるかを考えます。
+published: 2026-12-14
 learning_context:
   grade: 小学4年
   subject: 社会

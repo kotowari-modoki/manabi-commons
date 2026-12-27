@@ -1,6 +1,7 @@
 ---
 title: 国際連合・国際協力と日本の役割
 description: エスワティニの保健活動を例に、国連、現地の人々、日本が何を分担しているかを資料から読み取ります。
+published: 2026-12-10
 sidebar:
   order: 13
 learning_context:

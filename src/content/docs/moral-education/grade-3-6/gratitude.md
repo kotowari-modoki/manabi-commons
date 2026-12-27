@@ -1,6 +1,7 @@
 ---
 title: 支えてくれる人に感謝の気持ちを伝える
 description: 図書室の本を長い間直してきた町の人がいると知ったさら。お礼を伝えたいけれど、その人は大勢の前で紹介されるのは苦手だと言います。
+published: 2026-12-21
 sidebar:
   order: 5.5
 learning_context:

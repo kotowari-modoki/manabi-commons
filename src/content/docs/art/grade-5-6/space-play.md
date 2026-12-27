@@ -1,6 +1,7 @@
 ---
 title: 場所の特徴と材料を生かして空間をつくり変える
 description: いつもの机に紙の列を置いたら、どんな景色が生まれるかな。光や奥行きを見つけ、置き方を変えて試す造形遊びです。
+published: 2026-12-10
 learning_context:
   grade: 小学5〜6年
   subject: 図画工作

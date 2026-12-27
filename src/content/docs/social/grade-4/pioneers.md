@@ -1,6 +1,7 @@
 ---
 title: 地域の発展に尽くした先人の仕事
 description: 琵琶湖から京都へ水を運んだ人々の年表を読み、工事でこまったこと、工夫、くらしの変化を結び付けます。
+published: 2026-12-10
 learning_context:
   grade: 小学4年
   subject: 社会

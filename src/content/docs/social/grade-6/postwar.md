@@ -1,6 +1,7 @@
 ---
 title: 戦後の改革・復興と国際社会への復帰
 description: 選挙、給食、平和条約の記録を使い、戦後に変わった制度と地域ごとに異なる復興の歩みを考えます。
+published: 2026-12-10
 sidebar:
   order: 11
 learning_context:

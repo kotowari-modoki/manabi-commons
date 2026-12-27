@@ -1,6 +1,7 @@
 ---
 title: 公害から環境と健康を守る人々の取組
 description: 三重県四日市市の年表から、住民、県、市、企業の取組と空気の変化をたどり、今も測定を続ける理由を考えます。
+published: 2026-12-10
 learning_context:
   grade: 小学5年
   subject: 社会

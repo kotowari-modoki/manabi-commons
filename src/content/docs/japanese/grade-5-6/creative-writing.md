@@ -3,6 +3,8 @@
 # ABOUTME: 一つの場面を四つの形で書き比べ、伝えたいことに合う言葉や音を選びます。
 title: 一つの豆から、物語・詩・短歌・俳句を作ろう
 description: 一つの場面を四つの形で書き比べ、伝えたいことに合う言葉や音を選びます。
+published: 2026-12-10
+updated: 2026-12-21
 sidebar:
   order: 4
 learning_context:

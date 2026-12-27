@@ -1,6 +1,8 @@
 ---
 title: 米作りなどの農業と食料の流通・確保
 description: 新潟県の米の収穫量と、田んぼから店までの仕事を手がかりに、秋にとれた米を春にも買える理由を考えます。
+published: 2026-12-10
+updated: 2026-12-21
 learning_context:
   grade: 小学5年
   subject: 社会

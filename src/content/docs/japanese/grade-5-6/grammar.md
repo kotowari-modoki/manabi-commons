@@ -3,6 +3,7 @@
 # ABOUTME: 複合語や熟語の組み立てを調べ、文の中の言葉の順序やくり返しで伝わり方を変えます。
 title: 言葉を組み立てて、風の強さを書き分けよう
 description: 複合語や熟語の組み立てを調べ、文の中の言葉の順序やくり返しで伝わり方を変えます。
+published: 2026-12-10
 sidebar:
   order: 7
 learning_context:

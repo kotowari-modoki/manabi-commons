@@ -1,6 +1,7 @@
 ---
 title: 地域や世界の暮らしを聞き比べ、紹介し合う
 description: 二つの町から届いた休みの日の話を聞き、公園での過ごし方を比べます。自分の身近な場所も紹介しましょう。
+published: 2026-12-10
 learning_context:
   grade: 小学5〜6年
   subject: 外国語

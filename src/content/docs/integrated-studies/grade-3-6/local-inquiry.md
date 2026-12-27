@@ -1,6 +1,7 @@
 ---
 title: 地域の「どうして？」を調べよう
 description: 公園のベンチを例に、問いを決め、観察と聞き取りをくらべ、発表でもらった質問からもう一度調べます。
+published: 2026-12-10
 sidebar:
   order: 1
 learning_context:

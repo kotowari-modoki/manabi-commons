@@ -1,6 +1,7 @@
 ---
 title: 次の日も、もとの資料にもどれるメモに直そう
 description: 「何ページ？」「どの年の数字？」が分からないメモを、練習用の本とWebページを見直して直します。たどれないことは「未確認」と書いておきます。
+published: 2026-12-22
 sidebar:
   order: 9
 learning_context:

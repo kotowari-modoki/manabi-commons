@@ -1,6 +1,8 @@
 ---
 title: 紙版を刷ろう　向きと重なりはどう変わる？
 description: 厚紙で版を作って試し刷りをします。版と紙で形の向きを見くらべ、刷る場所や重なり方を選んで一枚の絵にします。
+published: 2026-12-10
+updated: 2026-12-21
 learning_context:
   grade: 小学3〜4年
   subject: 図画工作

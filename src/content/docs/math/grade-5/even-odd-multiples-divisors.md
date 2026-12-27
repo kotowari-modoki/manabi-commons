@@ -3,6 +3,8 @@
 # ABOUTME: カードを2枚ずつ組にしたり、同じ枚数の束に分けたりして、整数のきまりを探します。
 title: 偶数と奇数・倍数と約数
 description: カードを2枚ずつ組にしたり、同じ枚数の束に分けたりして、整数のきまりを探します。
+published: 2026-12-10
+updated: 2026-12-21
 learning_context:
   grade: 小学5年
   subject: 算数

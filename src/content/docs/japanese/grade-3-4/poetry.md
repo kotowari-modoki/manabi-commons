@@ -1,6 +1,8 @@
 ---
 title: 短歌と俳句を声に出して、自分の一句・一首を作ろう
 description: 五音と七音のまとまりを感じながら、同じ春の景色を俳句と短歌で表して読みくらべます。
+published: 2026-12-10
+updated: 2026-12-21
 learning_context:
   grade: 小学3〜4年
   subject: 国語

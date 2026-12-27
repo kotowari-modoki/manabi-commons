@@ -1,6 +1,8 @@
 ---
 title: リコーダーの旋律と手拍子で合奏しよう
 description: ソ・ラ・シの短い旋律と手拍子を重ね、のばす音でも同じ拍を感じながら二人で演奏します。
+published: 2026-12-10
+updated: 2026-12-22
 sidebar:
   order: 2
 learning_context:

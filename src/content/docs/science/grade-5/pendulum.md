@@ -1,6 +1,7 @@
 ---
 title: 振り子の周期と条件のそろえ方
 description: 10往復の記録から振り子の周期を求め、長さ、おもりの重さ、ふれ始めの角度の影響を比べます。
+published: 2026-12-10
 learning_context:
   grade: 小学5年
   subject: 理科

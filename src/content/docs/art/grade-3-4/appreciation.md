@@ -1,6 +1,7 @@
 ---
 title: どこを見てそう思った？　形や色から話そう
 description: 友だちの作品や身の回りのものを一つ選び、目が止まった形や色を指さして、自分の見方を伝え合います。
+published: 2026-12-10
 learning_context:
   grade: 小学3〜4年
   subject: 図画工作

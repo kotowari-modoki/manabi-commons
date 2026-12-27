@@ -1,6 +1,7 @@
 ---
 title: 骨・筋肉・関節と体の動き
 description: ひじを曲げるとき、うでのどこが動くでしょう。自分のうでの観察と模型の記録を結び付けます。
+published: 2026-12-10
 learning_context:
   grade: 小学4年
   subject: 理科

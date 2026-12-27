@@ -1,6 +1,7 @@
 ---
 title: 辺と角で調べる三角形
 description: 辺の長さを調べて三角形を作り、紙を折って角の開きぐあいをくらべよう。
+published: 2026-12-10
 learning_context:
   grade: 小学3年
   subject: 算数

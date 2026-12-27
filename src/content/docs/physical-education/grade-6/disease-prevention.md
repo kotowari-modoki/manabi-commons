@@ -1,6 +1,7 @@
 ---
 title: 病気の起こり方・感染症と生活習慣病の予防
 description: 病気に関わる条件を考え、感染症の広がりを防ぐ工夫と、毎日の生活で続けられる予防を選びます。
+published: 2026-12-10
 learning_context:
   grade: 小学6年
   subject: 体育

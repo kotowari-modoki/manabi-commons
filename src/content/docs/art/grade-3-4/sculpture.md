@@ -1,6 +1,8 @@
 ---
 title: ねん土で「動くしゅんかん」を作ろう
 description: ねん土のかたまりやひもを組み合わせ、体の向きや足の曲げ方を変えて、今にも動き出しそうな立体を作ります。
+published: 2026-12-10
+updated: 2026-12-21
 learning_context:
   grade: 小学3〜4年
   subject: 図画工作

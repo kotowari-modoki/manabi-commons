@@ -1,6 +1,7 @@
 ---
 title: 中学校の外国語って何を学ぶの？
 description: 文部科学省の中学校学習指導要領解説 外国語編をもとに、中学生にもわかる言葉でまとめたページです。
+published: 2026-03-31
 sidebar:
   order: 2
 review:

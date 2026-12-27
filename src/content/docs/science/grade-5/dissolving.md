@@ -1,6 +1,7 @@
 ---
 title: 物が溶ける量と重さ・溶けた物の取り出し方
 description: 食塩水の重さを予想し、水の量と温度を変えた記録から、食塩やミョウバンを取り出す方法を考えます。
+published: 2026-12-10
 learning_context:
   grade: 小学5年
   subject: 理科

@@ -1,6 +1,7 @@
 ---
 title: 昆虫の体・育ち方と生き物がすむ場所
 description: チョウとバッタの体、育つ順番、見つけた場所をくらべ、昆虫の同じところとちがうところをさがします。
+published: 2026-12-10
 learning_context:
   grade: 小学3年
   subject: 理科

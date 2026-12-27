@@ -1,6 +1,7 @@
 ---
 title: マット運動 ─ 前転・後転・手で支える動き
 description: 小学生向けに、前転、後転、かえるの足打ち、壁を使う倒立の手のつき方と体の動きを図で学びます。
+published: 2026-12-07
 sidebar:
   order: 6
 learning_context:

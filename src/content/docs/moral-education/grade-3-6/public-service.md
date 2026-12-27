@@ -1,6 +1,8 @@
 ---
 title: みんなのために働く意味と支え合い
 description: 雨の日の入り口で、かさ立ての番号が読めません。楽しみな昼休みと、みんなが使う場所を支える小さな仕事の間で考えます。
+published: 2026-12-10
+updated: 2026-12-21
 sidebar:
   order: 9
 learning_context:

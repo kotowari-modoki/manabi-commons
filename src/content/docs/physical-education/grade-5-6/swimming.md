@@ -1,6 +1,8 @@
 ---
 title: クロール・平泳ぎと安全確保につながる運動
 description: 泳ぎ方ごとの息つぎと、背浮きや浮き沈みで呼吸を保つ方法を授業で確かめます。
+published: 2026-12-10
+updated: 2026-12-21
 learning_context:
   grade: 小学5〜6年
   subject: 体育

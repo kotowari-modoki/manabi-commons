@@ -1,6 +1,7 @@
 ---
 title: 影の向きと日なた・日かげの地面
 description: 同じぼうのかげを朝から午後まで記録し、日なたと日かげの土の温度やしめりけをくらべます。
+published: 2026-12-10
 learning_context:
   grade: 小学3年
   subject: 理科

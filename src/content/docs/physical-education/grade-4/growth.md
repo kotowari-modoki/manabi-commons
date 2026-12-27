@@ -1,6 +1,7 @@
 ---
 title: 体の発育・思春期の変化とよりよい生活
 description: 育つ速さのちがいや、初経・精通などの変化を知り、成長を支える生活について考えます。
+published: 2026-12-10
 learning_context:
   grade: 小学4年
   subject: 体育

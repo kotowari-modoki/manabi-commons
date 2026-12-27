@@ -1,6 +1,7 @@
 ---
 title: ゴール型ゲームで空いた場所を見つける
 description: 味方にパスがとどく場所を見つけて動き、小さなゲームでゴールをねらいます。
+published: 2026-12-10
 learning_context:
   grade: 小学3〜4年
   subject: 体育

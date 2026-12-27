@@ -1,6 +1,7 @@
 ---
 title: 身近な自然と生き物を大切にする
 description: 校庭の草むらで見つけた小さな虫。みんなに見せたい気持ちと、虫がくらす場所を守りたい気持ちの間で、地図に何を書くかを考えます。
+published: 2026-12-21
 sidebar:
   order: 13.5
 learning_context:

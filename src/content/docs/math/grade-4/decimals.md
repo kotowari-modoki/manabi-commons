@@ -1,6 +1,7 @@
 ---
 title: 小数の位取りと計算
 description: 0.01がいくつ分かを手がかりに、小数のたし算・ひき算と整数を使うかけ算・わり算を考えよう。
+published: 2026-12-10
 learning_context:
   grade: 小学4年
   subject: 算数

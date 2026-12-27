@@ -1,6 +1,7 @@
 ---
 title: 天気と一日の気温・水の蒸発と結露
 description: 晴れた日とくもった日の気温を比べ、水たまりがかわくわけと冷たいコップがぬれるわけを考えます。
+published: 2026-12-10
 learning_context:
   grade: 小学4年
   subject: 理科

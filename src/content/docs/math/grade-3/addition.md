@@ -1,6 +1,7 @@
 ---
 title: 大きな数のたし算とひき算
 description: 位をそろえて3けた・4けたの筆算をしよう。暗算では十のまとまりを作って考えよう。
+published: 2026-12-10
 learning_context:
   grade: 小学3年
   subject: 算数

@@ -1,6 +1,8 @@
 ---
 title: 逆上がりのコツ
 description: 小学生が鉄棒の逆上がりに取り組むときに、安全をたしかめながら動きを分けて練習するためのガイドです。
+published: 2026-04-04
+updated: 2026-12-21
 sidebar:
   order: 3
 review:

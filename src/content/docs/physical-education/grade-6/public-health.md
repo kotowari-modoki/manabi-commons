@@ -1,6 +1,8 @@
 ---
 title: 喫煙・飲酒・薬物乱用の害と地域の保健活動
 description: 成長中の体への影響を知り、誘いを断って離れる方法と、地域で健康を支える仕事を調べます。
+published: 2026-12-10
+updated: 2026-12-21
 learning_context:
   grade: 小学6年
   subject: 体育

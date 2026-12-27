@@ -1,6 +1,7 @@
 ---
 title: わり算で何がわかる？
 description: 同じ数ずつ分けるとき、知りたいのは1人分かな、それとも何人分かな。九九で余りまで調べよう。
+published: 2026-12-10
 learning_context:
   grade: 小学3年
   subject: 算数

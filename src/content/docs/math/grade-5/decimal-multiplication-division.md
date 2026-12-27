@@ -3,6 +3,8 @@
 # ABOUTME: 1 mの重さから0.6 mの重さを考え、小数をかける式と小数でわる式をつなぎます。
 title: 小数のかけ算・わり算の意味と計算
 description: 1 mの重さから0.6 mの重さを考え、小数をかける式と小数でわる式をつなぎます。
+published: 2026-12-10
+updated: 2026-12-21
 learning_context:
   grade: 小学5年
   subject: 算数

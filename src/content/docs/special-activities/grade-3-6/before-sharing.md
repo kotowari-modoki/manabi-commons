@@ -1,6 +1,7 @@
 ---
 title: 写真や作品を見せる前に、立ち止まろう
 description: 教室にはっていい写真なら、学校のウェブサイトにも出していいかな？　写っているものや、作った人の気持ち、見る人のちがいを考えます。
+published: 2026-12-14
 sidebar:
   order: 6
 learning_context:

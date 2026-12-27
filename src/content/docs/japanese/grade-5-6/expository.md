@@ -3,6 +3,7 @@
 # ABOUTME: 同じ観察記録を使った二つの文章を読み、数字の選び方と結論への道すじを比べます。
 title: 同じ表から、どうして二つの意見が生まれる？
 description: 同じ観察記録を使った二つの文章を読み、数字の選び方と結論への道すじを比べます。
+published: 2026-12-10
 sidebar:
   order: 6
 learning_context:

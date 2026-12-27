@@ -1,6 +1,7 @@
 ---
 title: 水産業の工夫と食卓までのつながり
 description: 青森県の陸奥湾で育てるホタテガイを例に、海での仕事と、水産物を食卓へ届ける仕事をたどります。
+published: 2026-12-10
 learning_context:
   grade: 小学5年
   subject: 社会

@@ -1,6 +1,8 @@
 ---
 title: □に入る数を見つけよう
 description: わからない数を□にしてお話を式にしよう。かけ算とわり算を行き来すると、□の数が見えてくるよ。
+published: 2026-12-10
+updated: 2026-12-21
 learning_context:
   grade: 小学3年
   subject: 算数

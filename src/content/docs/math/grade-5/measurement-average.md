@@ -3,6 +3,8 @@
 # ABOUTME: 同じ机の長さを何度か測った記録から、長さをどのくらいと伝えればよいか考えます。
 title: 繰り返し測った値を平均して測定結果を見積もる
 description: 同じ机の長さを何度か測った記録から、長さをどのくらいと伝えればよいか考えます。
+published: 2026-12-10
+updated: 2026-12-21
 learning_context:
   grade: 小学5年
   subject: 算数

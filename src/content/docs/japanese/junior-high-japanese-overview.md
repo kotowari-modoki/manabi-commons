@@ -1,6 +1,8 @@
 ---
 title: 中学校の国語で学ぶこと
 description: 中学校の国語で大切にすることを、中学生にもわかる言葉でまとめました。
+published: 2026-03-31
+updated: 2026-12-22
 sidebar:
   order: 5
 review:

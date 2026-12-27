@@ -1,6 +1,7 @@
 ---
 title: 自然条件に合わせた地域のくらし
 description: 岐阜県海津市の堤防と沖縄県の畑の防風林から、土地や気候に合わせたくらしの工夫を読み取ります。
+published: 2026-12-10
 learning_context:
   grade: 小学5年
   subject: 社会

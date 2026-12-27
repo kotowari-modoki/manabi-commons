@@ -1,6 +1,7 @@
 ---
 title: 学校で気持ちよく過ごすために、自分の行動を選ぼう
 description: 友だちとのかかわり、安全、心と体、給食の場面から、自分に合う行動を選び、試したあとに見直します。
+published: 2026-12-10
 sidebar:
   order: 2
 learning_context:

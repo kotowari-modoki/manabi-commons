@@ -1,6 +1,7 @@
 ---
 title: 円と球 — 中心からの長さを調べよう
 description: コンパスで円をかき、半径と直径を見つけよう。ボールのような球の中にも中心があるよ。
+published: 2026-12-10
 learning_context:
   grade: 小学3年
   subject: 算数

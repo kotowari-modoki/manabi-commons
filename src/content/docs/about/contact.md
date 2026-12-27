@@ -1,6 +1,8 @@
 ---
 title: お問い合わせ
 description: まなびコモンズへのご意見・まちがいの報告・ご質問の送り先です。
+published: 2026-11-28
+updated: 2026-12-27
 sidebar:
   order: 3
 ---

@@ -1,6 +1,8 @@
 ---
 title: 手縫い・ボタン付けとミシンによる布の製作
 description: なみ縫い、ボタン付け、ミシンの直線縫いを使い分け、小さな布の袋を計画しよう。
+published: 2026-12-10
+updated: 2026-12-21
 sidebar:
   order: 9
 learning_context:

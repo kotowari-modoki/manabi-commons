@@ -1,6 +1,8 @@
 ---
 title: 物の使い方を見直して環境への負担を減らす
 description: 紙を使う前と使った後にできる工夫を比べ、身近な物をむだにしない方法を試そう。
+published: 2026-12-10
+updated: 2026-12-21
 sidebar:
   order: 13
 learning_context:

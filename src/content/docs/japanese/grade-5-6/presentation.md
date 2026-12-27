@@ -3,6 +3,7 @@
 # ABOUTME: 図書室のアンケートを使って一年生への案内を提案し、聞き手は質問を返します。
 title: 表を見せて提案しよう、相手のねらいを聞き取ろう
 description: 図書室のアンケートを使って一年生への案内を提案し、聞き手は質問を返します。
+published: 2026-12-10
 sidebar:
   order: 1
 learning_context:

@@ -1,6 +1,8 @@
 ---
 title: 同じふしがもどってきた？　音を聴いて伝えよう
 description: 短いふしを聴きくらべ、音色やくり返し、終わりの音の変化から、自分が感じたことを伝えます。
+published: 2026-12-10
+updated: 2026-12-22
 sidebar:
   order: 3
 learning_context:

@@ -1,6 +1,7 @@
 ---
 title: 自分の成長と家庭を支える仕事・生活時間
 description: 朝の支度を時間表にして、できるようになったことと、周りの人に支えられていることを見つけよう。
+published: 2026-12-10
 sidebar:
   order: 1
 learning_context:

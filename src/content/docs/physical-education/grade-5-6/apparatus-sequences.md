@@ -1,6 +1,7 @@
 ---
 title: マットと鉄棒でできる技を組み合わせ、動きを振り返る
 description: できる技の終わりと次の始めを見比べ、友達の観察をもとに組み合わせを見直します。
+published: 2026-12-10
 learning_context:
   grade: 小学5〜6年
   subject: 体育
