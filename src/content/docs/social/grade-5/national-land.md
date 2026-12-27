@@ -1,6 +1,8 @@
 ---
 title: 世界の中の日本・領土と国土の地形や気候
 description: 地図帳で島をたどり、札幌と那覇の平年値を比べて、日本の広がりと地域による気候の違いを説明します。
+published: 2026-12-10
+updated: 2026-12-21
 learning_context:
   grade: 小学5年
   subject: 社会

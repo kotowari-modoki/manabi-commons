@@ -1,6 +1,8 @@
 ---
 title: 自分のよさを伸ばし、目標に向かう
 description: 絵をよく見るのが得意な子が、一年生に絵本を読み聞かせる目標に向かって、うまくいかない練習とどう向き合うかを考えます。
+published: 2026-12-10
+updated: 2026-12-21
 sidebar:
   order: 3
 learning_context:

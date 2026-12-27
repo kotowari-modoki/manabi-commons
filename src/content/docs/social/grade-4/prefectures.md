@@ -1,6 +1,7 @@
 ---
 title: 47都道府県の位置と自分たちの県の特色
 description: 日本地図で47都道府県を見つけ、滋賀県を例に、となりの県や地形を手がかりに自分の県を紹介します。
+published: 2026-12-10
 learning_context:
   grade: 小学4年
   subject: 社会

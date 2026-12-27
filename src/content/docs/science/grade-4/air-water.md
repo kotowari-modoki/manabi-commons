@@ -1,6 +1,7 @@
 ---
 title: 閉じこめた空気と水を押し比べる
 description: ピストンの目もりと手ごたえを手がかりに、空気と水のちがいを調べます。
+published: 2026-12-10
 learning_context:
   grade: 小学4年
   subject: 理科

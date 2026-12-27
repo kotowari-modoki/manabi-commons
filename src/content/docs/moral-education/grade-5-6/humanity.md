@@ -1,6 +1,8 @@
 ---
 title: 人の弱さと強さを見つめ、よりよく生きる喜びを考える
 description: 劇のあと、一人で拍手を受けた子が、うれしさと心に残ったひっかかりを見つめる物語です。
+published: 2026-12-10
+updated: 2026-12-21
 sidebar:
   order: 15
 learning_context:

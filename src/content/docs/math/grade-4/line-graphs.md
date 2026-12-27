@@ -1,6 +1,7 @@
 ---
 title: 折れ線グラフで変わり方を読み表そう
 description: 気温を点で表し、線の向きと傾きから、いつ、どれだけ変わったかを読み取ろう。
+published: 2026-12-10
 learning_context:
   grade: 小学4年
   subject: 算数

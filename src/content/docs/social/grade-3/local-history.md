@@ -1,6 +1,7 @@
 ---
 title: 交通・公共施設・土地利用・人口の移り変わり
 description: 同じ市の三つの時期を比べ、バスや図書館、土地の使い方、人口がどう変わり、人々のくらしとどう結び付くかを年表にまとめます。
+published: 2026-12-10
 learning_context:
   grade: 小学3年
   subject: 社会

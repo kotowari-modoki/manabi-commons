@@ -1,6 +1,7 @@
 ---
 title: 地域の自然災害と協力・備え
 description: 岡山県倉敷市の大雨の記録と、その後の計画を読み、命を守るために地域の人と役所がどう力を合わせるかを考えます。
+published: 2026-12-10
 learning_context:
   grade: 小学4年
   subject: 社会

@@ -3,6 +3,8 @@
 # ABOUTME: 古文と漢文の短い一節を読み、言葉の区切りと意味を今の暮らしに結び付けます。
 title: 「春は、あけぼの」と『論語』を声に出そう
 description: 古文と漢文の短い一節を読み、言葉の区切りと意味を今の暮らしに結び付けます。
+published: 2026-12-10
+updated: 2026-12-21
 sidebar:
   order: 9
 learning_context:

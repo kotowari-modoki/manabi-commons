@@ -1,6 +1,7 @@
 ---
 title: ひらくと とび出す ひみつの町
 description: 紙に2本切りこみを入れて、開くと家やお店が立ち上がる、とび出すカードを作ろう。
+published: 2026-12-06
 sidebar:
   order: 1.2
 learning_context:

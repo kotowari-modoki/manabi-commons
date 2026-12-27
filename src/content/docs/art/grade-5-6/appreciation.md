@@ -1,6 +1,7 @@
 ---
 title: 美術作品・文化遺産・生活の中の造形を比べて味わう
 description: 北斎の波、縄文時代の土器、手もとの器。ふちの線をたどり、形から受けた感じを友だちと比べます。
+published: 2026-12-10
 learning_context:
   grade: 小学5〜6年
   subject: 図画工作

@@ -1,6 +1,7 @@
 ---
 title: 情報を生かして変わる産業と生活
 description: パンの売れ方と品切れの記録を読み、店が注文を決める仕組みを、店と買い手の両方から考えます。
+published: 2026-12-10
 learning_context:
   grade: 小学5年
   subject: 社会

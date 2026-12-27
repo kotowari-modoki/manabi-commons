@@ -1,6 +1,8 @@
 ---
 title: 疑問を大切にし、よりよい考えを求める
 description: 図書室の利用を調べた二人が、予想と合わないメモを前に、発表で何を伝えるか考えます。
+published: 2026-12-10
+updated: 2026-12-21
 sidebar:
   order: 4
 learning_context:

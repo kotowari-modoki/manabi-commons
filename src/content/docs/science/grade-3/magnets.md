@@ -1,6 +1,7 @@
 ---
 title: 磁石に付く物と磁極のはたらき
 description: 鉄やアルミニウムにじしゃくを近づけ、二つのじしゃくのはしを向かい合わせたときの動きもくらべます。
+published: 2026-12-10
 learning_context:
   grade: 小学3年
   subject: 理科

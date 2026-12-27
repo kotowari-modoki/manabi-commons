@@ -1,6 +1,7 @@
 ---
 title: 右かな？ 左かな？ 動いて聞き返そう
 description: 小学3・4年生の外国語活動。絵地図の上で指を動かしながら道の言い方を聞き、右と左の取りちがいを聞き返してたしかめます。
+published: 2026-12-22
 learning_context:
   grade: 小学3〜4年
   subject: 外国語活動

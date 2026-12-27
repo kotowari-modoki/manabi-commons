@@ -1,6 +1,7 @@
 ---
 title: 空き箱をならべる・つなぐ・つむ
 description: 軽い箱や紙をならべ、つなぎ、つんでみよう。すき間や高さを変えながら、次に試したい形を見つける造形遊びです。
+published: 2026-12-10
 learning_context:
   grade: 小学3〜4年
   subject: 図画工作

@@ -1,6 +1,8 @@
 ---
 title: 相手や場面を考え、心をこめて接する
 description: 昔の町の地図を見せてくれる案内役の人に、あいさつが聞こえなかったゆう。聞きたいことがあるけれど、相手はいそがしそうです。
+published: 2026-12-10
+updated: 2026-12-21
 sidebar:
   order: 6
 learning_context:

@@ -1,6 +1,7 @@
 ---
 title: 春の風をどんな声で歌おう
 description: 歌詞から思いうかべた景色をもとに歌い方を決め、友だちの声を聴いて歌い始めと終わりを合わせます。
+published: 2026-12-10
 sidebar:
   order: 1
 learning_context:

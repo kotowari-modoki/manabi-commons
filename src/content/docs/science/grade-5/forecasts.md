@@ -1,6 +1,8 @@
 ---
 title: 雲の動きと天気の予想・台風への備え
 description: 時刻の違う雲と雨の記録から天気を予想し、台風が近づく前にできる備えを考えます。
+published: 2026-12-10
+updated: 2026-12-22
 learning_context:
   grade: 小学5年
   subject: 理科

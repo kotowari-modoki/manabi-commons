@@ -1,6 +1,8 @@
 ---
 title: 食品の栄養と一食分の献立づくり
 description: 食品の主な働きを手がかりに、ごはんに合わせるおかずを選び、一食分の献立を考えよう。
+published: 2026-12-10
+updated: 2026-12-21
 sidebar:
   order: 7
 learning_context:

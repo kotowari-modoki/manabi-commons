@@ -1,6 +1,7 @@
 ---
 title: どこまで手伝ってほしい？　自分で決めてみよう
 description: 本をすすめるカード作りで、「ヒントだけ」「見守って」など、今の自分に合うたのみ方を選び、途中で助け方を変える練習をします。
+published: 2026-12-14
 sidebar:
   order: 7
 learning_context:

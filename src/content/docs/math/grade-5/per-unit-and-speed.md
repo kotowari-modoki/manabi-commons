@@ -3,6 +3,8 @@
 # ABOUTME: 読書の時間、畑のこみ具合、歩く速さを比べるとき、何を1とするか考えます。
 title: 平均・単位量あたりの大きさ・速さ
 description: 読書の時間、畑のこみ具合、歩く速さを比べるとき、何を1とするか考えます。
+published: 2026-12-10
+updated: 2026-12-21
 learning_context:
   grade: 小学5年
   subject: 算数

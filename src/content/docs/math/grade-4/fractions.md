@@ -1,6 +1,7 @@
 ---
 title: 真分数・仮分数・帯分数と分数のたし算・ひき算
 description: 1 mを同じ長さに分けたテープを使って、1をこえる分数を読み書きしよう。
+published: 2026-12-10
 learning_context:
   grade: 小学4年
   subject: 算数

@@ -1,6 +1,7 @@
 ---
 title: 学年をこえてクラブをつくろう
 description: 同じことに興味をもつ仲間と活動を計画し、役割を交代して楽しみ、できたことを体験会で伝えます。
+published: 2026-12-10
 sidebar:
   order: 1
 learning_context:

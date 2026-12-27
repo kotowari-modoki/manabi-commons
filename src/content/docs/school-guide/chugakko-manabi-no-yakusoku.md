@@ -1,6 +1,7 @@
 ---
 title: 中学校の学びのやくそく
 description: 中学校でどんなことを大切にして学ぶのかを、中学生にもわかりやすくまとめたページです。
+published: 2026-03-31
 sidebar:
   order: 2
 review:

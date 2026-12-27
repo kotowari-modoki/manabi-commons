@@ -1,6 +1,7 @@
 ---
 title: ローマ字の名ふだを読んで書こう
 description: たなの名ふだを読み、ひらがなの音を手がかりに、自分でもローマ字の名ふだを書きます。
+published: 2026-12-10
 learning_context:
   grade: 小学3年
   subject: 国語

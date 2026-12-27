@@ -3,6 +3,7 @@
 # ABOUTME: 問いを一つ決めて本を読み比べ、本のどこに価値を感じたかを短い書評にします。
 title: 二冊を選び、次の読者に書評を届けよう
 description: 問いを一つ決めて本を読み比べ、本のどこに価値を感じたかを短い書評にします。
+published: 2026-12-10
 sidebar:
   order: 11
 learning_context:

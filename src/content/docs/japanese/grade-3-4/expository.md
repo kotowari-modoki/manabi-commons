@@ -1,6 +1,7 @@
 ---
 title: 説明文の中心を見つけて、要約しよう
 description: 図書室の本の返し方を読んで、段落のつながりを考え、友だちに一文か二文で伝えよう。
+published: 2026-12-10
 learning_context:
   grade: 小学3〜4年
   subject: 国語

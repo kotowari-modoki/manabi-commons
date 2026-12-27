@@ -3,6 +3,8 @@
 # ABOUTME: 形を組みかえて面積を求めたり、1 cmの立方体を積んで体積を求めたりします。
 title: 三角形・四角形の面積と直方体・立方体の体積
 description: 形を組みかえて面積を求めたり、1 cmの立方体を積んで体積を求めたりします。
+published: 2026-12-10
+updated: 2026-12-21
 learning_context:
   grade: 小学5年
   subject: 算数

@@ -1,6 +1,7 @@
 ---
 title: 回る大きさと分度器の使い方
 description: 回り始めの辺を決め、分度器の二つの目もりから読む方を選ぼう。
+published: 2026-12-10
 learning_context:
   grade: 小学4年
   subject: 算数

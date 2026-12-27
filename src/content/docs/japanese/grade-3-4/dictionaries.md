@@ -1,6 +1,8 @@
 ---
 title: 二つの辞典で、言葉のなぞをとこう
 description: 国語辞典と漢字辞典の引き方を使い分け、ことわざや慣用句を自分の文で使います。
+published: 2026-12-10
+updated: 2026-12-21
 learning_context:
   grade: 小学3〜4年
   subject: 国語

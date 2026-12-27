@@ -1,6 +1,7 @@
 ---
 title: かけっこ・リレーと小型ハードル走
 description: 走りながらバトンをわたす合図と、低いハードルを走りこすリズムを試します。
+published: 2026-12-10
 learning_context:
   grade: 小学3〜4年
   subject: 体育

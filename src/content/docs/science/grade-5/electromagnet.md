@@ -1,6 +1,7 @@
 ---
 title: 電磁石の極と強さ
 description: 方位磁針で電磁石の極を調べ、クリップを持ち上げた記録から電流や巻き数と強さの関係を考えます。
+published: 2026-12-10
 learning_context:
   grade: 小学5年
   subject: 理科

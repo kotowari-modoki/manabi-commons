@@ -3,6 +3,8 @@
 # ABOUTME: 円を等分して並べ替え、円周の半分と半径から面積の公式を組み立てよう。
 title: 円の面積と公式の考え方
 description: 円を等分して並べ替え、円周の半分と半径から面積の公式を組み立てよう。
+published: 2026-12-10
+updated: 2026-12-21
 learning_context:
   grade: 小学6年
   subject: 算数

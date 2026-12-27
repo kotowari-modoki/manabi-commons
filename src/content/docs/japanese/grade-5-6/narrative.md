@@ -3,6 +3,8 @@
 # ABOUTME: 短い物語の初めと終わりを結び、人物どうしの関係と心の動きを、本文の言葉を使って説明します。
 title: 手にした紙から、二人の物語を読もう
 description: 短い物語の初めと終わりを結び、人物どうしの関係と心の動きを、本文の言葉を使って説明します。
+published: 2026-12-10
+updated: 2026-12-21
 sidebar:
   order: 5
 learning_context:

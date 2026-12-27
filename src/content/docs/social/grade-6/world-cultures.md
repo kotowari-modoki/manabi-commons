@@ -1,6 +1,7 @@
 ---
 title: つながりの深い国のくらしと文化
 description: 中国・フィリピン・トンガの学校から一つ選び、学校生活の資料を読み、日本との交流や互いに聞いてみたいことを考えます。
+published: 2026-12-10
 sidebar:
   order: 12
 learning_context:

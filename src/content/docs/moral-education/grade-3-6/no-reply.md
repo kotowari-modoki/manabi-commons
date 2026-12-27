@@ -1,6 +1,8 @@
 ---
 title: 友だちの返事がないとき、何が分かる？
 description: すごろくにさそったけれど、返事が聞こえません。ゆうが見聞きしたこと、感じたこと、友だちについて考えたことを分けてみましょう。
+published: 2026-12-14
+updated: 2026-12-21
 sidebar:
   order: 7.1
 learning_context:

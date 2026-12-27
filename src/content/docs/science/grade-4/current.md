@@ -1,6 +1,7 @@
 ---
 title: 乾電池の数・つなぎ方と電流の向き・大きさ
 description: 乾電池の向きを変えたときと、二つの乾電池のつなぎ方を変えたときのモーターを比べます。
+published: 2026-12-10
 learning_context:
   grade: 小学4年
   subject: 理科

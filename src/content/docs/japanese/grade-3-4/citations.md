@@ -1,6 +1,7 @@
 ---
 title: 本の言葉と自分の考えを、メモに分けよう
 description: 資料から一文を正しく写し、どこに書いてあったかをそえて、自分の考えと分けて整理します。
+published: 2026-12-10
 learning_context:
   grade: 小学3〜4年
   subject: 国語

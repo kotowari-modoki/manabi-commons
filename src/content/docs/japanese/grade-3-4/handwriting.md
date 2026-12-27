@@ -1,6 +1,7 @@
 ---
 title: 筆で見つけた線のひみつを、えんぴつに生かそう
 description: 筆の力を変えて線を試し、「林」の二つの木の形を見て、えんぴつでも書きます。
+published: 2026-12-10
 learning_context:
   grade: 小学3〜4年
   subject: 国語

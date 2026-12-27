@@ -1,6 +1,7 @@
 ---
 title: 何ではかる？ 長さと重さ
 description: ものに合う道具と単位を選ぼう。巻き尺とはかりの目もりを読んで、長さや重さを記録しよう。
+published: 2026-12-10
 learning_context:
   grade: 小学3年
   subject: 算数

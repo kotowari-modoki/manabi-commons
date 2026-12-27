@@ -1,6 +1,7 @@
 ---
 title: 場所を尋ねて道案内を聞き取る
 description: 町の地図で行き先を尋ね、案内する人の声を頼りに、曲がる角と向きを確かめます。
+published: 2026-12-10
 learning_context:
   grade: 小学5〜6年
   subject: 外国語

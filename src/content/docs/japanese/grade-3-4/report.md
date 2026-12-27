@@ -1,6 +1,8 @@
 ---
 title: 観察メモを組み立てて、ほうこく文を書こう
 description: 花だんの観察メモを使って、調べ方、分かったこと、自分の考えを段落に分けて書きます。
+published: 2026-12-10
+updated: 2026-12-21
 learning_context:
   grade: 小学3〜4年
   subject: 国語

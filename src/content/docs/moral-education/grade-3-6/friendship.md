@@ -1,6 +1,8 @@
 ---
 title: 友達と意見が違うときの信頼と相互理解
 description: なかよしの二人が、昼の放送について別々の案を出しました。友だちだからこそ言いにくいちがいを、どう聞き合うかを考えます。
+published: 2026-12-10
+updated: 2026-12-21
 sidebar:
   order: 7
 learning_context:

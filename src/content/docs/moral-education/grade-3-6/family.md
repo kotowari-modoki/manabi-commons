@@ -1,6 +1,8 @@
 ---
 title: 家庭を支える関わりを考える
 description: 夕ごはんの前、テーブルいっぱいに広げた絵をどうするか。そうたができること、たのみたいことを考える物語です。
+published: 2026-12-10
+updated: 2026-12-21
 sidebar:
   order: 10
 learning_context:

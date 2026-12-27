@@ -3,6 +3,8 @@
 # ABOUTME: リボン1 mの重さを手がかりに、分数をかける場面と分数でわる場面を行き来しよう。
 title: 分数の乗法・除法と計算の意味
 description: リボン1 mの重さを手がかりに、分数をかける場面と分数でわる場面を行き来しよう。
+published: 2026-12-10
+updated: 2026-12-21
 learning_context:
   grade: 小学6年
   subject: 算数

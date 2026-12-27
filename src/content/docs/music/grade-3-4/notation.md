@@ -1,6 +1,7 @@
 ---
 title: 音符と休符を見て、歌って、拍子を感じよう
 description: 四分音符・二分音符・四分休符を声と指の動きに置きかえ、二拍子と三拍子で試します。
+published: 2026-12-10
 sidebar:
   order: 4
 learning_context:

@@ -1,6 +1,7 @@
 ---
 title: ゴール型で空間を生かすチームの作戦
 description: サッカーをもとにした少人数のゲームで、パスが通る場所を見つけ、作戦を試します。
+published: 2026-12-10
 learning_context:
   grade: 小学5〜6年
   subject: 体育

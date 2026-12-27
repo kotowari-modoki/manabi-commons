@@ -1,6 +1,7 @@
 ---
 title: アクセスの記録について
 description: まなびコモンズが Google アナリティクスで集める情報と、集めない情報、止め方をまとめています。
+published: 2026-12-27
 sidebar:
   order: 4
 review:

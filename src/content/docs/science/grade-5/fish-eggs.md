@@ -1,6 +1,7 @@
 ---
 title: 魚の卵の中での成長
 description: メダカの観察メモを時間順に並べ、卵の中で体ができていく様子を確かめます。
+published: 2026-12-10
 learning_context:
   grade: 小学5年
   subject: 理科

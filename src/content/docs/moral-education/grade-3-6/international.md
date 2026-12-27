@@ -1,6 +1,7 @@
 ---
 title: 他の国の人々や文化に親しむ
 description: 遠くの国の学校と手紙を交わしているクラス。とどいた絵を見て、かべ新聞にどんな見出しをつけるかで迷います。
+published: 2026-12-21
 sidebar:
   order: 12.5
 learning_context:

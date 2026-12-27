@@ -1,6 +1,7 @@
 ---
 title: ネット型で役割を分けて攻撃をつなぐ
 description: ソフトバレーボールをもとに、受ける・上げる・返す役を交代し、次の人が動きやすいパスを考えます。
+published: 2026-12-10
 learning_context:
   grade: 小学5〜6年
   subject: 体育

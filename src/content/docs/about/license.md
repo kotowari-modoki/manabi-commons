@@ -1,6 +1,7 @@
 ---
 title: 利用ライセンス
 description: まなびコモンズの教材を使うときの、CC BY 4.0 の基本ルールをまとめています。
+published: 2026-03-28
 sidebar:
   order: 1
 ---

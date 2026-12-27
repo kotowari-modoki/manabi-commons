@@ -1,6 +1,7 @@
 ---
 title: 戦国から天下統一・海外との出会い
 description: 海を渡った人と技術、村の検地帳を手がかりに、各地の大名が争う時代からの変化を考えます。
+published: 2026-12-10
 sidebar:
   order: 7
 learning_context:

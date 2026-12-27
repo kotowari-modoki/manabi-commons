@@ -1,6 +1,8 @@
 ---
 title: ネット型ゲームでボールをつないで返す
 description: やわらかいボールを使い、味方がさわりやすい高さにつないでネットの向こうへ返します。
+published: 2026-12-10
+updated: 2026-12-21
 learning_context:
   grade: 小学3〜4年
   subject: 体育

@@ -1,6 +1,7 @@
 ---
 title: ひとまとまりの表現とフォークダンス
 description: 場面の変化を体で表す活動と、受け継がれてきた踊りを音楽に合わせて踊る活動を体験します。
+published: 2026-12-10
 learning_context:
   grade: 小学5〜6年
   subject: 体育

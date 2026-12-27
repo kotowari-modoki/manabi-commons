@@ -1,6 +1,7 @@
 ---
 title: 何倍かな？ もとの長さを見つけよう
 description: 2本のテープをくらべよう。どの長さを1つ分と見るかを決めると、何倍かも、もとの長さも求められるよ。
+published: 2026-12-10
 learning_context:
   grade: 小学3年
   subject: 算数

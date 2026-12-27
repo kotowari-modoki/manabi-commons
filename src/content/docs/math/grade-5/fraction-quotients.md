@@ -3,6 +3,7 @@
 # ABOUTME: 3 mのリボンを4人で分けて、わり算・分数・小数が同じ長さを表すことを確かめます。
 title: 分数と整数・小数の関係と商の表し方
 description: 3 mのリボンを4人で分けて、わり算・分数・小数が同じ長さを表すことを確かめます。
+published: 2026-12-10
 learning_context:
   grade: 小学5年
   subject: 算数

@@ -1,6 +1,7 @@
 ---
 title: 百人一首って何？
 description: 百人一首の成り立ちや楽しみ方を、国語の学びとつなげてやさしくまとめました。
+published: 2026-03-31
 sidebar:
   order: 3
 review:

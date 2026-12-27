@@ -1,6 +1,7 @@
 ---
 title: 季節を追って動物の活動と植物の成長を比べる
 description: 同じ場所を一年間見守り、暖かいころと寒いころの生き物の様子を記録から比べます。
+published: 2026-12-10
 learning_context:
   grade: 小学4年
   subject: 理科

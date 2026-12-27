@@ -1,6 +1,7 @@
 ---
 title: 長方形・正方形の面積と広さの単位
 description: 正方形が何こ並ぶかを考えて、ノートの広さから土地の広さまで表そう。
+published: 2026-12-10
 learning_context:
   grade: 小学4年
   subject: 算数

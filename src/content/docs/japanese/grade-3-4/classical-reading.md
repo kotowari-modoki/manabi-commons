@@ -1,6 +1,8 @@
 ---
 title: 昔の言葉を、声に出して楽しもう
 description: 昔の歌と『枕草子』の短い言葉を読み、今の言い方と聞きくらべます。
+published: 2026-12-10
+updated: 2026-12-21
 learning_context:
   grade: 小学3〜4年
   subject: 国語

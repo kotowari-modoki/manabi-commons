@@ -1,6 +1,7 @@
 ---
 title: ごみや下水を処理する仕組みと資源の利用
 description: 横浜市のごみと下水から一方を選び、使った後のものがどこへ行き、どんな資源になるかをたどります。
+published: 2026-12-10
 learning_context:
   grade: 小学4年
   subject: 社会

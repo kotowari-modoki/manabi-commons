@@ -1,6 +1,7 @@
 ---
 title: 聞き慣れたことばを見つけて、掲示やメニューを読もう
 description: 学校のお店を訪ねる場面で、英語の掲示から行きたい部屋を、メニューから注文したい飲み物を探します。
+published: 2026-12-10
 learning_context:
   grade: 小学5〜6年
   subject: 外国語

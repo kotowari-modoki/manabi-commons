@@ -1,6 +1,7 @@
 ---
 title: 米飯とみそ汁を調える
 description: 米がごはんに変わる様子と、だし・実・みそを合わせる順番を確かめ、食卓に並べよう。
+published: 2026-12-10
 sidebar:
   order: 6
 learning_context:

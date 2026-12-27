@@ -1,6 +1,8 @@
 ---
 title: 武士の政治の始まりと室町の文化
 description: 鎌倉の武士を結んだ土地のしくみと、京都の東求堂に残る四畳半の部屋を調べます。
+published: 2026-12-10
+updated: 2026-12-21
 sidebar:
   order: 6
 learning_context:

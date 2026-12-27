@@ -1,6 +1,7 @@
 ---
 title: 何倍になったかで二つの関係をくらべよう
 description: テープが何cmのびたか、もとの何倍になったかを調べ、問いに合うくらべ方を選ぼう。
+published: 2026-12-10
 learning_context:
   grade: 小学4年
   subject: 算数

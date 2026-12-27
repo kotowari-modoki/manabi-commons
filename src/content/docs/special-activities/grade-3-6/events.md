@@ -1,6 +1,7 @@
 ---
 title: 学校行事で、自分にできる役を見つけよう
 description: 五つの種類の学校行事のねらいを知り、準備、当日の協力、次の行事への引きつぎを体験します。
+published: 2026-12-10
 sidebar:
   order: 5
 learning_context:

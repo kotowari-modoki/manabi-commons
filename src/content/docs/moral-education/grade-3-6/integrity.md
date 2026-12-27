@@ -1,6 +1,8 @@
 ---
 title: 正しいと思うことを行い、誠実にふるまう
 description: 点をまちがえて記録した係の子が、友だちのよろこぶ顔と、本当のことを知らないまま帰っていく子たちの間で迷うお話です。
+published: 2026-12-10
+updated: 2026-12-21
 sidebar:
   order: 1
 learning_context:

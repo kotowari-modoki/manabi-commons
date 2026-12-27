@@ -1,6 +1,7 @@
 ---
 title: 温度と体積・物の温まり方
 description: 空気、水、金属を温めると、かさはどう変わるでしょう。熱が広がる道すじも追ってみます。
+published: 2026-12-10
 learning_context:
   grade: 小学4年
   subject: 理科

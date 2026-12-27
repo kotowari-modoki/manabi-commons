@@ -1,6 +1,7 @@
 ---
 title: 国土の自然災害と防災・復旧
 description: 地形や気候と災害の関係を確かめ、2015年の鬼怒川の水害で、被害を小さくし、くらしを取り戻す仕事を調べます。
+published: 2026-12-10
 learning_context:
   grade: 小学5年
   subject: 社会

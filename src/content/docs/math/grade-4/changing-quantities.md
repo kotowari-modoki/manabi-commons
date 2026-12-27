@@ -1,6 +1,7 @@
 ---
 title: いっしょに変わる二つの量を表と式で調べよう
 description: 正方形を横につなぐときの正方形の数と棒の本数を、表の二つの読み方で調べよう。
+published: 2026-12-10
 learning_context:
   grade: 小学4年
   subject: 算数

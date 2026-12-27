@@ -1,6 +1,8 @@
 ---
 title: 語順に気を付けて書き写し、自己紹介や招待状を書こう
 description: 聞いて言える文を書き写し、相手に合わせてことばを選び、自己紹介カードや招待状を届けます。
+published: 2026-12-10
+updated: 2026-12-22
 learning_context:
   grade: 小学5〜6年
   subject: 外国語

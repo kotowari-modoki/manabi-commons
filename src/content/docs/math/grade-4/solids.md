@@ -1,6 +1,7 @@
 ---
 title: 箱の見取図・展開図とものの位置
 description: 箱をななめから見たり、開いたりして、面のつながりと空間の位置を説明しよう。
+published: 2026-12-10
 learning_context:
   grade: 小学4年
   subject: 算数

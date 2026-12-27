@@ -3,6 +3,8 @@
 # ABOUTME: ろうそくを燃やす前後の気体の割合を読み取り、消えたときにも酸素が残ることを考えます。
 title: 燃焼と空気の変化
 description: ろうそくが消えた後のびんにも酸素は残るでしょうか。二つの気体の割合を比べて考えます。
+published: 2026-12-10
+updated: 2026-12-21
 sidebar:
   order: 1
 learning_context:

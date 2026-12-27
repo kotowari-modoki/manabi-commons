@@ -1,6 +1,8 @@
 ---
 title: だれに対しても公平にふるまう
 description: 人気の本を待つ列。図書係のまいに、なかよしの友だちが「先に読ませて」とたのみます。友だちの願いと、待っている人の思いの間で考えます。
+published: 2026-12-10
+updated: 2026-12-21
 sidebar:
   order: 8
 learning_context:

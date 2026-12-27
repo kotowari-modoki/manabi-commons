@@ -1,6 +1,8 @@
 ---
 title: 条約改正・国際関係の変化と戦争、生活への影響
 description: 条約の記録と学童疎開の記録を読み比べ、国どうしの関係と、戦争で変わった人々の生活を考えます。
+published: 2026-12-10
+updated: 2026-12-21
 sidebar:
   order: 10
 learning_context:

@@ -1,12 +1,14 @@
 ---
-// ABOUTME: Starlight の PageTitle を拡張し、記事ページ上部にパンくずリストを表示します。
+// ABOUTME: Starlight の PageTitle を拡張し、記事ページ上部にパンくずリストと、見出し下に公開日・更新日を表示します。
 // ABOUTME: トップページや404ではパンくずを出さず、階層が深い教材でも現在地をわかりやすくします。
 import Default from "@astrojs/starlight/components/PageTitle.astro";
+import { getPageDates } from "../../lib/page-dates";
 import { buildBreadcrumbs } from "../../scripts/seo";
 
 const { entry, id } = Astro.locals.starlightRoute;
 const breadcrumbs =
   entry.id === "404" ? [] : buildBreadcrumbs(id, entry.data.title);
+const dates = getPageDates(entry.data);
 ---
 
 {
@@ -27,3 +29,17 @@ const breadcrumbs =
   )
 }
 <Default />
+{
+  dates.length > 0 && (
+    <dl class="page-dates">
+      {dates.map(({ label, iso, text }) => (
+        <div>
+          <dt>{label}</dt>
+          <dd>
+            <time datetime={iso}>{text}</time>
+          </dd>
+        </div>
+      ))}
+    </dl>
+  )
+}

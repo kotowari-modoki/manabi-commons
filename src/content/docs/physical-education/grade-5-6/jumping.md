@@ -1,6 +1,7 @@
 ---
 title: 走り幅跳び・走り高跳びの助走と踏切り
 description: 前へ遠く跳ぶときと上へ跳ぶときの違いを比べ、踏切りに合う助走の目印を探します。
+published: 2026-12-10
 learning_context:
   grade: 小学5〜6年
   subject: 体育

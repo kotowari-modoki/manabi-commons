@@ -1,6 +1,7 @@
 ---
 title: 生活の課題を選び、計画・実践・振り返りをする
 description: 探し物の記録を手がかりに、くらしの困りごとを選び、工夫を試して見直そう。
+published: 2026-12-10
 sidebar:
   order: 3
 learning_context:

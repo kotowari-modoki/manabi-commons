@@ -1,6 +1,8 @@
 ---
 title: 心の発達・心と体の関わりと不安や悩みへの対処
 description: 発表の前に緊張する場面から、心と体のつながりや、気持ちを伝えて助けを求める方法を考えます。
+published: 2026-12-10
+updated: 2026-12-21
 learning_context:
   grade: 小学5年
   subject: 体育

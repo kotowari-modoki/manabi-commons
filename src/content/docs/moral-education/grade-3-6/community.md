@@ -1,6 +1,8 @@
 ---
 title: 集団の一員として学校生活をよくする
 description: となりの学級を招く遊びの会。自分の係を守るか、こまっている人を助けに動くか。係のちがう人の立場で考えます。
+published: 2026-12-10
+updated: 2026-12-21
 sidebar:
   order: 11
 learning_context:

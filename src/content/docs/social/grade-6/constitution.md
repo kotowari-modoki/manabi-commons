@@ -1,6 +1,8 @@
 ---
 title: 憲法の基本的な考え・国会・内閣・裁判所
 description: 教育を受ける権利を手がかりに、憲法の三つの原則と、国の仕事を分ける理由を考えます。
+published: 2026-12-10
+updated: 2026-12-21
 sidebar:
   order: 1
 learning_context:

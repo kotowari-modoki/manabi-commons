@@ -3,6 +3,7 @@
 # ABOUTME: 同じ4枚のカードから2枚を使い、並べる場合と選ぶ場合を表に整理しよう。
 title: 並べ方・組み合わせ方を順序よく調べる
 description: 同じ4枚のカードから2枚を使い、並べる場合と選ぶ場合を表に整理しよう。
+published: 2026-12-10
 learning_context:
   grade: 小学6年
   subject: 算数

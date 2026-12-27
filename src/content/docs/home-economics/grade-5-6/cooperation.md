@@ -1,6 +1,7 @@
 ---
 title: 仕事の分担と家族・地域の人との協力
 description: 食事の片付けと地域の交流会を例に、相手の希望を聞いて役割を決め直してみよう。
+published: 2026-12-10
 sidebar:
   order: 2
 learning_context:

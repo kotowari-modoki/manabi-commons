@@ -1,6 +1,7 @@
 ---
 title: 日課・できること・得意なことを聞き合う
 description: 友だちの朝の過ごし方を聞き、二人でいっしょにできそうなことを見つけます。
+published: 2026-12-10
 learning_context:
   grade: 小学5〜6年
   subject: 外国語

@@ -3,6 +3,8 @@
 # ABOUTME: 実物資料の文字と昔の言葉の用例を比べ、字の形の変化と言葉の意味の変化を説明します。
 title: 「か」はどこから来た？　文字と言葉の昔をたどろう
 description: 実物資料の文字と昔の言葉の用例を比べ、字の形の変化と言葉の意味の変化を説明します。
+published: 2026-12-10
+updated: 2026-12-21
 sidebar:
   order: 12
 learning_context:

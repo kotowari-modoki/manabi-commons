@@ -1,6 +1,7 @@
 ---
 title: 跳び箱で自分に合う技を選び動きを確かめる
 description: 開脚跳びを例に、踏切り・手の支え・着地のどこを練習するか選びます。
+published: 2026-12-10
 learning_context:
   grade: 小学5〜6年
   subject: 体育

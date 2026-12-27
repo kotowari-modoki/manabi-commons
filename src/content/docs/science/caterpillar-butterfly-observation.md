@@ -1,6 +1,8 @@
 ---
 title: 青虫を育てて、チョウの羽化を見守ろう
 description: モンシロチョウ、アゲハ、コナガの幼虫を見つけ、安全に世話をしながら、さなぎから成虫になるまで観察する方法を紹介します。
+published: 2026-07-30
+updated: 2026-07-31
 sidebar:
   order: 2
 learning_context:

@@ -1,6 +1,7 @@
 ---
 title: 相手にとどく手紙と案内を書こう
 description: 図書室の会をれいに、お礼の手紙と案内を書き、読む人に必要な言葉を考えて書き直します。
+published: 2026-12-10
 learning_context:
   grade: 小学3〜4年
   subject: 国語

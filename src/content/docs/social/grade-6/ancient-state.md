@@ -1,6 +1,8 @@
 ---
 title: 天皇中心の国づくり・仏教と大陸文化
 description: 使節、国づくりのきまり、武蔵国分寺の跡を手がかりに、都と地方の結び付きを読み解きます。
+published: 2026-12-10
+updated: 2026-12-21
 sidebar:
   order: 4
 learning_context:
