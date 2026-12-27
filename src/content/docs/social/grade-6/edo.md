@@ -11,7 +11,8 @@ learning_context:
 review:
   source_ref:
     - "長崎税関「江戸時代の鎖国政策」 https://www.customs.go.jp/nagasaki/content/20210831nagasakizeikan.pdf#page=10"
-    - "長崎市「『ナガジン』発見！長崎の歩き方」 https://www.city.nagasaki.lg.jp/nagazine/hakken0602/index2.html"
+    - "国立国会図書館「江戸時代の日蘭交流」出島の商館 https://www.ndl.go.jp/nichiran/s1/s1_2.html"
+    - "国立国会図書館「江戸時代の日蘭交流」蘭学者の活躍 https://www.ndl.go.jp/nichiran/s2/s2_2.html"
     - "文部科学省『小学校学習指導要領（平成29年告示）解説 社会編』第6学年 https://www.mext.go.jp/content/20230308-mxt_kyoiku02-100002607_003.pdf#page=121"
   ai_process: [structure, compare, synthesize, fact_check]
   confidence: medium
@@ -20,7 +21,7 @@ review:
   age_level_review: required
 content_status:
   claim_status: tentative
-  update_note: 新規教材。対外関係の窓口、身分、町人文化と学問の説明を確認する。2026-12-21 T380で、学習指導要領解説（第6学年 内容の取扱い(2)ウ）の人物例のうち未掲載だった近松門左衛門・歌川広重・伊能忠敬を追加。 2026-12-21 T344 ルビ：小学校で習わない漢字の本文初出にルビを追加（説明は変えていない）。
+  update_note: 新規教材。対外関係の窓口、身分、町人文化と学問の説明を確認する。2026-12-21 T380で、学習指導要領解説（第6学年 内容の取扱い(2)ウ）の人物例のうち未掲載だった近松門左衛門・歌川広重・伊能忠敬を追加。 2026-12-21 T344 ルビ：小学校で習わない漢字の本文初出にルビを追加（説明は変えていない）。 2026-12-27 長崎市のページが公開されなくなったため、参考資料を国立国会図書館のページに替えた（説明は変えていない）。
 ---
 
 <ruby>江戸幕府<rt>えどばくふ</rt></ruby>が外国との行き来を制限した時代に、どうしてオランダ語の本から学ぶ人がいたのでしょう。人がどこを通り、何を伝えたのかをたどってみましょう。
@@ -55,5 +56,5 @@ content_status:
 ## 資料を見てみよう
 
 - [長崎税関「江戸時代の<ruby>鎖国<rt>さこく</rt></ruby>政策」](https://www.customs.go.jp/nagasaki/content/20210831nagasakizeikan.pdf#page=10)
-- [長崎市「『ナガジン』発見！長崎の歩き方」](https://www.city.nagasaki.lg.jp/nagazine/hakken0602/index2.html)
+- 国立国会図書館「江戸時代の日蘭交流」：[出島の商館](https://www.ndl.go.jp/nichiran/s1/s1_2.html)・[蘭学者の活躍](https://www.ndl.go.jp/nichiran/s2/s2_2.html)
 - [文部科学省『小学校学習指導要領（平成29年告示）解説 社会編』第6学年](https://www.mext.go.jp/content/20230308-mxt_kyoiku02-100002607_003.pdf#page=121)
