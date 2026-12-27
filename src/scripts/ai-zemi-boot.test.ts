@@ -1367,6 +1367,8 @@ describe('adventure map input', () => {
     </div>`;
     const canvas = document.querySelector('canvas')!;
     vi.spyOn(canvas, 'getBoundingClientRect').mockReturnValue(new DOMRect(20, 10, 300, 200));
+    // テストの指はブラウザーが追っている指ではないため、本物の setPointerCapture はエラーになる。
+    canvas.setPointerCapture = vi.fn();
     const change = vi.fn(), tap = vi.fn(), pause = vi.fn();
     const controller = new AbortController();
     const setView = bindMapControls(canvas, change, tap, pause, controller.signal);
