@@ -1,7 +1,6 @@
 ---
 // ABOUTME: Markup for the 3D base lab page: a large WebGL view of the child's base with experiment stations and a side panel.
 // ABOUTME: Each experiment pane follows 予想 → ためす → わかったこと; ai-zemi-base-lab.ts drives the 3D scene and the panes.
-const base = '';
 ---
 <div class="az-blab" data-az-base-lab>
   <header class="az-blab-head">
@@ -127,20 +126,84 @@ const base = '';
         <div class="az-blab-takeaway" data-az-blab-takeaway="pendulum" hidden></div>
       </section>
 
-      <section class="az-blab-pane" data-az-blab-pane="moon" hidden>
+      <section class="az-blab-pane" data-az-blab-pane="moon" data-az-blab-exp="moon" hidden>
         <button type="button" class="az-blab-back" data-az-blab-leave>← ラボ全体にもどる</button>
-        <h2 tabindex="-1">🔭 天体ドームつき基地：月の見え方モデル</h2>
-        <p class="az-blab-lock" data-az-blab-teaser="4">🔒 基地がLv.4「天体ドームつき基地」になるとひらく予定だよ。</p>
-        <p>ライトを太陽、ボールを月にして、見る向きを変えると、半月や<ruby>満月<rt>まんげつ</rt></ruby>に見えるわけを調べるよ。</p>
-        <a href={`${base}/science/grade-6/moon-phases/`}>📘 教科書を先に読む</a>
+        <h2 tabindex="-1">🔭 月の見え方をためそう</h2>
+        <p>黄色いライトを太陽、ボールを月、人の頭を地上の自分とするよ。ボールを動かして、目のところから見た形をくらべよう。</p>
+        <div class="az-blab-row">
+          <button type="button" class="az-reset-btn" data-az-moon-move="1">ボールを左へ動かす</button>
+          <button type="button" class="az-reset-btn" data-az-moon-move="-1">ボールを右へ動かす</button>
+        </div>
+        <p class="az-blab-status" data-az-moon-place aria-live="polite"></p>
+        <fieldset class="az-blab-predict">
+          <legend>① <ruby>予想<rt>よそう</rt></ruby>：目から見ると、明るい部分は？</legend>
+          <label><input type="radio" name="az-moon-predict" value="none" /> ほとんど見えない</label>
+          <label><input type="radio" name="az-moon-predict" value="thin" /> 細く見える</label>
+          <label><input type="radio" name="az-moon-predict" value="half" /> 半分くらい</label>
+          <label><input type="radio" name="az-moon-predict" value="most" /> 半分より多い</label>
+          <label><input type="radio" name="az-moon-predict" value="full" /> ほぼ全部</label>
+        </fieldset>
+        <div class="az-blab-row">
+          <button type="button" class="az-blab-try" data-az-blab-try="moon">② ためす：目のところから見る</button>
+          <button type="button" class="az-reset-btn" data-az-moon-outside hidden>外から見る</button>
+        </div>
+        <p class="az-blab-result" data-az-blab-result="moon" aria-live="polite"></p>
+        <p class="az-blab-tried" data-az-moon-tried>細い形・半分の形・<ruby>満月<rt>まんげつ</rt></ruby>の形を見つけよう。</p>
+        <table class="az-blab-table" data-az-moon-table hidden>
+          <thead><tr><th>ボールの場所</th><th>形</th><th>明るい部分</th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <div class="az-blab-mystery" data-az-moon-why hidden>
+          <h3>🌓 半分の形に見えたのは、どうして？</h3>
+          <div class="az-blab-row">
+            <button type="button" class="az-reset-btn" data-az-moon-why-answer="shadow">自分の頭の<ruby>影<rt>かげ</rt></ruby>が、半分をかくしたから</button>
+            <button type="button" class="az-reset-btn" data-az-moon-why-answer="unlit">光の当たった面が、半分だけこちらを向いていたから</button>
+            <button type="button" class="az-reset-btn" data-az-moon-why-answer="cut">ボールが半分になったから</button>
+          </div>
+          <p class="az-blab-result" data-az-moon-why-result aria-live="polite"></p>
+        </div>
+        <p class="az-blab-safety">月の観察は、日が<ruby>沈<rt>しず</rt></ruby>んでから大人といっしょに。太陽は、目でも<ruby>望遠鏡<rt>ぼうえんきょう</rt></ruby>でも<ruby>直接<rt>ちょくせつ</rt></ruby>見ないよ。この絵の大きさやきょりは、本物の月や太陽とはちがうよ。</p>
+        <div class="az-blab-takeaway" data-az-blab-takeaway="moon" hidden></div>
       </section>
 
-      <section class="az-blab-pane" data-az-blab-pane="electro" hidden>
+      <section class="az-blab-pane" data-az-blab-pane="electro" data-az-blab-exp="electro" hidden>
         <button type="button" class="az-blab-back" data-az-blab-leave>← ラボ全体にもどる</button>
-        <h2 tabindex="-1">🚀 空とぶ探検ベース：電磁石の強さくらべ</h2>
-        <p class="az-blab-lock" data-az-blab-teaser="5">🔒 基地がLv.5「空とぶ探検ベース」になるとひらく予定だよ。</p>
-        <p>コイルのまき数と電流の大きさを1つずつ変えて、<ruby>電磁石<rt>でんじしゃく</rt></ruby>が引きつけるクリップの数をくらべるよ。</p>
-        <a href={`${base}/science/grade-5/electromagnet/`}>📘 教科書を先に読む</a>
+        <h2 tabindex="-1">🚀 電磁石の強さをくらべよう</h2>
+        <p>コイルに電流を流すと、<ruby>鉄<rt>てつ</rt></ruby>しんがじしゃくのようにクリップを引きつけるよ。調べたい条件だけを1つ変えて、持ち上げた数をくらべよう。「ア」のはしの横には<ruby>方位磁針<rt>ほういじしん</rt></ruby>があるよ。</p>
+        <div data-az-electro-setup class="az-blab-choices">
+          <fieldset class="az-blab-predict">
+            <legend>コイルのまき数</legend>
+            <label><input type="radio" name="az-electro-turns" value="50" checked /> 50回</label>
+            <label><input type="radio" name="az-electro-turns" value="100" /> 100回</label>
+          </fieldset>
+          <fieldset class="az-blab-predict">
+            <legend>電流の大きさ</legend>
+            <label><input type="radio" name="az-electro-amps" value="0.2" checked /> 0.2 A</label>
+            <label><input type="radio" name="az-electro-amps" value="0.4" /> 0.4 A</label>
+          </fieldset>
+          <fieldset class="az-blab-predict">
+            <legend>電池の向き</legend>
+            <label><input type="radio" name="az-electro-battery" value="first" checked /> はじめ</label>
+            <label><input type="radio" name="az-electro-battery" value="reversed" /> 逆</label>
+          </fieldset>
+        </div>
+        <fieldset class="az-blab-predict">
+          <legend>① <ruby>予想<rt>よそう</rt></ruby>：持ち上げる数を変えるのは？</legend>
+          <label><input type="radio" name="az-electro-predict" value="turns" /> まき数だけ</label>
+          <label><input type="radio" name="az-electro-predict" value="amps" /> 電流の大きさだけ</label>
+          <label><input type="radio" name="az-electro-predict" value="both" /> まき数と電流の大きさ</label>
+          <label><input type="radio" name="az-electro-predict" value="battery" /> 電池の向き</label>
+        </fieldset>
+        <button type="button" class="az-blab-try" data-az-blab-try="electro">② ためす：3回持ち上げる</button>
+        <p class="az-blab-live" data-az-electro-live aria-hidden="true"></p>
+        <p class="az-blab-result" data-az-blab-result="electro" aria-live="polite"></p>
+        <p class="az-blab-tried" data-az-electro-checked></p>
+        <table class="az-blab-table" data-az-electro-table hidden>
+          <thead><tr><th>まき数</th><th>電流</th><th>電池</th><th>持ち上げた数</th><th>ア</th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <p class="az-blab-safety">絵のコイルは、1つの輪で10回まきを表しているよ。本物の実験は先生といっしょに。<ruby>導線<rt>どうせん</rt></ruby>だけで<ruby>乾電池<rt>かんでんち</rt></ruby>の<ruby>両端<rt>りょうはし</rt></ruby>をつなぐと熱くなってあぶないよ。つなぎかえは、スイッチを切ってから。</p>
+        <div class="az-blab-takeaway" data-az-blab-takeaway="electro" hidden></div>
       </section>
     </aside>
   </div>

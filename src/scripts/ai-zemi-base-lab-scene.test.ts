@@ -1,17 +1,20 @@
 // ABOUTME: Tests the ひらめき研究ラボ 3D scene mesh for drawing problems that only show while the camera moves.
 // ABOUTME: Two flat faces of different colours at the same height flicker (z-fighting), so none may overlap.
 import { describe, expect, it } from 'vitest';
-import { buildLabMesh, type LabSceneState } from './ai-zemi-base-lab-scene';
-import { LIGHT_RIG, magnetsAtGap } from './ai-zemi-base-lab-logic';
+import { buildLabMesh, moonEyeCamera, STATIONS, type LabSceneState } from './ai-zemi-base-lab-scene';
+import { cameraEye } from './ai-zemi-webgl';
+import { LIGHT_RIG, MOON_RIG, MOON_SPOTS, magnetsAtGap, unlockedExperiments } from './ai-zemi-base-lab-logic';
 
 function labState(level: 1 | 3 | 5): LabSceneState {
   return {
     base: { theme: 'lab', level, placedItems: [] },
-    unlocked: new Set(['magnet', 'light', 'pendulum']),
+    unlocked: new Set(unlockedExperiments(level)),
     focus: null,
     magnet: { mode: 'pair', leftFacing: 'N', rightFacing: 'N', probe: null, pair: magnetsAtGap(1.0) },
     light: { steps: LIGHT_RIG.mirrors.map((m) => m.startStep), rise: 0 },
     pendulum: { setup: { lengthCm: 25, weightG: 10, angleDeg: 10 }, angle: 0.17, swings: 0, ghost: false },
+    moon: { spot: 1, fromEye: false },
+    electro: { setup: { turns: 50, amps: 0.2, reversed: false }, on: false, down: 0, clips: 0 },
   } as LabSceneState;
 }
 
@@ -47,5 +50,14 @@ function coplanarClashes(state: LabSceneState): string[] {
 describe('base lab scene mesh', () => {
   it.each([1, 3, 5] as const)('has no flickering floors at base level %i', (level) => {
     expect(coplanarClashes(labState(level))).toEqual([]);
+  });
+
+  it('puts the camera exactly at the eye for every ball position, even on a narrow screen', () => {
+    for (let spot = 0; spot < MOON_SPOTS; spot += 1) {
+      for (const turn of [0, 0.24]) {
+        const eye = cameraEye(moonEyeCamera(spot, turn), 0.7);
+        MOON_RIG.eye.forEach((v, k) => expect(eye[k]).toBeCloseTo(v + STATIONS.moon.origin[k], 5));
+      }
+    }
   });
 });

@@ -1,8 +1,9 @@
-// ABOUTME: Pure logic and time-stepped physics for the 3D base lab: magnets, mirror light, and the pendulum.
-// ABOUTME: Outcomes follow the site's grade 3 and grade 5 science pages so play matches what the textbook teaches.
+// ABOUTME: Pure logic and time-stepped physics for the 3D base lab: magnets, mirror light, pendulum, moon model and electromagnet.
+// ABOUTME: Outcomes follow the site's grade 3, 5 and 6 science pages so play matches what the textbook teaches.
+import { moonPhase } from './ai-zemi-space-model';
 
 export type Pole = 'N' | 'S';
-export type ExperimentId = 'magnet' | 'light' | 'pendulum';
+export type ExperimentId = 'magnet' | 'light' | 'pendulum' | 'moon' | 'electro';
 export type BaseLevel = 1 | 2 | 3 | 4 | 5;
 
 export interface BaseLabExperiment {
@@ -34,6 +35,20 @@ export const BASE_LAB_EXPERIMENTS: readonly BaseLabExperiment[] = [
     minLevel: 3,
     takeaway: 'ふりこの1往復の時間を変えるのは長さ。重さや小さなふれはばでは変わらない。',
     textbookHref: '/science/grade-5/pendulum/',
+  },
+  {
+    id: 'moon',
+    title: '月の見え方',
+    minLevel: 4,
+    takeaway: '月は、いつも太陽の側の半分が照らされている。月と太陽の位置関係が変わると、照らされた面のうち地上から見える広さが変わる。',
+    textbookHref: '/science/grade-6/moon-phases/',
+  },
+  {
+    id: 'electro',
+    title: '電磁石の強さ',
+    minLevel: 5,
+    takeaway: '電流を大きくしたり、コイルのまき数をふやしたりすると、電磁石は強くなる。電流の向きを逆にすると、極が入れかわる。',
+    textbookHref: '/science/grade-5/electromagnet/',
   },
 ];
 
@@ -324,6 +339,126 @@ export function traceMirror(index: number, step: number): { normal: V3; dir: V3;
   }
   const tGround = dir[1] < -1e-6 ? -position[1] / dir[1] : Infinity;
   return { normal, dir, hit: null, end: add3(position, dir, Math.min(2.6, tGround)) };
+}
+
+// ---------------------------------------------------------------------------
+// Moon model: a ball held around your own head, lit by a wide lamp that plays the sun
+// ---------------------------------------------------------------------------
+
+export const MOON_SPOTS = 8;
+
+// Station-local. The lamp stands toward -x and its light travels straight along +x, as sunlight does.
+// The ball is held above eye height, so the head never shades it.
+export const MOON_RIG = {
+  eye: [0.15, 1.25, 0] as V3,
+  toLamp: [-1, 0, 0] as V3,
+  reach: 0.87,
+  lift: (18 * Math.PI) / 180,
+  ballRadius: 0.2,
+} as const;
+
+/** Spot 0 is on the lamp's side; each spot is an eighth of a turn further to the left of someone facing the lamp. */
+export function moonBallAt(spot: number): V3 {
+  const a = (spot * 2 * Math.PI) / MOON_SPOTS;
+  const flat = MOON_RIG.reach * Math.cos(MOON_RIG.lift);
+  return add3(MOON_RIG.eye, [-Math.cos(a) * flat, MOON_RIG.reach * Math.sin(MOON_RIG.lift), Math.sin(a) * flat]);
+}
+
+export type MoonLook = 'none' | 'thin' | 'half' | 'most' | 'full';
+
+export const MOON_LOOK_WORDS: Record<MoonLook, string> = {
+  none: 'ほとんど見えない',
+  thin: '細く見える',
+  half: '半分くらい見える',
+  most: '半分より多く見える',
+  full: 'ほぼ全部見える',
+};
+
+export function moonView(spot: number): { look: MoonLook; litSide: 'right' | 'left' | 'none' | 'all'; fraction: number } {
+  const { id, litSide, fraction } = moonPhase((spot * 360) / MOON_SPOTS);
+  const look: MoonLook = id === 'new' ? 'none'
+    : id === 'full' ? 'full'
+      : id.endsWith('crescent') ? 'thin'
+        : id.endsWith('quarter') ? 'half' : 'most';
+  return { look, litSide, fraction };
+}
+
+const MOON_PLACES = [
+  'ライトと同じ方角', 'ライトの方角から少し左', 'ライトと直角の方角（左）', 'ライトの反対側に近い左',
+  'ライトと反対の方角', 'ライトの反対側に近い右', 'ライトと直角の方角（右）', 'ライトの方角から少し右',
+];
+
+export function moonPlace(spot: number): string {
+  return MOON_PLACES[spot];
+}
+
+/** SVG path for the lit part of a disc of radius r around (0, 0), as the observer sees it. */
+export function litDiscPath(view: Pick<ReturnType<typeof moonView>, 'litSide' | 'fraction'>, r: number): string {
+  if (view.litSide === 'none') return '';
+  if (view.litSide === 'all') return `M0 ${-r}A${r} ${r} 0 1 1 0 ${r}A${r} ${r} 0 1 1 0 ${-r}Z`;
+  const outer = view.litSide === 'right' ? 1 : 0;
+  // The edge between light and dark is half an ellipse: it bulges into the lit side before the half moon and out of it after.
+  const inner = view.fraction < 0.5 ? 1 - outer : outer;
+  const rx = Math.abs(1 - 2 * view.fraction) * r;
+  return `M0 ${-r}A${r} ${r} 0 0 ${outer} 0 ${r}A${rx.toFixed(2)} ${r} 0 0 ${inner} 0 ${-r}Z`;
+}
+
+// ---------------------------------------------------------------------------
+// Electromagnet lifting paper clips
+// ---------------------------------------------------------------------------
+
+export interface ElectroSetup {
+  turns: 50 | 100;
+  amps: 0.2 | 0.4;
+  reversed: boolean;
+}
+
+// The first three records are the grade 5 electromagnet page's example. 100 turns at 0.4 A follows their pattern as a guide value.
+const CLIP_RECORDS: Record<string, readonly [number, number, number]> = {
+  '50/0.2': [3, 4, 3],
+  '50/0.4': [7, 6, 7],
+  '100/0.2': [6, 7, 6],
+  '100/0.4': [13, 12, 13],
+};
+
+export function clipsLifted(setup: ElectroSetup): readonly [number, number, number] {
+  return CLIP_RECORDS[`${setup.turns}/${setup.amps}`];
+}
+
+/** The pole at the marked end ア. */
+export function electroPole(setup: ElectroSetup): Pole {
+  return setup.reversed ? 'N' : 'S';
+}
+
+export type ElectroCondition = 'まき数' | '電流' | '電池の向き';
+
+export function electroFeedback(
+  prev: ElectroSetup | null,
+  setup: ElectroSetup,
+): { message: string; fairTest?: ElectroCondition } {
+  const sum = (s: ElectroSetup) => clipsLifted(s).reduce((a, b) => a + b, 0);
+  const pole = electroPole(setup);
+  const message = `3回の記録は ${clipsLifted(setup).join('、')}個。アのはしは${pole}極だったよ。`;
+  if (!prev) return { message: `${message} 次は、条件を1つだけ変えてためそう。` };
+  const changed: ElectroCondition[] = [];
+  if (prev.turns !== setup.turns) changed.push('まき数');
+  if (prev.amps !== setup.amps) changed.push('電流');
+  if (prev.reversed !== setup.reversed) changed.push('電池の向き');
+  if (changed.length === 0) return { message: `${message} 前と同じ条件だね。どれか1つだけ変えてみよう。` };
+  if (changed.length > 1) {
+    return { message: `${message} 前とくらべて「${changed.join('」と「')}」の${changed.length}つを変えたので、どれが効いたのか決められないよ。1つだけ変えよう。` };
+  }
+  const diff = sum(setup) - sum(prev);
+  const result = diff === 0 ? '変わらなかった' : diff > 0 ? 'ふえた' : 'へった';
+  const flip = changed[0] === '電池の向き' ? ` でも、アのはしは${electroPole(prev)}極から${pole}極に入れかわったよ。` : '';
+  return { message: `${message} 前とくらべて変えたのは「${changed[0]}」だけ。持ち上げた数は${result}ね。${flip}`, fairTest: changed[0] };
+}
+
+/** Where the electromagnet is at time t (seconds) of one lift: 1 = down in the clips, 0 = raised. */
+export const LIFT_SECONDS = 1.7;
+export function liftAt(t: number): { down: number; on: boolean; holding: boolean } {
+  const ease = (x: number) => { const k = Math.min(1, Math.max(0, x)); return k * k * (3 - 2 * k); };
+  return { down: ease(t / 0.45) - ease((t - 0.7) / 0.5), on: t >= 0.45, holding: t >= 0.6 };
 }
 
 // ---------------------------------------------------------------------------

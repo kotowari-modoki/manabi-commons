@@ -9006,6 +9006,18 @@ a.az-unit-card:hover {
   .az-blab-view {
     height: max(62vh, 340px);
   }
+
+  /* The answer is in the 3D view, so it stays in sight while the panel scrolls under it. */
+  .az-blab-world {
+    scroll-margin-top: calc(var(--sl-nav-height, 4rem) + 0.4rem);
+  }
+
+  .az-blab-view-pinned {
+    position: sticky;
+    top: calc(var(--sl-nav-height, 4rem) + 0.4rem);
+    z-index: 2;
+    height: max(42vh, 260px);
+  }
 }
 
 .az-blab-stations {
@@ -9189,6 +9201,33 @@ a.az-unit-card:hover {
   border: 1px solid var(--sl-color-gray-5);
   padding: 0.3rem 0.5rem;
   text-align: left;
+}
+
+.az-blab-cam button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.az-blab-choices {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr));
+  gap: 0.5rem;
+}
+
+.az-blab-disc {
+  display: block;
+  width: 34px;
+  height: 34px;
+}
+
+.az-blab-disc-dark {
+  fill: #2b2f42;
+  stroke: #64748b;
+  stroke-width: 0.6;
+}
+
+.az-blab-disc-lit {
+  fill: #ffe9a3;
 }
 
 .az-blab-locked > :not(.az-blab-lock):not(h2):not(.az-blab-back) {

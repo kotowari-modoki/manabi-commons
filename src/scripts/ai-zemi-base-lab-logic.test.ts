@@ -28,6 +28,17 @@ import {
   stepSwing,
   traceMirror,
   unlockedExperiments,
+  MOON_RIG,
+  MOON_SPOTS,
+  clipsLifted,
+  electroFeedback,
+  electroPole,
+  liftAt,
+  LIFT_SECONDS,
+  litDiscPath,
+  moonBallAt,
+  moonView,
+  type ElectroSetup,
   type V3,
 } from './ai-zemi-base-lab-logic';
 
@@ -102,7 +113,11 @@ describe('unlockedExperiments', () => {
 
   it('opens magnets, light, and pendulum from Lv.3', () => {
     expect(unlockedExperiments(3)).toEqual(['magnet', 'light', 'pendulum']);
-    expect(unlockedExperiments(5)).toEqual(['magnet', 'light', 'pendulum']);
+  });
+
+  it('adds the moon model at Lv.4 and the electromagnet at Lv.5', () => {
+    expect(unlockedExperiments(4)).toEqual(['magnet', 'light', 'pendulum', 'moon']);
+    expect(unlockedExperiments(5)).toEqual(['magnet', 'light', 'pendulum', 'moon', 'electro']);
   });
 
   it('describes every experiment with a takeaway and a textbook link', () => {
@@ -297,5 +312,88 @@ describe('pickNearest', () => {
 
   it('returns null when nothing is close enough', () => {
     expect(pickNearest(points, 50, 80, 40)).toBeNull();
+  });
+});
+
+describe('moon model', () => {
+  const minus = (a: readonly number[], b: readonly number[]) => a.map((v, i) => v - b[i]);
+  const dot = (a: readonly number[], b: readonly number[]) => a.reduce((t, v, i) => t + v * b[i], 0);
+
+  // Counts the points of the ball that face the eye and are lit, straight from the 3D positions.
+  function seen(spot: number) {
+    const toEye = minus(MOON_RIG.eye, moonBallAt(spot)).map((v) => v / MOON_RIG.reach);
+    // The observer's right when looking at the ball: look × up.
+    const right = [toEye[2], 0, -toEye[0]];
+    let facing = 0, lit = 0, litRight = 0;
+    for (let i = 0; i < 4000; i += 1) {
+      const y = 1 - (2 * (i + 0.5)) / 4000, a = i * 2.399963, r = Math.sqrt(1 - y * y);
+      const n = [Math.cos(a) * r, y, Math.sin(a) * r];
+      const share = dot(n, toEye);
+      if (share <= 0) continue;
+      facing += share;
+      if (dot(n, MOON_RIG.toLamp) <= 0) continue;
+      lit += share;
+      if (dot(n, right) > 0) litRight += share;
+    }
+    return { fraction: lit / facing, rightShare: lit ? litRight / lit : 0 };
+  }
+
+  it('names the same shape that the 3D ball shows from the eye', () => {
+    for (let spot = 0; spot < MOON_SPOTS; spot += 1) {
+      const view = moonView(spot), real = seen(spot);
+      expect(Math.abs(real.fraction - view.fraction), `spot ${spot}`).toBeLessThan(0.03);
+      if (view.litSide === 'right') expect(real.rightShare).toBeGreaterThan(0.55);
+      if (view.litSide === 'left') expect(real.rightShare).toBeLessThan(0.45);
+    }
+  });
+
+  it('follows the textbook: thin near the lamp, half at a right angle, full with the lamp behind', () => {
+    expect([0, 1, 2, 3, 4].map((s) => moonView(s).look)).toEqual(['none', 'thin', 'half', 'most', 'full']);
+    expect(moonView(6).look).toBe('half');
+  });
+
+  it('keeps the ball above the head shadow behind the observer', () => {
+    expect(moonBallAt(4)[1] - MOON_RIG.ballRadius).toBeGreaterThan(MOON_RIG.eye[1]);
+  });
+
+  it('draws the lit part on the named side', () => {
+    expect(litDiscPath(moonView(0), 10)).toBe('');
+    expect(litDiscPath(moonView(1), 10)).toBe('M0 -10A10 10 0 0 1 0 10A7.07 10 0 0 0 0 -10Z');
+    expect(litDiscPath(moonView(3), 10)).toBe('M0 -10A10 10 0 0 1 0 10A7.07 10 0 0 1 0 -10Z');
+    expect(litDiscPath(moonView(7), 10)).toBe('M0 -10A10 10 0 0 0 0 10A7.07 10 0 0 1 0 -10Z');
+  });
+});
+
+describe('electromagnet', () => {
+  const base: ElectroSetup = { turns: 50, amps: 0.2, reversed: false };
+
+  it('uses the textbook records and never lets the battery direction change the count', () => {
+    expect(clipsLifted(base)).toEqual([3, 4, 3]);
+    expect(clipsLifted({ ...base, amps: 0.4 })).toEqual([7, 6, 7]);
+    expect(clipsLifted({ ...base, turns: 100 })).toEqual([6, 7, 6]);
+    expect(clipsLifted({ ...base, reversed: true })).toEqual(clipsLifted(base));
+  });
+
+  it('swaps the pole of ア when the battery is reversed', () => {
+    expect(electroPole(base)).toBe('S');
+    expect(electroPole({ ...base, reversed: true })).toBe('N');
+  });
+
+  it('accepts only one changed condition as a fair test', () => {
+    expect(electroFeedback(null, base).fairTest).toBeUndefined();
+    expect(electroFeedback(base, base).fairTest).toBeUndefined();
+    expect(electroFeedback(base, { turns: 100, amps: 0.4, reversed: false }).fairTest).toBeUndefined();
+    const turns = electroFeedback(base, { ...base, turns: 100 });
+    expect(turns.fairTest).toBe('まき数');
+    expect(turns.message).toContain('ふえた');
+    const battery = electroFeedback(base, { ...base, reversed: true });
+    expect(battery.message).toContain('変わらなかった');
+    expect(battery.message).toContain('S極からN極');
+  });
+
+  it('starts raised, dips into the clips with the current on, and ends raised', () => {
+    expect(liftAt(0).down).toBe(0);
+    expect(liftAt(0.6)).toEqual({ down: 1, on: true, holding: true });
+    expect(liftAt(LIFT_SECONDS).down).toBe(0);
   });
 });

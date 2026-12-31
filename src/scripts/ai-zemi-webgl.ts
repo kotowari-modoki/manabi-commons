@@ -91,11 +91,13 @@ export interface SceneCamera {
   pitch: number;
   dist: number;
   target: Vec3;
+  /** Stands exactly here, for example at someone's eyes: no stepping back on narrow screens, and no turning by hand. */
+  fixed?: boolean;
 }
 
 // Narrow canvases step back so the whole scene still fits across the width.
 export function cameraEye(camera: SceneCamera, aspect: number): Vec3 {
-  const effectiveDist = aspect < 1.5 ? camera.dist * (1.5 / Math.max(0.85, aspect)) : camera.dist;
+  const effectiveDist = aspect < 1.5 && !camera.fixed ? camera.dist * (1.5 / Math.max(0.85, aspect)) : camera.dist;
   const [tx, ty, tz] = camera.target;
   return [
     tx + Math.sin(camera.yaw) * Math.cos(camera.pitch) * effectiveDist,
@@ -170,6 +172,7 @@ export function createGLScene(
   let pitch = initialPitch;
   let dist = initialDist;
   let target: Vec3 = options.target ?? [0, 0.3, 0];
+  let fixed = false;
   const [minPitch, maxPitch] = options.pitchRange ?? [0.25, 1.15];
   let dragging = false;
   let paused = false;
@@ -188,7 +191,7 @@ export function createGLScene(
   function renderOnce(): void {
     if (disposed) return;
     const aspect = canvas.clientWidth / Math.max(1, canvas.clientHeight);
-    const camera = { yaw, pitch, dist, target };
+    const camera = { yaw, pitch, dist, target, fixed };
     stage!.render({ matrix: cameraMatrix(camera, aspect), eye: cameraEye(camera, aspect) }, seconds);
     options.onRender?.();
   }
@@ -216,6 +219,7 @@ export function createGLScene(
 
   canvas.tabIndex = 0;
   canvas.addEventListener('keydown', (e) => {
+    if (fixed) return;
     if (e.key === 'ArrowLeft') {
       e.preventDefault();
       yaw -= 0.22;
@@ -248,7 +252,7 @@ export function createGLScene(
   }
 
   function zoomBy(factor: number): void {
-    if (!options.zoom) return;
+    if (!options.zoom || fixed) return;
     dist = Math.min(options.zoom.max, Math.max(options.zoom.min, dist * factor));
     renderOnce();
     notifyCamera();
@@ -282,6 +286,7 @@ export function createGLScene(
       pinchGap = gap;
       return;
     }
+    if (fixed) return;
     const dx = e.clientX - lastX;
     const dy = e.clientY - lastY;
     lastX = e.clientX;
@@ -366,12 +371,13 @@ export function createGLScene(
     animating: () => rafId !== null && !paused,
     setCamera(camera) {
       yaw = camera.yaw;
-      pitch = Math.max(minPitch, Math.min(maxPitch, camera.pitch));
-      dist = options.zoom ? Math.min(options.zoom.max, Math.max(options.zoom.min, camera.dist)) : camera.dist;
+      fixed = camera.fixed ?? false;
+      pitch = fixed ? camera.pitch : Math.max(minPitch, Math.min(maxPitch, camera.pitch));
+      dist = options.zoom && !fixed ? Math.min(options.zoom.max, Math.max(options.zoom.min, camera.dist)) : camera.dist;
       target = camera.target;
       renderOnce();
     },
-    getCamera: () => ({ yaw, pitch, dist, target }),
+    getCamera: () => ({ yaw, pitch, dist, target, fixed }),
     startLoop,
     renderOnce,
     dispose,

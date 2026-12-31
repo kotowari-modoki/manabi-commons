@@ -1,14 +1,17 @@
-// ABOUTME: Runs the 3D base lab page: camera, taps on stations and parts, and the magnet, mirror and pendulum simulations.
-// ABOUTME: Unlocks experiments by base level and records one play mission per experiment when its goal is met.
+// ABOUTME: Runs the 3D base lab page: camera, taps, level locks, and the magnet, mirror and pendulum experiments.
+// ABOUTME: Records one play mission per experiment; the moon and electromagnet panels live in ai-zemi-base-lab-stations.ts.
 import {
   BASE_LAB_EXPERIMENTS,
   LIGHT_RIG,
   MIRROR_STEPS,
+  MOON_LOOK_WORDS,
   guessMystery,
   magnetMeeting,
   magnetsAtGap,
   magnetsAtRest,
   mirrorLight,
+  moonPlace,
+  moonView,
   pendulumFeedback,
   pendulumTenSwings,
   pickNearest,
@@ -26,15 +29,16 @@ import {
 } from './ai-zemi-base-lab-logic';
 import {
   OVERVIEW_CAMERA,
-  STATIONS,
   buildLabMesh,
   buildLabParts,
+  moonEyeCamera,
   screenAnchors,
   stationCamera,
   type LabSceneState,
   type StationId,
 } from './ai-zemi-base-lab-scene';
-import type { ThemeId } from './ai-zemi-core';
+import { initElectroStation, initMoonStation, type StationKit } from './ai-zemi-base-lab-stations';
+import { BASE_STAGES, type ThemeId } from './ai-zemi-core';
 import { paintScene } from './ai-zemi-paint';
 import { createGLScene, type GLScene, type SceneCamera } from './ai-zemi-webgl';
 
@@ -43,7 +47,7 @@ export interface BaseLabDeps {
     level: number;
     name: string;
     icon: string;
-    xpToLab: number;
+    totalXp: number;
     theme: ThemeId;
     placedItems: string[];
   };
@@ -55,8 +59,8 @@ const HINTS: Record<StationId | 'overview', string> = {
   magnet: 'じしゃくをタップすると、向きが入れかわるよ',
   light: 'かがみをタップすると、少しずつ回るよ',
   pendulum: 'パネルで条件を1つ変えて、10往復をはかろう',
-  moon: 'Lv.4でひらく予定の実験だよ',
-  electro: 'Lv.5でひらく予定の実験だよ',
+  moon: '青い点をタップすると、ボールがそこへ動くよ',
+  electro: 'パネルで条件を1つ変えて、クリップを持ち上げよう',
 };
 
 const ZOOM = { min: 2.2, max: 18 };
@@ -93,19 +97,29 @@ function showTakeaway(pane: HTMLElement, id: ExperimentId, extra: string, saved:
   box.hidden = false;
 }
 
+function unlockNote(level: number, totalXp: number): string {
+  const open = unlockedExperiments(level).length;
+  const next = BASE_LAB_EXPERIMENTS.find((exp) => exp.minLevel > level);
+  if (!next) return `${open}つの実験台ぜんぶであそべるよ。予想してから、ためしてみよう！`;
+  const stage = BASE_STAGES[next.minLevel - 1];
+  const titles = BASE_LAB_EXPERIMENTS.filter((exp) => exp.minLevel === next.minLevel).map((exp) => `「${exp.title}」`).join('と');
+  return `いまは${open}つの実験台であそべるよ。あと ${Math.max(0, stage.minXp - totalXp)} XPで基地が「${stage.name}」になると、${titles}もひらくよ。`;
+}
+
 const otherPole = (p: Pole): Pole => (p === 'N' ? 'S' : 'N');
 
-export function initBaseLab(deps: BaseLabDeps): void {
+/** Starts the lab and returns a function that re-reads the saved base level, for when XP changes while the lab is open. */
+export function initBaseLab(deps: BaseLabDeps): () => void {
   const root = document.querySelector<HTMLElement>('[data-az-base-lab]');
-  if (!root || root.dataset.azBound === 'true') return;
+  if (!root || root.dataset.azBound === 'true') return () => {};
   root.dataset.azBound = 'true';
 
+  const sceneBase = (from: ReturnType<BaseLabDeps['getLevel']>): LabSceneState['base'] => ({
+    theme: from.theme,
+    level: Math.min(5, Math.max(1, from.level)) as 1 | 2 | 3 | 4 | 5,
+    placedItems: from.placedItems,
+  });
   const info = deps.getLevel();
-  const unlockedIds = new Set(unlockedExperiments(info.level));
-  root.querySelector('[data-az-blab-level]')!.textContent = `${info.icon} Lv.${info.level}：${info.name}`;
-  root.querySelector('[data-az-blab-unlock-note]')!.textContent = info.level >= 3
-    ? '3つの実験台であそべるよ。予想してから、ためしてみよう！'
-    : `いまは「じしゃく」の実験台だけ使えるよ。あと ${info.xpToLab} XPで基地が「ひらめき研究ラボ」になると、全部の実験台がひらくよ。`;
 
   const close = root.querySelector<HTMLButtonElement>('[data-az-blab-close]');
   if (close && window.opener) {
@@ -114,12 +128,14 @@ export function initBaseLab(deps: BaseLabDeps): void {
   }
 
   const state: LabSceneState = {
-    base: { theme: info.theme, level: Math.min(5, Math.max(1, info.level)) as 1 | 2 | 3 | 4 | 5, placedItems: info.placedItems },
-    unlocked: new Set<StationId>([...unlockedIds]),
+    base: sceneBase(info),
+    unlocked: new Set<StationId>(unlockedExperiments(info.level)),
     focus: null,
     magnet: { mode: 'pair', leftFacing: 'N', rightFacing: 'N', probe: null, pair: magnetsAtGap(1.0) },
     light: { steps: LIGHT_RIG.mirrors.map((m) => m.startStep), rise: 0 },
     pendulum: { setup: { lengthCm: 25, weightG: 10, angleDeg: 10 }, angle: (10 * Math.PI) / 180, swings: 0, ghost: false },
+    moon: { spot: 1, fromEye: false },
+    electro: { setup: { turns: 50, amps: 0.2, reversed: false }, on: false, down: 0, clips: 0 },
   };
 
   // ---- view: WebGL when possible, otherwise a still 2D painting of the same scene ----
@@ -165,6 +181,15 @@ export function initBaseLab(deps: BaseLabDeps): void {
       const s = state.pendulum.setup;
       return `ふりこの実験台。長さ${s.lengthCm} cm、重さ${s.weightG} g、ふれはば${s.angleDeg}度。`;
     }
+    if (state.focus === 'moon') {
+      return state.moon.fromEye
+        ? `目のところから見たボール。明るい部分は、${MOON_LOOK_WORDS[moonView(state.moon.spot).look]}。`
+        : `月の見え方の実験台。ボールは${moonPlace(state.moon.spot)}にあり、ライト側の半分が明るい。`;
+    }
+    if (state.focus === 'electro') {
+      const { setup: e, clips } = state.electro;
+      return `電磁石の実験台。まき数${e.turns}回、電流${e.amps} A。クリップが${clips}個ついている。`;
+    }
     return `3Dの研究ラボ。真ん中にLv.${state.base.level}の基地、まわりに実験台がある。`;
   }
 
@@ -191,7 +216,8 @@ export function initBaseLab(deps: BaseLabDeps): void {
   function moveCamera(next: SceneCamera): void {
     cancelAnimationFrame(cameraAnim);
     const from = scene ? scene.getCamera() : camera;
-    if (!scene || reducedMotion()) {
+    // Moving in or out of someone's eyes is a cut, not a flight through their head.
+    if (!scene || reducedMotion() || from.fixed || next.fixed) {
       camera = next;
       scene?.setCamera(next);
       draw();
@@ -241,6 +267,7 @@ export function initBaseLab(deps: BaseLabDeps): void {
   function showPane(id: StationId | 'overview', moveFocus: boolean): void {
     panes.forEach((pane, key) => { pane.hidden = key !== id; });
     hint.textContent = HINTS[id];
+    view.classList.toggle('az-blab-view-pinned', id === 'moon' || id === 'electro');
     if (moveFocus) panes.get(id)?.querySelector<HTMLElement>('h2')?.focus({ preventScroll: false });
   }
 
@@ -251,14 +278,28 @@ export function initBaseLab(deps: BaseLabDeps): void {
   function enter(id: StationId, moveFocus = false): void {
     stopAnim();
     state.focus = id;
+    state.moon.fromEye = false;
     showPane(id, moveFocus);
-    moveCamera(stationCamera(id, panelCovers() ? 1.0 : 0, view.clientWidth < view.clientHeight));
+    // With the view pinned above the panel, start from the top so the heading is not hidden behind it.
+    if (view.classList.contains('az-blab-view-pinned') && !panelCovers()) view.parentElement!.scrollIntoView?.({ block: 'start' });
+    faceStation(id);
     draw();
+  }
+
+  function faceStation(id: StationId): void {
+    const fromEye = id === 'moon' && state.moon.fromEye;
+    hint.textContent = fromEye ? '目のところから見ているよ。「外から見る」でもどれるよ' : HINTS[id];
+    root!.querySelectorAll<HTMLButtonElement>('[data-az-blab-cam]:not([data-az-blab-cam="home"])').forEach((btn) => { btn.disabled = fromEye; });
+    moveCamera(fromEye
+      ? moonEyeCamera(state.moon.spot, panelCovers() ? 0.24 : 0)
+      : stationCamera(id, panelCovers() ? 1.0 : 0, view.clientWidth < view.clientHeight));
   }
 
   function leave(moveFocus = false): void {
     stopAnim();
     state.focus = null;
+    state.moon.fromEye = false;
+    root!.querySelectorAll<HTMLButtonElement>('[data-az-blab-cam]').forEach((btn) => { btn.disabled = false; });
     showPane('overview', moveFocus);
     moveCamera({ ...OVERVIEW_CAMERA, target: [...OVERVIEW_CAMERA.target] as SceneCamera['target'] });
     draw();
@@ -266,10 +307,6 @@ export function initBaseLab(deps: BaseLabDeps): void {
 
   root.querySelectorAll<HTMLButtonElement>('[data-az-blab-enter]').forEach((btn) => {
     const id = btn.dataset.azBlabEnter as StationId;
-    if (!state.unlocked.has(id)) {
-      btn.classList.add('az-blab-station-locked');
-      btn.append(` 🔒 Lv.${STATIONS[id].minLevel}`);
-    }
     btn.addEventListener('click', () => enter(id, true));
   });
   root.querySelectorAll<HTMLButtonElement>('[data-az-blab-leave]').forEach((btn) => {
@@ -285,6 +322,8 @@ export function initBaseLab(deps: BaseLabDeps): void {
       if (state.unlocked.has('magnet') && state.magnet.mode === 'pair') flipMagnet(hit === 'magnet-left' ? 'left' : 'right');
     } else if (hit.startsWith('mirror-')) {
       if (state.unlocked.has('light')) turnMirror(Number(hit.slice(7)));
+    } else if (hit.startsWith('moon-spot-')) {
+      if (state.unlocked.has('moon')) moonStation.moveTo(Number(hit.slice(10)));
     }
   }
 
@@ -326,21 +365,54 @@ export function initBaseLab(deps: BaseLabDeps): void {
     anim = requestAnimationFrame(tick);
   }
 
-  // Disable a locked experiment's controls and say when it opens.
-  for (const exp of BASE_LAB_EXPERIMENTS) {
-    if (unlockedIds.has(exp.id)) continue;
+  // ---- what the base level opens ----
+  function setLocked(exp: (typeof BASE_LAB_EXPERIMENTS)[number], locked: boolean): void {
     const pane = panes.get(exp.id)!;
-    pane.classList.add('az-blab-locked');
+    if (pane.classList.contains('az-blab-locked') === locked) return;
+    if (locked && state.focus === exp.id) stopAnim();
+    pane.classList.toggle('az-blab-locked', locked);
     pane.querySelectorAll<HTMLButtonElement | HTMLInputElement>('button:not([data-az-blab-leave]), input')
-      .forEach((el) => { el.disabled = true; });
+      .forEach((el) => { el.disabled = locked; });
+    if (!locked) {
+      pane.querySelector('.az-blab-lock')?.remove();
+      return;
+    }
     const lock = document.createElement('p');
     lock.className = 'az-blab-lock';
-    lock.textContent = `🔒 Lv.${exp.minLevel}「ひらめき研究ラボ」でひらくよ`;
+    lock.textContent = `🔒 基地がLv.${exp.minLevel}「${BASE_STAGES[exp.minLevel - 1].name}」になるとひらくよ`;
     pane.querySelector('h2')!.after(lock);
   }
-  root.querySelectorAll<HTMLElement>('[data-az-blab-teaser]').forEach((p) => {
-    if (info.level >= Number(p.dataset.azBlabTeaser)) p.textContent = '🔓 基地はもうこのレベル！ この実験台は、これから実験室にならぶよ。';
-  });
+
+  function applyLevel(now: ReturnType<BaseLabDeps['getLevel']>): void {
+    state.base = sceneBase(now);
+    state.unlocked = new Set<StationId>(unlockedExperiments(now.level));
+    root!.querySelector('[data-az-blab-level]')!.textContent = `${now.icon} Lv.${now.level}：${now.name}`;
+    root!.querySelector('[data-az-blab-unlock-note]')!.textContent = unlockNote(now.level, now.totalXp);
+    for (const exp of BASE_LAB_EXPERIMENTS) setLocked(exp, !state.unlocked.has(exp.id));
+    root!.querySelectorAll<HTMLButtonElement>('[data-az-blab-enter]').forEach((btn) => {
+      const id = btn.dataset.azBlabEnter as StationId;
+      const open = state.unlocked.has(id);
+      btn.classList.toggle('az-blab-station-locked', !open);
+      btn.querySelector('[data-az-blab-mark]')?.remove();
+      if (open) return;
+      const mark = document.createElement('span');
+      mark.dataset.azBlabMark = '';
+      mark.textContent = ` 🔒 Lv.${BASE_LAB_EXPERIMENTS.find((exp) => exp.id === id)!.minLevel}`;
+      btn.append(mark);
+    });
+  }
+  applyLevel(info);
+
+  function refresh(): void {
+    applyLevel(deps.getLevel());
+    draw();
+  }
+  // Finishing an experiment earns XP, which can raise the base level on the spot.
+  function record(id: ExperimentId): boolean {
+    const saved = deps.record(id);
+    refresh();
+    return saved;
+  }
 
   // ---- magnets ----
   const magnetPane = panes.get('magnet')!;
@@ -447,7 +519,7 @@ export function initBaseLab(deps: BaseLabDeps): void {
         mysteryResult.textContent = `せいかい！ かくれたはしは${hidden}極だったよ。`;
         if (!magnetDone) {
           magnetDone = true;
-          showTakeaway(magnetPane, 'magnet', ' しりぞけ合う動きを見れば、かくれた極も見分けられる。', deps.record('magnet'));
+          showTakeaway(magnetPane, 'magnet', ' しりぞけ合う動きを見れば、かくれた極も見分けられる。', record('magnet'));
         }
       }
     });
@@ -521,7 +593,7 @@ export function initBaseLab(deps: BaseLabDeps): void {
         if (!lightDone && lightTried.has(1) && lightTried.has(3)) {
           lightDone = true;
           const verdict = guess === 'up' ? '予想どおり、もっと上がったね。' : '予想とちがって、もっと上がったね。';
-          showTakeaway(lightPane, 'light', ` ${verdict}（温度の数字は、教科書の記録の例をもとにした目安だよ）`, deps.record('light'));
+          showTakeaway(lightPane, 'light', ` ${verdict}（温度の数字は、教科書の記録の例をもとにした目安だよ）`, record('light'));
         } else if (!lightDone) {
           text += ' 光1つと3つの両方をためして、くらべよう。';
         }
@@ -568,7 +640,7 @@ export function initBaseLab(deps: BaseLabDeps): void {
   }));
 
   const setRunning = (on: boolean) => {
-    if (!unlockedIds.has('pendulum')) return;
+    if (!state.unlocked.has('pendulum')) return;
     tryPendulum.disabled = on;
   };
 
@@ -613,7 +685,7 @@ export function initBaseLab(deps: BaseLabDeps): void {
         if (!pendulumDone && labels.every((l) => fairTests.has(l))) {
           pendulumDone = true;
           const verdict = guess === '長さ' ? '予想どおり！' : '予想とちがったね。記録が教えてくれたよ。';
-          showTakeaway(pendulumPane, 'pendulum', ` ${verdict}`, deps.record('pendulum'));
+          showTakeaway(pendulumPane, 'pendulum', ` ${verdict}`, record('pendulum'));
         }
       },
       () => {
@@ -623,6 +695,17 @@ export function initBaseLab(deps: BaseLabDeps): void {
     );
   });
 
+  // ---- moon model and electromagnet ----
+  const kit = (id: ExperimentId): StationKit => {
+    const pane = panes.get(id)!;
+    return { pane, state, draw, stopAnim, animate, finish: (extra) => showTakeaway(pane, id, extra, record(id)) };
+  };
+  const moonStation = initMoonStation(kit('moon'), () => {
+    if (state.focus === 'moon') faceStation('moon');
+    draw();
+  });
+  initElectroStation(kit('electro'));
+
   // ---- first paint ----
   if (!scene) useStill();
   else draw();
@@ -630,4 +713,5 @@ export function initBaseLab(deps: BaseLabDeps): void {
   if (typeof ResizeObserver !== 'undefined') {
     new ResizeObserver(() => draw()).observe(view);
   }
+  return refresh;
 }

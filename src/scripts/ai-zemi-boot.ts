@@ -28,7 +28,6 @@ import {
   recordMission,
   recordSimulatorRun,
   deriveBaseLevel,
-  BASE_STAGES,
   settleWeeks,
   SHOP_ITEM_MAP,
   STORAGE_KEYS,
@@ -3645,7 +3644,7 @@ export function bootAiZemi(): void {
     renderAll(profile);
     return ok;
   });
-  initBaseLab({
+  const refreshBaseLab = initBaseLab({
     getLevel: () => {
       const current = getActiveProfile(loadStore());
       const stage = deriveBaseLevel(current);
@@ -3653,7 +3652,7 @@ export function bootAiZemi(): void {
         level: stage.level,
         name: stage.name,
         icon: stage.icon,
-        xpToLab: Math.max(0, BASE_STAGES[2].minXp - current.points.totalEarned),
+        totalXp: current.points.totalEarned,
         theme: current.settings.theme,
         placedItems: current.base.placedItems,
       };
@@ -3711,11 +3710,13 @@ export function bootAiZemi(): void {
     window.addEventListener('storage', (event) => {
       if (event.key === STORAGE_KEYS.storeV2) {
         renderAll(getActiveProfile(loadStore()));
+        refreshBaseLab();
       }
     });
     window.addEventListener('pageshow', (event) => {
       if (event.persisted) {
         renderAll(getActiveProfile(loadStore()));
+        refreshBaseLab();
       }
     });
   }

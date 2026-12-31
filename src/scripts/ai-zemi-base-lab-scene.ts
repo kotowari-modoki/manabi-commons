@@ -1,11 +1,17 @@
-// ABOUTME: Builds the 3D base-lab world: the child's base building, experiment stations, magnets, mirrors and pendulum.
+// ABOUTME: Builds the 3D base-lab world: the child's base building, and its five experiment stations.
 // ABOUTME: Also paints the same meshes as a still 2D picture when WebGL is unavailable, so every experiment stays playable.
 
 import {
   LIGHT_RIG,
   MAGNET_LEN,
+  MOON_RIG,
+  MOON_SPOTS,
   TABLE_HALF,
+  electroPole,
+  moonBallAt,
   traceMirror,
+  type ElectroSetup,
+  type ExperimentId,
   type MagnetPair,
   type PendulumSetup,
   type Pole,
@@ -18,7 +24,7 @@ import { buildBaseFloating, buildBaseStill, type WebGLBaseState } from './ai-zem
 import { append, ball, lathe, post, rod, softBox, surface } from './ai-zemi-shapes';
 import { cameraMatrix, projectPoint, type SceneCamera } from './ai-zemi-webgl';
 
-export type StationId = 'magnet' | 'light' | 'pendulum' | 'moon' | 'electro';
+export type StationId = ExperimentId;
 type Color = [number, number, number];
 
 export interface LabSceneState {
@@ -34,14 +40,17 @@ export interface LabSceneState {
   };
   light: { steps: number[]; rise: number };
   pendulum: { setup: PendulumSetup; angle: number; swings: number; ghost: boolean };
+  /** fromEye draws the view of the person holding the ball, so their own head is left out. */
+  moon: { spot: number; fromEye: boolean };
+  electro: { setup: ElectroSetup; on: boolean; down: number; clips: number };
 }
 
-export const STATIONS: Record<StationId, { origin: V3; minLevel: number }> = {
-  magnet: { origin: [-4.0, 0, 3.7], minLevel: 1 },
-  light: { origin: [0, 0, 4.6], minLevel: 3 },
-  pendulum: { origin: [4.0, 0, 3.7], minLevel: 3 },
-  moon: { origin: [-4.7, 0, -1.4], minLevel: 4 },
-  electro: { origin: [4.7, 0, -1.4], minLevel: 5 },
+export const STATIONS: Record<StationId, { origin: V3 }> = {
+  magnet: { origin: [-4.0, 0, 3.7] },
+  light: { origin: [0, 0, 4.6] },
+  pendulum: { origin: [4.0, 0, 3.7] },
+  moon: { origin: [-4.7, 0, -1.4] },
+  electro: { origin: [4.7, 0, -1.4] },
 };
 
 export const OVERVIEW_CAMERA: SceneCamera = { yaw: 0, pitch: 0.78, dist: 13.5, target: [0, 0.2, 1.2] };
@@ -51,8 +60,8 @@ const STATION_VIEW: Record<StationId, { yaw: number; pitch: number; dist: number
   magnet: { yaw: 0, pitch: 0.55, dist: 3.6, lift: 0.85, narrow: 0.85 },
   light: { yaw: 0.35, pitch: 0.42, dist: 5.0, lift: 0.9, narrow: 0.85 },
   pendulum: { yaw: -0.3, pitch: 0.22, dist: 4.4, lift: 1.6, narrow: 0.62 },
-  moon: { yaw: 0.3, pitch: 0.45, dist: 4.2, lift: 0.8, narrow: 0.8 },
-  electro: { yaw: -0.3, pitch: 0.45, dist: 4.2, lift: 0.8, narrow: 0.8 },
+  moon: { yaw: 0.25, pitch: 0.62, dist: 4.9, lift: 1.05, narrow: 0.62 },
+  electro: { yaw: -0.12, pitch: 0.5, dist: 3.8, lift: 1.1, narrow: 0.66 },
 };
 
 // shiftX moves the subject left on screen when the side panel covers the right of a wide canvas.
@@ -61,6 +70,18 @@ export function stationCamera(id: StationId, shiftX = 0, narrow = false): SceneC
   const o = STATIONS[id].origin;
   const target: V3 = [o[0] + shiftX * Math.cos(v.yaw), o[1] + v.lift, o[2] - shiftX * Math.sin(v.yaw)];
   return { yaw: v.yaw, pitch: v.pitch, dist: v.dist * (narrow ? v.narrow : 1), target };
+}
+
+/**
+ * The view from the eyes of the person holding the ball. turn (radians) looks a little to the right of the ball,
+ * so a panel over the right of the screen does not cover it; the eye stays put, so the shape stays the same.
+ */
+export function moonEyeCamera(spot: number, turn = 0): SceneCamera {
+  const ball = moonBallAt(spot), { eye, reach, lift } = MOON_RIG;
+  const yaw = Math.atan2(eye[0] - ball[0], eye[2] - ball[2]) - turn;
+  const flat = reach * Math.cos(lift);
+  const target: V3 = [eye[0] - Math.sin(yaw) * flat, ball[1], eye[2] - Math.cos(yaw) * flat];
+  return { yaw, pitch: -lift, dist: reach, target: at(STATIONS.moon.origin, target), fixed: true };
 }
 
 // Pendulum scale: 100 cm of string is 1.7 scene units.
@@ -88,6 +109,8 @@ const GLYPHS: Record<string, string[]> = {
   '1': ['010', '110', '010', '010', '111'],
   '2': ['111', '001', '111', '100', '111'],
   '3': ['111', '001', '111', '001', '111'],
+  'ア': ['11111', '00001', '00101', '00100', '01000'],
+  '+': ['000', '010', '111', '010', '000'],
 };
 
 // Draws a pixel letter centred at c. "top" lies on the table and reads from the front; "front" stands facing +z.
@@ -299,28 +322,159 @@ function pendulumStation(b: MeshBuilder, s: LabSceneState) {
   sign(b, at(o, [1.45, 0, -0.75]), [0.1, 0.6, 0.55], locked);
 }
 
+// A ball whose lamp side shines and whose far side stays dark, whatever the scene's own light does.
+function litBall(b: MeshBuilder, c: V3, r: number, locked: boolean) {
+  const start = b.positions.length;
+  ball(b, c[0], c[1], c[2], r, r, r, [0.13, 0.14, 0.2], 48, 30);
+  const lit = locked ? mute([0.9, 0.9, 0.86], true) : glow([1, 0.96, 0.82]);
+  const d = MOON_RIG.toLamp;
+  for (let i = start; i < b.positions.length; i += 9) {
+    let facing = 0;
+    for (let k = 0; k < 9; k += 1) facing += b.normals[i + k] * d[k % 3];
+    if (facing <= 0) continue;
+    for (let k = 0; k < 9; k += 1) b.colors[i + k] = lit[k % 3];
+  }
+}
+
 function moonStation(b: MeshBuilder, s: LabSceneState) {
   const o = STATIONS.moon.origin;
-  // Lv.4 and Lv.5 stations are previews only, so they always stay grey.
-  const locked = true;
-  mat(b, o, 2.4, 2.0, mute([0.78, 0.82, 0.98], locked));
-  softBox(b, o[0], o[1] + 0.3, o[2], 1.2, 0.6, 1.2, mute([0.3, 0.35, 0.6], locked));
-  ball(b, o[0] - 0.35, o[1] + 0.85, o[2], 0.14, 0.14, 0.14, mute([1, 0.85, 0.3], locked));
-  ball(b, o[0] + 0.3, o[1] + 0.8, o[2] + 0.1, 0.18, 0.18, 0.18, mute([0.9, 0.9, 0.86], locked));
-  sign(b, at(o, [0.95, 0, -0.7]), [0.35, 0.45, 0.85], s.base.level < 4);
+  const locked = !s.unlocked.has('moon');
+  mat(b, o, 3.2, 2.4, mute([0.78, 0.82, 0.98], locked));
+  // A wide lamp board: its light reaches every spot from the same direction, as sunlight does.
+  const lampX = o[0] - 1.35;
+  for (const sz of [-1, 1]) rod(b, [lampX - 0.06, 0, o[2] + sz * 0.85], [lampX - 0.06, 1.95, o[2] + sz * 0.85], 0.04, DARK, 12);
+  // Only a frame around the light: a board behind it would hide it in the still picture, which paints far faces first.
+  const rim = mute([0.35, 0.38, 0.45], locked);
+  for (const side of [-1, 1]) {
+    pushBox(b, lampX, o[1] + 1.55 + side * 0.33, o[2], 0.1, 0.06, 2.1, rim);
+    pushBox(b, lampX, o[1] + 1.55, o[2] + side * 1.02, 0.1, 0.6, 0.06, rim);
+  }
+  pushBox(b, lampX + 0.01, o[1] + 1.55, o[2], 0.02, 0.6, 1.98, locked ? mute(SUN, true) : glow([1, 0.86, 0.4]));
+
+  const { eye, ballRadius } = MOON_RIG;
+  const c = at(o, moonBallAt(s.moon.spot));
+  if (!s.moon.fromEye) {
+    // The person: a round head on a stand, with the nose toward the ball.
+    const head = at(o, eye);
+    const look = norm([c[0] - head[0], 0, c[2] - head[2]]);
+    lathe(b, [head[0], 0.02, head[2]], [[0.3, 0], [0.28, 0.05], [0.07, 0.09], [0.06, 0.75], [0.24, 0.86], [0.2, 1.0], [0.07, 1.06]], mute([0.2, 0.6, 0.55], locked), 24);
+    ball(b, head[0], head[1], head[2], 0.17, 0.19, 0.17, mute([0.98, 0.8, 0.66], locked), 24, 16);
+    ball(b, head[0] - look[0] * 0.035, head[1] + 0.045, head[2] - look[2] * 0.035, 0.18, 0.175, 0.18, mute([0.3, 0.2, 0.15], locked), 24, 16);
+    ball(b, head[0] + look[0] * 0.175, head[1] - 0.02, head[2] + look[2] * 0.175, 0.03, 0.03, 0.03, mute([0.95, 0.68, 0.55], locked));
+    for (const side of [-1, 1]) {
+      ball(b, head[0] + look[0] * 0.155 - look[2] * side * 0.065, head[1] + 0.02, head[2] + look[2] * 0.155 + look[0] * side * 0.065, 0.024, 0.03, 0.024, DARK);
+    }
+    // Small beads mark the eight spots the ball can move to.
+    for (let i = 0; i < MOON_SPOTS; i += 1) {
+      if (i === s.moon.spot) continue;
+      const p = at(o, moonBallAt(i));
+      ball(b, p[0], p[1], p[2], 0.04, 0.04, 0.04, mute([0.45, 0.5, 0.85], locked));
+    }
+    if (!locked) {
+      for (const dz of [-0.12, 0, 0.12]) {
+        const from: V3 = [lampX + 0.03, c[1], c[2] + dz];
+        const to: V3 = [c[0] - Math.sqrt(ballRadius ** 2 - dz ** 2) - 0.02, c[1], c[2] + dz];
+        if (to[0] - from[0] > 0.02) pushSegment(b, from, to, 0.014, glow([1, 0.86, 0.36]));
+      }
+    }
+  }
+  rod(b, [c[0], c[1] - ballRadius - 0.32, c[2]], [c[0], c[1] - ballRadius + 0.02, c[2]], 0.016, WOOD);
+  litBall(b, c, ballRadius, locked);
+  sign(b, at(o, [1.35, 0, -1.0]), [0.35, 0.45, 0.85], locked);
 }
+
+function clip(b: MeshBuilder, c: V3, lying: boolean, turn: number, color: Color) {
+  const w = 0.024, h = 0.06;
+  const u: V3 = [Math.cos(turn), 0, Math.sin(turn)];
+  const v: V3 = lying ? [-Math.sin(turn), 0, Math.cos(turn)] : [0, 1, 0];
+  const corner = (x: number, y: number): V3 => at(c, [u[0] * x + v[0] * y, u[1] * x + v[1] * y, u[2] * x + v[2] * y]);
+  const loop = [corner(-w, -h), corner(w, -h), corner(w, h), corner(-w, h)];
+  loop.forEach((p, i) => pushSegment(b, p, loop[(i + 1) % 4], 0.013, color));
+}
+
+const ELECTRO_TOP = 0.7;
+const CLIPS_IN_TRAY = 22;
 
 function electroStation(b: MeshBuilder, s: LabSceneState) {
   const o = STATIONS.electro.origin;
-  const locked = true;
-  mat(b, o, 2.4, 2.0, mute([0.95, 0.85, 0.98], locked));
-  softBox(b, o[0], o[1] + 0.3, o[2], 1.2, 0.6, 1.0, mute([0.55, 0.35, 0.6], locked));
-  for (let i = 0; i < 5; i += 1) {
-    lathe(b, [o[0], o[1] + 0.65 + i * 0.07, o[2]], [[0.14, 0], [0.17, 0.03], [0.14, 0.06]], mute([0.85, 0.5, 0.2], locked), 20);
+  const locked = !s.unlocked.has('electro');
+  const { setup, on, down, clips } = s.electro;
+  const c = (color: Color) => mute(color, locked);
+  mat(b, o, 3.0, 2.0, c([0.95, 0.85, 0.98]));
+  table(b, o, 2.5, 1.2, ELECTRO_TOP, WOOD);
+  const top = o[1] + ELECTRO_TOP;
+
+  // Tray of clips under the magnet. Lifted clips leave it.
+  softBox(b, o[0], top + 0.015, o[2] + 0.1, 0.56, 0.03, 0.5, c([0.85, 0.9, 0.95]), 0.01);
+  const steel: Color = c([0.36, 0.42, 0.52]);
+  surface(b, 'metal');
+  for (let i = 0; i < CLIPS_IN_TRAY - clips; i += 1) {
+    clip(b, [o[0] + ((i * 37) % 11 - 5) * 0.036, top + 0.04 + (i % 3) * 0.007, o[2] + 0.1 + ((i * 23) % 9 - 4) * 0.044], true, i * 1.3, steel);
   }
-  post(b, o[0], o[1] + 0.6, o[2], 0.05, 0.05, 0.55, mute([0.7, 0.72, 0.75], locked), 12);
-  pushBox(b, o[0] + 0.4, o[1] + 0.7, o[2] + 0.2, 0.25, 0.2, 0.15, mute([0.2, 0.2, 0.2], locked));
-  sign(b, at(o, [-0.95, 0, -0.7]), [0.7, 0.4, 0.8], s.base.level < 5);
+  surface(b, 'matte');
+
+  // Frame with an arm that lowers the iron core.
+  const frame = c([0.45, 0.35, 0.6]);
+  rod(b, [o[0], top, o[2] - 0.42], [o[0], top + 1.55, o[2] - 0.42], 0.04, frame, 14);
+  const end: V3 = [o[0], top + 0.5 - down * 0.44, o[2] + 0.1];
+  pushBox(b, o[0], end[1] + 0.86, o[2] - 0.16, 0.08, 0.06, 0.6, frame);
+  surface(b, 'metal');
+  post(b, end[0], end[1], end[2], 0.055, 0.055, 0.84, c([0.62, 0.65, 0.7]), 18);
+  // One drawn ring stands for ten turns of wire.
+  const rings = setup.turns / 10;
+  for (let i = 0; i < rings; i += 1) {
+    lathe(b, [end[0], end[1] + 0.24 + (i * 0.44) / rings, end[2]], [[0.056, 0], [0.09, 0.01], [0.09, 0.03], [0.056, 0.04]], c([0.88, 0.5, 0.2]), 20);
+  }
+  surface(b, 'matte');
+  // The marked end ア.
+  pushBox(b, end[0] - 0.14, end[1] + 0.14, end[2] + 0.03, 0.19, 0.18, 0.02, WHITE);
+  glyph(b, 'ア', [end[0] - 0.14, end[1] + 0.14, end[2] + 0.047], 0.029, 'front', DARK);
+  for (let i = 0; i < clips; i += 1) {
+    const chain = i % 5, turn = (chain * 2 * Math.PI) / 5 + 0.4;
+    clip(b, [end[0] + Math.cos(turn) * 0.045, end[1] - 0.045 - Math.floor(i / 5) * 0.105, end[2] + Math.sin(turn) * 0.045], false, turn, steel);
+  }
+
+  // Battery whose + end shows which way round it is connected.
+  const bx = o[0] - 0.88, bz = o[2] + 0.12, by = top + 0.13;
+  const plus = setup.reversed ? 1 : -1;
+  softBox(b, bx, top + 0.03, bz, 0.62, 0.06, 0.28, DARK, 0.02);
+  rod(b, [bx - 0.24, by, bz], [bx + 0.24, by, bz], 0.085, c([0.25, 0.28, 0.32]), 20);
+  rod(b, [bx + plus * 0.08, by, bz], [bx + plus * 0.245, by, bz], 0.088, c([0.95, 0.55, 0.15]), 20);
+  rod(b, [bx + plus * 0.24, by, bz], [bx + plus * 0.28, by, bz], 0.03, c([0.8, 0.82, 0.85]), 12);
+  pushBox(b, bx + plus * 0.22, top + 0.33, bz, 0.15, 0.15, 0.02, c([0.95, 0.55, 0.15]));
+  glyph(b, '+', [bx + plus * 0.22, top + 0.33, bz + 0.016], 0.035, 'front', WHITE);
+
+  // Ammeter: the needle leans right as the current grows.
+  const mx = o[0] + 0.9, mz = o[2] + 0.05;
+  softBox(b, mx, top + 0.22, mz, 0.5, 0.42, 0.2, c([0.3, 0.45, 0.6]), 0.03);
+  pushBox(b, mx, top + 0.25, mz + 0.105, 0.42, 0.28, 0.01, WHITE);
+  for (let i = 0; i <= 4; i += 1) {
+    const a = ((i - 2) * Math.PI) / 9;
+    pushSegment(b, [mx + Math.sin(a) * 0.19, top + 0.15 + Math.cos(a) * 0.19, mz + 0.115], [mx + Math.sin(a) * 0.22, top + 0.15 + Math.cos(a) * 0.22, mz + 0.115], 0.008, DARK);
+  }
+  const needle = (((on ? setup.amps * 10 : 0) - 2) * Math.PI) / 9;
+  pushSegment(b, [mx, top + 0.15, mz + 0.12], [mx + Math.sin(needle) * 0.18, top + 0.15 + Math.cos(needle) * 0.18, mz + 0.12], 0.012, RED);
+
+  // Wires: battery, ammeter and coil in one loop along the back of the table.
+  const wire = c([0.8, 0.25, 0.25]);
+  const back = o[2] - 0.35;
+  const line = (...points: V3[]) => points.slice(1).forEach((p, i) => rod(b, points[i], p, 0.012, wire, 8));
+  line([bx - 0.28, by, bz], [bx - 0.34, top + 0.03, bz], [bx - 0.34, top + 0.03, back], [mx, top + 0.03, back], [mx, top + 0.1, mz - 0.1]);
+  line([bx + 0.28, by, bz], [bx + 0.3, end[1] + 0.9, o[2] - 0.05], [end[0] - 0.08, end[1] + 0.68, end[2]]);
+  line([end[0] + 0.08, end[1] + 0.26, end[2]], [mx - 0.32, end[1] + 0.5, o[2] - 0.05], [mx - 0.2, top + 0.42, mz]);
+
+  // A compass beside the raised end. Unlike poles attract, so its N end turns to ア when ア is S.
+  const comp: V3 = [o[0] + 0.42, top + 0.5, o[2] + 0.2];
+  rod(b, [comp[0], top, comp[2]], [comp[0], comp[1] - 0.02, comp[2]], 0.018, DARK, 10);
+  post(b, comp[0], comp[1] - 0.02, comp[2], 0.21, 0.21, 0.03, c([0.96, 0.96, 0.92]), 28);
+  const toEnd = norm([o[0] - comp[0], 0, o[2] + 0.1 - comp[2]]);
+  const pull = electroPole(setup) === 'S' ? 1 : -1;
+  const north: V3 = on ? [toEnd[0] * pull, 0, toEnd[2] * pull] : [0, 0, -1];
+  const across: V3 = [-north[2], 0, north[0]];
+  for (const [side, color] of [[1, RED], [-1, BLUE]] as const) {
+    pushOrientedBox(b, [comp[0] + north[0] * side * 0.085, comp[1] + 0.03, comp[2] + north[2] * side * 0.085], [across, [0, 1, 0], north], [0.06, 0.014, 0.17], c(color));
+  }
+  sign(b, at(o, [-1.3, 0, -0.8]), [0.7, 0.4, 0.8], locked);
 }
 
 /** Splits the scene: only the station in use is rebuilt while an experiment runs. */
@@ -331,9 +485,11 @@ export function buildLabParts(s: LabSceneState) {
   add('magnet', b => magnetStation(b, s, close && s.focus === 'magnet'));
   add('light', b => lightStation(b, s, close && s.focus === 'light'));
   add('pendulum', b => pendulumStation(b, s));
-  still.push(b => moonStation(b, s), b => electroStation(b, s));
+  add('moon', b => moonStation(b, s));
+  add('electro', b => electroStation(b, s));
   const resting = {
     magnet: s.focus !== 'magnet' && s.magnet, light: s.focus !== 'light' && s.light, pendulum: s.focus !== 'pendulum' && s.pendulum,
+    moon: s.focus !== 'moon' && s.moon, electro: s.focus !== 'electro' && s.electro,
   };
   const build = (parts: typeof still, b = createBuilder()) => {
     for (const part of parts) {
@@ -380,6 +536,9 @@ export function labAnchors(s: LabSceneState): { id: string; p: V3 }[] {
   }
   if (s.focus === 'light') {
     return LIGHT_RIG.mirrors.map((m, i) => ({ id: `mirror-${i}`, p: at(STATIONS.light.origin, m.position) }));
+  }
+  if (s.focus === 'moon' && !s.moon.fromEye) {
+    return Array.from({ length: MOON_SPOTS }, (_, i) => ({ id: `moon-spot-${i}`, p: at(STATIONS.moon.origin, moonBallAt(i)) }));
   }
   if (s.focus) return [];
   return (Object.keys(STATIONS) as StationId[]).map(id => ({ id: `station-${id}`, p: at(STATIONS[id].origin, [0, 0.9, 0]) }));
