@@ -99,9 +99,24 @@ function subjectGroup(label, subjects, { folderGroups = {} } = {}) {
 }
 
 
+// 移転前のパス（/manabi-commons/…）を開いても、開発サーバーでは今のパスへ送る。公開サイトの転送は GitHub Pages が行う。
+const redirectOldBasePath = {
+  name: "redirect-old-base-path",
+  apply: "serve",
+  configureServer(server) {
+    server.middlewares.use((req, res, next) => {
+      const match = req.url?.match(/^\/manabi-commons(?:\/+(.*)|(\?.*)?)$/);
+      if (!match) return next();
+      res.writeHead(302, { Location: `/${match[1] ?? match[2] ?? ""}` });
+      res.end();
+    });
+  },
+};
+
 export default defineConfig({
   site: "https://manabi.geeknees.com/",
   base: "/",
+  vite: { plugins: [redirectOldBasePath] },
   // 日本語の文で「**子葉（しよう）**といいます」のような太字が記号のまま出ないようにする（src/lib/remark-cjk-strong.mjs）
   // .mdx も extendMarkdownConfig でこの processor の remarkPlugins を受け取る。
   markdown: {
@@ -127,6 +142,7 @@ export default defineConfig({
       components: {
         Head: "./src/components/overrides/Head.astro",
         PageTitle: "./src/components/overrides/PageTitle.astro",
+        SiteTitle: "./src/components/overrides/SiteTitle.astro",
       },
       customCss: ["./src/styles/custom.css"],
       sidebar: [
@@ -152,6 +168,46 @@ export default defineConfig({
         {
           label: "おうちの方へ",
           items: [{ autogenerate: { directory: "parent-guide" } }],
+        },
+        {
+          label: "AIゼミ（実験PoC）",
+          collapsed: true,
+          items: [
+            "ai-zemi",
+            "ai-zemi/day-1-foundations",
+            "ai-zemi/unit-logic-puzzle",
+            "ai-zemi/unit-prompt-design",
+            "ai-zemi/unit-words-3",
+            "ai-zemi/unit-words-4",
+            "ai-zemi/unit-words-5",
+            "ai-zemi/unit-words-5-speed",
+            "ai-zemi/unit-words-6",
+            "ai-zemi/unit-words-6-fraction",
+            "ai-zemi/unit-reading-story",
+            "ai-zemi/unit-reading-explain",
+            "ai-zemi/day-2-ai-detective",
+            "ai-zemi/unit-graph-detective",
+            "ai-zemi/unit-source-check",
+            "ai-zemi/unit-research-skills",
+            "ai-zemi/day-3-world-simulator",
+            "ai-zemi/unit-eco-power-lab",
+            "ai-zemi/unit-ecosystem-lab",
+            "ai-zemi/unit-garden-lab",
+            "ai-zemi/unit-lever-lab",
+            "ai-zemi/unit-town-systems-lab",
+            "ai-zemi/unit-pattern-lab",
+            "ai-zemi/day-4-real-world",
+            "ai-zemi/unit-hypothesis-lab",
+            "ai-zemi/unit-design-solution",
+            "ai-zemi/unit-adult-check",
+            "ai-zemi/day-5-future-news",
+            "ai-zemi/unit-real-news-1",
+            "ai-zemi/unit-real-news-2",
+            "ai-zemi/unit-future-report",
+            "ai-zemi/unit-real-news-3",
+            "ai-zemi/unit-real-news-4",
+            "ai-zemi/parent-guide",
+          ],
         },
         {
           label: "このサイトについて",

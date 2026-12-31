@@ -1,0 +1,589 @@
+---
+# ABOUTME: AIゼミ PoC のホーム画面（探検基地）です。
+# ABOUTME: 端末の記録をもとに、単元の再開、島の地図、5日分のミッションへ案内します。
+title: AIゼミ 探検基地
+description: 小学3〜6年生向けの実験的な家庭学習ポータル（PoC）。基礎学力・AI探偵団・シミュレーター・実世界ミッション・未来新聞を自分のペースで選べます。
+template: splash
+sidebar:
+  order: 1
+  label: 探検基地（ホーム）
+learning_context:
+  grade: 小学3〜6年
+  subject: 総合・家庭学習
+  unit: AIゼミ Phase 1 PoC ホーム
+  curriculum_ref: "小学校学習指導要領 算数・国語・理科・社会・総合的な学習の時間（第3〜6学年）"
+review:
+  source_ref:
+    - "文部科学省 小学校学習指導要領（平成29年告示）"
+    - "まなびコモンズ 公開教材群"
+  ai_process:
+    - structure
+    - synthesize
+    - critique
+  confidence: medium
+  human_review: required
+  safety_review: required
+  age_level_review: required
+content_status:
+  claim_status: tentative
+  related_pages:
+    - /japanese/grade-3-kanji-aquarium/
+    - /math/grade-5-cosmo-quest/
+    - /parent-guide/habit-tracking-sheet/
+  update_note: "AIゼミ Phase 1 基盤更新：案内ロボを「まなピコ」へ改称し、v2 学習きろく（週間リズム・お休みチケット・XP・バッジLv.1〜2・手動バックアップ）とお祝い演出を追加。まなピコの効果音と、学習で育つ5段階の姿を追加。3Dの島からも単元を選べるようにし、島のリンクにクリアと復習を表示。島の地図、ミニチャレンジ、5日分のミッションへの近道を表紙に追加。端末の記録から取り組み中の単元へ戻れるようにし、地図とミッションから単元を選びやすくした。島ごとの習得数と再開先を表示し、島の間を直接行き来できるようにした。まなピコに話題を選んで質問できるようにし、星の数と5段階の成長を図で示した。学習した曜日と習得した単元数を示し、きろくから復習する問題を直接開けるようにした。3Dの島の地図に、ごくまれに海の生きものが訪れる演出を追加。出会った生きものをそのページで拡大して観察できるようにした。地図と観察画面に倍率を表示し、拡大した場所を指2本やキーボードで動かせるようにした。島ごとに次の単元名を表示し、地図から直接始められるようにした。教材からその島の一覧に戻り、まだマスターしていない単元だけを表示できるようにした。「つづきから」で、端末の記録に合わせて問題や実験、ふり返りに直接戻れるようにした。未レビュー教材のため保護者確認を必須としている。2026-12-21（T376）：ルビの方針（どの学年のページでも中学で習う漢字と、対象のいちばん下の学年より上で習う漢字には、見出し・ボタン・リンクを除く本文の初出にルビ）に合わせ、本文の初出にルビを付けた。文の中身は変えていない。2026-12-22（T323）：Day 4 のカードの「家族インタビュー」を、学校の人・聞き取りカード・おうちの人から選べる「インタビュー」に言いかえた。2026-12-22：勉強タイマーを、ほかのページへ移っても画面を隠しても進むようにし、説明を書き直した。タイマーのXPを1日2回までから10回までに、1日のXPの上限を150から250に変えた。ミッション一覧の見込み時間を「約○分」の形にそろえ、時間がなかった Day 4 に、調査カードと同じ約10〜15分を書いた。2026-12-23：島の地図・探検ベース・アバターと相棒を、影のつく3Dで描き直した。3Dが使えない端末では今までの絵を表示する。島の並び・印の意味・記録は変えていない。"
+---
+
+import { Icon } from '@astrojs/starlight/components';
+import { MANAPIKO_STAGES, MASTERY_CURRICULUM } from '../../../scripts/ai-zemi-core';
+import AiZemiBoot from '../../../components/AiZemiBoot.astro';
+import AiZemiSeaZukan from '../../../components/AiZemiSeaZukan.astro';
+
+<div class="az-shell az-home">
+
+<p class="az-storage-warning" data-az-storage-warning hidden aria-live="polite"></p>
+
+<details class="az-review-banner">
+  <summary>おうちの方へ　実験版（未レビュー）です。先にご確認ください。</summary>
+  <ul>
+    <li>状態：<code>human_review: required</code> / <code>safety_review: required</code> / <code>age_level_review: required</code></li>
+    <li>お子さまに渡す前に、内容・難易度・表現を確認してください。</li>
+    <li>外部サーバーへの送信は一切ありません。端末内の <code>localStorage</code> にのみ、学年コース・テーマ・音の設定・ミッション完了スタンプ・クイズの回答履歴（IDと正誤・回数）・活動日・XP を保存します（氏名・自由記述は保存しません）。</li>
+    <li>家庭内Wi-Fiでの起動方法や iPad での記録保持（ホーム画面に追加・バックアップ）は <a href="/ai-zemi/parent-guide/">おうちの方へ：運用・教材追加ガイド</a> をご覧ください。</li>
+  </ul>
+</details>
+
+<section class="az-hero" aria-label="きょうの学び">
+  <div class="az-launch">
+    <div data-az-study>
+      <div class="az-today"><Icon name="sun" /><span data-az-study-label>きょうのおすすめ</span></div>
+      <h2>今日はどの島に行く？</h2>
+      <p>計算やことば、AIのクイズ、お店の<ruby>実験<rt>じっけん</rt></ruby>。気になる島から始めよう。</p>
+      <nav aria-label="きょうの学びを始める">
+        <a class="az-start" data-az-study-link href="#az-atlas"><span>島の地図へ</span><Icon name="right-arrow" /></a>
+        <a href="#az-mini"><Icon name="clock" />1分クイズ</a>
+      </nav>
+      <div class="az-week">
+        <span>今週 <strong data-az-week-days>0 / 3日</strong></span>
+        <span>クリアした島 <strong data-az-progress-count>0 / 5</strong></span>
+      </div>
+    </div>
+    <figure class="az-cover-art">
+      <img
+        src="/images/ai-zemi/ai-zemi-cover.webp"
+        alt="案内ロボ・まなピコと相棒ペットたちが、浮遊する探検ベースと冒険の海の前で手を振っている表紙イラスト"
+        width="1200"
+        height="800"
+        loading="eager"
+        decoding="async"
+      />
+    </figure>
+  </div>
+  <nav class="az-shortcuts" aria-label="探検基地の近道">
+    <a href="#az-atlas"><Icon name="rocket" />島の地図</a>
+    <a href="#az-missions"><Icon name="puzzle" />ミッション</a>
+    <a href="#manapiko"><Icon name="comment" />まなピコ</a>
+    <a href="#az-records"><Icon name="analytics" />きろく</a>
+  </nav>
+</section>
+
+<section id="az-atlas" class="az-base-map" aria-label="島の地図と単元">
+  <div class="az-progress-head">
+    <h2>島の地図</h2>
+    <span data-az-curriculum-summary>0 / {MASTERY_CURRICULUM.flatMap(category => category.units).filter(unit => unit.href).length} 単元マスター</span>
+  </div>
+  <div class="az-progress-track" aria-hidden="true">
+    <div class="az-progress-fill" data-az-progress-bar></div>
+  </div>
+  <a class="az-cta az-imap-open" href="/ai-zemi/island-map/" target="az-island-map" data-az-island-popout>🗺️ 島の地図を別ウィンドウで開く</a>
+  <div class="az-map-picker">
+    <div class="az-map-webgl" data-az-map-webgl hidden>
+      <div class="az-map-window">
+        <canvas class="az-webgl-canvas" role="img" tabindex="0" aria-label="5つの島の3Dマップ。矢印キーで回転、＋と－で大きさを変えます。拡大中はShiftと矢印キーで地図を動かせます。島の名前からも選べます。"></canvas>
+        {MASTERY_CURRICULUM.map((cat, i) => (
+          <span class="az-map-pin" data-az-pin={cat.id} aria-hidden="true"><span>Day </span>{i + 1}</span>
+        ))}
+        <div class="az-map-visitor" data-az-visitor>
+          <span class="sr-only" role="status"></span>
+          <button type="button" data-az-observe hidden>
+            <Icon name="magnifier" />
+            <Icon name="left-arrow" />
+            <span></span>
+          </button>
+        </div>
+        <div class="az-visitor-caption" data-az-visitor-caption hidden>
+          <strong></strong><span></span>
+        </div>
+      </div>
+      <div class="az-map-tools" role="group" aria-label="3Dマップの操作">
+        <div class="az-map-zoom" role="group" aria-label="表示の大きさ">
+          <button type="button" data-map-action="-" aria-label="遠ざける">−</button>
+          <span data-az-zoom>100%</span>
+          <button type="button" data-map-action="+" aria-label="近づける">＋</button>
+        </div>
+        <button type="button" data-map-action="Home" aria-label="もとに戻す">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 4v6h6M3.5 10a9 9 0 1 1 1.6 8" />
+          </svg>
+          <span>戻す</span>
+        </button>
+        <button type="button" data-map-action="Enter" aria-label="動きを止める">止める</button>
+      </div>
+      <details class="az-map-help">
+        <summary>地図の動かし方</summary>
+        <ul>
+          <li>島をタップすると<ruby>単元<rt>たんげん</rt></ruby>が開くよ。オレンジの「！」は<ruby>復習<rt>ふくしゅう</rt></ruby>の合図。</li>
+          <li>指1本で横になぞると地図が回るよ。<ruby>縦<rt>たて</rt></ruby>になぞるとページを動かせるよ。</li>
+          <li>指2本を広げると大きくなるよ。そのまま指2本を動かして、見たい場所を真ん中に持ってこよう。</li>
+          <li>パソコンではホイールで<ruby>拡大<rt>かくだい</rt></ruby>。拡大したら、Shiftキーを<ruby>押<rt>お</rt></ruby>しながらドラッグや<ruby>矢印<rt>やじるし</rt></ruby>キーで地図を動かせるよ。</li>
+        </ul>
+      </details>
+      <p class="az-observe-help" data-az-observe-help hidden><span>指1本で横になぞると回るよ。</span>
+        <span>指2本で大きさと<ruby>位置<rt>いち</rt></ruby>を<ruby>変<rt>か</rt></ruby>えられるよ。</span></p>
+    </div>
+    <nav class="az-map-route" aria-label="島から単元をさがす">
+      {MASTERY_CURRICULUM.map((cat, i) => (
+        <div class="az-island-row">
+          <a class="az-island" href={'#island-' + cat.id} data-az-island={cat.id}>
+            <span class="az-island-heading">
+              <span class="az-island-day"><span>Day </span>{i + 1}</span>
+              <span class="az-island-name">{cat.name}</span>
+              <small data-az-island-guide></small>
+              <small data-az-map-status></small>
+            </span>
+            <span class="az-island-progress">
+              <svg viewBox="0 0 160 128" aria-hidden="true">
+                <use href="/images/ai-zemi/islands.svg#land" />
+                <use href={'/images/ai-zemi/islands.svg#' + cat.id} />
+                <use class="az-island-flag" href="/images/ai-zemi/islands.svg#flag" />
+              </svg>
+              <span class="az-island-track" aria-hidden="true">
+                {cat.units.filter(unit => unit.href).map(unit => <i data-az-segment={unit.id} />)}
+              </span>
+              <span data-az-island-count>0 / {cat.units.filter(unit => unit.href).length}</span>
+              <span class="sr-only">単元マスター</span>
+            </span>
+            <span class="az-island-all"><span class="sr-only">単元</span>一覧</span>
+          </a>
+          <a class="az-island-next" data-az-island-next={cat.id} hidden></a>
+        </div>
+      ))}
+    </nav>
+  </div>
+  <div class="az-map-actions">
+    <span>島を押すと<ruby>一覧<rt>いちらん</rt></ruby>へ、▶ の単元名を押すと学習へ進むよ。数字はマスターした数、<ruby>旗<rt>はた</rt></ruby>はクリアのしるし。</span>
+    <a href="#az-all">全単元を見る <Icon name="down-arrow" /></a>
+  </div>
+  <AiZemiSeaZukan />
+  <div id="az-all" class="az-curriculum-map" data-az-curriculum-map tabindex="-1">
+    {MASTERY_CURRICULUM.map(cat => (
+      <div id={'island-' + cat.id} class="az-curriculum-cat" tabindex="-1">
+        <strong>{cat.name}</strong>
+        <ul>{cat.units.map(unit => unit.href && <li><a href={unit.href}>{unit.title}</a></li>)}</ul>
+      </div>
+    ))}
+  </div>
+  <a class="az-back-map" href="#az-atlas">島をえらび直す <Icon name="up-arrow" /></a>
+</section>
+
+<section id="az-mini" class="az-spark-box" data-az-spark aria-label="きょうの1分ひらめき・○×・なぞなぞ">
+  <div class="az-spark-head">
+    <strong>⚡ きょうのミニチャレンジ</strong>
+    <span class="az-spark-tag" data-spark-tag>ひらめき算数</span>
+  </div>
+  <div class="az-spark-tabs" role="group" aria-label="チャレンジの種類">
+    <button type="button" class="az-spark-tab az-spark-tab--active" data-spark-mode="spark" aria-pressed="true">⚡ 1分ひらめき</button>
+    <button type="button" class="az-spark-tab" data-spark-mode="marubatsu" aria-pressed="false">⭕❌ マルバツ2択</button>
+    <button type="button" class="az-spark-tab" data-spark-mode="riddle" aria-pressed="false">🧩 息抜きなぞなぞ</button>
+  </div>
+  <div class="az-spark-tabs" role="group" aria-label="むずかしさ選択">
+    <button type="button" class="az-spark-tab az-spark-tab--active" data-spark-level="all" aria-pressed="true">🌈 すべて</button>
+    <button type="button" class="az-spark-tab" data-spark-level="3-4" aria-pressed="false">🌱 きそ</button>
+    <button type="button" class="az-spark-tab" data-spark-level="5-6" aria-pressed="false">🔥 チャレンジ</button>
+  </div>
+  <p class="az-spark-q" data-spark-q></p>
+  <div class="az-spark-choices" data-spark-choices></div>
+  <div class="az-spark-feedback" data-spark-feedback hidden aria-live="polite"></div>
+  <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
+    <button type="button" class="az-reset-btn" data-spark-pet hidden>🐾 ペットの特技を使う</button>
+    <button type="button" class="az-reset-btn" data-spark-next>つぎの問題を見る →</button>
+  </div>
+</section>
+
+<section id="az-missions" aria-label="5日分のミッション">
+  <h2>5日分のミッション</h2>
+  <p class="az-mission-note">時間は、Step 1つ分のめやすだよ。</p>
+  <article class="az-mission" data-az-mission-card="day-1">
+    <img alt="" loading="lazy" width="120" height="80" src="/images/ai-zemi/day-1-cipher.webp" />
+    <div>
+      <span class="az-mission-day">Day 1 ・ <ruby>基礎学力<rt>きそがくりょく</rt></ruby>（<ruby>約<rt>やく</rt></ruby>10〜15分）</span>
+      <h3><a href="/ai-zemi/day-1-foundations/">計算とことばの暗号をとけ！ <Icon name="right-arrow" /></a></h3>
+      <p>たし算・かけ算・<ruby>割合<rt>わりあい</rt></ruby>と、文章から<ruby>根拠<rt>こんきょ</rt></ruby>をさがす力で、研究所のロックをひらこう。</p>
+    </div>
+    <span class="az-status" data-az-mission-status>○ これから</span>
+  </article>
+
+  <article class="az-mission" data-az-mission-card="day-2">
+    <img alt="" loading="lazy" width="120" height="80" src="/images/ai-zemi/day-2-detective.webp" />
+    <div>
+      <span class="az-mission-day">Day 2 ・ AI<ruby>探偵団<rt>たんていだん</rt></ruby>（約10〜15分）</span>
+      <h3><a href="/ai-zemi/day-2-ai-detective/">AIのレポートのまちがいをさがせ！ <Icon name="right-arrow" /></a></h3>
+      <p>AIがもっともそうに書いた文章に、計算ミスや「事実と意見のまざり」、写真や<ruby>広告<rt>こうこく</rt></ruby>のトリックがかくれてるよ。</p>
+    </div>
+    <span class="az-status" data-az-mission-status>○ これから</span>
+  </article>
+
+  <article class="az-mission" data-az-mission-card="day-3">
+    <img alt="" loading="lazy" width="120" height="80" src="/images/ai-zemi/day-3-juice-lab.webp" />
+    <div>
+      <span class="az-mission-day">Day 3 ・ しくみ実験（約15分）</span>
+      <h3><a href="/ai-zemi/day-3-world-simulator/">ミニ商店街・ジューススタンド経営ラボ <Icon name="right-arrow" /></a></h3>
+      <p>ねだん・仕入れ・天気を変えて実験！<ruby>利益<rt>りえき</rt></ruby>と食品ロスのバランスを見つけよう。</p>
+    </div>
+    <span class="az-status" data-az-mission-status>○ これから</span>
+  </article>
+
+  <article class="az-mission" data-az-mission-card="day-4">
+    <img alt="" loading="lazy" width="120" height="80" src="/images/ai-zemi/day-4-field-mission.webp" />
+    <div>
+      <span class="az-mission-day">Day 4 ・ リアル<ruby>探究<rt>たんきゅう</rt></ruby>（約10〜15分）</span>
+      <h3><a href="/ai-zemi/day-4-real-world/">身近な「ふしぎ」を調査せよ！ <Icon name="right-arrow" /></a></h3>
+      <p>iPadをとじて紙とえんぴつで出かけよう。ねだん調べ・<ruby>観察<rt>かんさつ</rt></ruby>スケッチ・インタビュー（学校の人・聞き取りカード・おうちの人からえらべる）。</p>
+    </div>
+    <span class="az-status" data-az-mission-status>○ これから</span>
+  </article>
+
+  <article class="az-mission" data-az-mission-card="day-5">
+    <img alt="" loading="lazy" width="120" height="80" src="/images/ai-zemi/day-5-future-news.webp" />
+    <div>
+      <span class="az-mission-day">Day 5 ・ <ruby>未来<rt>みらい</rt></ruby>新聞（約10分）</span>
+      <h3><a href="/ai-zemi/day-5-future-news/">AIってどうやって絵や文章を作るの？ <Icon name="right-arrow" /></a></h3>
+      <p>「わかっている事実」と「これからの予想」を分けながら、AIとのつきあい方を考えよう。</p>
+    </div>
+    <span class="az-status" data-az-mission-status>○ これから</span>
+  </article>
+</section>
+
+<section id="manapiko" aria-label="まなピコと探検基地">
+  <div class="az-talk-head">
+    <h2>まなピコといっしょ</h2>
+    <button type="button" class="az-theme-btn" data-az-sound aria-label="まなピコの音" aria-pressed="true">♪ 音 オン</button>
+  </div>
+  <div class="az-labot-row">
+    <button
+      type="button"
+      class="az-manapiko-btn"
+      data-az-manapiko-btn
+      aria-label="まなピコに話しかける"
+    >
+      <span class="az-labot-avatar" aria-hidden="true">
+        <img
+          src="/images/ai-zemi/manapiko-icon.webp"
+          alt=""
+          class="az-manapiko-img"
+          width="128"
+          height="128"
+          loading="eager"
+          decoding="async"
+        />
+        <span class="az-manapiko-mood" data-az-manapiko-mood>😊</span>
+        <svg class="az-sprout" viewBox="0 0 80 54">
+          <defs>
+            <ellipse id="az-plant-1" cx="40" cy="47" rx="9" ry="5" fill="#ffcb56" stroke="#76482d" stroke-width="2" />
+            <g id="az-plant-2" stroke="#126546" stroke-width="2.5">
+              <use href="#az-plant-1" />
+              <path d="M40 47V25" />
+              <path d="M40 41Q20 45 13 24Q34 21 40 41Z" fill="#a0e35f" />
+              <path d="M40 37Q42 19 67 20Q64 39 40 37Z" fill="#39c07b" />
+            </g>
+            <g id="az-plant-3">
+              <use href="#az-plant-2" />
+              <path d="M40 30Q20 20 40 6Q60 20 40 30Z" fill="#ff868d" stroke="#aa3963" stroke-width="2" />
+            </g>
+            <g id="az-plant-4">
+              <use href="#az-plant-2" />
+              <path d="M33 12Q40 -6 47 12Q67 14 52 26Q54 43 40 33Q26 43 28 26Q13 14 33 12Z" fill="#ff8aa0" stroke="#a82454" stroke-width="2" />
+              <circle cx="40" cy="21" r="7" fill="#ffec77" />
+            </g>
+            <g id="az-plant-5">
+              <use href="#az-plant-2" />
+              <path d="M40 3 46 14 60 16 50 26 53 39 40 32 27 39 30 26 20 16 34 14Z" fill="#ffdf55" stroke="#ab5e0c" stroke-width="2.5" />
+            </g>
+          </defs>
+          <use data-az-sprout href="#az-plant-1" />
+        </svg>
+      </span>
+      <span class="az-manapiko-tap-hint">話しかける</span>
+    </button>
+    <div id="az-reply" class="az-labot-bubble" aria-live="polite" aria-atomic="true">
+      <span class="az-labot-name"><ruby>案内<rt>あんない</rt></ruby>ロボ・まなピコ</span>
+      <span data-az-labot-msg>まなピコだよ。きょうはどの島を探検しようか？</span>
+    </div>
+    <div class="az-talk-actions">
+      <div class="az-topics" role="group" aria-label="まなピコに聞く">
+        <button type="button" data-az-topic="next" aria-pressed="false" aria-controls="az-reply">つぎは？</button>
+        <button type="button" data-az-topic="tip" aria-pressed="false" aria-controls="az-reply">考えるコツ</button>
+        <button type="button" data-az-topic="rest" aria-pressed="false" aria-controls="az-reply">ひと休み</button>
+      </div>
+      <a data-az-talk-link aria-live="polite" hidden></a>
+    </div>
+    <div class="az-growth">
+      <div class="az-growth-now" role="status">
+        <strong data-az-growth></strong>
+        <span data-az-growth-goal></span>
+      </div>
+      <ol class="az-growth-path" aria-label="まなピコの成長と星の数">
+        {MANAPIKO_STAGES.map((stage, i) => (
+          <li data-az-growth-step>
+            <svg viewBox={i === 0 ? '20 31 40 32' : '0 0 80 54'} aria-hidden="true">
+              <use href={'#az-plant-' + (i + 1)} />
+            </svg>
+            <strong>{stage.name}</strong>
+            <small>★ {stage.min}こ</small>
+          </li>
+        ))}
+      </ol>
+      <p>はじめて答える問題は、まちがえても星が1こ。単元をマスターすると、さらに2こ！　お休みしても星はへらないよ。</p>
+    </div>
+  </div>
+  <details class="az-drawer">
+    <summary><Icon name="puzzle" />クイズ対決・教える・タイマー</summary>
+    <div class="az-drawer-content">
+      <section class="az-section-box" data-az-costudy aria-label="まなピコ共学ルーム">
+        <div class="az-spark-tabs" role="group" aria-label="共学モード">
+          <button type="button" class="az-spark-tab az-spark-tab--active" data-az-costudy-tab="battle" aria-pressed="true">⚔️ クイズ対決</button>
+          <button type="button" class="az-spark-tab" data-az-costudy-tab="teach" aria-pressed="false">🎓 まなピコに教える</button>
+          <button type="button" class="az-spark-tab" data-az-costudy-tab="timer" aria-pressed="false">⏱️ いっしょに勉強タイマー</button>
+        </div>
+
+        <div data-az-costudy-panel="battle">
+          <p style="margin:0.3rem 0;">まなピコと3問勝負！（<ruby>外部通信<rt>がいぶつうしん</rt></ruby>なし・この<ruby>端末<rt>たんまつ</rt></ruby>だけであそべるよ）</p>
+          <div style="display:flex; flex-wrap:wrap; gap:0.5rem; align-items:center; margin-bottom:0.6rem;">
+            <label for="az-battle-diff" style="font-size:0.86rem; font-weight:700;">つよさ：</label>
+            <select id="az-battle-diff" class="az-costudy-select" data-az-battle-diff>
+              <option value="easy">やさしい（のんびり）</option>
+              <option value="normal" selected>ふつう（いい勝負）</option>
+              <option value="hard">本気モード（てごわい！）</option>
+            </select>
+            <button type="button" class="az-complete-btn" data-az-battle-start>対決スタート！</button>
+          </div>
+          <div data-az-battle-box></div>
+        </div>
+
+        <div data-az-costudy-panel="teach" hidden>
+          <p style="margin:0.3rem 0; font-size:0.86rem;">まなピコのギモンに、わかりやすく教えてあげよう！（<ruby>説明<rt>せつめい</rt></ruby>すると頭がスッキリするよ）</p>
+          <p class="az-spark-q" data-az-teach-q></p>
+          <div class="az-spark-choices" data-az-teach-choices></div>
+          <p class="az-spark-feedback" data-az-teach-fb hidden aria-live="polite"></p>
+          <button type="button" class="az-reset-btn" data-az-teach-next>つぎのギモンをきく →</button>
+        </div>
+
+        <div data-az-costudy-panel="timer" hidden>
+          <p style="margin:0.3rem 0; font-size:0.86rem;">スタートしたら、ほかのページで問題をといても、ノートで勉強してもいいよ。時間はそのまま進むよ！<ruby>完了<rt>かんりょう</rt></ruby>したら、このページにもどってきてね。1日10回まで +15 XP（XPは、ぜんぶ合わせて1日250まで）。</p>
+          <div class="az-timer-controls">
+            <button type="button" class="az-reset-btn" data-az-timer-min="5" aria-pressed="true">5分</button>
+            <button type="button" class="az-reset-btn" data-az-timer-min="10" aria-pressed="false">10分</button>
+            <button type="button" class="az-reset-btn" data-az-timer-min="15" aria-pressed="false">15分</button>
+          </div>
+          <div class="az-timer-display" data-az-timer-display>05:00</div>
+          <p style="margin:0 0 0.5rem; font-size:0.86rem;" data-az-timer-status>5分タイマーをセットしたよ。準備できたらスタート！</p>
+          <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+            <button type="button" class="az-complete-btn" data-az-timer-start>▶ スタート</button>
+            <button type="button" class="az-reset-btn" data-az-timer-stop>⏸ 一時停止</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </details>
+  <details class="az-drawer">
+    <summary><Icon name="heart" />基地・きせかえ・ペットとショップ</summary>
+    <div class="az-drawer-content">
+      <p>ポイントをためて<ruby>基地<rt>きち</rt></ruby>を大きくしたり、アバターのきせかえや「<ruby>相棒<rt>あいぼう</rt></ruby>ペット」を<ruby>仲間<rt>なかま</rt></ruby>にしよう！（ポイントを使っても基地レベルや<ruby>累計<rt>るいけい</rt></ruby>XPは下がらないよ）</p>
+
+      <div class="az-base-avatar-grid">
+        <section class="az-section-box" aria-label="探検ベース（5段階で成長）">
+          <h3 style="margin:0;" data-az-base-title>⛺ Lv.1：キャンプテント</h3>
+          <div class="az-base-stage" data-az-base-stage></div>
+          <div class="az-progress-track" aria-hidden="true">
+            <div class="az-progress-fill" data-az-base-fill style="width: 0%;"></div>
+          </div>
+          <p style="margin:0; font-size:0.84rem;" data-az-base-next>つぎの拡張まで あと 150 累計XP（0%）</p>
+          <div class="az-base-placed" data-az-base-placed></div>
+          <a class="az-cta az-blab-open" href="/ai-zemi/base-lab/" target="az-base-lab">🔬 3Dラボに入って実験する（大きな画面で開く）</a>
+        </section>
+
+        <section class="az-section-box" aria-label="じぶんのアバターと相棒ペット">
+          <h3 style="margin:0;">🧑‍🚀 じぶんのアバター ＆ 相棒</h3>
+          <div class="az-avatar-stage" data-az-avatar-preview></div>
+          <p style="margin:0; font-weight:700; font-size:0.88rem;" data-az-pet-status>🐾 相棒ペット：まだいません</p>
+          <p style="margin:0; font-size:0.82rem; opacity:0.88;">相棒ペットをえらぶと、ミニチャレンジで1日2回まで<ruby>特技<rt>とくぎ</rt></ruby>が使えるよ！　アバターをタップすると、ジャンプするよ。</p>
+          <div class="az-base-placed" data-az-avatar-equip></div>
+          <a class="az-cta az-space-open" href="/ai-zemi/space-trip/" target="az-space-trip" data-az-space-popout>🚀 宇宙旅行に出かける（大きな画面で開く）</a>
+        </section>
+      </div>
+
+      <section class="az-section-box" aria-label="ポイントショップ">
+        <div class="az-shop-header">
+          <h3 style="margin:0;">🛍️ ポイントショップ</h3>
+          <span class="az-shop-balance">使えるポイント：<strong data-az-shop-balance>0 pt</strong></span>
+        </div>
+        <div class="az-spark-tabs" role="group" aria-label="ショップのカテゴリ">
+          <button type="button" class="az-spark-tab az-spark-tab--active" data-az-shop-tab="base" aria-pressed="true">⛺ 基地の設備</button>
+          <button type="button" class="az-spark-tab" data-az-shop-tab="avatar" aria-pressed="false">🎩 アバターきせかえ</button>
+          <button type="button" class="az-spark-tab" data-az-shop-tab="pet" aria-pressed="false">🦉 相棒ペット</button>
+        </div>
+        <div class="az-shop-grid" data-az-shop-grid></div>
+      </section>
+    </div>
+  </details>
+</section>
+
+<section id="az-records" aria-label="学習のきろく">
+  <h2>冒険のきろく</h2>
+  <div class="az-record-summary">
+    <div class="az-week-card">
+      <div class="az-week-title">
+        <strong data-az-week-total>今週のきろく</strong>
+        <span data-az-week-goal></span>
+      </div>
+      <ol class="az-week-calendar" data-az-week-calendar aria-label="今週のとりくみ"></ol>
+      <p>✓ は学んだ日。お休みしても<ruby>大丈夫<rt>だいじょうぶ</rt></ruby>だよ。</p>
+    </div>
+    <div class="az-status-strip" role="group" aria-label="これまでのきろく">
+      <div class="az-status-pill">
+        <span>マスターした単元</span>
+        <strong data-az-mastered-total>―</strong>
+      </div>
+      <div class="az-status-pill">
+        <span>たんけんXP</span>
+        <strong data-az-xp-total>0 XP</strong>
+      </div>
+      <div class="az-status-pill">
+        <span><ruby>目標<rt>もくひょう</rt></ruby>の<ruby>連続達成<rt>れんぞくたっせい</rt></ruby></span>
+        <strong data-az-week-streak>0週</strong>
+      </div>
+      <div class="az-status-pill">
+        <span>お休みチケット</span>
+        <strong data-az-rest-tickets>1枚</strong>
+      </div>
+    </div>
+  </div>
+  <section class="az-record-analytics" aria-labelledby="az-analytics-title">
+    <h3 id="az-analytics-title">4週間のきろくと5つのちから</h3>
+      <div class="az-analytics-grid">
+        <section class="az-section-box" aria-label="4週間のとりくみグラフ">
+          <h4>とりくんだ日数</h4>
+          <div class="az-chart-bars" data-az-weekly-chart></div>
+          <p>★ 目標クリア　🎫 チケットでお休み</p>
+        </section>
+        <section class="az-section-box" aria-label="分野別のきろく">
+          <h4>5つのちから</h4>
+          <div class="az-mastery-grid" data-az-mastery-grid></div>
+          <p class="az-mastery-recommend" data-az-mastery-recommend>気になるミッションから1つ挑戦してみよう！</p>
+        </section>
+      </div>
+  </section>
+  <section class="az-record-badges" aria-labelledby="az-badges-title">
+    <h3 id="az-badges-title"><span class="az-map-boat" data-az-map-boat aria-hidden="true">⛵</span>研究バッジと探検ボート</h3>
+      <div class="az-voyage-banner" data-az-boat-banner>
+        1〜3の島のうち2つクリアすると探検ボートが出航！（いまも全エリア自由に入れるよ）
+      </div>
+  
+      <div class="az-badge-shelf" aria-label="研究バッジコレクション">
+        <div class="az-badge" data-az-badge="day-1" data-unlocked="false">
+          <span class="az-badge-emblem" aria-hidden="true">🔐</span>
+          <span class="az-badge-name">暗号ブレイカー</span>
+          <span class="az-badge-state" data-az-badge-state>○ 未獲得</span>
+        </div>
+        <div class="az-badge" data-az-badge="day-2" data-unlocked="false">
+          <span class="az-badge-emblem" aria-hidden="true">🕵️</span>
+          <span class="az-badge-name">AI<ruby>名探偵<rt>めいたんてい</rt></ruby></span>
+          <span class="az-badge-state" data-az-badge-state>○ 未獲得</span>
+        </div>
+        <div class="az-badge" data-az-badge="day-3" data-unlocked="false">
+          <span class="az-badge-emblem" aria-hidden="true">🧪</span>
+          <span class="az-badge-name">ラボ店長</span>
+          <span class="az-badge-state" data-az-badge-state>○ 未獲得</span>
+        </div>
+        <div class="az-badge" data-az-badge="day-4" data-unlocked="false">
+          <span class="az-badge-emblem" aria-hidden="true">🌿</span>
+          <span class="az-badge-name">フィールド研究員</span>
+          <span class="az-badge-state" data-az-badge-state>○ 未獲得</span>
+        </div>
+        <div class="az-badge" data-az-badge="day-5" data-unlocked="false">
+          <span class="az-badge-emblem" aria-hidden="true">📰</span>
+          <span class="az-badge-name">未来レポーター</span>
+          <span class="az-badge-state" data-az-badge-state>○ 未獲得</span>
+        </div>
+      </div>
+  </section>
+  <a class="az-records-more" href="/ai-zemi/records/">
+    <span class="az-records-more__icon" aria-hidden="true">⚙️</span>
+    <span><strong>きろくとせってい</strong><small>印刷・バックアップ・リセット・基地のテーマ</small></span>
+  </a>
+  <section class="az-record-review" aria-labelledby="az-review-title">
+    <h3 id="az-review-title" data-az-review-heading tabindex="-1">つぎの一歩</h3>
+    <div class="az-review-result" data-az-review-result tabindex="-1" hidden></div>
+    <details class="az-drawer az-review-recap" data-az-review-recap hidden>
+      <summary><span aria-hidden="true">✓</span>きょう復習できた問題<strong></strong></summary>
+      <ul></ul>
+    </details>
+    <ul class="az-log-list" data-az-review-list>
+      <li><a href="#az-atlas">島の地図からえらぶ →</a></li>
+    </ul>
+  </section>
+  <details class="az-drawer">
+    <summary><Icon name="open-book" />教科書やドリルでもっと学ぶ</summary>
+    <div class="az-drawer-content">
+      <p>すでに公開されている<ruby>教材<rt>きょうざい</rt></ruby>をそのまま使って、紙やドリルでじっくり力をのばせます。</p>
+
+      <div class="az-grid">
+        <article class="az-card">
+          <span class="az-card-tag">国語・3年生（<ruby>印刷対応<rt>いんさつたいおう</rt></ruby>）</span>
+          <h3>3年生の漢字 水族館ドリル</h3>
+          <p>見習い館長になって、3年生の漢字200字を40ミッションで練習できるよ。</p>
+          <a class="az-cta az-cta--secondary" href="/japanese/grade-3-kanji-aquarium/">水族館へ行く →</a>
+        </article>
+
+        <article class="az-card">
+          <span class="az-card-tag">算数・4年生〜</span>
+          <h3>4年生からの筆算練習</h3>
+          <p>紙に書いてたしかめながら、筆算のコツを自分のペースで練習できるよ。</p>
+          <a class="az-cta az-cta--secondary" href="/math/sho4-hissan-practice/">筆算を練習する →</a>
+        </article>
+
+        <article class="az-card">
+          <span class="az-card-tag">算数・5年生（印刷対応）</span>
+          <h3>5年生の算数 コスモクエスト</h3>
+          <p><ruby>宇宙調査船<rt>うちゅうちょうさせん</rt></ruby>《ステラ》で20の<ruby>惑星<rt>わくせい</rt></ruby>をめぐり、5年生の算数をまるごと復習しよう。</p>
+          <a class="az-cta az-cta--secondary" href="/math/grade-5-cosmo-quest/">宇宙へ出発する →</a>
+        </article>
+
+        <article class="az-card">
+          <span class="az-card-tag">学び方・高学年にもおすすめ</span>
+          <h3>自学ノートをおもしろくする調べ方</h3>
+          <p>「なぜ？」を自分の言葉でまとめるノート<ruby>術<rt>じゅつ</rt></ruby>。自由研究や日々の発見ノートに使えるよ。</p>
+          <a class="az-cta az-cta--secondary" href="/school-guide/self-study-notebook-guide/">まとめ方を見る →</a>
+        </article>
+
+        <article class="az-card" data-az-band="all">
+          <span class="az-card-tag">図工・アート（つくる）</span>
+          <h3>おうちで楽しむ図工・アート</h3>
+          <p>観察してかく、色をつくる、<ruby>材料<rt>ざいりょう</rt></ruby>実験ノートなど、手を動かしてアイデアを形にしよう。</p>
+          <a class="az-cta az-cta--secondary" href="/art/">アトリエをひらく →</a>
+        </article>
+
+        <article class="az-card" data-az-band="all">
+          <span class="az-card-tag">紙のきろくシート（印刷）</span>
+          <h3>できた日を見つける 1か月記録シート</h3>
+          <p>iPadの記録が消えても安心。○△いの<ruby>印<rt>しるし</rt></ruby>で、おうちでの取り組みを紙に残せるよ。</p>
+          <a class="az-cta az-cta--secondary" href="/parent-guide/habit-tracking-sheet/">記録シートを見る →</a>
+        </article>
+      </div>
+    </div>
+  </details>
+  <a class="az-top-link" href="#_top">探検基地の上にもどる <Icon name="up-arrow" /></a>
+</section>
+
+</div>
+
+<AiZemiBoot />

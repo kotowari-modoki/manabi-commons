@@ -1,0 +1,18 @@
+---
+// ABOUTME: Markup for the sea-creature 図鑑 shown under the 3D island map: eight slots, filled in by ai-zemi-boot.ts.
+// ABOUTME: Hidden until the first creature is met; then unmet ones stay「？」and met ones show name, question and ★ once observed.
+import { SEA_VISITORS } from '../scripts/ai-zemi-core';
+---
+<details class="az-zukan" data-az-sea-zukan hidden>
+  <summary>🐚 海の生き物図鑑 <span data-az-zukan-count>0 / {SEA_VISITORS.length}</span></summary>
+  <p class="az-zukan-lead">地図の海に、ときどき生き物が遊びに来るよ。来たら「見る」ボタンで近くから<ruby>観察<rt>かんさつ</rt></ruby>しよう。会った生き物はここにのるよ。<ruby>観察<rt>かんさつ</rt></ruby>すると ★ がつくよ。</p>
+  <ul class="az-zukan-grid">
+    {SEA_VISITORS.map((name) => (
+      <li class="az-zukan-slot" data-az-zukan-slot={name}>
+        <span class="az-zukan-icon" aria-hidden="true">？</span>
+        <span class="az-zukan-name">まだ会っていない</span>
+        <span class="az-zukan-note"></span>
+      </li>
+    ))}
+  </ul>
+</details>

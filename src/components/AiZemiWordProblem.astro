@@ -1,0 +1,75 @@
+---
+// ABOUTME: Presents a word problem with separate reading, diagram and equation hints.
+// ABOUTME: Draws an equal-part bar model (with an optional short remainder) or a double number line, and records answers via Quiz.
+import Quiz from './Quiz.astro';
+
+type LineTick = [at: number, top: string, bottom: string];
+
+interface DoubleNumberLine {
+  top: string;
+  bottom: string;
+  ticks: LineTick[];
+}
+
+interface Props {
+  id: string;
+  focus: string;
+  whole?: string;
+  parts?: string[];
+  mark?: number;
+  markedLabel?: string;
+  rest?: string;
+  line?: DoubleNumberLine;
+  draw: string;
+  equation: string;
+  question: string;
+  choices: string[];
+  answer: number;
+  explanation: string;
+}
+
+const { id, focus, whole, parts, mark = 0, markedLabel, rest, line, draw, equation, question, choices, answer, explanation } = Astro.props;
+const unknown = (label: string) => /[？?□]/.test(label);
+const lineLabel = line && `二本の数直線。上は${line.top}、下は${line.bottom}。` +
+  line.ticks.map(([, top, bottom]) => `${line.bottom}が${bottom}のとき、${line.top}は${top}。`).join('');
+---
+<section class="az-section-box az-word">
+  <slot />
+  <details>
+    <summary>ヒント1　何をもとめる？</summary>
+    <p>{focus}</p>
+  </details>
+  <details>
+    <summary>ヒント2　図にかこう</summary>
+    <p>{draw}</p>
+    {parts && (
+      <div class="az-strip" role="img" aria-label={`線分図。${whole}。同じ長さの${parts.length}つに分けて、左から${parts.join('、')}。${rest ? 'さいごに、1つ分より短い' + rest + 'がのこる。' : ''}${markedLabel ? '左から' + mark + 'つ分が' + markedLabel + '。' : ''}`}>
+        <div class="az-strip-whole">{whole}</div>
+        <div class="az-strip-parts" style={rest ? { 'grid-template-columns': `repeat(${parts.length}, minmax(0, 1fr)) minmax(2.6em, 0.5fr)` } : undefined}>
+          {parts.map((label, i) => <span class:list={{ 'az-strip-mark': i < mark }}>{label}</span>)}
+          {rest && <span class="az-strip-rest">{rest}</span>}
+        </div>
+        {markedLabel && <div class="az-strip-bracket" style={{ width: `${100 * mark / parts.length}%` }}>{markedLabel}</div>}
+      </div>
+    )}
+    {line && (
+      <div class="az-dnl" role="img" aria-label={lineLabel}>
+        <span class="az-dnl-name az-dnl-name--top" aria-hidden="true">{line.top}</span>
+        <span class="az-dnl-name az-dnl-name--bottom" aria-hidden="true">{line.bottom}</span>
+        <div class="az-dnl-track" aria-hidden="true">
+          {line.ticks.map(([at, top, bottom]) => (
+            <span class="az-dnl-tick" style={{ '--az-at': String(at) }}>
+              <b class:list={['az-dnl-top', { 'az-dnl-unknown': unknown(top) }]}>{top}</b>
+              <b class:list={['az-dnl-bottom', { 'az-dnl-unknown': unknown(bottom) }]}>{bottom}</b>
+            </span>
+          ))}
+        </div>
+      </div>
+    )}
+  </details>
+  <details>
+    <summary>ヒント3　式を立てよう</summary>
+    <p>{equation}</p>
+  </details>
+  <Quiz id={id} area="day-1" tags={['calc', 'reading']} question={question} choices={choices} answer={answer} explanation={explanation} />
+</section>

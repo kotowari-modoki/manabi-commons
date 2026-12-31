@@ -1,0 +1,56 @@
+<!-- ABOUTME: 単元マップの五つの島に共通する地層と、島ごとの目印を描きます。 -->
+<!-- ABOUTME: すべて同じ座標系で重ね、習得した島にだけ旗を立てます。 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 128">
+  <g id="land">
+    <ellipse cx="82" cy="110" rx="57" ry="12" fill="#146f92" opacity=".2"/>
+    <path d="M8 65 71 42 152 62 143 88 100 111 70 115 25 96Z" fill="#965945"/>
+    <path d="M8 65 72 86 70 115 25 96Z" fill="#dc9466"/>
+    <path d="M72 87 105 82 100 111 70 115Z" fill="#bb754f"/>
+    <path d="M27 82 70 100 101 96 146 76" fill="none" stroke="#ffcb7d" stroke-width="5"/>
+    <path d="M8 61 150 59 152 69 104 90 69 96 10 73Z" fill="#208070"/>
+    <path d="M8 61 55 40 95 38 150 59 104 82 69 87Z" fill="currentColor"/>
+    <path d="M13 62 70 84 104 79" fill="none" stroke="#fffac9" stroke-width="4"/>
+    <ellipse cx="80" cy="63" rx="35" ry="9" fill="#085870" opacity=".25"/>
+    <path d="M31 61V46M127 62V52" stroke="#69452e" stroke-width="4"/>
+    <path d="M20 52 31 27 42 52 31 55ZM118 55 127 35 136 55 127 58Z" fill="#187263"/>
+    <path d="M20 52 31 27V55ZM118 55 127 35V58Z" fill="#42b777"/>
+  </g>
+  <g id="day-1">
+    <path d="M54 62V34L80 20 105 34V61L78 71Z" fill="#ffce61"/>
+    <path d="M78 44 105 34V61L78 71Z" fill="#d0782a"/>
+    <path d="M54 34 80 20 105 34 78 44Z" fill="#fff6bb"/>
+    <path d="M66 38V25A12 12 0 0 1 90 25V30" fill="none" stroke="#275574" stroke-width="6"/>
+    <path d="M66 51V59" stroke="#275574" stroke-width="7" stroke-linecap="round"/>
+  </g>
+  <g id="day-2">
+    <path d="M58 64 63 23H91L96 64Z" fill="#fff7d6"/>
+    <path d="M60 45H94L95 53H59ZM59 20H95V27H59Z" fill="#e25142"/>
+    <path d="M79 25H91L96 64H83Z" opacity=".2" fill="#3b3557"/>
+    <path d="M54 20 77 5 100 20Z" fill="#254d74"/>
+    <rect x="66" y="28" width="21" height="11" rx="2" fill="#ffbe33"/>
+    <path d="M72 65V59A5 5 0 0 1 82 59V65Z" fill="#254d74"/>
+  </g>
+  <g id="day-3">
+    <path d="M66 65 78 17 90 65Z" fill="#fff8ce" stroke="#ad733e" stroke-width="3"/>
+    <path d="M78 34 54 18 60 10ZM78 34 94 10 102 16ZM78 34 102 50 96 58ZM78 34 62 58 54 52Z" fill="#26768d" stroke="#234368" stroke-width="3"/>
+    <circle cx="78" cy="34" r="6" fill="#ff9768"/>
+  </g>
+  <g id="day-4">
+    <path d="M80 64V26M80 52 61 34M80 41 98 27" stroke="#975332" stroke-width="9"/>
+    <circle cx="60" cy="32" r="17" fill="#4cad54"/>
+    <circle cx="98" cy="29" r="19" fill="#187456"/>
+    <circle cx="77" cy="21" r="19" fill="#7ec947"/>
+    <path d="M53 30h6M73 15h6M97 34h6" stroke="#ffcd4f" stroke-width="6" stroke-linecap="round"/>
+  </g>
+  <g id="day-5">
+    <path d="M57 67 59 50 74 38H88L103 50 105 67 81 55Z" fill="#e54e59"/>
+    <path d="M70 57Q60 21 81 4 102 21 92 57Z" fill="#f5fcff" stroke="#38518c" stroke-width="3"/>
+    <path d="M81 4Q101 24 92 56H81Z" fill="#adcaff"/>
+    <circle cx="81" cy="30" r="8" fill="#1d658f" stroke="white" stroke-width="3"/>
+    <path d="M73 58 81 70 89 58Z" fill="#ffb237"/>
+  </g>
+  <g id="flag">
+    <path d="M110 69V9" stroke="#493551" stroke-width="4"/>
+    <path d="M111 9 145 14 111 30Z" fill="#f44336" stroke="#fff" stroke-width="2"/>
+  </g>
+</svg>

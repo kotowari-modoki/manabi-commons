@@ -1,0 +1,23 @@
+<!-- ABOUTME: 火星の地面の上を飛ぶインジェニュイティのしくみを描いた模式図。 -->
+<!-- ABOUTME: 太陽電池、充電池、回転する羽根のつながりを示す。 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 280" font-family="sans-serif" fill="#24334a">
+  <rect width="480" height="280" fill="#fff0d9"/>
+  <circle cx="48" cy="51" r="21" fill="#ed9b28"/>
+  <path d="M75 56l65 7m-11-8 11 8-13 5" fill="none" stroke="#aa6121" stroke-width="3"/>
+  <path d="M0 235q85-34 158-10t143-2q95-26 179-15v72H0z" fill="#c97c55"/>
+  <ellipse cx="222" cy="240" rx="61" ry="6" fill="#a35d42"/>
+  <g stroke="#334953" stroke-width="4" stroke-linejoin="round">
+    <path d="M214 78v56"/>
+    <path d="m157 66 89-10 30 17-92 10z" fill="#436987"/>
+    <path d="m162 89 137-8-59 13-108 8z" fill="#355661"/>
+    <path d="m123 109 75-8 111 6-84 6z" fill="#577a80"/>
+    <path d="m190 135 49-2 8 31-48 9z" fill="#e8b14a"/>
+    <path d="m198 167-31 30m70-32 30 27m-60-23-10 29m29-31 14 28" fill="none"/>
+  </g>
+  <g font-size="20">
+    <text x="302" y="65">太陽電池</text><path d="M294 62l-23 6" stroke="#695543"/>
+    <text x="330" y="107">羽根</text><path d="M322 102l-27 4" stroke="#695543"/>
+    <text x="295" y="161">中に充電池</text><path d="M285 156l-39-5" stroke="#695543"/>
+    <text x="24" y="264" fill="#391e19">火星の地面</text>
+  </g>
+</svg>

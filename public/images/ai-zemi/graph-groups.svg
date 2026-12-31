@@ -1,0 +1,19 @@
+<!-- ABOUTME: アンケートの回答者全員を1人1個の丸で表す比較図。 -->
+<!-- ABOUTME: 賛成者を塗り、人数と割合では順番が入れかわる例を示す。 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 210" font-family="sans-serif" fill="#19394b">
+  <rect width="480" height="210" fill="#f5faf9"/>
+  <text x="24" y="36" font-size="22" font-weight="bold">● 賛成　○ そのほかの答え</text>
+  <text x="24" y="79" font-size="21">青組　5人中4人</text>
+  <g stroke="#186862" stroke-width="2" fill="#186862">
+    <circle cx="38" cy="100" r="10"/><circle cx="74" cy="100" r="10"/><circle cx="110" cy="100" r="10"/>
+    <circle cx="146" cy="100" r="10"/><circle cx="182" cy="100" r="10" fill="white"/>
+  </g>
+  <text x="24" y="153" font-size="21">白組　10人中6人</text>
+  <g stroke="#186862" stroke-width="2" fill="#186862">
+    <circle cx="38" cy="176" r="10"/><circle cx="74" cy="176" r="10"/><circle cx="110" cy="176" r="10"/>
+    <circle cx="146" cy="176" r="10"/><circle cx="182" cy="176" r="10"/><circle cx="218" cy="176" r="10"/>
+    <g fill="white">
+      <circle cx="254" cy="176" r="10"/><circle cx="290" cy="176" r="10"/><circle cx="326" cy="176" r="10"/><circle cx="362" cy="176" r="10"/>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,201 @@
+---
+# ABOUTME: AIゼミ Day 5 の「こども未来新聞（ミニ号）」です。
+# ABOUTME: 生成AIの仕組みを「事実」と「これからの予想・考える問い」に分けて紹介し、親子の対話を促します。
+title: "Day 5：こども未来新聞・AIってどうやって文章を作るの？"
+description: 生成AIの仕組みと限界を「わかっている事実」と「まだ答えが一つではない問い」に分けて学ぶ子ども向けミニ新聞です。
+template: splash
+sidebar:
+  order: 6
+  label: "Day 5：こども未来新聞"
+learning_context:
+  grade: 小学3〜6年
+  subject: 総合・情報リテラシー・道徳的思考
+  unit: AIの仕組み・事実と推測の区別・答えの検証と利用の記録
+  curriculum_ref: "小学校学習指導要領（平成29年告示）総則 第2の2（1）情報活用能力（情報モラルを含む）、総合的な学習の時間・特別の教科 道徳に関連"
+review:
+  source_ref:
+    - "文部科学省『小学校学習指導要領（平成29年告示）』総則 第2の2（1） https://www.mext.go.jp/content/20230120-mxt_kyoiku02-100002604_01.pdf"
+    - "文部科学省『小学校学習指導要領（平成29年告示）解説 総則編』情報活用能力 https://www.mext.go.jp/content/20230308-mxt_kyoiku02-100002607_001.pdf"
+    - "文部科学省『初等中等教育段階における生成AIの利活用に関するガイドライン』（Ver.2.0）3-2、参考資料 p.25 https://www.mext.go.jp/content/20241226-mxt_shuukyo02-000030823_001.pdf"
+    - "まなびコモンズ AI Agentと執筆方針"
+  ai_process:
+    - structure
+    - synthesize
+    - fact_check
+    - critique
+  confidence: medium
+  human_review: required
+  safety_review: required
+  age_level_review: required
+content_status:
+  claim_status: tentative
+  related_pages:
+    - /about/ai-agent/
+    - /ai-zemi/day-2-ai-detective/
+    - /ai-zemi/unit-prompt-design/
+    - /school-guide/self-study-notebook-guide/
+    - /social/grade-5/information-industry/
+    - /social/grade-5/media/
+    - /japanese/grade-5-6/online-sources/
+  update_note: "AIの仕組みと事実・意見の区別に続き、架空の答えを図書室の記録と計算で検証し、自分の言葉とヒントの利用箇所を分ける紙の練習を追加。1問ずつの表示と一覧を切り替えられるようにし、2段階のヒントを追加。ふり返りのあとに、同じ島の単元と島の地図を選べるようにした。クイズ全問正解後の再開先を、AIの答えをたしかめる紙の活動に設定。2026-12-21：クイズの選択肢を見直し、正解だけが長くならないように長さをそろえ、誤答を「たくさん学んだAIだからそのまま使う」「もう一度聞いて同じなら正しい」に変えた。正解の位置をBからCに変え、説明に「同じAIに何度聞いても同じまちがいをくり返すことがある」を足した。2026-12-21：画面上部の「保護者確認用（未レビュー PoC 教材）」の表示は AIゼミのトップページの「おうちの方へ」にまとめ、このページからは外した。未レビューであることは変わらない。"
+---
+
+import Quiz from '../../../components/Quiz.astro';
+import AiZemiBoot from '../../../components/AiZemiBoot.astro';
+import AiZemiTextbookLinks from '../../../components/AiZemiTextbookLinks.astro';
+
+<div class="az-shell">
+
+<nav class="az-topbar" aria-label="AIゼミ ナビゲーション">
+  <a class="az-back-link" href="/ai-zemi/">← 探検基地にもどる</a>
+  <div class="az-step-jump" role="navigation" aria-label="ステップ移動">
+    <a class="az-step-pill" href="#step-1"><small>このページの下 ↓</small><span>Step 1　AIのしくみ</span></a>
+    <a class="az-step-pill" href="/ai-zemi/unit-real-news-1/"><small>べつのページへ →</small><span>Step 2　科学ニュース</span></a>
+  </div>
+</nav>
+
+<section class="az-hero">
+  <span class="az-hero-kicker">📰 Day 5 ・ こども未来新聞 ミニ号</span>
+  <p><strong>特集：AIって、どうやって文章や絵を作っているの？</strong><br />
+    「わかっている事実」と「まだ答えが一つではないこと」を分けながら読んでみよう。</p>
+  <figure class="az-cover-art">
+    <img src="/images/ai-zemi/day-5-future-news.webp" alt="こども未来新聞の編集室で、子どもたちとまなピコが新聞紙面や地球儀、アイデアカードを広げて話し合っているイラスト" width="1100" height="734" loading="eager" decoding="async" />
+  </figure>
+</section>
+
+<article id="step-1" class="az-news-article">
+  <span class="az-news-badge">📌 事実（たしかめられるしくみ）</span>
+  <h2>① AIは「つぎに来そうなことば」を予想して文章を作る</h2>
+  <p>文章を作るAI（<ruby>生成<rt>せいせい</rt></ruby>AIの一つ）は、たくさんの文章データから<strong>「この言葉のつぎには、どの言葉がきやすいか」</strong>のパターンを学んでいます。</p>
+  <p>だから、人間のように本当の意味を「体験して理解している」わけではなく、<strong>それらしい言葉をつなげるのがとても得意</strong>なしくみです。</p>
+  <p class="az-news-note"><strong>🔍 もっとくわしく知りたい人へ：</strong>
+    学習データに少ない出来事や、最新のニュース、複雑な計算では、もっともらしいけれど事実とはちがう答え（ハルシネーションとよばれることがあります）を作ってしまうことがあります。</p>
+</article>
+
+<article class="az-news-article">
+  <span class="az-news-badge az-news-badge--opinion">💭 これからの予想・考えること</span>
+  <h2>② AIがある時代に、人が大切にしたい力は？</h2>
+  <p>これから先、AIが手伝ってくれる仕事や勉強の場面はもっと増えると考えられています。</p>
+  <p>一方で、<strong>「どの情報を信じるか決める」「だれかの気持ちを考える」「どんな問いを立てるか」</strong>は、人間にしか責任をとれない大切な部分だという意見が多くあります。</p>
+  <p>ここには「これが絶対に正しい1つの答え」はありません。学年や時代によっても考え方が変わっていきます。</p>
+</article>
+
+## ③ チャレンジ：「事実」か「予想・意見」か見分けよう
+
+<div class="az-practice">
+
+<div class="az-fact-item az-problem" data-az-fact-item data-az-fact-id="fact-1" data-az-fact-answer="fact" data-az-fact-explain="生成AIがもっともらしい誤りを出すことがあるのは、仕組み上たしかめられている事実です。">
+  <p style="margin:0;"><strong>文1：</strong>「文章を作るAIは、もっともらしいけれど事実とちがう答えを書くことがある。」</p>
+  <details class="az-hint">
+    <summary>ヒントを見る</summary>
+    <p>文章を作るAIが、今どんな答えを出すかについての文だね。</p>
+    <details>
+      <summary>もう一つのヒント</summary>
+      <p>AIの答えと、もとの資料を見くらべてたしかめられるかな？</p>
+    </details>
+  </details>
+  <div class="az-fact-buttons">
+    <button type="button" class="az-fact-btn" data-az-fact-btn="fact" aria-pressed="false">📌 事実（たしかめられる）</button>
+    <button type="button" class="az-fact-btn" data-az-fact-btn="opinion" aria-pressed="false">💭 予想・意見</button>
+  </div>
+  <div class="az-fact-result" data-az-fact-result hidden aria-live="polite"></div>
+</div>
+
+<div class="az-fact-item az-problem" data-az-fact-item data-az-fact-id="fact-2" data-az-fact-answer="opinion" data-az-fact-explain="10年後にすべての宿題をAIが代わりにやるようになるかどうかは、まだだれにも断言できない未来の予想です。">
+  <p style="margin:0;"><strong>文2：</strong>「10年後には、小学校の宿題はすべてAIが代わりにやるようになるにちがいない。」</p>
+  <details class="az-hint">
+    <summary>ヒントを見る</summary>
+    <p>文の中で、いつの話をしているかをさがそう。</p>
+    <details>
+      <summary>もう一つのヒント</summary>
+      <p>10年後の宿題を、今ある記録で全部たしかめられるかな？</p>
+    </details>
+  </details>
+  <div class="az-fact-buttons">
+    <button type="button" class="az-fact-btn" data-az-fact-btn="fact" aria-pressed="false">📌 事実（たしかめられる）</button>
+    <button type="button" class="az-fact-btn" data-az-fact-btn="opinion" aria-pressed="false">💭 予想・意見</button>
+  </div>
+  <div class="az-fact-result" data-az-fact-result hidden aria-live="polite"></div>
+</div>
+
+<div class="az-problem">
+
+<details class="az-hint">
+  <summary>ヒントを見る</summary>
+  <p>AIが答えをまちがえていたら、どうやって気づけるかな？</p>
+  <details>
+    <summary>もう一つのヒント</summary>
+    <p>同じ答えを読み返すほかに、くらべるものを用意できるかな？</p>
+  </details>
+</details>
+
+<Quiz
+  id="az-d5-q1"
+  area="day-5"
+  tags={['ai-check']}
+  question="AIが教えてくれたことを使うとき、一番安心できる行動はどれ？"
+  choices={[
+    'AIはたくさんの文章から学んでいるので、そのまま使う',
+    'AIにもう一度聞いて、同じ答えが出たら正しいと考える',
+    '教科書や公式な情報源、自分の計算とくらべてたしかめる',
+  ]}
+  answer={2}
+  explanation="AIは便利な道具ですが、まちがえることもあります。同じAIに何度聞いても、同じまちがいをくり返すことがあります。自分の頭と信頼できる情報源でたしかめることが大切です。"
+/>
+
+</div>
+
+</div>
+
+<section class="az-news-article" id="before-using" data-az-reflection>
+  <span class="az-news-badge">紙で練習 ②　答えを使う前</span>
+  <h2>雨の日は、本をかりる人が多いのかな？</h2>
+  <p>ここでは本物のAIは使いません。使う前には、先生やおうちの人と、学校の決まり、使える年れい、<ruby>利用規約<rt>りようきやく</rt></ruby>（使うときの約束）をたしかめます。<ruby>条件<rt>じょうけん</rt></ruby>に合うときだけ、大人といっしょに使います。</p>
+  <p>ある子が本の数をくらべるヒントを一つ聞いたら、答えまで返ってきました。どこなら自学ノートに生かせるでしょう。メモも答えも作り話です。</p>
+  <p class="az-news-note"><strong>図書室のメモ</strong>　昼休みにかし出した本の数<br />月曜（晴れ）　5さつ<br />火曜（雨）　8さつ</p>
+  <p><strong>AIの答え</strong>　「① 数を表にならべよう。② 火曜は月曜より4さつ多いよ。③ 雨の日はいつも、本をかりる人が多いんだね。」</p>
+  <ul>
+    <li>①〜③を「使いたいくふう」「計算でたしかめること」「メモだけではわからないこと」に分けてみましょう。ヒントを使わず、絵でくらべてもいいですよ。</li>
+    <li>何さつ多いか、メモの数で計算しましょう。もし1人で2さつかりたら、本の数と人の数は同じですか？　2日分で「いつも」と言えるでしょうか。</li>
+    <li>紙を二つに分け、左に「自分の言葉でわかったことと、次の問い」、右に「AIのどの部分を、何に使ったか」を書きましょう。使わなければ、右に自分でくらべた方法を書けます。</li>
+  </ul>
+  <details>
+    <summary>この子のノートを開く</summary>
+    <p><strong>左　自分の言葉</strong>　図書室のメモで計算すると、8 − 5 ＝ 3。火曜のほうが3さつ多かった。かりた人数は書いていないし、ほかの雨の日のこともわからない。もっと長く、晴れの日と雨の日の人数をくらべたらどうなるかな？</p>
+    <p><strong>右　使ったところ</strong>　作り話のAIの答え①「数を表にならべよう」をヒントに、メモの数を表にした。②の「4さつ」は計算とちがい、③はメモから言えないので使わなかった。</p>
+  </details>
+  <p>本当にAIを使ったときは、先生の決まりにそって、使ったサービスの名前、日付、聞いたこと、返ってきた答え、使ったところを分けて記録しましょう。</p>
+  <p><a href="/ai-zemi/unit-prompt-design/#before-sharing">① AIにわたす前の下書きを見直す</a>　／　<a href="/school-guide/self-study-notebook-guide/#7生成aiは考える相棒に限定する">自学ノートでのまとめ方を読む</a></p>
+</section>
+
+<section class="az-news-article">
+  <h2>💬 おうちの人と話してみよう（正解が1つではない問い）</h2>
+  <ul>
+    <li>もし「絵や作文をぜんぶAIに作ってもらう」としたら、うれしいことと、もったいないことは何だろう？</li>
+    <li>きみなら、AIにどんなことを手伝ってもらって、どんなことは自分でやりたい？</li>
+  </ul>
+  <p style="font-size:0.9rem; line-height:1.7;"><a href="https://www.mext.go.jp/content/20241226-mxt_shuukyo02-000030823_001.pdf">文部科学省「初等中等教育段階における生成AIの利活用に関するガイドライン」（Ver.2.0）</a>／<a href="/about/ai-agent/">まなびコモンズ「AI Agentと執筆方針」</a></p>
+</section>
+
+<section class="az-complete-box" data-az-complete-box="day-5">
+  <h2 style="margin:0;">🏁 Day 5 のふり返りスタンプ</h2>
+  <p class="az-complete-status" data-az-complete-status>スタンプを1つえらんで、きろくに残そう！</p>
+  <div class="az-stamp-row">
+    <button type="button" class="az-stamp-btn" data-az-stamp-btn="wakatta" aria-pressed="false">💡 わかった！</button>
+    <button type="button" class="az-stamp-btn" data-az-stamp-btn="omoshiroi" aria-pressed="false">✨ おもしろかった！</button>
+    <button type="button" class="az-stamp-btn" data-az-stamp-btn="shirabetai" aria-pressed="false">🔎 もっと調べたい</button>
+  </div>
+</section>
+
+<AiZemiTextbookLinks links={[
+  { href: '/social/grade-5/information-industry/', label: '小5 社会：情報を生かして変わる産業と生活' },
+  { href: '/social/grade-5/media/', label: '小5 社会：放送・新聞などの情報産業と受け手' },
+  { href: '/japanese/grade-5-6/online-sources/', label: '小5・6 国語：Webの文や絵を、どう紹介しよう？' },
+]} />
+
+<a class="az-cta" href="/ai-zemi/unit-real-news-1/">ほんとうのニュース①：宇宙・自然・エネルギーへ →</a>
+<a class="az-cta az-cta--secondary" href="/ai-zemi/#az-records">きろくへ →</a>
+
+</div>
+
+<AiZemiBoot />

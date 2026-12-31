@@ -1,0 +1,84 @@
+---
+# ABOUTME: 小6理科のてこの規則性を、おもりの数と位置から調べます。
+# ABOUTME: 左側の条件を固定し、つり合いと傾く向きだけを図に示します。
+title: てこのつり合い
+description: 右のおもりを減らしても、てこを水平にできるかな？ 数と位置を変えて予想を試そう。
+template: splash
+sidebar:
+  label: "特集：てこのつり合い"
+learning_context:
+  grade: 小学6年
+  subject: 理科
+  unit: てこの規則性
+  curriculum_ref: "小学校理科 第6学年 A(3) てこの規則性"
+review:
+  source_ref:
+    - "文部科学省 小学校学習指導要領（平成29年告示）解説 理科編 第6学年 A(3) https://www.mext.go.jp/content/20211020-mxt_kyoiku02-100002607_05.pdf#page=86"
+  ai_process: [structure, synthesize, fact_check]
+  confidence: medium
+  human_review: required
+  safety_review: required
+  age_level_review: required
+content_status:
+  claim_status: tentative
+  related_pages:
+    - /ai-zemi/day-3-world-simulator/
+    - /science/grade-6/levers/
+  update_note: "しくみ実験の特集。傾きの角度や速さは再現せず、水平な状態から動き出す向きを示す。ふり返りの問題に2段階のヒントを追加。2026-12-21：第2の課題「右の2か所につるしてつり合わせる」を追加（記録は sim:lever-2 で、課題1の記録には影響しない）。右の「おもりの数×支点からのきょり」をたした数が左と同じならつり合う、という扱い。片側の2か所につるす場合は教科書によって発展として扱うことがあるため、学年に合うか確認が必要。2026-12-21（しくみ実験の品質見直し）：課題2で2つのおもりを同じ目もりにつるすと、紫のおもりが青のおもりの下にかくれて数が合わなく見えたため、同じ目もりのときは青のおもりの下につなげて見せるようにした。計算とクリア条件は変えていない。2026-12-21：画面上部の「保護者の方へ（レビュー前の教材）」の表示を外した。未レビューであることの案内は AIゼミのトップページの「おうちの方へ」と保護者ガイドにまとめた。教材の中身は変えていない。2026-12-23：てこを3Dで表示した（3Dが使えない端末では今までの図。かたむきの大きさは今までどおり決まった角度で、下がる向きだけを表す）。実験の前に結果を予想するボタン（点数に関係なし。えらばなくても実験できる）と、実験のあとに「何が何を変えたか」を実際の数でたどる図「つながりを見てみよう」を追加。計算のしくみ・問題・クリア条件・XPは変えていない。3D表示はAIが作成したもので、見た目が教材の内容を正しく表しているかの人間レビューが必要（review の各項目は required のまま）。"
+---
+
+import AiZemiBoot from '../../../components/AiZemiBoot.astro';
+import AiZemiLab from '../../../components/AiZemiLab.astro';
+import Quiz from '../../../components/Quiz.astro';
+import AiZemiTextbookLinks from '../../../components/AiZemiTextbookLinks.astro';
+
+<div class="az-shell">
+<nav class="az-topbar" aria-label="AIゼミ ナビゲーション">
+  <a class="az-back-link" href="/ai-zemi/">← 探検基地にもどる</a>
+  <a class="az-step-pill" href="/ai-zemi/day-3-world-simulator/">しくみ実験へ</a>
+</nav>
+
+<section class="az-hero">
+  <span class="az-hero-kicker">しくみ実験 ・ 小6 理科</span>
+  <p>左のおもりは3こ。右には2こしかないよ。まなピコは「数がちがうから、左が下がるはず」と予想したよ。右のどこにかけても、そうなるかな？</p>
+</section>
+
+## 少ないおもりで水平にしよう
+
+ぼうを支えるまん中の点を**<ruby>支点<rt>してん</rt></ruby>**というよ。何もかけないと、ぼうは水平。おもりはどれも同じ重さだよ。図は下がる向きだけを表すよ。どれくらいかたむくかはわからないよ。
+
+1. 左は3こを支点から2目もりのところにかけたまま。右も2目もりのところに2こかけて、どちらが下がるか予想して、ボタンをえらぼう。
+2. 右の数は2このまま、場所だけを1目もりずつ遠くに変えよう。どこでつり合い、どこから右が下がるかな？
+3. **右が1こか2こで、水平につり合えば**クリア！ もう一つのつり合う組もさがしてみよう。
+
+<AiZemiLab lab="lever" />
+
+**課題2　右の2か所につるそう**　上の「どの課題にちょうせんする？」で課題2をえらぶと、右にもう1か所、むらさき色のおもりをつるせるよ。2つは**ちがう目もり**につるしてね。**水平につり合えば**クリア！　右の「おもりの数×目もり」を2つたすと、いくつになるかな？
+
+**考えるヒント**　この実験では、ぼうをかたむけるはたらきを「おもりの数 × 支点からの目もりの数」でくらべられるよ。つり合ったときの左右のかけ算を見てみよう。
+
+## ちがう場所でも予想できるかな
+
+<details class="az-hint">
+  <summary>ヒントを見る</summary>
+  <p>左右それぞれで「おもりの数 × 支点からの目もり」をくらべよう。</p>
+  <details>
+    <summary>もう一つのヒント</summary>
+    <p>左の2 × 4と、右の4 × □が同じになるようにしよう。</p>
+  </details>
+</details>
+
+<Quiz id="az-sim-lever-q1" area="day-3" tags={['system', 'calc']}
+  question="今度は左に2こを支点から4目もりのところにかけたよ。右に4こをかけるなら、何目もりでつり合う？"
+  choices={['1目もり', '4目もり', '2目もり']}
+  answer={2} explanation="左は2×4＝8。右も4×2＝8で、はたらきが同じになるよ。重さが2倍なら、支点からのきょりは半分でいいね。" />
+
+実験をクリアして、クイズにも正解するとマスターだよ。[教科書でてこをたしかめる](/science/grade-6/levers/)
+
+<AiZemiTextbookLinks links={[
+  { href: '/science/grade-6/levers/', label: '小6 理科：てこのつり合いと道具の工夫' },
+]} />
+
+<a class="az-cta" href="/ai-zemi/unit-garden-lab/">花だんの広さもくらべよう →</a>
+</div>
+<AiZemiBoot />

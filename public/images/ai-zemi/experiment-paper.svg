@@ -1,0 +1,17 @@
+<!-- ABOUTME: 同じ大きさの紙を平らなままと丸めた形で比べる観察図。 -->
+<!-- ABOUTME: 点線を手をはなす高さの目じるしにし、実験条件を視覚化する。 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 247" font-family="sans-serif" fill="#19394b">
+  <rect width="480" height="247" fill="#f5faf9"/>
+  <text x="24" y="40" font-size="25" font-weight="bold">紙の形だけを変えよう</text>
+  <g stroke="#336b68" stroke-width="3" fill="#fff5ce" stroke-linejoin="round">
+    <path d="m55 92 92-12 34 24-94 14z"/>
+    <path d="m313 107 4-17 14-9 20 5 7 14-10 16-23 2z"/>
+    <path d="m321 92 13 6-5 11m7-8 13 5" fill="none" stroke-width="2"/>
+  </g>
+  <path d="M32 118h416" stroke="#677e87" stroke-width="2" stroke-dasharray="6 5"/>
+  <text x="240" y="148" font-size="19" text-anchor="middle">同じ高さからはなす</text>
+  <g fill="none" stroke="#93682f" stroke-width="3">
+    <path d="M115 155v42m-8-10 8 10 8-10M335 155v42m-8-10 8 10 8-10"/>
+  </g>
+  <g text-anchor="middle" font-size="22"><text x="115" y="228">平らな紙</text><text x="335" y="228">丸めた紙</text></g>
+</svg>

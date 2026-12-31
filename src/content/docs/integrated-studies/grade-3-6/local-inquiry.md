@@ -19,7 +19,7 @@ review:
   age_level_review: required
 content_status:
   claim_status: tentative
-  update_note: 特定の地域を前提にせず、観察から問い直しまでをたどる単元を追加。2026-12-22 T310 集めた記録を相手に合わせてまとめ直す練習ページへのリンクを追加（説明は変えていない）。
+  update_note: "特定の地域を前提にせず、観察から問い直しまでをたどる単元を追加。2026-12-22 T310 集めた記録を相手に合わせてまとめ直す練習ページへのリンクを追加（説明は変えていない）。 2026-12-22（T323）：まとめ方の案内のあとに、AIゼミ Day 4 の「子どものころの1日」インタビュー（学校の人に聞く・作り話の聞き取りカードを読む）への案内を足した。本文の説明と活動は変えていない。"
   related_pages:
     - /school-guide/self-study-notebook-guide/
     - /ai-zemi/day-4-real-world/
@@ -62,6 +62,8 @@ content_status:
 集まった記録を、下の学年や先生など相手に合わせてまとめ直すときは、[調べたカードを、相手に合わせて一枚にまとめ直そう](/integrated-studies/grade-3-6/one-sheet/)で練習できます。
 
 記録のまとめ方に迷ったら、[自学ノートをおもしろくする調べ方・まとめ方](/school-guide/self-study-notebook-guide/)も使えます。
+
+地域に出る前に、聞き取りを練習したいときは、AIゼミの[「インタビュー『子どものころの1日』」](/ai-zemi/day-4-real-world/#interview-routes)も使えます。先生と相談して学校の人に聞く方法と、作り話の聞き取りカードを読む方法があり、どちらも同じふり返りに進みます。
 
 ## 参考にした資料
 

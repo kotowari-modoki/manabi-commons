@@ -1,0 +1,15 @@
+---
+// ABOUTME: Astro boot component that bundles and initializes AI-Zemi v2 client interactions.
+// ABOUTME: Replaces legacy public/ai-zemi/ai-zemi.js inline script across AI-Zemi MDX pages.
+---
+
+<script>
+  import { bootAiZemi } from '../scripts/ai-zemi-boot';
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', bootAiZemi, { once: true });
+  } else {
+    bootAiZemi();
+  }
+  document.addEventListener('astro:page-load', bootAiZemi);
+</script>

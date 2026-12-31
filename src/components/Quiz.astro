@@ -3,19 +3,29 @@
 // ABOUTME: Supports 2-4 multiple choice options with immediate feedback and localStorage progress.
 
 interface Props {
+  id?: string;
+  area?: string;
+  tags?: string[];
   question: string;
   choices: string[];
   answer: number;
   explanation?: string;
 }
 
-const { question, choices, answer, explanation } = Astro.props;
-const questionKey = `quiz-${question.replace(/[\s？?]/g, '-').toLowerCase().slice(0, 50)}`;
+const { id, area, tags, question, choices, answer, explanation } = Astro.props;
+const questionKey = id ?? `quiz-${question.replace(/[\s？?]/g, '-').toLowerCase().slice(0, 50)}`;
 ---
 
 <!-- data-answer is visible in the DOM. On a fully static site there is no way to hide the
      answer from a determined inspector, so this is an accepted trade-off for the target age group. -->
-<div class="quiz-container" data-answer={answer} data-key={questionKey}>
+<div
+  class="quiz-container"
+  data-answer={answer}
+  data-key={questionKey}
+  data-quiz-id={id}
+  data-quiz-area={area}
+  data-quiz-tags={tags ? tags.join(',') : undefined}
+>
   <div class="quiz-label">🎯 チャレンジ！</div>
   <p class="quiz-question">{question}</p>
   <div class="quiz-choices">
@@ -123,6 +133,16 @@ const questionKey = `quiz-${question.replace(/[\s？?]/g, '-').toLowerCase().sli
     font-size: 0.875rem;
     display: block;
   }
+
+  @media (prefers-reduced-motion: reduce) {
+    .quiz-choice {
+      transition: none;
+    }
+
+    .quiz-choice:hover:not(:disabled) {
+      transform: none;
+    }
+  }
 </style>
 
 <script>
@@ -135,7 +155,7 @@ const questionKey = `quiz-${question.replace(/[\s？?]/g, '-').toLowerCase().sli
     const feedback = container.querySelector<HTMLElement>('.quiz-feedback')!;
     const explanation = container.querySelector<HTMLElement>('.quiz-explanation');
 
-    // Restore already-solved state
+    // Restore already-solved state, while still allowing review re-attempts (e.g. AI-Zemi revival).
     if (loadProgress(questionKey)) {
       feedback.textContent = '✅ クリア済み！';
       feedback.removeAttribute('hidden');
@@ -143,14 +163,30 @@ const questionKey = `quiz-${question.replace(/[\s？?]/g, '-').toLowerCase().sli
         btn.disabled = true;
         if (i === answerIndex) btn.classList.add('correct');
       });
-      return;
+      const reviewBtn = document.createElement('button');
+      reviewBtn.type = 'button';
+      reviewBtn.className = 'quiz-retry';
+      reviewBtn.textContent = 'もう一度チャレンジ（復習）';
+      reviewBtn.addEventListener('click', () => {
+        buttons.forEach((b) => {
+          b.disabled = false;
+          b.classList.remove('correct', 'incorrect');
+        });
+        feedback.setAttribute('hidden', '');
+        feedback.textContent = '';
+        buttons[0]?.focus();
+      });
+      feedback.appendChild(document.createTextNode(' '));
+      feedback.appendChild(reviewBtn);
     }
 
     buttons.forEach((btn, i) => {
       btn.addEventListener('click', () => {
         buttons.forEach((b) => (b.disabled = true));
+        // Read the answer at click time: AI-Zemi reviews may swap in a variant with new numbers.
+        const isCorrect = checkAnswer(i, Number(container.dataset.answer));
 
-        if (checkAnswer(i, answerIndex)) {
+        if (isCorrect) {
           btn.classList.add('correct');
           feedback.textContent = '⭐ 正解！';
           feedback.removeAttribute('hidden');
@@ -162,6 +198,7 @@ const questionKey = `quiz-${question.replace(/[\s？?]/g, '-').toLowerCase().sli
           feedback.removeAttribute('hidden');
 
           const retry = document.createElement('button');
+          retry.type = 'button';
           retry.className = 'quiz-retry';
           retry.textContent = 'もう一度';
           retry.addEventListener('click', () => {
@@ -172,9 +209,25 @@ const questionKey = `quiz-${question.replace(/[\s？?]/g, '-').toLowerCase().sli
             feedback.setAttribute('hidden', '');
             feedback.textContent = '';
             retry.remove();
+            buttons[0]?.focus();
           });
           container.appendChild(retry);
+          retry.focus();
         }
+
+        document.dispatchEvent(
+          new CustomEvent('manabi:quiz-answer', {
+            detail: {
+              key: questionKey,
+              id: container.dataset.quizId ?? questionKey,
+              area: container.dataset.quizArea ?? 'day-1',
+              tags: (container.dataset.quizTags ?? '').split(',').filter(Boolean),
+              correct: isCorrect,
+              choiceIndex: i,
+              choiceCount: buttons.length,
+            },
+          }),
+        );
       });
     });
   });

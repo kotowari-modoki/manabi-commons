@@ -1,0 +1,25 @@
+<!-- ABOUTME: 作り話の「みどり町」の明日の降水確率を6時間ごとの棒で示す天気予報カード。 -->
+<!-- ABOUTME: 数字は練習用に作った例で、縦の目もりは0%から100%まで。 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 280" font-family="sans-serif" fill="#19394b">
+  <rect width="480" height="280" fill="#eef6fb"/>
+  <text x="24" y="36" font-size="22" font-weight="bold">みどり町　明日の降水確率</text>
+  <text x="24" y="60" font-size="14" fill="#4b6475">（練習のために作った例の数字）</text>
+  <g font-size="14" text-anchor="end" fill="#4b6475">
+    <path d="M66 236H456" stroke="#b9d0dc"/><text x="58" y="241">0%</text>
+    <path d="M66 196H456" stroke="#b9d0dc"/><text x="58" y="201">25%</text>
+    <path d="M66 156H456" stroke="#b9d0dc"/><text x="58" y="161">50%</text>
+    <path d="M66 116H456" stroke="#b9d0dc"/><text x="58" y="121">75%</text>
+    <path d="M66 76H456" stroke="#b9d0dc"/><text x="58" y="81">100%</text>
+  </g>
+  <g text-anchor="middle" font-size="17">
+    <rect x="88" y="188" width="62" height="48" fill="#7fb3d0"/>
+    <text x="119" y="181" font-weight="bold">30%</text><text x="119" y="260">0〜6時</text>
+    <rect x="184" y="156" width="62" height="80" fill="#5a9cc2"/>
+    <text x="215" y="149" font-weight="bold">50%</text><text x="215" y="260">6〜12時</text>
+    <rect x="280" y="108" width="62" height="128" fill="#2f6f99"/>
+    <text x="311" y="101" font-weight="bold">80%</text><text x="311" y="260">12〜18時</text>
+    <rect x="376" y="140" width="62" height="96" fill="#4a8ab3"/>
+    <text x="407" y="133" font-weight="bold">60%</text><text x="407" y="260">18〜24時</text>
+  </g>
+  <path d="M66 72V236H456" fill="none" stroke="#284e5a" stroke-width="2"/>
+</svg>

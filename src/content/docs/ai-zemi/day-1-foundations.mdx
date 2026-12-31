@@ -1,0 +1,332 @@
+---
+# ABOUTME: AIゼミ Day 1 の基礎学力ミッション（算数・国語読解）です。
+# ABOUTME: 既存の AnimatedStep と Quiz コンポーネントを再利用し、3〜4年生/5〜6年生で難易度を切替えます。
+title: "Day 1：計算とことばの暗号をとけ！"
+description: 基礎的な計算と、文章から根拠をさがす読解力で研究所のロックをひらく10〜15分のミッションです。
+template: splash
+sidebar:
+  order: 2
+  label: "Day 1：基礎学力"
+learning_context:
+  grade: 小学3〜6年
+  subject: 算数・国語
+  unit: 計算の工夫・割合・根拠を読む
+  curriculum_ref: "小学校学習指導要領 算数（第3〜6学年 A 数と計算・C 変化と関係）・国語（読むこと）"
+  prerequisite:
+    - 九九と整数のたし算・ひき算
+    - 短い説明文を読む経験
+review:
+  source_ref:
+    - "文部科学省 小学校学習指導要領（平成29年告示）解説 算数編・国語編"
+  ai_process:
+    - structure
+    - synthesize
+    - fact_check
+  confidence: medium
+  human_review: required
+  safety_review: required
+  age_level_review: required
+content_status:
+  claim_status: tentative
+  related_pages:
+    - /japanese/grade-3-kanji-aquarium/
+    - /math/grade-5-cosmo-quest/
+    - /math/sho4-hissan-practice/
+    - /math/grade-4/expressions/
+    - /math/grade-5/decimal-multiplication-division/
+    - /math/grade-5/ratio-and-percent/
+    - /japanese/grade-3-4/expository/
+    - /ai-zemi/unit-reading-story/
+    - /ai-zemi/unit-reading-explain/
+  update_note: "小3〜6の文章題特集を案内し、学年コースの切り替えを廃止した現在の構成に説明を合わせた。1問ずつの表示と一覧を切り替えられるようにし、2段階のヒントを追加。ふり返りのあとに、同じ島の単元と島の地図を選べるようにした。2026-12-21：選択肢を見直した。暗号②は正解だけに付いていた「（1時間）」を外し（説明文で1時間にふれる）、ステップ3の暗号③は正解だけが長かったため4つの長さをそろえ、正解の位置をBからDに変えた。正解の意味は変えていない。2026-12-21（T376）：ルビの方針（どの学年のページでも中学で習う漢字と、対象のいちばん下の学年より上で習う漢字には、見出し・ボタン・リンクを除く本文の初出にルビ）に合わせ、本文の初出にルビを付けた。文の中身は変えていない。2026-12-21：物語と説明文の読解特集（T373）への入口を、文章題の特集の下に足した。2026-12-21：画面上部の「保護者確認用（未レビュー PoC 教材）」の表示は AIゼミのトップページの「おうちの方へ」にまとめ、このページからは外した。未レビューであることは変わらない。"
+---
+
+import AnimatedStep from '../../../components/AnimatedStep.astro';
+import Quiz from '../../../components/Quiz.astro';
+import AiZemiBoot from '../../../components/AiZemiBoot.astro';
+import AiZemiTextbookLinks from '../../../components/AiZemiTextbookLinks.astro';
+
+<div class="az-shell">
+
+<nav class="az-topbar" aria-label="AIゼミ ナビゲーション">
+  <a class="az-back-link" href="/ai-zemi/">← 探検基地にもどる</a>
+  <div class="az-step-jump" role="navigation" aria-label="ステップ移動">
+    <a class="az-step-pill" href="#step-1"><small>このページの下 ↓</small><span>Step 1　入門</span></a>
+    <a class="az-step-pill" href="#step-2"><small>このページの下 ↓</small><span>Step 2　基礎</span></a>
+    <a class="az-step-pill" href="/ai-zemi/unit-logic-puzzle/"><small>べつのページへ →</small><span>Step 3　論理パズル</span></a>
+  </div>
+</nav>
+
+<section class="az-hero">
+  <span class="az-hero-kicker">🔐 Day 1 ・ <ruby>基礎学力<rt>きそがくりょく</rt></ruby>ミッション</span>
+  <p><ruby>探検基地<rt>たんけんきち</rt></ruby>の「ひみつの<ruby>資料室<rt>しりょうしつ</rt></ruby>」にカギがかかっているよ。<br />
+    <strong>計算のくふう</strong>と、<strong>文章の中から<ruby>根拠<rt>こんきょ</rt></ruby>（しょうこ）を見つける力</strong>で、3つの暗号をひらこう！</p>
+  <figure class="az-cover-art">
+    <img src="/images/ai-zemi/day-1-cipher.webp" alt="まなピコと子ども探検隊が、パズルブロックのついた研究所の暗号の扉をといているイラスト" width="1100" height="734" loading="eager" decoding="async" />
+  </figure>
+</section>
+
+<section class="az-section-box">
+  <h2>文章題を図にしてみよう</h2>
+  <p>3問の<ruby>特集<rt>とくしゅう</rt></ruby>と、10問の特集があるよ。こまったら、ヒントを一つずつ開いてね。学年は目安だよ。</p>
+  <div class="az-step-jump">
+    <a class="az-step-pill" href="/ai-zemi/unit-words-3/">小3 何こ分・時こく・あまり</a>
+    <a class="az-step-pill" href="/ai-zemi/unit-words-4/">小4 計算の順番・概数・何倍</a>
+    <a class="az-step-pill" href="/ai-zemi/unit-words-5/">小5 わり合い</a>
+    <a class="az-step-pill" href="/ai-zemi/unit-words-5-speed/">小5 速さ・こみぐあい</a>
+    <a class="az-step-pill" href="/ai-zemi/unit-words-6/">小6 比</a>
+    <a class="az-step-pill" href="/ai-zemi/unit-words-6-fraction/">小6 分数のかけ算・わり算</a>
+  </div>
+</section>
+
+<section class="az-section-box">
+  <h2>お話と説明文を読みとこう</h2>
+  <p>答えといっしょに「どの言葉からわかる？」を考える、9問の特集だよ。学年は目安だよ。</p>
+  <div class="az-step-jump">
+    <a class="az-step-pill" href="/ai-zemi/unit-reading-story/">小3・4 物語の気持ちと根拠</a>
+    <a class="az-step-pill" href="/ai-zemi/unit-reading-explain/">小5・6 説明文の要約と要旨</a>
+  </div>
+</section>
+
+<div id="step-1" class="az-step-section">
+
+## Step 1（入門）：計算のくふう＆文のしょうこ探し
+
+### ステップ1：計算のくふうを見てみよう
+
+<AnimatedStep
+  title="24 × 5 を暗算しやすい形にわけよう"
+  steps={[
+    { label: 'そのまま計算すると大変？', content: '24 × 5 は、24を「20」と「4」にわけるとすごくラクになるよ。' },
+    { label: 'わけてかける', content: '20 × 5 ＝ 100、4 × 5 ＝ 20 になるね。' },
+    { label: 'さいごにたす', content: '100 ＋ 20 ＝ 120！ わけて考えると、まちがいもへるよ。' },
+  ]}
+/>
+
+<div class="az-practice">
+
+<div class="az-problem">
+
+### ステップ2：計算の暗号にチャレンジ
+
+<details class="az-hint">
+  <summary>ヒントを見る</summary>
+  <p>24を、計算しやすい二つの数に分けてみよう。</p>
+  <details>
+    <summary>もう一つのヒント</summary>
+    <p>20 × 5 と 4 × 5 を計算して、あわせてみよう。</p>
+  </details>
+</details>
+
+<Quiz
+  id="az-d1-34-q1"
+  area="day-1"
+  tags={['calc']}
+  question="暗号①：24 × 5 の答えはどれ？（紙に書いて考えてもOK！）"
+  choices={['100', '110', '120', '140']}
+  answer={2}
+  explanation="20×5＝100、4×5＝20。あわせて120です！24の半分12に10をかけて120とする方法もあります。"
+/>
+
+</div>
+
+<div class="az-problem">
+
+<details class="az-hint">
+  <summary>ヒントを見る</summary>
+  <p>1日分の15分を、何日分集めるのかな？</p>
+  <details>
+    <summary>もう一つのヒント</summary>
+    <p>15 ＋ 15 ＋ 15 ＋ 15 を、かけ算で書いてみよう。</p>
+  </details>
+</details>
+
+<Quiz
+  id="az-d1-34-q2"
+  area="day-1"
+  tags={['calc']}
+  question="暗号②：毎日15分ずつ、4日間本を読むと、ぜんぶで何分になる？"
+  choices={['45分', '60分', '75分', '90分']}
+  answer={1}
+  explanation="15 × 4 ＝ 60分です。60分はちょうど1時間ですね。"
+/>
+
+</div>
+
+<div class="az-problem">
+
+### ステップ3：ことばの暗号（文章から根拠をさがそう）
+
+> **研究所メモ**
+> 図書館のしずかなコーナーは、月曜から金曜の午後3時〜5時に開いています。
+> 土曜と日曜は午前10時〜午後4時まで使えます。飲みものは、ふたのしまる水とうだけ持ちこめます。
+
+<details class="az-hint">
+  <summary>ヒントを見る</summary>
+  <p>メモの「月曜から金曜」と「土曜と日曜」に分けて、開いている時間を見よう。</p>
+  <details>
+    <summary>もう一つのヒント</summary>
+    <p>曜日と時こくを一つずつくらべよう。飲みものは、入れものにも注目だよ。</p>
+  </details>
+</details>
+
+<Quiz
+  id="az-d1-34-q3"
+  area="day-1"
+  tags={['reading']}
+  question="暗号③：メモに書いてあることから、確実にいえるのはどれ？"
+  choices={[
+    '金曜日の午後4時は開いている',
+    '土曜日の午後5時も開いている',
+    '紙コップのジュースなら持ちこめる',
+    '月曜日の午前10時から使える',
+  ]}
+  answer={0}
+  explanation="月曜〜金曜は午後3時〜5時に開いているので、金曜の午後4時は開いています。土曜は午後4時まで、持ちこめるのは「ふたのしまる水とうだけ」です。"
+/>
+
+</div>
+
+</div>
+
+<section class="az-section-box">
+  <h3>📚 もっと紙でやってみたいときは</h3>
+  <p>漢字や筆算をじっくり進めたいときは、まなびコモンズの<ruby>既存<rt>きぞん</rt></ruby>ドリルと組み合わせて使おう。</p>
+  <p><a href="/japanese/grade-3-kanji-aquarium/">→ 3年生の漢字 水族館ドリル（印刷対応）</a><br />
+    <a href="/math/sho4-hissan-practice/">→ 4年生からの筆算練習</a></p>
+</section>
+
+</div>
+
+<div id="step-2" class="az-step-section">
+
+## Step 2（基礎）：割合・小数と「理由のつながり」
+
+### ステップ1：割合の考え方をたしかめよう
+
+<AnimatedStep
+  title="「20%引き」を2つの方法で計算してみよう"
+  steps={[
+    { label: '方法A：引かれる金額を計算する', content: '400円の20%（0.2）は 400 × 0.2 ＝ 80円。400 − 80 ＝ 320円。' },
+    { label: '方法B：残る割合をかける', content: '100%から20%を引くと80%（0.8）。400 × 0.8 ＝ 320円。' },
+    { label: '2つの方法でたしかめる', content: 'ちがう計算でも同じ「320円」になれば、計算ミスのチェックになるよ！' },
+  ]}
+/>
+
+<div class="az-practice">
+
+<div class="az-problem">
+
+### ステップ2：計算の暗号にチャレンジ
+
+<details class="az-hint">
+  <summary>ヒントを見る</summary>
+  <p>20％は、もとのねだんから引いてもらえる分だよ。</p>
+  <details>
+    <summary>もう一つのヒント</summary>
+    <p>もとのねだんを100％とすると、はらうのは何％かな？　その<ruby>割合<rt>わりあい</rt></ruby>を小数にして400にかけよう。</p>
+  </details>
+</details>
+
+<Quiz
+  id="az-d1-56-q1"
+  area="day-1"
+  tags={['calc', 'ratio']}
+  question="暗号①：定価400円のノートが20%引きで売られています。代金はいくら？"
+  choices={['280円', '300円', '320円', '380円']}
+  answer={2}
+  explanation="20%引きは定価の80%（0.8倍）です。400 × 0.8 ＝ 320円になります。"
+/>
+
+</div>
+
+<div class="az-problem">
+
+<details class="az-hint">
+  <summary>ヒントを見る</summary>
+  <p>わる数の0.4を整数にするには、何倍すればいいかな？</p>
+  <details>
+    <summary>もう一つのヒント</summary>
+    <p>わられる数の3.6も同じように10倍して、整数どうしのわり算にしよう。</p>
+  </details>
+</details>
+
+<Quiz
+  id="az-d1-56-q2"
+  area="day-1"
+  tags={['calc']}
+  question="暗号②：3.6 ÷ 0.4 の答えはどれ？"
+  choices={['0.9', '9', '90', '14.4']}
+  answer={1}
+  explanation="わる数とわられる数をどちらも10倍すると 36 ÷ 4 ＝ 9。答えの大きさの見当（3.6の中に0.4はいくつ？）も大切です。"
+/>
+
+</div>
+
+<div class="az-problem">
+
+### ステップ3：ことばの暗号（根拠と主張を読み分けよう）
+
+> **研究所メモ**
+> クラスのアンケートでは、回答した28人のうち21人が「図書室に科学マンガを<ruby>増<rt>ふ</rt></ruby>やしてほしい」と答えました。
+> ただし、まだ回答していない人が4人います。委員会では、<ruby>残<rt>のこ</rt></ruby>りの4人の意見も聞いたうえで<ruby>希望<rt>きぼう</rt></ruby>リストを出す予定です。
+
+<details class="az-hint">
+  <summary>ヒントを見る</summary>
+  <p>「回答した人」と「まだ回答していない人」を分けてみよう。</p>
+  <details>
+    <summary>もう一つのヒント</summary>
+    <p>回答した人のうちの割合は21 ÷ 28で調べよう。「予定」と「もうやったこと」のちがいにも注目だよ。</p>
+  </details>
+</details>
+
+<Quiz
+  id="az-d1-56-q3"
+  area="day-1"
+  tags={['reading', 'ratio']}
+  question="暗号③：このメモから読み取れることとして、最も適切なのはどれ？"
+  choices={[
+    'クラスの全員が、図書室に科学マンガを増やしてほしいと思っている',
+    'アンケートに答えた人は、全部で32人である',
+    '委員会は、もう希望リストを図書室に出し終わっている',
+    '回答した人の75%が、科学マンガを増やしてほしいと答えた',
+  ]}
+  answer={3}
+  explanation="21 ÷ 28 ＝ 0.75（75%）です。未回答が4人いるため「全員」ではなく、提出も「予定」段階です。"
+/>
+
+</div>
+
+</div>
+
+<section class="az-section-box">
+  <h3>🚀 もっと算数に挑戦したいときは</h3>
+  <p>5年生の算数を物語でじっくり<ruby>復習<rt>ふくしゅう</rt></ruby>したいときは、<ruby>印刷<rt>いんさつ</rt></ruby>して使えるコスモクエストへ！</p>
+  <p><a href="/math/grade-5-cosmo-quest/">→ 5年生の算数 コスモクエスト（全20ミッション）</a></p>
+</section>
+
+</div>
+
+<section class="az-complete-box" data-az-complete-box="day-1">
+  <h2 style="margin:0;">🏁 Day 1 のふり返りスタンプ</h2>
+  <p class="az-complete-status" data-az-complete-status>スタンプを1つえらんで、きろくに残そう！</p>
+  <div class="az-stamp-row">
+    <button type="button" class="az-stamp-btn" data-az-stamp-btn="wakatta" aria-pressed="false">💡 わかった！</button>
+    <button type="button" class="az-stamp-btn" data-az-stamp-btn="omoshiroi" aria-pressed="false">✨ おもしろかった！</button>
+    <button type="button" class="az-stamp-btn" data-az-stamp-btn="shirabetai" aria-pressed="false">🔎 もっと調べたい</button>
+  </div>
+</section>
+
+<AiZemiTextbookLinks links={[
+  { href: '/math/grade-4/expressions/', label: '小4 算数：計算のじゅんじょと式の読み方' },
+  { href: '/math/grade-5/decimal-multiplication-division/', label: '小5 算数：小数のかけ算・わり算の意味と計算' },
+  { href: '/math/grade-5/ratio-and-percent/', label: '小5 算数：簡単な比例・割合と百分率' },
+  { href: '/japanese/grade-3-4/expository/', label: '小3・4 国語：説明文の中心を見つけて、要約しよう' },
+]} />
+
+<a class="az-cta" href="/ai-zemi/unit-logic-puzzle/">条件を整理する論理パズルへ →</a>
+<a class="az-cta az-cta--secondary" aria-label="Day 2 へ（AI探偵団）" href="/ai-zemi/day-2-ai-detective/">Day 2 へ →</a>
+
+</div>
+
+<AiZemiBoot />

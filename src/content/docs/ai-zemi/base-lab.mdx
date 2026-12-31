@@ -1,0 +1,55 @@
+---
+# ABOUTME: 探検ベースを大きな3D画面で開き、ラボの実験台でじしゃく・かがみの光・ふりこ・月の見え方・電磁石のシミュレーターをあそびます。
+# ABOUTME: 基地レベルで実験台がひらき、どれも予想→ためす→わかったことの順で教科書ページにつなげます。
+title: ひらめき研究ラボ
+description: 3Dの基地ラボで、じしゃくを近づけたり、かがみを回したり、ふりこをふらせたり、月の見え方や電磁石の強さを調べたりして、予想してからためそう。
+template: splash
+sidebar:
+  hidden: true
+learning_context:
+  grade: 小学3〜6年
+  subject: 理科
+  unit: 磁石の性質（小3）、光と音の性質（小3）、振り子の運動（小5）、電流がつくる磁力（小5）、月と太陽（小6）
+  curriculum_ref: "小学校理科 第3学年 A(3) 光と音の性質・A(4) 磁石の性質、第5学年 A(2) 振り子の運動・A(3) 電流がつくる磁力、第6学年 B(5) 月と太陽"
+review:
+  source_ref:
+    - "文部科学省 小学校学習指導要領（平成29年告示）解説 理科編 https://www.mext.go.jp/content/20211020-mxt_kyoiku02-100002607_05.pdf"
+    - "サイト内の教材 /science/grade-3/magnets/・/science/grade-3/light/・/science/grade-5/pendulum/・/science/grade-5/electromagnet/・/science/grade-6/moon-phases/ の記録の例と手順"
+  ai_process: [structure, synthesize, fact_check]
+  confidence: medium
+  human_review: required
+  safety_review: required
+  age_level_review: required
+content_status:
+  claim_status: tentative
+  related_pages:
+    - /ai-zemi/
+    - /science/grade-3/magnets/
+    - /science/grade-3/light/
+    - /science/grade-5/pendulum/
+    - /science/grade-5/electromagnet/
+    - /science/grade-6/moon-phases/
+  update_note: "2Dのカード形式から、基地の3D画面の中で実験台に入って操作するシミュレーターに作り直した。じしゃくは引き合う・しりぞけ合う力で机の上をすべり、はなれすぎると動かない（力の大きさは見た目のための目安で、実測値ではない）。かがみは反射の法則（入射角＝反射角）で光の道すじを計算し、的に当たった数を「重ねた光」として数える。温度は重ねた光1つ・2つを小3教材の記録の例（+2 ℃・+5 ℃）にそろえ、3つは目安。ふりこは小さくふらせたときの式（θ'' = -(g/L)θ）をこまかく時間を進めて動かすので、周期は長さだけで決まる。ひみつのはし問題は、答えをまちがえるとテープをはりかえて調べ直す形にした（両方の答えをおすだけで進めないように）。ふりこで時間がまったく同じときは「変わらなかった」と表示するように直した。2026-12-21（T376）：ルビの方針に合わせ、3Dラボの説明文（AiZemiBaseLab.astro）の初出にルビを付けた。文の中身は変えていない。2026-12-21：画面上部の「保護者の方へ（レビュー前の教材）」の表示を外した。未レビューであることの案内は AIゼミのトップページの「おうちの方へ」と保護者ガイドにまとめた。教材の中身は変えていない。2026-12-23：基地と実験台の3D表示を描き直した。じしゃくのN極（赤）・S極（青）、ものさしの目もり、光の道すじ、ふりこの長さの表し方は変えていない。2026-12-31：予告だけだったLv.4「月の見え方」とLv.5「電磁石の強さ」の実験を追加した。月はライト・ボール・自分の頭の模型で、ライトの光は太陽の光のように平行に届くものとし、ボールは頭の影に入らない高さにした。大きさときょりは実物とちがう。電磁石の持ち上げた数は、50回0.2 A・50回0.4 A・100回0.2 Aを小5教材の記録の例にそろえ、100回0.4 Aはその増え方に合わせた目安（実測値ではない）。電池の向きを変えても数は変わらず、アのはしの極だけが入れかわる。"
+---
+
+import AiZemiBoot from '../../../components/AiZemiBoot.astro';
+import AiZemiBaseLab from '../../../components/AiZemiBaseLab.astro';
+import AiZemiTextbookLinks from '../../../components/AiZemiTextbookLinks.astro';
+
+<div class="az-shell">
+<nav class="az-topbar" aria-label="AIゼミ ナビゲーション">
+  <a class="az-back-link" href="/ai-zemi/">← 探検基地にもどる</a>
+</nav>
+
+<AiZemiBaseLab />
+
+<AiZemiTextbookLinks links={[
+  { href: '/science/grade-3/magnets/', label: '小3 理科：磁石に付く物と磁極のはたらき' },
+  { href: '/science/grade-3/light/', label: '小3 理科：光の進み方と明るさ・暖かさ' },
+  { href: '/science/grade-5/pendulum/', label: '小5 理科：振り子の周期と条件のそろえ方' },
+  { href: '/science/grade-5/electromagnet/', label: '小5 理科：電磁石の極と強さ' },
+  { href: '/science/grade-6/moon-phases/', label: '小6 理科：月の形の見え方と太陽との位置関係' },
+]} />
+
+</div>
+<AiZemiBoot />
